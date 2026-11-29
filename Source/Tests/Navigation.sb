@@ -1,0 +1,210 @@
+﻿#WEBUI_TESTING = 1
+XIncludeFile "..\..\WebUI.sbi"
+
+Enumeration 0
+  #NavigationPageStart
+  #NavigationPageAlternate
+EndEnumeration
+
+Enumeration 910
+  #PushToAlternate
+  #GoBackFromStart
+  #PushToStart
+  #GoBackFromAlternate
+  #DropChangeFromStart
+  #DropChangeFromAlternate
+  #RejectBurstFromStart
+  #RejectBurstFromAlternate
+  #ShowCurrentStart
+  #ShowCurrentAlternate
+  #RefreshFromStart
+  #RefreshFromAlternate
+  #NativeBackButton
+  #ThemeDuringNavigation
+  #RootBackCycles
+EndEnumeration
+
+Global NavigationErrors.i
+Global NavigationErrorMessages$
+Global NativeFailureSummary$
+Global RootBackCyclesRemaining.i
+Global RootBackOnAlternate.i
+
+Procedure CheckNavigation(Condition.i, Message$)
+  If Not Condition
+    NavigationErrors + 1
+    If NavigationErrorMessages$ <> "" : NavigationErrorMessages$ + ", " : EndIf
+    NavigationErrorMessages$ + Message$
+    Debug "FAIL: " + Message$
+  EndIf
+EndProcedure
+
+Procedure.i NavigationStateValue(State$, Name$)
+  Protected Prefix$ = Name$ + "=", Start.i, Finish.i
+  Start = FindString(State$, Prefix$)
+  If Not Start : ProcedureReturn WebUI::#Error : EndIf
+  Start + Len(Prefix$)
+  Finish = FindString(State$, ";", Start)
+  If Not Finish : Finish = Len(State$) + 1 : EndIf
+  ProcedureReturn Val(Mid(State$, Start, Finish - Start))
+EndProcedure
+
+Procedure RunRootBackCycle()
+  Protected State$, Page.i, Busy.i, Faulted.i, Pending.i
+  If Not RootBackCyclesRemaining : ProcedureReturn : EndIf
+  State$ = WebUI::TestProbe(WebUI::#TestProbe_State)
+  Page = NavigationStateValue(State$, "page")
+  Busy = NavigationStateValue(State$, "busy")
+  Faulted = NavigationStateValue(State$, "faulted")
+  Pending = NavigationStateValue(State$, "pending")
+  If Busy : ProcedureReturn : EndIf
+  If Faulted
+    CheckNavigation(#False, "confirmed root navigation remains faulted")
+    RootBackCyclesRemaining = 0
+    ProcedureReturn
+  EndIf
+  If Pending : ProcedureReturn : EndIf
+  If RootBackOnAlternate
+    If Page <> #NavigationPageAlternate
+      CheckNavigation(#False, "root navigation cycle push reached the wrong page")
+      RootBackCyclesRemaining = 0
+      ProcedureReturn
+    EndIf
+    RootBackOnAlternate = #False
+    WebUI::GoBack()
+  Else
+    If Page <> #NavigationPageStart
+      CheckNavigation(#False, "root navigation cycle pop reached the wrong page")
+      RootBackCyclesRemaining = 0
+      ProcedureReturn
+    EndIf
+    RootBackCyclesRemaining - 1
+    If Not RootBackCyclesRemaining
+      SetMobileText(902, "Root-back regression: 10 cycles, " + Str(NavigationErrors) + " errors.")
+      ProcedureReturn
+    EndIf
+    RootBackOnAlternate = #True
+    WebUI::ShowPage(#NavigationPageAlternate)
+  EndIf
+EndProcedure
+
+Procedure RunNativeCreationFailureTests()
+  Protected Stage.i, Page.i, Before$
+  For Stage = WebUI::#TestFail_PageTemplate To WebUI::#TestFail_SlotButton
+    WebUI::TestProbe(WebUI::#TestProbe_EnableNativeTracking, #True)
+    Page = 100 + Stage
+    WebUI::TestProbe(WebUI::#TestProbe_ResetNativeTracking)
+    Before$ = WebUI::TestProbe(WebUI::#TestProbe_State)
+    WebUI::TestProbe(WebUI::#TestProbe_FailNextNativeCreation, Stage)
+    CheckNavigation(Bool(WebUI::OpenPage(Page, "Simulierter nativer Fehler", WebUI::#Left) = 0),
+                    "native failure stage " + Str(Stage) + " is rejected")
+    CheckNavigation(Bool(WebUI::TestProbe(WebUI::#TestProbe_State) = Before$),
+                    "native failure stage " + Str(Stage) + " leaves WebUI state unchanged")
+    CheckNavigation(Bool(Val(WebUI::TestProbe(WebUI::#TestProbe_NativeCreationLeaks)) = 0),
+                    "native failure stage " + Str(Stage) + " releases tracked native objects")
+    WebUI::TestProbe(WebUI::#TestProbe_EnableNativeTracking, #False)
+    CheckNavigation(Bool(WebUI::OpenPage(Page, "Wiederverwendete Seiten-ID") = 1),
+                    "page ID is reusable after native failure stage " + Str(Stage))
+    WebUI::ClosePage()
+  Next
+  WebUI::TestProbe(WebUI::#TestProbe_EnableNativeTracking, #False)
+  NativeFailureSummary$ = "simulierte OpenPage-Fehler: " + Str(NavigationErrors) + " Fehler."
+EndProcedure
+
+Procedure UpdateNavigationState()
+  Protected State$
+  State$ = WebUI::TestProbe(WebUI::#TestProbe_State)
+  SetMobileText(900, "Navigation: " + State$ + "; Fehler: " + Str(NavigationErrors) + " " + NavigationErrorMessages$)
+  SetMobileText(901, "Navigation: " + State$ + "; Fehler: " + Str(NavigationErrors) + " " + NavigationErrorMessages$)
+EndProcedure
+
+Procedure NavigationEvents()
+  Protected Gadget.i, Iteration.i
+  If EventType() <> #PB_EventType_LeftClick
+    If RootBackCyclesRemaining And EventType() = #PB_EventType_Change
+      RunRootBackCycle()
+    EndIf
+    UpdateNavigationState()
+    ProcedureReturn
+  EndIf
+
+  Gadget = EventMobile()
+  Select Gadget
+    Case #PushToAlternate
+      WebUI::ShowPage(#NavigationPageAlternate)
+    Case #PushToStart
+      WebUI::ShowPage(#NavigationPageStart)
+    Case #GoBackFromStart, #GoBackFromAlternate
+      WebUI::GoBack()
+    Case #DropChangeFromStart
+      WebUI::TestProbe(WebUI::#TestProbe_DropNextNavigatorChange)
+      WebUI::ShowPage(#NavigationPageAlternate)
+    Case #DropChangeFromAlternate
+      WebUI::TestProbe(WebUI::#TestProbe_DropNextNavigatorChange)
+      WebUI::ShowPage(#NavigationPageStart)
+    Case #RejectBurstFromStart
+      WebUI::ShowPage(#NavigationPageAlternate)
+      For Iteration = 1 To 100
+        WebUI::ShowPage(#NavigationPageStart)
+        WebUI::GoBack()
+      Next
+    Case #RejectBurstFromAlternate
+      WebUI::GoBack()
+      For Iteration = 1 To 100
+        WebUI::ShowPage(#NavigationPageStart)
+        WebUI::GoBack()
+      Next
+    Case #ShowCurrentStart
+      WebUI::ShowPage(#NavigationPageStart)
+    Case #ShowCurrentAlternate
+      WebUI::ShowPage(#NavigationPageAlternate)
+    Case #RefreshFromStart, #RefreshFromAlternate
+      UpdateNavigationState()
+    Case #ThemeDuringNavigation
+      WebUI::ShowPage(#NavigationPageAlternate)
+      WebUI::SetTheme(1)
+      WebUI::SetTheme(WebUI::#Theme_Default)
+    Case #RootBackCycles
+      If Not RootBackCyclesRemaining
+        RootBackCyclesRemaining = 10
+        RootBackOnAlternate = #True
+        WebUI::ShowPage(#NavigationPageAlternate)
+        CheckNavigation(Bool(Val(WebUI::TestProbe(WebUI::#TestProbe_SetNavigationFault, #True)) = #True),
+                        "stale navigation fault was injected while pending")
+      EndIf
+  EndSelect
+  UpdateNavigationState()
+EndProcedure
+
+WebUI::CreateTheme(1, RGB(64, 126, 1))
+RunNativeCreationFailureTests()
+
+If WebUI::OpenPage(#NavigationPageStart, "Navigationstest 0.3.17.2")
+  TextMobile(900, NativeFailureSummary$)
+  ButtonMobile(#PushToAlternate, "Push alternate")
+  ButtonMobile(#GoBackFromStart, "Go back")
+  ButtonMobile(#DropChangeFromStart, "Drop next change")
+  ButtonMobile(#RejectBurstFromStart, "Reject 100 calls")
+  ButtonMobile(#ShowCurrentStart, "Show current page")
+  ButtonMobile(#RefreshFromStart, "Refresh state")
+  ButtonMobile(#ThemeDuringNavigation, "Theme during navigation")
+  ButtonMobile(#RootBackCycles, "Run 10 root-back cycles")
+  TextMobile(902, "Root-back regression: idle")
+  WebUI::ClosePage()
+EndIf
+
+If WebUI::OpenPage(#NavigationPageAlternate, "Alternative Navigationstest")
+  TextMobile(901, NativeFailureSummary$)
+  ButtonMobile(#PushToStart, "Push alternate")
+  ButtonMobile(#GoBackFromAlternate, "Go back")
+  ButtonMobile(#DropChangeFromAlternate, "Drop next change")
+  ButtonMobile(#RejectBurstFromAlternate, "Reject 100 calls")
+  ButtonMobile(#ShowCurrentAlternate, "Show current page")
+  ButtonMobile(#RefreshFromAlternate, "Refresh state")
+  WebUI::Button(#NativeBackButton, "Native toolbar back", WebUI::#BackButton)
+  WebUI::ClosePage()
+EndIf
+
+WebUI::Start(#NavigationPageStart)
+BindEvent(#PB_Event_Mobile, @NavigationEvents())
+UpdateNavigationState()

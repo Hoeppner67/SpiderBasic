@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline-Entwicklerhandbuch und API-Referenz für WebUI 1.0.0 und SpiderBasic 4.00.">
+  <title>WebUI::SetText() — WebUI 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Hauptnavigation"><a class="" href="../index.html">Übersicht</a><a class="" href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Befehlskapitel</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/commands/settext.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p>
+      <a class="" href="../index.html">Übersicht</a><a class="" href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Befehlskapitel</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a>
+      <hr>
+      <p class="sidebar-label">Gadget-Zustand, Text und Lebenszyklus</p><a href="../chapters/gadget-state-text-and-lifecycle.html">Kapitelübersicht</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/freeelement.html">FreeElement()</a><a class="sidebar-command" href="../commands/getstate.html">GetState()</a><a class="sidebar-command" href="../commands/gettext.html">GetText()</a><a class="sidebar-command" href="../commands/gettooltip.html">GetToolTip()</a><a class="sidebar-command" href="../commands/setstate.html">SetState()</a><a class="sidebar-command active" href="../commands/settext.html" aria-current="page">SetText()</a><a class="sidebar-command" href="../commands/settooltip.html">SetToolTip()</a></div><hr>
+      <a href="../chapters/index.html">Befehlskapitel</a>
+      <a href="../commands/index.html#all-commands">Alphabetischer Befehlsindex</a>
+      <a href="../commands/index.html#all-constants">Alphabetischer Konstantenindex</a>
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen, Signaturen, Flags suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine API-Einträge passen zu dieser Suche.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Befehlskapitel</a><span aria-hidden="true">/</span><a href="../chapters/gadget-state-text-and-lifecycle.html">Gadget-Zustand, Text und Lebenszyklus</a></nav><header class="page-heading"><p class="eyebrow">Gadget-Zustand, Text und Lebenszyklus</p><h1>WebUI::SetText()</h1><p>Setzt den Text einer unterstützten Komponente.</p></header><nav class="command-toc" aria-label="Auf dieser Seite"><strong>Auf dieser Seite</strong><ol><li><a href="#signature">Deklaration</a></li><li><a href="#parameters">Parameter</a></li><li><a href="#return">Rückgabewert</a></li><li><a href="#related">Weiterführende Informationen</a></li></ol></nav><section class="command-section" id="signature"><h2>Deklaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">WebUI::SetText(Gadget.i, Text$)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameter</h2><table><thead><tr><th>Parameter</th><th>Typ</th><th>Standard</th><th>Bedeutung</th></tr></thead><tbody><tr><td><code>Gadget.i</code></td><td>Integer</td><td><code></code></td><td>ID eines vorhandenen Input, Editor, Text, Button, CheckBox oder Option.</td></tr><tr><td><code>Text$</code></td><td>Zeichenfolge</td><td><code></code></td><td>Neuer Text der Komponente.</td></tr></tbody></table></section><section class="command-section" id="return"><h2>Rückgabewert</h2><p><code>Keiner</code> — Kein Rückgabewert.</p></section><section class="command-section" id="related"><h2>Weiterführende Informationen</h2><ul><li><a href="../chapters/gadget-state-text-and-lifecycle.html">Gadget-Zustand, Text und Lebenszyklus</a></li><li><a href="../index.html#state-events">Weiterführender Handbuchabschnitt</a></li><li><a href="index.html#all-commands">Alphabetischer Befehlsindex</a></li></ul></section><nav class="page-navigation" aria-label="Befehlsnavigation"><a rel="prev" href="setstate.html">← Vorheriger Befehl: SetState()</a><a rel="next" href="settooltip.html">Nächster Befehl: SetToolTip() →</a></nav>
+      <footer class="footer"><p>Die HTML-Referenz verwendet ausschließlich relative lokale Ressourcen und kann direkt über Documentation/index.html geöffnet werden. Sie lädt keine Skripte, Schriften, Bilder oder Daten aus dem Internet.</p><p>WebUI 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

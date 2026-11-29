@@ -1,0 +1,2638 @@
+﻿XIncludeFile "..\WebUI.sbi"
+
+; ===== Constants =====
+
+Enumeration
+  #Home
+  #Layout
+  #Spacing
+  #Navigation
+  #Cards
+  #Accordion
+  #Tabs
+  #Buttons
+  #TextInput
+  #Selection
+  #Lists
+  #DateTime
+  #Numbers
+  #Files
+  #Themes
+  #Palette
+  #Icons
+  #Shadows
+  #CSSAttributes
+  #TablePage
+  #DialogsPage
+  #IconButtons
+  #ActionMenus
+  #CalendarPage
+  #DateSelectionPage
+  #CalendarDayPage
+  #TimetablePage
+  #ChartPage
+  #PageCount
+EndEnumeration
+
+Enumeration 1
+  #IconHome
+  #IconLayout
+  #IconControls
+  #IconDesign
+  #IconFontResource
+EndEnumeration
+
+Enumeration 100
+  #LayoutInput
+  #NavForward
+  #NavBack
+  #NavTheme
+  #CardExample
+  #CardChange
+  #CardReset
+  #CardNoIcon
+  #CardLong
+  #CardHalf
+  #CardPadding
+  #CardTheme
+  #AccordionClosed
+  #AccordionExpanded
+  #AccordionInput
+  #AccordionShadow
+  #AccordionName
+  #AccordionCheck
+  #AccordionOpen
+  #AccordionClose
+  #AccordionRead
+  #TabsMain
+  #TabsOther
+  #TabsInput
+  #TabsEditor
+  #TabsSelect
+  #TabsRead
+  #ButtonPrimary
+  #ButtonSecondary
+  #ButtonOutline
+  #ButtonText
+  #ButtonRename
+  #InputName
+  #InputSearch
+  #InputPassword
+  #InputNumeric
+  #EditorNotes
+  #TextChange
+  #ChoiceSwitch
+  #ChoiceCheck
+  #ChoiceA
+  #ChoiceB
+  #ChoiceSet
+  #ListExample
+  #ComboExample
+  #ListAdd
+  #ListRemove
+  #ListClear
+  #ListReset
+  #DateExample
+  #TimeExample
+  #DateSet
+  #TrackExample
+  #ProgressExample
+  #SpinExample
+  #NumbersSet
+  #NumbersBrown
+  #NumbersGreen
+  #NumbersLight
+  #NumbersDark
+  #NumbersSystem
+  #FileExample
+  #FileMulti
+  #ImageExample
+  #ImageSwap
+  #ThemeDefaultButton
+  #ThemeCustomButton
+  #ThemePrimaryButton
+  #ThemeLightButton
+  #ThemeDarkButton
+  #ThemeSystemButton
+  #ThemeCommonButton
+  #ThemeElementButton
+  #ThemeAutoButton
+  #ThemeSampleButton
+  #ThemeSampleInput
+  #PaletteStandard
+  #PaletteDetailed
+  #PaletteNamed
+  #PaletteCompact
+  #PalettePopup
+  #PaletteTheme
+  #PaletteSet
+  #PaletteAuto
+  #PaletteEventsReset
+  #IconCardOne
+  #IconCardTwo
+  #IconTabs
+  #IconOriginal
+  #IconTint
+  #IconAuto
+  #IconRemove
+  #IconRestore
+  #IconStandalone
+  #IconStateSVG
+  #IconStateFont
+  #IconStateNone
+  #ShadowToggle
+  #ShadowLight
+  #ShadowDark
+  #SpacingMargin
+  #SpacingPadding
+  #SpacingGap
+  #SpacingWidths
+  #SpacingReset
+  #SpacingTheme
+  #SpacingAutoA
+  #SpacingAutoB
+  #SpacingInput
+  #SpacingContainer
+  #SpacingHalfA
+  #SpacingHalfB
+  #SpacingQuarterA
+  #SpacingQuarterB
+  #SpacingQuarterC
+  #SpacingQuarterD
+  #SpacingUnequalA
+  #SpacingUnequalB
+  #SpacingHeadingHalf
+  #SpacingHeadingQuarter
+  #SpacingHeadingUnequal
+  #CSSSample
+  #CSSRadius
+  #CSSBorder
+  #CSSShadow
+  #CSSSpacing
+  #CSSWidth
+  #CSSDimensions
+  #CSSOpacity
+  #CSSRead
+  #CSSResetOne
+  #CSSResetAll
+  #CSSTheme
+  #TableStandard
+  #TableStriped
+  #TableGrid
+  #TableSortable
+  #TableShadow
+  #TableAdd
+  #TableRemove
+  #TableModify
+  #TableSelect
+  #TableRead
+  #TableTheme
+  #TableStyle
+  #TableReset
+  #TableRowsCompact
+  #TableRowsScroll
+  #TableColumnsCards
+  #TableColumnsCompact
+  #TableColumnsScroll
+  #TableColumnSelect
+  #TableHeaderWidth
+  #TableSticky
+  #TableStickyAfter
+  #TimetableExample
+  #TimetableWeekdays
+  #TimetableTimes
+  #TimetableBreaks
+  #TimetableProportional
+  #TimetablePlan
+  #TimetableTheme
+  #DialogModal
+  #DialogPopup
+  #DialogInline
+  #DialogInput
+  #DialogCheck
+  #DialogClose
+  #DialogShowModal
+  #DialogShowPopup
+  #DialogShowInline
+  #DialogHideInline
+  #DialogTheme
+  #DialogAskOK
+  #DialogAskOKCancel
+  #DialogAskYesNo
+  #DialogAskYesNoCancel
+  #DialogNoticeInfo
+  #DialogNoticeSuccess
+  #DialogNoticeWarning
+  #DialogNoticeError
+  #DialogNoticePersistent
+  #DialogRequestOK
+  #DialogRequestOKCancel
+  #DialogRequestYesNo
+  #DialogRequestYesNoCancel
+  #IconButtonSample
+  #IconButtonText
+  #IconButtonInput
+  #IconButtonPrimary
+  #IconButtonSecondary
+  #IconButtonOutline
+  #IconButtonTextOnly
+  #IconButtonDisabled
+  #IconButtonBack
+  #IconButtonBackOnly
+  #IconButtonNew
+  #IconButtonEdit
+  #IconButtonDelete
+  #IconButtonRefresh
+  #IconButtonExport
+  #IconButtonAdd
+  #IconButtonSwap
+  #IconButtonRemove
+  #IconButtonRename
+  #IconButtonOriginal
+  #IconButtonTint
+  #IconButtonAuto
+  #IconButtonTipChange
+  #IconButtonTipRemove
+  #ActionsMenu
+  #ActionsOtherMenu
+  #ActionsEdit
+  #ActionsDuplicate
+  #ActionsDetails
+  #ActionsExport
+  #ActionsText
+  #ActionsIcon
+  #ActionsOther
+  #ActionsDialogButton
+  #ActionsChange
+  #ActionsRemove
+  #ActionsRestore
+  #ActionsShowDialog
+  #ActionsEdge
+  #ActionsTheme
+  #ActionsDialog
+  #CalendarEmpty
+  #CalendarMain
+  #CalendarNarrow
+  #CalendarNarrowContainer
+  #CalendarSet
+  #CalendarAdd
+  #CalendarRemove
+  #CalendarTheme
+  #NavLogoCycle
+  #NavLogoPosition
+  #NavMenuPosition
+  #NavMenuIcon
+  #NavTitle
+  #NavReset
+  #NavIconColor
+  #SelectionSingleCalendar
+  #SelectionRangeCalendar
+  #SelectionMultiCalendar
+  #SelectionLimitedCalendar
+  #SelectionDatePicker
+  #SelectionRangePicker
+  #SelectionSet
+  #SelectionAdd
+  #SelectionRemove
+  #SelectionClear
+  #SelectionTheme
+  #CalendarDay
+  #CalendarDayViewToggle
+  #CalendarDayWorkHours
+  #CalendarDayFullHours
+  #CalendarAgendaDays
+  #CalendarAgendaEmpty
+  #CalendarDayTheme
+  #ChartCategory
+  #ChartWeight
+  #ChartEmpty
+  #ChartBars
+  #ChartPie
+  #ChartStatistics
+  #ChartStatisticsQuery
+  #ChartStatisticsSample
+  #ChartStatisticsVisible
+  #ChartStatisticsSeries
+  #ChartStatisticsLines
+  #ChartStatisticsSummary
+  #ChartStatisticsPie
+  #ChartStatisticsUpdate
+  #ChartType
+  #ChartAxis
+  #ChartScale
+  #ChartTimeRange
+  #ChartPoints
+  #ChartGrid
+  #ChartLegend
+  #ChartAddMeasurement
+  #ChartRemoveMeasurement
+  #ChartTheme
+  #ChartBarType
+  #ChartBarAxis
+  #ChartBarStacked
+  #ChartBarValues
+  #ChartBarScale
+  #ChartPieType
+  #ChartPieValues
+  #ChartPiePercent
+  #ChartPieTotal
+  #ChartPieHole
+  #ChartPieColor
+EndEnumeration
+
+#CustomTheme = 1
+#BrownTheme = 2
+#GreenTheme = 3
+#PaletteThemeID = 4
+#CardBase = 9000
+#NavBase = 9100
+#ResultBase = 9200
+#ShadowBase = 9300
+#NavExtraBase = 9400
+#MainMenu = 9500
+#MainMenuItemBase = 9600
+
+; ===== Structures =====
+
+Structure DemoState
+  Page.i
+  Image.i
+  AlternateImage.i
+  PaletteEvents.i
+  PaletteOwner.i
+  ShadowOverride.i
+  CSSRadiusStep.i
+  CSSWidthStep.i
+  TableOwner.i
+  DialogOwner.i
+  DialogRequesters.i
+  CalendarOwner.i
+  CalendarAddedEvent.i
+  ChartOwner.i
+  ChartAddedItem.i
+  ChartStatisticsItem.i
+  ChartPieColorItem.i
+  SelectionOwner.i
+  TitleIconColorMode.i
+  Events.i[#PageCount]
+  LastEvent.s[#PageCount]
+EndStructure
+
+; ===== Global Variables =====
+
+Global Demo.DemoState
+Global NewList DemoPages.i()
+
+; ===== Icon Registration =====
+
+Procedure RegisterDemoResources()
+  WebUI::IconSVG(#IconHome, "icons/home.svg")
+  WebUI::IconSVG(#IconLayout, "icons/classes.svg")
+  WebUI::IconSVG(#IconControls, "icons/grades.svg")
+  WebUI::IconSVG(#IconDesign, "icons/attendance.svg")
+  WebUI::IconFont(#IconFontResource, Chr($2605))
+  WebUI::CreateTheme(#CustomTheme, RGB(40, 70, 91))
+  WebUI::CreateTheme(#BrownTheme, RGB(86, 66, 41))
+  WebUI::CreateTheme(#GreenTheme, RGB(53, 90, 48))
+  WebUI::CreateTheme(#PaletteThemeID, RGB(40, 70, 91))
+  Demo\PaletteOwner = #PaletteDetailed
+  Demo\TableOwner = #TableSortable
+  Demo\CalendarOwner = #CalendarMain
+  Demo\SelectionOwner = #SelectionRangeCalendar
+  Demo\CalendarAddedEvent = WebUI::#None
+  Demo\ChartAddedItem = WebUI::#None
+  Demo\ChartStatisticsItem = WebUI::#None
+  Demo\ChartPieColorItem = WebUI::#None
+  Demo\Image = CreateImage(#PB_Any, 48, 32, 32, RGB(245, 245, 245))
+  If IsImage(Demo\Image) And StartDrawing(ImageOutput(Demo\Image))
+    Box(0, 0, 16, 32, RGB(64, 126, 1))
+    Box(16, 0, 16, 32, RGB(231, 165, 0))
+    Box(32, 0, 16, 32, RGB(40, 70, 91))
+    StopDrawing()
+  EndIf
+  Demo\AlternateImage = CreateImage(#PB_Any, 48, 32, 32, RGB(245, 245, 245))
+  If IsImage(Demo\AlternateImage) And StartDrawing(ImageOutput(Demo\AlternateImage))
+    Box(0, 0, 24, 32, RGB(225, 75, 58))
+    Box(24, 0, 24, 32, RGB(40, 70, 91))
+    StopDrawing()
+  EndIf
+EndProcedure
+
+; ===== Demo Helpers =====
+
+Procedure RememberDemoPage(Page.i)
+  If LastElement(DemoPages())
+    If DemoPages() = Page : ProcedureReturn : EndIf
+  EndIf
+  AddElement(DemoPages())
+  DemoPages() = Page
+  Demo\Page = Page
+EndProcedure
+
+Procedure.s ColorDescription(Color.i)
+  If Color = WebUI::#Auto
+    ProcedureReturn "Auto"
+  EndIf
+  ProcedureReturn "#" + RSet(Hex(Red(Color)), 2, "0") + RSet(Hex(Green(Color)), 2, "0") + RSet(Hex(Blue(Color)), 2, "0") +
+                  " RGB(" + Str(Red(Color)) + ", " + Str(Green(Color)) + ", " + Str(Blue(Color)) + ")"
+EndProcedure
+
+Procedure ShowResult(Page.i, Detail$)
+  WebUI::SetText(#ResultBase + Page, "Ergebnis: " + Detail$ + " | Ereignisse: " + Str(Demo\Events[Page]) +
+                 " | Letztes Ereignis: " + Demo\LastEvent[Page])
+EndProcedure
+
+Procedure.s WidthDescription(Gadget.i)
+  Protected Width$ = WebUI::GetCSS(Gadget, "width")
+  If Width$ = "" : ProcedureReturn "Standard" : EndIf
+  ProcedureReturn Width$
+EndProcedure
+
+Procedure BeginPage(Page.i, Title$, Description$, MenuPosition.i = WebUI::#Left, MenuIcon.i = WebUI::#None)
+  If Not WebUI::OpenPage(Page, Title$, MenuPosition, MenuIcon)
+    Debug "Demo: could not open page " + Title$
+    ProcedureReturn #False
+  EndIf
+  If WebUI::OpenNavBar(#PB_Any)
+    WebUI::AddMenuItem(#NavBase + Page, #Home, "Start", #IconHome)
+    If Page = #Navigation
+      WebUI::AddMenuItem(#NavExtraBase + #Navigation, #Navigation, "Navigation", #IconLayout)
+      WebUI::SetToolTip(#NavExtraBase + #Navigation, "Navigationsseite")
+      WebUI::AddMenuItem(#NavExtraBase + #Cards, #Cards, "Karten")
+    EndIf
+    WebUI::CloseNavBar()
+  EndIf
+  WebUI::Text(#PB_Any, Description$, WebUI::#Body)
+  ProcedureReturn #True
+EndProcedure
+
+Procedure EndPage(Page.i, Example$, ResultText$ = "Ergebnis: Noch keine Aktion. | Ereignisse: 0")
+  WebUI::Text(#PB_Any, "Ergebnis und Ereignisse", WebUI::#Heading)
+  WebUI::Text(#ResultBase + Page, ResultText$)
+  WebUI::Text(#PB_Any, "SpiderBasic-Beispiel", WebUI::#Heading)
+  WebUI::Text(#PB_Any, Example$, WebUI::#Caption)
+  WebUI::ClosePage()
+EndProcedure
+
+Procedure AddDemoCard(Page.i, Title$, Description$, Icon.i)
+  WebUI::Card(#CardBase + Page, Title$, Description$, Icon)
+EndProcedure
+
+; ===== Demo Pages =====
+
+Procedure HomePage()
+  If Not WebUI::OpenPage(#Home, "WebUI 1.0.0 – Komponenten", WebUI::#Left)
+    Debug "Demo: could not open the home page."
+    ProcedureReturn
+  EndIf
+  If WebUI::OpenMenu(#MainMenu)
+    WebUI::AddMenuItem(#MainMenuItemBase + #Home, #Home, "Start", #IconHome)
+    WebUI::AddMenuItem(#MainMenuItemBase + #Navigation, #Navigation, "Navigation", #IconLayout)
+    WebUI::AddMenuItem(#MainMenuItemBase + #Cards, #Cards, "Karten")
+    WebUI::AddMenuItem(#MainMenuItemBase + #Themes, #Themes, "Themes", #IconDesign)
+    WebUI::CloseMenu()
+  EndIf
+  WebUI::Text(#PB_Any, "Interaktiver Komponentenkatalog", WebUI::#Title)
+  WebUI::Text(#PB_Any, "Eine Karte öffnet die zugehörige Demonstration. Alle Beispiele verwenden synthetische Daten.")
+  WebUI::Text(#PB_Any, "Layout und Navigation", WebUI::#Heading)
+  If WebUI::OpenGrid(#PB_Any, 220, 3, 12)
+    AddDemoCard(#Layout, "Container und Grid", "Container, Grid und Formularfelder.", #IconLayout)
+    AddDemoCard(#Spacing, "Layout und Abstände", "Breiten, Zwischenräume und responsives Umbruchverhalten.", #IconLayout)
+    AddDemoCard(#Navigation, "Navigation", "Seiten, Navigationsleiste und Rückweg.", #IconHome)
+    AddDemoCard(#Cards, "Karten", "Karten, Farben und Laufzeitänderungen.", #IconLayout)
+    AddDemoCard(#Accordion, "Akkordeon", "Inhalte öffnen, schließen und erhalten.", #IconLayout)
+    AddDemoCard(#Tabs, "TabBar", "Unabhängige Register mit persistentem Inhalt.", #IconLayout)
+    AddDemoCard(#TablePage, "Tabellen", "Responsive Tabellen, Auswahl und Sortierung.", #IconLayout)
+    AddDemoCard(#DialogsPage, "Dialoge und Benachrichtigungen", "Dialoge, Meldungen und Benachrichtigungen.", #IconControls)
+    WebUI::CloseGrid()
+  EndIf
+  WebUI::Text(#PB_Any, "Gadgets und Eingabeelemente", WebUI::#Heading)
+  If WebUI::OpenGrid(#PB_Any, 220, 3, 12)
+    AddDemoCard(#Buttons, "Schaltflächen", "Varianten und Klickereignisse.", #IconControls)
+    AddDemoCard(#IconButtons, "Symbolschaltflächen und Tooltips", "Icons, Laufzeitänderungen und Hinweise.", #IconControls)
+    AddDemoCard(#ActionMenus, "Aktionsmenüs", "Gemeinsame Menüs, Aktionen und Dialoge.", #IconControls)
+    AddDemoCard(#TextInput, "Texte und Eingaben", "Text, Eingabe und Editor.", #IconControls)
+    AddDemoCard(#Selection, "Auswahlelemente", "Switch, CheckBox und Option.", #IconControls)
+    AddDemoCard(#Lists, "Listen und ComboBox", "Einträge und Auswahl verwalten.", #IconControls)
+    AddDemoCard(#DateTime, "Datum und Uhrzeit", "Datum und Zeit lesen und setzen.", #IconControls)
+    AddDemoCard(#CalendarPage, "Kalender", "Monatsansicht, Datumsauswahl und Ereignisse.", #IconControls)
+    AddDemoCard(#CalendarDayPage, "Kalenderansichten", "Monats-, Tages-, Wochen- und Agendaansicht mit responsiver Navigation.", #IconControls)
+    AddDemoCard(#TimetablePage, "Wochenplan", "Regelmäßige Wochenabläufe mit Zeitabschnitten und mehreren Plänen.", #IconControls)
+    AddDemoCard(#ChartPage, "Diagramme", "Linien-, Flächen-, Säulen-, Balken-, Kreis- und Ringdiagramme.", #IconControls)
+    AddDemoCard(#DateSelectionPage, "Datumsauswahl und Zeiträume", "Einzel-, Zeitraum- und Mehrfachauswahl.", #IconControls)
+    AddDemoCard(#Numbers, "Numerische Eingaben", "TrackBar, Fortschritt und SpinBox.", #IconControls)
+    AddDemoCard(#Files, "Dateien und Bilder", "Dateiauswahl, Bild und HTML.", #IconControls)
+    WebUI::CloseGrid()
+  EndIf
+  WebUI::Text(#PB_Any, "Gestaltung", WebUI::#Heading)
+  If WebUI::OpenGrid(#PB_Any, 220, 3, 12)
+    AddDemoCard(#Themes, "Themes", "Farben und Hell-, Dunkel- und Systemmodus.", #IconDesign)
+    AddDemoCard(#Palette, "Farbpalette", "Palettenvarianten und Farbwerte.", #IconDesign)
+    AddDemoCard(#Icons, "Icons und Ressourcenstatus", "SVG- und Font-Icons, gemeinsamer Zustand und Laufzeitfarben.", #IconDesign)
+    AddDemoCard(#Shadows, "Schatten", "Unterstützte Komponenten und Laufzeitstatus.", #IconDesign)
+    AddDemoCard(#CSSAttributes, "CSS-Anpassungen", "CSS-Werte mit SetCSS, GetCSS und ResetCSS verwalten.", #IconDesign)
+    WebUI::CloseGrid()
+  EndIf
+  WebUI::ClosePage()
+EndProcedure
+
+Procedure LayoutPage()
+  If Not BeginPage(#Layout, "Container und Grid", "Container, responsive Grids und Formularfelder können verschachtelt werden.")
+    ProcedureReturn
+  EndIf
+  If WebUI::OpenContainer(#PB_Any, WebUI::#Shadow)
+    WebUI::Text(#PB_Any, "Container mit Schatten", WebUI::#Heading)
+    If WebUI::OpenGrid(#PB_Any, 180, 3, 8)
+      WebUI::Text(#PB_Any, "Grid: Bereich 1")
+      WebUI::Text(#PB_Any, "Grid: Bereich 2")
+      WebUI::Text(#PB_Any, "Grid: Bereich 3")
+      WebUI::CloseGrid()
+    EndIf
+    If WebUI::OpenField(#PB_Any, "Bezeichnung")
+      WebUI::Input(#LayoutInput, "", "Beispiel eingeben")
+      WebUI::CloseField()
+    EndIf
+    WebUI::CloseContainer()
+  EndIf
+  EndPage(#Layout, "WebUI::OpenGrid(#PB_Any, 180, 3, 8) : WebUI::CloseGrid()")
+EndProcedure
+
+Procedure SpacingPage()
+  If Not BeginPage(#Spacing, "Layout und Abstände", "Standardabstände, veränderbare CSS-Abstände und flexible Gadgetbreiten.")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Inhaltsabhängige und volle Breiten", WebUI::#Heading)
+  WebUI::Button(#SpacingAutoA, "Auto: kurze Schaltfläche")
+  WebUI::Button(#SpacingAutoB, "Auto: zweite Schaltfläche")
+  WebUI::Input(#SpacingInput, "", "Standardbreite 100 %")
+  WebUI::Text(#PB_Any, "Die Eingabe füllt den verfügbaren Bereich; Schaltflächen bleiben inhaltsabhängig.", WebUI::#Caption)
+  WebUI::Text(#PB_Any, "Anpassbare Containerbreiten", WebUI::#Heading)
+  If WebUI::OpenContainer(#SpacingContainer)
+    WebUI::Text(#SpacingHeadingHalf, "Zwei Elemente mit jeweils 50 %", WebUI::#Heading)
+    WebUI::SetCSS(#SpacingHeadingHalf, "width", "100%")
+    WebUI::Button(#SpacingHalfA, "50 % links")
+    WebUI::Button(#SpacingHalfB, "50 % rechts")
+    WebUI::SetCSS(#SpacingHalfA, "width", "50%")
+    WebUI::SetCSS(#SpacingHalfB, "width", "50%")
+    WebUI::Text(#SpacingHeadingQuarter, "Vier Elemente mit jeweils 25 %", WebUI::#Heading)
+    WebUI::SetCSS(#SpacingHeadingQuarter, "width", "100%")
+    WebUI::Button(#SpacingQuarterA, "25 % A")
+    WebUI::Button(#SpacingQuarterB, "25 % B")
+    WebUI::Button(#SpacingQuarterC, "25 % C")
+    WebUI::Button(#SpacingQuarterD, "25 % D")
+    WebUI::SetCSS(#SpacingQuarterA, "width", "25%")
+    WebUI::SetCSS(#SpacingQuarterB, "width", "25%")
+    WebUI::SetCSS(#SpacingQuarterC, "width", "25%")
+    WebUI::SetCSS(#SpacingQuarterD, "width", "25%")
+    WebUI::Text(#SpacingHeadingUnequal, "Unterschiedliche Breiten: 25 % und 75 %", WebUI::#Heading)
+    WebUI::SetCSS(#SpacingHeadingUnequal, "width", "100%")
+    WebUI::Button(#SpacingUnequalA, "25 %")
+    WebUI::Button(#SpacingUnequalB, "75 %")
+    WebUI::SetCSS(#SpacingUnequalA, "width", "25%")
+    WebUI::SetCSS(#SpacingUnequalB, "width", "75%")
+    WebUI::CloseContainer()
+  EndIf
+  WebUI::Text(#PB_Any, "Laufzeitänderungen", WebUI::#Heading)
+  WebUI::Button(#SpacingMargin, "Margin ändern")
+  WebUI::Button(#SpacingPadding, "Container-Padding ändern")
+  WebUI::Button(#SpacingGap, "Container-Gap ändern")
+  WebUI::Button(#SpacingWidths, "Breiten 30 % / 70 %")
+  WebUI::Button(#SpacingReset, "Layoutwerte zurücksetzen")
+  WebUI::Button(#SpacingTheme, "Theme wechseln")
+  EndPage(#Spacing, "WebUI::SetCSS(#Gadget, " + #DQUOTE$ + "width" + #DQUOTE$ + ", " + #DQUOTE$ + "50%" + #DQUOTE$ + ")")
+EndProcedure
+
+Procedure NavigationPage()
+  If Not BeginPage(#Navigation, "Navigation", "Menüpositionen, SVG- und Schrift-Icons, Schrift-Iconfarben sowie Seitentitel mit den funktionalen Attributen ändern.", WebUI::#Right, #IconLayout)
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Über Start gelangen Sie jederzeit zum Katalog.")
+  WebUI::Button(#NavForward, "Karten-Seite öffnen")
+  WebUI::Button(#NavBack, "Mit GoBack zurück")
+  WebUI::Button(#NavTheme, "Theme wechseln")
+  WebUI::Text(#PB_Any, "Funktionale TitleBar-Attribute", WebUI::#Heading)
+  WebUI::Button(#NavLogoCycle, "Logo: SVG / Schrift / entfernen")
+  WebUI::Button(#NavLogoPosition, "Logo links/rechts")
+  WebUI::Button(#NavMenuPosition, "Menü links/rechts/aus")
+  WebUI::Button(#NavMenuIcon, "Menü-Icon: SVG / Schrift / Standard")
+  WebUI::Button(#NavTitle, "Seitentitel ändern")
+  WebUI::Button(#NavIconColor, "Schrift-Iconfarbe wechseln")
+  WebUI::Button(#NavReset, "TitleBar-Attribute zurücksetzen", WebUI::#Outline)
+  EndPage(#Navigation, "WebUI::SetAttribute(#Seite, " + #DQUOTE$ + "Logo" + #DQUOTE$ + ", #Icon) : WebUI::SetAttribute(#Seite, " + #DQUOTE$ + "PositionLogo" + #DQUOTE$ + ", WebUI::#Right) : WebUI::SetAttribute(#Seite, " + #DQUOTE$ + "MenuIcon" + #DQUOTE$ + ", #FontIcon) : WebUI::SetAttribute(#Seite, " + #DQUOTE$ + "PositionMenu" + #DQUOTE$ + ", WebUI::#Left) : WebUI::SetAttributeText(#Seite, " + #DQUOTE$ + "Title" + #DQUOTE$ + ", " + #DQUOTE$ + "Titel" + #DQUOTE$ + ")", "TitleBar-Attribute: Noch keine Aktion.")
+EndProcedure
+
+Procedure CardsPage()
+  If Not BeginPage(#Cards, "Karten", "Karten verbinden Titel, Beschreibung und ein optionales registriertes Icon.")
+    ProcedureReturn
+  EndIf
+  WebUI::Card(#CardExample, "Interaktive Karte", "Klicken oder Farben zur Laufzeit ändern.", #IconLayout, WebUI::#Shadow)
+  WebUI::SetToolTip(#CardExample, "Karte auswählen")
+  WebUI::Card(#CardNoIcon, "Karte ohne Icon", "Ohne Icon bleibt der Textbereich vollständig nutzbar.", WebUI::#None)
+  WebUI::Card(#CardLong, "Lange Beschreibung", "Diese längere Beschreibung prüft den Textumbruch neben dem Icon. Der Text bleibt innerhalb seines Bereichs und überlagert weder das Icon noch den Titel.", #IconLayout)
+  WebUI::Card(#CardHalf, "50 % Breite", "Prozentuale Card-Breite.", WebUI::#None)
+  WebUI::SetCSS(#CardHalf, "width", "50%")
+  WebUI::Button(#CardChange, "Kartenfarbe ändern")
+  WebUI::Button(#CardReset, "Kartenfarbe zurücksetzen")
+  WebUI::Button(#CardPadding, "Innenabstand vergrößern")
+  WebUI::Button(#CardTheme, "Theme wechseln")
+  EndPage(#Cards, "WebUI::Card(#Karte, " + #DQUOTE$ + "Titel" + #DQUOTE$ + ", " + #DQUOTE$ + "Beschreibung" + #DQUOTE$ + ", #Icon)")
+EndProcedure
+
+Procedure AccordionPage()
+  If Not BeginPage(#Accordion, "Akkordeon", "Inhalte bleiben beim Öffnen und Schließen erhalten.")
+    ProcedureReturn
+  EndIf
+  If WebUI::OpenAccordion(#AccordionClosed, "Standardmäßig geschlossen")
+    WebUI::Text(#PB_Any, "Dieser Inhalt wird nur bei geöffnetem Akkordeon angezeigt.")
+    WebUI::CloseAccordion()
+  EndIf
+  If WebUI::OpenAccordion(#AccordionExpanded, "Initial geöffnet", WebUI::#Expanded)
+    WebUI::Text(#PB_Any, "Ein geöffnetes Akkordeon.")
+    WebUI::CloseAccordion()
+  EndIf
+  If WebUI::OpenAccordion(#AccordionInput, "Eingaben erhalten")
+    WebUI::Input(#AccordionName, "", "Name eingeben")
+    WebUI::CheckBox(#AccordionCheck, "Beispieloption")
+    WebUI::CloseAccordion()
+  EndIf
+  If WebUI::OpenAccordion(#AccordionShadow, "Mit Schatten", WebUI::#Shadow)
+    WebUI::Switch(#PB_Any)
+    WebUI::CloseAccordion()
+  EndIf
+  WebUI::Button(#AccordionOpen, "Standard-Akkordeon öffnen")
+  WebUI::Button(#AccordionClose, "Standard-Akkordeon schließen")
+  WebUI::Button(#AccordionRead, "Zustände und Eingabe abfragen")
+  EndPage(#Accordion, "WebUI::OpenAccordion(#A, " + #DQUOTE$ + "Titel" + #DQUOTE$ + ", WebUI::#Expanded) : WebUI::CloseAccordion()")
+EndProcedure
+
+Procedure TabsPage()
+  If Not BeginPage(#Tabs, "TabBar", "Register wechseln nur die Sichtbarkeit; enthaltene Werte bleiben erhalten.")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Inhalt oberhalb der TabBar")
+  If WebUI::OpenTabBar(#TabsMain, WebUI::#Shadow)
+    If WebUI::OpenTab("Allgemein", #IconLayout)
+      WebUI::Input(#TabsInput, "", "Registerwert eingeben")
+      WebUI::CloseTab()
+    EndIf
+    If WebUI::OpenTab("Notizen", #IconControls)
+      WebUI::Editor(#TabsEditor, "", 3)
+      WebUI::CloseTab()
+    EndIf
+    If WebUI::OpenTab("Optionen")
+      WebUI::CheckBox(#PB_Any, "Beispieloption")
+      If WebUI::OpenAccordion(#PB_Any, "Weitere Optionen")
+        WebUI::Switch(#PB_Any)
+        WebUI::CloseAccordion()
+      EndIf
+      WebUI::CloseTab()
+    EndIf
+    WebUI::CloseTabBar()
+  EndIf
+  WebUI::Text(#PB_Any, "Inhalt unterhalb der TabBar")
+  If WebUI::OpenTabBar(#TabsOther)
+    If WebUI::OpenTab("Erstes Register")
+      WebUI::Text(#PB_Any, "Unabhängige Auswahl.")
+      WebUI::CloseTab()
+    EndIf
+    If WebUI::OpenTab("Zweites Register", #IconDesign)
+      WebUI::CheckBox(#PB_Any, "Unabhängige Option")
+      WebUI::CloseTab()
+    EndIf
+    WebUI::CloseTabBar()
+  EndIf
+  WebUI::Button(#TabsSelect, "Hauptregister 2 auswählen")
+  WebUI::Button(#TabsRead, "Registerzustände abfragen")
+  EndPage(#Tabs, "WebUI::OpenTabBar(#Tabs, WebUI::#Shadow) : WebUI::OpenTab(" + #DQUOTE$ + "Titel" + #DQUOTE$ + ") : WebUI::CloseTab() : WebUI::CloseTabBar()")
+EndProcedure
+
+Procedure ButtonsPage()
+  If Not BeginPage(#Buttons, "Schaltflächen", "Vier Varianten und eine programmatische Textänderung.")
+    ProcedureReturn
+  EndIf
+  WebUI::Button(#ButtonPrimary, "Primär", WebUI::#Primary)
+  WebUI::Button(#ButtonSecondary, "Sekundär", WebUI::#Secondary)
+  WebUI::Button(#ButtonOutline, "Umrandet", WebUI::#Outline)
+  WebUI::Button(#ButtonText, "Text", WebUI::#TextOnly)
+  WebUI::Button(#ButtonRename, "Primärtext ändern")
+  WebUI::Text(#PB_Any, "Symbole und Tooltips werden auf einer eigenen Seite demonstriert.", WebUI::#Caption)
+  EndPage(#Buttons, "WebUI::Button(#Knopf, " + #DQUOTE$ + "Text" + #DQUOTE$ + ", WebUI::#Outline)")
+EndProcedure
+
+Procedure IconButtonsPage()
+  If Not BeginPage(#IconButtons, "Symbolschaltflächen und Tooltips", "Symbole und Hinweise lassen sich zur Laufzeit ändern.")
+    ProcedureReturn
+  EndIf
+  WebUI::Button(#IconButtonSample, "", WebUI::#Outline | WebUI::#Shadow, #IconLayout)
+  WebUI::SetToolTip(#IconButtonSample, "Eintrag bearbeiten")
+  WebUI::Button(#IconButtonText, "Textschaltfläche")
+  WebUI::SetToolTip(#IconButtonText, "Ein längerer Hinweis mit Umlauten: Änderungen und weitere Informationen werden automatisch umgebrochen.")
+  WebUI::Input(#IconButtonInput, "", "Eingabe")
+  WebUI::SetToolTip(#IconButtonInput, "Hinweis zur Eingabe")
+  WebUI::Button(#IconButtonPrimary, "Primär", WebUI::#Primary, #IconLayout)
+  WebUI::Button(#IconButtonSecondary, "Sekundär", WebUI::#Secondary | WebUI::#Shadow, #IconLayout)
+  WebUI::Button(#IconButtonOutline, "Umrandet", WebUI::#Outline, #IconLayout)
+  WebUI::Button(#IconButtonTextOnly, "Textvariante", WebUI::#TextOnly, #IconLayout)
+  WebUI::Button(#IconButtonDisabled, "", WebUI::#Outline, #IconLayout)
+  WebUI::SetToolTip(#IconButtonDisabled, "Deaktiviert")
+  DisableMobile(#IconButtonDisabled, #True)
+  WebUI::Button(#IconButtonBack, "Zurück", WebUI::#Outline | WebUI::#BackButton, #IconLayout)
+  WebUI::Button(#IconButtonBackOnly, "", WebUI::#Outline | WebUI::#BackButton, #IconHome)
+  WebUI::SetToolTip(#IconButtonBackOnly, "Zurück nur als Symbol")
+  WebUI::Text(#PB_Any, "Aktionsleiste", WebUI::#Heading)
+  If WebUI::OpenContainer(#PB_Any)
+    WebUI::Button(#IconButtonNew, "", WebUI::#Outline, #IconHome)
+    WebUI::SetToolTip(#IconButtonNew, "Neu")
+    WebUI::Button(#IconButtonEdit, "", WebUI::#Outline, #IconLayout)
+    WebUI::SetToolTip(#IconButtonEdit, "Bearbeiten")
+    WebUI::Button(#IconButtonDelete, "", WebUI::#Outline, #IconControls)
+    WebUI::SetToolTip(#IconButtonDelete, "Löschen")
+    WebUI::Button(#IconButtonRefresh, "", WebUI::#Outline, #IconDesign)
+    WebUI::SetToolTip(#IconButtonRefresh, "Aktualisieren")
+    WebUI::Button(#IconButtonExport, "", WebUI::#Outline, #IconHome)
+    WebUI::SetToolTip(#IconButtonExport, "Exportieren")
+    WebUI::CloseContainer()
+  EndIf
+  WebUI::Button(#IconButtonAdd, "Icon hinzufügen")
+  WebUI::Button(#IconButtonSwap, "Icon austauschen")
+  WebUI::Button(#IconButtonRemove, "Icon entfernen")
+  WebUI::Button(#IconButtonRename, "Buttontext wechseln")
+  WebUI::Button(#IconButtonOriginal, "Originalfarben")
+  WebUI::Button(#IconButtonTint, "Individuelle Farbe")
+  WebUI::Button(#IconButtonAuto, "Automatische Farbe")
+  WebUI::Button(#IconButtonTipChange, "Tooltip ändern")
+  WebUI::Button(#IconButtonTipRemove, "Tooltip entfernen")
+  EndPage(#IconButtons, "WebUI::SetIcon(#Knopf, #Icon) : WebUI::SetToolTip(#Knopf, " + #DQUOTE$ + "Bearbeiten" + #DQUOTE$ + ")")
+EndProcedure
+
+Procedure TextInputPage()
+  If Not BeginPage(#TextInput, "Texte und Eingaben", "Textvarianten, Eingabefelder und mehrzeilige Editoren.")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Überschrift", WebUI::#Title)
+  WebUI::Text(#PB_Any, "Zwischenüberschrift", WebUI::#Heading)
+  WebUI::Text(#PB_Any, "Hinweistext", WebUI::#Caption)
+  If WebUI::OpenField(#PB_Any, "Name")
+    WebUI::Input(#InputName, "", "Name eingeben")
+    WebUI::CloseField()
+  EndIf
+  WebUI::Input(#InputSearch, "", "Suche", WebUI::#Search)
+  WebUI::Input(#InputPassword, "", "Passwort", WebUI::#Password)
+  WebUI::Input(#InputNumeric, "", "Zahl", WebUI::#Numeric)
+  WebUI::Editor(#EditorNotes, "Synthetische Notiz", 3)
+  WebUI::Editor(#PB_Any, "Schreibgeschützter Text", 2, WebUI::#ReadOnly | WebUI::#AutoHeight)
+  WebUI::Button(#TextChange, "Name und Notiz setzen")
+  EndPage(#TextInput, "WebUI::Input(#Name, " + #DQUOTE$ + #DQUOTE$ + ", " + #DQUOTE$ + "Name" + #DQUOTE$ + ") : WebUI::GetText(#Name)")
+EndProcedure
+
+Procedure SelectionPage()
+  If Not BeginPage(#Selection, "Auswahlelemente", "Switch, CheckBox und unabhängige Optionsgruppen.")
+    ProcedureReturn
+  EndIf
+  WebUI::Switch(#ChoiceSwitch)
+  WebUI::CheckBox(#ChoiceCheck, "Beispiel aktiv")
+  WebUI::Option(#ChoiceA, "Variante A", "demo-selection")
+  WebUI::Option(#ChoiceB, "Variante B", "demo-selection")
+  WebUI::Button(#ChoiceSet, "Auswahl programmatisch setzen")
+  EndPage(#Selection, "WebUI::SetState(#Auswahl, #True) : Wert = WebUI::GetState(#Auswahl)")
+EndProcedure
+
+Procedure ListsPage()
+  If Not BeginPage(#Lists, "Listen und ComboBox", "Einträge hinzufügen, entfernen und zurücksetzen.")
+    ProcedureReturn
+  EndIf
+  WebUI::List(#ListExample, WebUI::#ListBorder)
+  WebUI::AddItem(#ListExample, "Erster Eintrag", -1, WebUI::#Tappable)
+  WebUI::AddItem(#ListExample, "Zweiter Eintrag", -1, WebUI::#Tappable | WebUI::#Chevron)
+  If WebUI::OpenListItem(#ListExample, "Aufklappbarer Inhalt", WebUI::#Expandable)
+    WebUI::Text(#PB_Any, "Inhalt des Listeneintrags")
+    WebUI::CloseListItem()
+  EndIf
+  WebUI::ComboBox(#ComboExample)
+  WebUI::AddItem(#ComboExample, "Alpha")
+  WebUI::AddItem(#ComboExample, "Beta")
+  WebUI::SetState(#ComboExample, 0)
+  WebUI::Button(#ListAdd, "Eintrag zur ComboBox hinzufügen")
+  WebUI::Button(#ListRemove, "Letzten ComboBox-Eintrag entfernen")
+  WebUI::Button(#ListClear, "ComboBox leeren")
+  WebUI::Button(#ListReset, "ComboBox wiederherstellen")
+  EndPage(#Lists, "WebUI::AddItem(#Liste, " + #DQUOTE$ + "Eintrag" + #DQUOTE$ + ") : Anzahl = WebUI::CountItems(#Liste)")
+EndProcedure
+
+Procedure DateTimePage()
+  If Not BeginPage(#DateTime, "Datum und Uhrzeit", "Datum und Uhrzeit werden als SpiderBasic-Datum bzw. Sekunden seit Mitternacht gelesen.")
+    ProcedureReturn
+  EndIf
+  WebUI::DatePicker(#DateExample, Date(2025, 1, 15, 0, 0, 0))
+  WebUI::TimePicker(#TimeExample, 8 * 3600 + 30 * 60)
+  WebUI::Button(#DateSet, "Beispieldatum und Uhrzeit setzen")
+  EndPage(#DateTime, "WebUI::DatePicker(#Datum) : Datum = WebUI::GetState(#Datum)")
+EndProcedure
+
+Procedure CalendarPage()
+  Protected EventIndex.i
+  If Not BeginPage(#CalendarPage, "Kalender", "Responsive Monatsansicht mit lokaler Datumsauswahl und unabhängig gespeicherten Ereignissen.")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Standardkalender ohne Ereignisse", WebUI::#Heading)
+  WebUI::Calendar(#CalendarEmpty, WebUI::#ShowToday)
+  WebUI::Text(#PB_Any, "Ereignisse und Kalenderwochen", WebUI::#Heading)
+  WebUI::Calendar(#CalendarMain, WebUI::#MonthView | WebUI::#ShowWeekNumbers | WebUI::#ShowToday | WebUI::#Shadow)
+  WebUI::SetState(#CalendarMain, Date(2026, 12, 8, 0, 0, 0))
+  WebUI::SetCSS(#CalendarMain, "border-radius", "12px")
+  EventIndex = WebUI::AddItem(#CalendarMain, "Besprechung")
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "StartDate", Date(2026, 12, 2, 15, 30, 0))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "EndDate", Date(2026, 12, 2, 16, 0, 0))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "Color", RGB(40, 70, 91))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "Icon", #IconControls)
+  EventIndex = WebUI::AddItem(#CalendarMain, "Projektbeginn")
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "EndDate", Date(2026, 12, 2, 10, 30, 0))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "StartDate", Date(2026, 12, 2, 10, 0, 0))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "Color", RGB(53, 90, 48))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "Icon", #IconLayout)
+  EventIndex = WebUI::AddItem(#CalendarMain, "Projektwoche")
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "StartDate", Date(2026, 12, 7, 0, 0, 0))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "EndDate", Date(2026, 12, 11, 0, 0, 0))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "Color", RGB(53, 90, 48))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "AllDay", #True)
+  EventIndex = WebUI::AddItem(#CalendarMain, "Abgabetermin")
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "StartDate", Date(2026, 12, 10, 23, 30, 0))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "EndDate", Date(2026, 12, 11, 0, 0, 0))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "Color", RGB(156, 58, 45))
+  EventIndex = WebUI::AddItem(#CalendarMain, "Jahreswechsel")
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "StartDate", Date(2026, 12, 30, 0, 0, 0))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "EndDate", Date(2027, 1, 3, 0, 0, 0))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "Color", RGB(86, 66, 41))
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "AllDay", #True)
+  EventIndex = WebUI::AddItem(#CalendarMain, "Noch nicht terminiert")
+  WebUI::SetItemAttribute(#CalendarMain, EventIndex, "EndDate", Date(2026, 12, 20, 12, 0, 0))
+  WebUI::Text(#PB_Any, "Ein Entwurf ohne Startdatum bleibt in CountItems() enthalten, wird aber noch nicht angezeigt.", WebUI::#Caption)
+  WebUI::Button(#CalendarSet, "Datum programmgesteuert auf 1. Januar setzen")
+  WebUI::Button(#CalendarAdd, "Beispielereignis hinzufügen")
+  WebUI::Button(#CalendarRemove, "Hinzugefügtes Ereignis entfernen")
+  WebUI::Button(#CalendarTheme, "Hell-/Dunkelmodus wechseln")
+  WebUI::Text(#PB_Any, "Unabhängiger Kalender in einem schmaleren Container", WebUI::#Heading)
+  If WebUI::OpenContainer(#CalendarNarrowContainer)
+    WebUI::SetCSS(#CalendarNarrowContainer, "width", "65%")
+    WebUI::Calendar(#CalendarNarrow, WebUI::#ShowWeekNumbers | WebUI::#ShowToday)
+    EventIndex = WebUI::AddItem(#CalendarNarrow, "Veranstaltung")
+    WebUI::SetItemAttribute(#CalendarNarrow, EventIndex, "StartDate", Date(2027, 1, 7, 9, 0, 0))
+    WebUI::SetItemAttribute(#CalendarNarrow, EventIndex, "EndDate", Date(2027, 1, 7, 12, 0, 0))
+    WebUI::SetItemAttribute(#CalendarNarrow, EventIndex, "Icon", #IconDesign)
+    WebUI::CloseContainer()
+  EndIf
+  EndPage(#CalendarPage, "WebUI::Calendar(#Kalender, WebUI::#ShowWeekNumbers) : Item = WebUI::AddItem(#Kalender, " +
+          #DQUOTE$ + "Besprechung" + #DQUOTE$ + ") : WebUI::SetItemAttribute(#Kalender, Item, " +
+          #DQUOTE$ + "StartDate" + #DQUOTE$ + ", Date(2026, 12, 2, 15, 30, 0))")
+EndProcedure
+
+Procedure CalendarDayPage()
+  Protected EventIndex.i
+  If Not BeginPage(#CalendarDayPage, "Kalenderansichten", "Monats-, Tages-, Wochen- und Agendaansicht mit responsiver Navigation und Ereignissen.")
+    ProcedureReturn
+  EndIf
+  WebUI::Calendar(#CalendarDay, WebUI::#DayView | WebUI::#ShowWeekNumbers | WebUI::#ShowToday | WebUI::#Shadow)
+  WebUI::SetState(#CalendarDay, Date(2026, 12, 10, 0, 0, 0))
+  WebUI::SetCSS(#CalendarDay, "border-radius", "12px")
+  EventIndex = WebUI::AddItem(#CalendarDay, "Projektwoche")
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "StartDate", Date(2026, 12, 10, 0, 0, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "EndDate", Date(2026, 12, 12, 0, 0, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "AllDay", #True)
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "Color", RGB(53, 90, 48))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "Icon", #IconLayout)
+  EventIndex = WebUI::AddItem(#CalendarDay, "Projektphase")
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "StartDate", Date(2026, 12, 6, 0, 0, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "EndDate", Date(2026, 12, 14, 0, 0, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "AllDay", #True)
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "Color", RGB(91, 67, 117))
+  EventIndex = WebUI::AddItem(#CalendarDay, "Planung")
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "StartDate", Date(2026, 12, 10, 9, 0, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "EndDate", Date(2026, 12, 10, 10, 30, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "Color", RGB(40, 70, 91))
+  EventIndex = WebUI::AddItem(#CalendarDay, "Teamgespräch")
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "StartDate", Date(2026, 12, 10, 9, 30, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "EndDate", Date(2026, 12, 10, 11, 0, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "Color", RGB(156, 58, 45))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "Icon", #IconControls)
+  EventIndex = WebUI::AddItem(#CalendarDay, "Mehrtagestermin")
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "StartDate", Date(2026, 12, 9, 21, 0, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "EndDate", Date(2026, 12, 11, 10, 0, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "Color", RGB(89, 74, 109))
+  EventIndex = WebUI::AddItem(#CalendarDay, "Abendübergabe über Mitternacht")
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "StartDate", Date(2026, 12, 10, 23, 30, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "EndDate", Date(2026, 12, 11, 0, 30, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "Color", RGB(86, 66, 41))
+  EventIndex = WebUI::AddItem(#CalendarDay, "Tagesabschluss")
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "StartDate", Date(2026, 12, 10, 13, 0, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "EndDate", Date(2026, 12, 10, 13, 15, 0))
+  WebUI::SetItemAttribute(#CalendarDay, EventIndex, "Color", RGB(53, 90, 48))
+  WebUI::Button(#CalendarDayViewToggle, "Monat / Tag / Woche / Agenda wechseln")
+  WebUI::Button(#CalendarAgendaDays, "Agenda: Monat / 14 Tage wechseln")
+  WebUI::Button(#CalendarDayWorkHours, "Zeitachse 06:00–22:00, 30-Minuten-Marken")
+  WebUI::Button(#CalendarDayFullHours, "Zeitachse 00:00–24:00, Stunden-Marken")
+  WebUI::Button(#CalendarDayTheme, "Hell-/Dunkelmodus wechseln")
+  WebUI::Text(#PB_Any, "Agenda mit leeren Tagen (separater Kalender)", WebUI::#Heading)
+  WebUI::Calendar(#CalendarAgendaEmpty, WebUI::#AgendaView | WebUI::#ShowEmptyDays | WebUI::#ShowWeekNumbers)
+  WebUI::SetState(#CalendarAgendaEmpty, Date(2026, 12, 10, 0, 0, 0))
+  WebUI::SetAttribute(#CalendarAgendaEmpty, "AgendaDays", 7)
+  EndPage(#CalendarDayPage, "WebUI::Calendar(#Kalender, WebUI::#AgendaView | WebUI::#ShowWeekNumbers | WebUI::#ShowEmptyDays) : WebUI::SetAttribute(#Kalender, " +
+          #DQUOTE$ + "AgendaDays" + #DQUOTE$ + ", 14)")
+EndProcedure
+
+Procedure AddTimetableDemoEntry(Title$, Weekday.i, StartSlot.i, SlotCount.i, Plan.i, Color.i, Icon.i)
+  Protected Item.i = WebUI::AddItem(#TimetableExample, Title$)
+  WebUI::SetItemAttribute(#TimetableExample, Item, "Weekday", Weekday)
+  WebUI::SetItemAttribute(#TimetableExample, Item, "StartSlot", StartSlot)
+  WebUI::SetItemAttribute(#TimetableExample, Item, "SlotCount", SlotCount)
+  WebUI::SetItemAttribute(#TimetableExample, Item, "Plan", Plan)
+  WebUI::SetItemAttribute(#TimetableExample, Item, "Color", Color)
+  If Icon <> WebUI::#None
+    WebUI::SetItemAttribute(#TimetableExample, Item, "Icon", Icon)
+  EndIf
+EndProcedure
+
+Procedure TimetablePage()
+  Protected Slot0.i, Slot1.i, Slot2.i, Slot3.i, Slot4.i, Slot5.i, Slot6.i, Slot7.i
+  If Not BeginPage(#TimetablePage, "Wochenplan", "Regelmäßige Wochenabläufe ohne Kalenderdatum, mit unabhängigen Plänen und responsiver Tagesansicht.")
+    ProcedureReturn
+  EndIf
+  WebUI::Timetable(#TimetableExample, WebUI::#ShowTimes | WebUI::#ShowBreaks | WebUI::#ShowCurrent | WebUI::#Shadow)
+  WebUI::SetCSS(#TimetableExample, "border-radius", "12px")
+  Slot0 = WebUI::AddTimeSlot(#TimetableExample, "Abschnitt A", 8 * 3600, 8 * 3600 + 45 * 60)
+  Slot1 = WebUI::AddTimeSlot(#TimetableExample, "Abschnitt B", 8 * 3600 + 45 * 60, 9 * 3600 + 30 * 60)
+  Slot2 = WebUI::AddTimeSlot(#TimetableExample, "Abschnitt C", 9 * 3600 + 45 * 60, 10 * 3600 + 30 * 60)
+  Slot3 = WebUI::AddTimeSlot(#TimetableExample, "Abschnitt D", 10 * 3600 + 30 * 60, 11 * 3600 + 15 * 60)
+  Slot4 = WebUI::AddTimeSlot(#TimetableExample, "Abschnitt E", 11 * 3600 + 30 * 60, 12 * 3600 + 15 * 60)
+  Slot5 = WebUI::AddTimeSlot(#TimetableExample, "Abschnitt F", 13 * 3600, 13 * 3600 + 45 * 60)
+  Slot6 = WebUI::AddTimeSlot(#TimetableExample, "Abschnitt G", 13 * 3600 + 45 * 60, 14 * 3600 + 30 * 60)
+  Slot7 = WebUI::AddTimeSlot(#TimetableExample, "Abschnitt H", 15 * 3600, 15 * 3600 + 45 * 60)
+  WebUI::SetAttribute(#TimetableExample, "PlanCount", 2)
+  WebUI::SetAttributeText(#TimetableExample, "PlanName:0", "Basisplan")
+  WebUI::SetAttributeText(#TimetableExample, "PlanName:1", "Wechselplan")
+  AddTimetableDemoEntry("Fokusblock", 1, Slot0, 2, 0, RGB(40, 70, 91), #IconLayout)
+  AddTimetableDemoEntry("Offene Besprechung", 1, Slot0, 1, 0, RGB(156, 58, 45), #IconControls)
+  AddTimetableDemoEntry("Teamabgleich", 2, Slot2, 2, 0, RGB(53, 90, 48), #IconDesign)
+  AddTimetableDemoEntry("Planungsfenster", 3, Slot4, 1, 0, RGB(91, 67, 117), WebUI::#None)
+  AddTimetableDemoEntry("Projektzeit", 4, Slot5, 2, 0, RGB(86, 66, 41), #IconFontResource)
+  AddTimetableDemoEntry("Wochenrückblick", 5, Slot7, 1, 0, RGB(40, 70, 91), WebUI::#None)
+  AddTimetableDemoEntry("Samstagsdienst", 6, Slot6, 1, 0, RGB(91, 67, 117), WebUI::#None)
+  AddTimetableDemoEntry("Wochenplanung", 7, Slot5, 1, 0, RGB(53, 90, 48), WebUI::#None)
+  AddTimetableDemoEntry("Wechselbesprechung", 1, Slot2, 1, 1, RGB(156, 58, 45), #IconControls)
+  AddTimetableDemoEntry("Doppelte Sitzung", 2, Slot0, 2, 1, RGB(91, 67, 117), #IconLayout)
+  AddTimetableDemoEntry("Arbeitsblock", 3, Slot3, 2, 1, RGB(53, 90, 48), WebUI::#None)
+  AddTimetableDemoEntry("Servicefenster", 5, Slot4, 2, 1, RGB(86, 66, 41), #IconDesign)
+  WebUI::Button(#TimetableWeekdays, "Fünf / sieben Tage")
+  WebUI::Button(#TimetableTimes, "Uhrzeiten ein-/ausblenden")
+  WebUI::Button(#TimetableBreaks, "Pausen ein-/ausblenden")
+  WebUI::Button(#TimetableProportional, "Gleichmäßig / proportional")
+  WebUI::Button(#TimetablePlan, "Aktiven Wochenplan wechseln")
+  WebUI::Button(#TimetableTheme, "Theme und Akzentfarbe wechseln")
+  WebUI::Text(#PB_Any, "Klicken Sie auf Wochentage oder Einträge. Auf schmalen Containern erscheint die Tagesauswahl mit dem aktuellen Bezugstag.", WebUI::#Body)
+  EndPage(#TimetablePage, "WebUI::Timetable(#Wochenplan, WebUI::#ShowTimes | WebUI::#ShowBreaks | WebUI::#ShowCurrent) : " +
+          "Slot = WebUI::AddTimeSlot(#Wochenplan, " + #DQUOTE$ + "Block A" + #DQUOTE$ + ", 28800, 31500) : " +
+          "Item = WebUI::AddItem(#Wochenplan, " + #DQUOTE$ + "Arbeitsblock" + #DQUOTE$ + ") : " +
+          "WebUI::SetItemAttribute(#Wochenplan, Item, " + #DQUOTE$ + "StartSlot" + #DQUOTE$ + ", Slot)")
+EndProcedure
+
+Procedure.i AddChartDemoPoint(Gadget.i, Title$, Series.i, Value.d, DateValue.i = WebUI::#None)
+  Protected Item.i
+  Item = WebUI::AddItem(Gadget, Title$)
+  WebUI::SetItemAttribute(Gadget, Item, "Series", Series)
+  If DateValue <> WebUI::#None
+    WebUI::SetItemAttribute(Gadget, Item, "Date", DateValue)
+  EndIf
+  WebUI::SetItemAttributeDouble(Gadget, Item, "Value", Value)
+  ProcedureReturn Item
+EndProcedure
+
+Procedure ChartPage()
+  Protected Sales.i, Change.i, Trend.i, Morning.i, Evening.i, Average.i, North.i, Actual.i, Variance.i, Item.i
+  Protected SampleSeries.i, StatsItem.i
+  Protected Budget.i, ColorItem.i
+  If Not BeginPage(#ChartPage, "Diagramme", "Responsive SVG-Diagramme mit Kategorien, unregelmäßigen Messzeitpunkten, mehreren Datenreihen und gemeinsam verwalteten Punkten.")
+    ProcedureReturn
+  EndIf
+  WebUI::Chart(#ChartCategory, WebUI::#ShowPoints | WebUI::#ShowGrid | WebUI::#ShowLegend | WebUI::#Shadow)
+  WebUI::SetAttributeText(#ChartCategory, "Title", "Kategorievergleich")
+  WebUI::SetAttributeText(#ChartCategory, "XLabel", "Berichtszeitraum")
+  WebUI::SetAttributeText(#ChartCategory, "YLabel", "Veränderung")
+  WebUI::SetAttributeText(#ChartCategory, "Unit", "Punkte")
+  Sales = WebUI::AddSeries(#ChartCategory, "Umsatz", RGB(40, 70, 91))
+  Change = WebUI::AddSeries(#ChartCategory, "Abweichung", RGB(156, 58, 45))
+  Trend = WebUI::AddSeries(#ChartCategory, "Referenz")
+  AddChartDemoPoint(#ChartCategory, "Woche 1", Sales, 4.2)
+  AddChartDemoPoint(#ChartCategory, "Woche 1", Change, -0.8)
+  AddChartDemoPoint(#ChartCategory, "Woche 1", Trend, 0.2)
+  AddChartDemoPoint(#ChartCategory, "Woche 2", Sales, 5.1)
+  AddChartDemoPoint(#ChartCategory, "Woche 2", Change, -0.3)
+  AddChartDemoPoint(#ChartCategory, "Woche 2", Change, 0.1)
+  AddChartDemoPoint(#ChartCategory, "Woche 2", Trend, 0.2)
+  AddChartDemoPoint(#ChartCategory, "Woche 3", Sales, 4.7)
+  AddChartDemoPoint(#ChartCategory, "Woche 3", Trend, -0.1)
+  AddChartDemoPoint(#ChartCategory, "Woche 4", Sales, 6.0)
+  AddChartDemoPoint(#ChartCategory, "Woche 4", Change, 0.4)
+
+  WebUI::Text(#PB_Any, "Körpergewicht: unregelmäßige Messzeitpunkte", WebUI::#Heading)
+  WebUI::Chart(#ChartWeight, WebUI::#Area | WebUI::#TimeAxis | WebUI::#ShowPoints | WebUI::#ShowGrid | WebUI::#ShowLegend | WebUI::#ShowAverage | WebUI::#ShowMinimum | WebUI::#ShowMaximum | WebUI::#ShowMedian | WebUI::#ShowStatistics | WebUI::#Shadow)
+  WebUI::SetAttributeText(#ChartWeight, "Title", "Gewichtsentwicklung")
+  WebUI::SetAttributeText(#ChartWeight, "XLabel", "Lokaler Messzeitpunkt")
+  WebUI::SetAttributeText(#ChartWeight, "YLabel", "Körpergewicht")
+  WebUI::SetAttributeText(#ChartWeight, "Unit", "kg")
+  Morning = WebUI::AddSeries(#ChartWeight, "Morgens", RGB(40, 70, 91))
+  Evening = WebUI::AddSeries(#ChartWeight, "Abends", RGB(53, 90, 48))
+  Average = WebUI::AddSeries(#ChartWeight, "Trend")
+  AddChartDemoPoint(#ChartWeight, "30.12.2025 07:10", Morning, 80.7, Date(2025, 12, 30, 7, 10, 0))
+  AddChartDemoPoint(#ChartWeight, "03.01.2026 07:15", Morning, 80.4, Date(2026, 1, 3, 7, 15, 0))
+  AddChartDemoPoint(#ChartWeight, "03.01.2026 19:40", Evening, 80.8, Date(2026, 1, 3, 19, 40, 0))
+  AddChartDemoPoint(#ChartWeight, "06.01.2026 07:05", Morning, 80.1, Date(2026, 1, 6, 7, 5, 0))
+  AddChartDemoPoint(#ChartWeight, "12.01.2026 07:25", Morning, 79.9, Date(2026, 1, 12, 7, 25, 0))
+  AddChartDemoPoint(#ChartWeight, "12.01.2026 20:10", Evening, 80.5, Date(2026, 1, 12, 20, 10, 0))
+  AddChartDemoPoint(#ChartWeight, "20.01.2026 07:10", Morning, 79.6, Date(2026, 1, 20, 7, 10, 0))
+  AddChartDemoPoint(#ChartWeight, "03.02.2026 07:20", Morning, 79.2, Date(2026, 2, 3, 7, 20, 0))
+  AddChartDemoPoint(#ChartWeight, "03.02.2026 19:50", Evening, 79.6, Date(2026, 2, 3, 19, 50, 0))
+  AddChartDemoPoint(#ChartWeight, "17.02.2026 07:00", Morning, 79.0, Date(2026, 2, 17, 7, 0, 0))
+  AddChartDemoPoint(#ChartWeight, "05.03.2026 07:35", Morning, 78.8, Date(2026, 3, 5, 7, 35, 0))
+  AddChartDemoPoint(#ChartWeight, "05.03.2026 19:25", Evening, 79.2, Date(2026, 3, 5, 19, 25, 0))
+  AddChartDemoPoint(#ChartWeight, "10.03.2026 07:15", Morning, 78.6, Date(2026, 3, 10, 7, 15, 0))
+  AddChartDemoPoint(#ChartWeight, "03.01.2026 07:15", Average, 80.4, Date(2026, 1, 3, 7, 15, 0))
+  AddChartDemoPoint(#ChartWeight, "12.01.2026 07:25", Average, 80.1, Date(2026, 1, 12, 7, 25, 0))
+  AddChartDemoPoint(#ChartWeight, "03.02.2026 07:20", Average, 79.4, Date(2026, 2, 3, 7, 20, 0))
+  AddChartDemoPoint(#ChartWeight, "05.03.2026 07:35", Average, 78.9, Date(2026, 3, 5, 7, 35, 0))
+  Item = WebUI::AddItem(#ChartWeight, "Unvollständiger Messwert")
+  WebUI::SetItemAttribute(#ChartWeight, Item, "Series", Morning)
+  WebUI::SetItemAttribute(#ChartWeight, Item, "Date", Date(2026, 2, 10, 7, 0, 0))
+  WebUI::SetAttributeDouble(#ChartWeight, "Minimum", 70.0)
+  WebUI::SetAttributeDouble(#ChartWeight, "Maximum", 90.0)
+  WebUI::SetAttribute(#ChartWeight, "AutoScale", #False)
+  WebUI::SetAttribute(#ChartWeight, "TimeStart", Date(2026, 1, 3, 0, 0, 0))
+  WebUI::SetAttribute(#ChartWeight, "TimeEnd", Date(2026, 3, 6, 23, 59, 0))
+  WebUI::SetAttribute(#ChartWeight, "AutoTimeRange", #False)
+  WebUI::SetAttribute(#ChartWeight, "StatisticsSeries", 0)
+  Demo\ChartOwner = #ChartWeight
+
+  WebUI::Text(#PB_Any, "Bekannte Werte für Statistikprüfungen", WebUI::#Heading)
+  WebUI::Chart(#ChartStatistics, WebUI::#ShowPoints | WebUI::#ShowGrid | WebUI::#ShowLegend | WebUI::#ShowAverage | WebUI::#ShowMinimum | WebUI::#ShowMaximum | WebUI::#ShowMedian | WebUI::#ShowStatistics)
+  WebUI::SetAttributeText(#ChartStatistics, "Title", "Statistikbeispiel")
+  WebUI::SetAttributeText(#ChartStatistics, "Unit", "Einheiten")
+  SampleSeries = WebUI::AddSeries(#ChartStatistics, "Beispielwerte", RGB(40, 70, 91))
+  AddChartDemoPoint(#ChartStatistics, "Wert 1", SampleSeries, 2)
+  AddChartDemoPoint(#ChartStatistics, "Wert 2", SampleSeries, 4)
+  AddChartDemoPoint(#ChartStatistics, "Wert 3", SampleSeries, 4)
+  AddChartDemoPoint(#ChartStatistics, "Wert 4", SampleSeries, 4)
+  AddChartDemoPoint(#ChartStatistics, "Wert 5", SampleSeries, 5)
+  AddChartDemoPoint(#ChartStatistics, "Wert 6", SampleSeries, 5)
+  AddChartDemoPoint(#ChartStatistics, "Wert 7", SampleSeries, 7)
+  StatsItem = AddChartDemoPoint(#ChartStatistics, "Wert 8", SampleSeries, 9)
+  Demo\ChartStatisticsItem = StatsItem
+
+  WebUI::Text(#PB_Any, "Gruppierte und gestapelte Säulen und Balken", WebUI::#Heading)
+  WebUI::Chart(#ChartBars, WebUI::#Column | WebUI::#ShowValues | WebUI::#ShowGrid | WebUI::#ShowLegend | WebUI::#ShowStatistics | WebUI::#Shadow)
+  WebUI::SetAttributeText(#ChartBars, "Title", "Regionale Abweichungen")
+  WebUI::SetAttributeText(#ChartBars, "XLabel", "Wert")
+  WebUI::SetAttributeText(#ChartBars, "YLabel", "Region oder Messzeit")
+  WebUI::SetAttributeText(#ChartBars, "Unit", "Punkte")
+  North = WebUI::AddSeries(#ChartBars, "Plan", RGB(40, 70, 91))
+  Actual = WebUI::AddSeries(#ChartBars, "Ist", RGB(53, 90, 48))
+  Variance = WebUI::AddSeries(#ChartBars, "Abweichung", RGB(156, 58, 45))
+  AddChartDemoPoint(#ChartBars, "Nord", North, 4.2, Date(2026, 1, 3, 7, 15, 0))
+  AddChartDemoPoint(#ChartBars, "Nord", Actual, 1.4, Date(2026, 1, 3, 7, 15, 0))
+  AddChartDemoPoint(#ChartBars, "Nord", Variance, -0.8, Date(2026, 1, 3, 7, 15, 0))
+  AddChartDemoPoint(#ChartBars, "Mitte", North, 3.2, Date(2026, 1, 12, 7, 25, 0))
+  AddChartDemoPoint(#ChartBars, "Mitte", North, 1.1, Date(2026, 1, 12, 7, 25, 0))
+  AddChartDemoPoint(#ChartBars, "Mitte", Actual, -1.3, Date(2026, 1, 12, 7, 25, 0))
+  AddChartDemoPoint(#ChartBars, "Mitte", Variance, 0.6, Date(2026, 1, 12, 7, 25, 0))
+  AddChartDemoPoint(#ChartBars, "Süd", North, -2.2, Date(2026, 2, 3, 7, 20, 0))
+  AddChartDemoPoint(#ChartBars, "Süd", Actual, 1.7, Date(2026, 2, 3, 7, 20, 0))
+  AddChartDemoPoint(#ChartBars, "Süd", Variance, 0.0, Date(2026, 2, 3, 7, 20, 0))
+  AddChartDemoPoint(#ChartBars, "West", North, 3.4, Date(2026, 3, 5, 7, 35, 0))
+  AddChartDemoPoint(#ChartBars, "West", Variance, -2.5, Date(2026, 3, 5, 7, 35, 0))
+  Item = WebUI::AddItem(#ChartBars, "West")
+  WebUI::SetItemAttribute(#ChartBars, Item, "Series", Actual)
+  WebUI::SetItemAttribute(#ChartBars, Item, "Date", Date(2026, 3, 5, 7, 35, 0))
+  WebUI::SetAttributeDouble(#ChartBars, "Minimum", -4.0)
+  WebUI::SetAttributeDouble(#ChartBars, "Maximum", 6.0)
+
+  WebUI::Text(#PB_Any, "Kreis- und Ringdiagramme mit positiven Segmentwerten", WebUI::#Heading)
+  WebUI::Chart(#ChartPie, WebUI::#Donut | WebUI::#ShowLegend | WebUI::#ShowPercent | WebUI::#ShowTotal | WebUI::#ShowStatistics | WebUI::#Shadow)
+  WebUI::SetAttributeText(#ChartPie, "Title", "Budgetverteilung")
+  WebUI::SetAttributeText(#ChartPie, "Unit", " EUR")
+  Budget = WebUI::AddSeries(#ChartPie, "Jahresbudget")
+  AddChartDemoPoint(#ChartPie, "Betrieb", Budget, 450)
+  AddChartDemoPoint(#ChartPie, "Personal", Budget, 300)
+  ColorItem = AddChartDemoPoint(#ChartPie, "Forschung", Budget, 180)
+  WebUI::SetItemAttribute(#ChartPie, ColorItem, "Color", RGB(142, 36, 36))
+  AddChartDemoPoint(#ChartPie, "Reserve", Budget, 70)
+  AddChartDemoPoint(#ChartPie, "Korrektur", Budget, -20)
+  AddChartDemoPoint(#ChartPie, "Leerer Anteil", Budget, 0)
+  Item = WebUI::AddItem(#ChartPie, "Noch nicht verbucht")
+  WebUI::SetItemAttribute(#ChartPie, Item, "Series", Budget)
+  Demo\ChartPieColorItem = ColorItem
+  Demo\ChartOwner = #ChartPie
+
+  WebUI::Button(#ChartType, "Linie / Fläche")
+  WebUI::Button(#ChartAxis, "Kategorie / Zeitachse")
+  WebUI::Button(#ChartScale, "Automatische / manuelle Y-Skalierung")
+  WebUI::Button(#ChartTimeRange, "Automatischen / manuellen Zeitraum")
+  WebUI::Button(#ChartPoints, "Punktmarkierungen ein-/ausblenden")
+  WebUI::Button(#ChartGrid, "Raster ein-/ausblenden")
+  WebUI::Button(#ChartLegend, "Legende ein-/ausblenden")
+  WebUI::Button(#ChartAddMeasurement, "Aktuelle Messung hinzufügen")
+  WebUI::Button(#ChartRemoveMeasurement, "Letzte Messung entfernen")
+  WebUI::Button(#ChartTheme, "Hell-/Dunkelmodus wechseln")
+  WebUI::Button(#ChartBarType, "Säule / Balken / Linie / Fläche")
+  WebUI::Button(#ChartBarAxis, "Kategorien / proportionale Zeit")
+  WebUI::Button(#ChartBarStacked, "Gruppiert / gestapelt")
+  WebUI::Button(#ChartBarValues, "Datenwerte ein-/ausblenden")
+  WebUI::Button(#ChartBarScale, "Automatische / manuelle Werteskala")
+  WebUI::Button(#ChartPieType, "Kreis / Ring / Säule / Balken / Linie / Fläche")
+  WebUI::Button(#ChartPieValues, "Segmentwerte ein-/ausblenden")
+  WebUI::Button(#ChartPiePercent, "Prozentangaben ein-/ausblenden")
+  WebUI::Button(#ChartPieTotal, "Gesamtwert ein-/ausblenden")
+  WebUI::Button(#ChartPieHole, "Ringöffnung ändern")
+  WebUI::Button(#ChartPieColor, "Segmentfarbe wechseln")
+  WebUI::Button(#ChartStatisticsQuery, "Statistiken der Beispielwerte abfragen")
+  WebUI::Button(#ChartStatisticsSample, "Stichprobenvarianz abfragen")
+  WebUI::Button(#ChartStatisticsVisible, "Sichtbare / alle Zeitwerte abfragen")
+  WebUI::Button(#ChartStatisticsSeries, "Statistikreihe wechseln")
+  WebUI::Button(#ChartStatisticsLines, "Referenzlinien ein-/ausblenden")
+  WebUI::Button(#ChartStatisticsSummary, "Statistikübersicht ein-/ausblenden")
+  WebUI::Button(#ChartStatisticsPie, "Kreisdiagramm-Übersicht ein-/ausblenden")
+  WebUI::Button(#ChartStatisticsUpdate, "Letzten Beispielwert 9 / 10 ändern")
+  WebUI::Text(#PB_Any, "Die Diagrammpunkte sind per Maus und Tastatur auswählbar. Tooltips zeigen Zeit, Datenreihe und vollständigen Messwert. Die unvollständige Messung bleibt gezählt, wird aber nicht geplottet.", WebUI::#Body)
+  WebUI::Text(#PB_Any, "Leeres Diagramm", WebUI::#Heading)
+  WebUI::Chart(#ChartEmpty, WebUI::#ShowGrid | WebUI::#ShowLegend)
+  WebUI::SetAttributeText(#ChartEmpty, "Title", "Noch keine Messwerte")
+  EndPage(#ChartPage, "WebUI::Chart(#Diagramm, WebUI::#Column | WebUI::#Stacked | WebUI::#ShowValues | WebUI::#ShowGrid | WebUI::#ShowLegend | WebUI::#ShowStatistics) : " +
+          "Serie = WebUI::AddSeries(#Diagramm, " + #DQUOTE$ + "Gewicht" + #DQUOTE$ + ") : " +
+          "Punkt = WebUI::AddItem(#Diagramm, " + #DQUOTE$ + "03.01.2026 07:15" + #DQUOTE$ + ") : " +
+          "WebUI::SetItemAttribute(#Diagramm, Punkt, " + #DQUOTE$ + "Series" + #DQUOTE$ + ", Serie) : " +
+          "WebUI::SetItemAttribute(#Diagramm, Punkt, " + #DQUOTE$ + "Date" + #DQUOTE$ + ", Date(2026, 1, 3, 7, 15, 0)) : " +
+          "WebUI::SetItemAttributeDouble(#Diagramm, Punkt, " + #DQUOTE$ + "Value" + #DQUOTE$ + ", 80.4) : " +
+          "Mittelwert = WebUI::GetStatistic(#Diagramm, WebUI::#Average, Reihe) : " +
+          "WebUI::SetAttribute(#Diagramm, " + #DQUOTE$ + "StatisticsSeries" + #DQUOTE$ + ", Reihe)")
+EndProcedure
+
+Procedure DateSelectionPage()
+  If Not BeginPage(#DateSelectionPage, "Datumsauswahl und Zeiträume", "Kalenderauswahl mit Grenzen und gemeinsamem Status.")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Einzelnes Datum", WebUI::#Heading)
+  WebUI::Calendar(#SelectionSingleCalendar, WebUI::#ShowToday)
+  WebUI::Text(#PB_Any, "Zeitraum: Anfang und Ende anklicken", WebUI::#Heading)
+  WebUI::Calendar(#SelectionRangeCalendar, WebUI::#RangeSelection | WebUI::#ShowToday)
+  WebUI::Text(#PB_Any, "Mehrere unabhängige Tage", WebUI::#Heading)
+  WebUI::Calendar(#SelectionMultiCalendar, WebUI::#MultiSelect | WebUI::#ShowToday)
+  WebUI::Text(#PB_Any, "Begrenzte Auswahl: 1. bis 31. Dezember 2026", WebUI::#Heading)
+  WebUI::Calendar(#SelectionLimitedCalendar, WebUI::#ShowToday)
+  WebUI::SetState(#SelectionLimitedCalendar, Date(2026, 12, 1, 0, 0, 0))
+  WebUI::SetAttribute(#SelectionLimitedCalendar, "MinDate", Date(2026, 12, 1, 0, 0, 0))
+  WebUI::SetAttribute(#SelectionLimitedCalendar, "MaxDate", Date(2026, 12, 31, 0, 0, 0))
+  WebUI::Text(#PB_Any, "Datumsauswahl im Eingabefeld", WebUI::#Heading)
+  WebUI::DatePicker(#SelectionDatePicker, Date())
+  WebUI::Text(#PB_Any, "Zeitraum im Eingabefeld", WebUI::#Heading)
+  WebUI::DatePicker(#SelectionRangePicker, Date(), WebUI::#RangeSelection)
+  WebUI::SetAttribute(#SelectionRangePicker, "SelectionEnd", Date())
+  WebUI::Button(#SelectionAdd, "Tag zur Mehrfachauswahl hinzufügen")
+  WebUI::Button(#SelectionRemove, "Tag aus Mehrfachauswahl entfernen")
+  WebUI::Button(#SelectionSet, "Zeitraum auf 7. bis 14. Dezember setzen")
+  WebUI::Button(#SelectionClear, "Auswahlen zurücksetzen")
+  WebUI::Button(#SelectionTheme, "Hell-/Dunkelmodus wechseln")
+  EndPage(#DateSelectionPage, "WebUI::DatePicker(#Zeitraum, Date(2026, 12, 7, 0, 0, 0), WebUI::#RangeSelection) : WebUI::SetAttribute(#Zeitraum, " +
+          #DQUOTE$ + "SelectionEnd" + #DQUOTE$ + ", Date(2026, 12, 14, 0, 0, 0))")
+EndProcedure
+
+Procedure NumbersPage()
+  If Not BeginPage(#Numbers, "Numerische Eingaben", "Schieberegler, Fortschrittsanzeige und SpinBox.")
+    ProcedureReturn
+  EndIf
+  WebUI::TrackBar(#TrackExample, 0, 100, 5)
+  WebUI::ProgressBar(#ProgressExample)
+  WebUI::Text(#PB_Any, "SpinBox: -100 bis 100, Schrittweite 5; Wert direkt editierbar.", WebUI::#Heading)
+  WebUI::SpinBox(#SpinExample, -100, 100, 5, WebUI::#Shadow)
+  WebUI::Button(#NumbersSet, "Werte auf 50 setzen")
+  WebUI::Button(#NumbersBrown, "Braunes Theme")
+  WebUI::Button(#NumbersGreen, "Grünes Theme")
+  WebUI::Button(#NumbersLight, "Hellmodus")
+  WebUI::Button(#NumbersDark, "Dunkelmodus")
+  WebUI::Button(#NumbersSystem, "Systemmodus")
+  EndPage(#Numbers, "WebUI::TrackBar(#Regler, 0, 100, 5) : WebUI::SetState(#Regler, 50)")
+EndProcedure
+
+Procedure FilesPage()
+  If Not BeginPage(#Files, "Dateien und Bilder", "Die Dateiauswahl bleibt unter Kontrolle des Browsers; das Bild wird lokal erzeugt.")
+    ProcedureReturn
+  EndIf
+  WebUI::FilePicker(#FileExample, "image/*")
+  WebUI::FilePicker(#FileMulti, ".pdf", WebUI::#MultiSelect)
+  If IsImage(Demo\Image)
+    WebUI::Image(#ImageExample, ImageID(Demo\Image))
+    WebUI::Button(#ImageSwap, "Bildressource über SetState wechseln")
+  EndIf
+  WebUI::Html("<p><strong>HTML:</strong> Dieser Text stammt aus WebUI::Html().</p>")
+  EndPage(#Files, "WebUI::SetState(#Bild, ImageID(#Bildressource)) : ID = WebUI::GetState(#Bild)")
+EndProcedure
+
+Procedure ThemesPage()
+  If Not BeginPage(#Themes, "Themes", "Theme-Farben und Modi werden an bestehenden Komponenten sichtbar.")
+    ProcedureReturn
+  EndIf
+  WebUI::Button(#ThemeSampleButton, "Beispielschaltfläche")
+  WebUI::Input(#ThemeSampleInput, "", "Theme-Beispiel")
+  WebUI::CheckBox(#PB_Any, "Beispieloption")
+  WebUI::Button(#ThemeDefaultButton, "Standard-Theme")
+  WebUI::Button(#ThemeCustomButton, "Individuelles Theme")
+  WebUI::Button(#ThemePrimaryButton, "Primärfarbe ändern")
+  WebUI::Button(#ThemeLightButton, "Hellmodus")
+  WebUI::Button(#ThemeDarkButton, "Dunkelmodus")
+  WebUI::Button(#ThemeSystemButton, "Systemmodus")
+  WebUI::Button(#ThemeCommonButton, "Allgemeine Hintergrundfarbe ändern")
+  WebUI::Button(#ThemeElementButton, "Button-Hintergrundfarbe ändern")
+  WebUI::Button(#ThemeAutoButton, "Automatische Farben wiederherstellen")
+  EndPage(#Themes, "WebUI::SetThemeColor(#Theme, WebUI::#BackColor, Farbe, WebUI::#Button)")
+EndProcedure
+
+Procedure PalettePage()
+  If Not BeginPage(#Palette, "Farbpalette", "Wählen Sie Farben oder ändern Sie sie programmatisch. Gezählt werden nur Paletten-Benutzerereignisse.")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Standardpalette", WebUI::#Heading)
+  WebUI::PaletteGadget(#PaletteStandard, RGB(40, 70, 91))
+  WebUI::Text(#PB_Any, "Vollständige Palette", WebUI::#Heading)
+  WebUI::PaletteGadget(#PaletteDetailed, RGB(40, 70, 91), WebUI::#CustomColor | WebUI::#ShowReset | WebUI::#AllowAuto | WebUI::#ShowMode | WebUI::#Shadow)
+  WebUI::Text(#PB_Any, "Farbnamen und HEX-Werte", WebUI::#Heading)
+  WebUI::PaletteGadget(#PaletteNamed, RGB(40, 70, 91), WebUI::#ShowNames | WebUI::#ShowValues)
+  WebUI::Text(#PB_Any, "Kompakte Palette", WebUI::#Heading)
+  WebUI::PaletteGadget(#PaletteCompact, RGB(40, 70, 91), WebUI::#Compact)
+  WebUI::Text(#PB_Any, "Kompakte Popup-Palette", WebUI::#Heading)
+  WebUI::PaletteGadget(#PalettePopup, RGB(64, 126, 1), WebUI::#Popup | WebUI::#Compact | WebUI::#CustomColor | WebUI::#ShowReset)
+  WebUI::Text(#PB_Any, "Theme-Auswahl: Reset stellt das Standard-Theme wieder her", WebUI::#Heading)
+  WebUI::PaletteGadget(#PaletteTheme, WebUI::#Auto, WebUI::#CustomColor | WebUI::#ShowReset)
+  WebUI::Button(#PaletteSet, "Detaillierte Palette auf Blau setzen")
+  WebUI::Button(#PaletteAuto, "Detaillierte Palette auf Auto setzen")
+  WebUI::Button(#PaletteEventsReset, "Paletten-Ereignisse zurücksetzen")
+  EndPage(#Palette, "WebUI::PaletteGadget(#Palette, Farbe, WebUI::#ShowNames | WebUI::#ShowValues)")
+EndProcedure
+
+Procedure IconsPage()
+  If Not BeginPage(#Icons, "Icons und Ressourcenstatus", "SVG- und Font-Icons verwenden dieselbe Registrierung und den gemeinsamen State.")
+    ProcedureReturn
+  EndIf
+  WebUI::Card(#IconCardOne, "Icon in Karte 1", "Das gleiche registrierte SVG.", #IconLayout)
+  WebUI::Card(#IconCardTwo, "Icon in Karte 2", "Gemeinsame Registrierung.", #IconLayout)
+  WebUI::Text(#PB_Any, "Eigenständiges Icon: SVG zu Font wechseln und den Ressourcenstatus lesen.", WebUI::#Heading)
+  WebUI::Icon(#IconStandalone, #IconLayout)
+  WebUI::Button(#IconStateSVG, "SVG zuweisen")
+  WebUI::Button(#IconStateFont, "Font-Icon zuweisen")
+  WebUI::Button(#IconStateNone, "Icon entfernen")
+  If WebUI::OpenTabBar(#IconTabs)
+    If WebUI::OpenTab("Icon in TabBar", #IconLayout)
+      WebUI::Text(#PB_Any, "Das gleiche Icon in einer weiteren Komponente.")
+      WebUI::CloseTab()
+    EndIf
+    WebUI::CloseTabBar()
+  EndIf
+  WebUI::Button(#IconOriginal, "Originalfarben")
+  WebUI::Button(#IconTint, "Explizites Rot")
+  WebUI::Button(#IconAuto, "Automatische Theme-Farbe")
+  WebUI::Button(#IconRemove, "Icon aus Karte 1 entfernen")
+  WebUI::Button(#IconRestore, "Icon Karte 1 erneut zuweisen")
+  EndPage(#Icons, "WebUI::SetState(#Icon, #IconID) : ID = WebUI::GetState(#Icon)")
+EndProcedure
+
+Procedure ShadowsPage()
+  Protected Kind.i, Variant.i, Gadget.i, Flags.i
+  If Not BeginPage(#Shadows, "Schatten", "Jede Komponente wird ohne und mit #Shadow gezeigt. Individuelle CSS-Schatten lassen sich zurücksetzen.")
+    ProcedureReturn
+  EndIf
+  WebUI::Button(#ShadowToggle, "Individuelle Schatten umschalten")
+  WebUI::Button(#ShadowLight, "Hellmodus")
+  WebUI::Button(#ShadowDark, "Dunkelmodus")
+  For Kind = 0 To 18
+    Select Kind
+      Case 0 : WebUI::Text(#PB_Any, "Container", WebUI::#Heading)
+      Case 1 : WebUI::Text(#PB_Any, "Karte", WebUI::#Heading)
+      Case 2 : WebUI::Text(#PB_Any, "Akkordeon", WebUI::#Heading)
+      Case 3 : WebUI::Text(#PB_Any, "TabBar", WebUI::#Heading)
+      Case 4 : WebUI::Text(#PB_Any, "Schaltfläche", WebUI::#Heading)
+      Case 5 : WebUI::Text(#PB_Any, "Text", WebUI::#Heading)
+      Case 6 : WebUI::Text(#PB_Any, "Eingabe", WebUI::#Heading)
+      Case 7 : WebUI::Text(#PB_Any, "Switch", WebUI::#Heading)
+      Case 8 : WebUI::Text(#PB_Any, "CheckBox", WebUI::#Heading)
+      Case 9 : WebUI::Text(#PB_Any, "Option", WebUI::#Heading)
+      Case 10 : WebUI::Text(#PB_Any, "Liste", WebUI::#Heading)
+      Case 11 : WebUI::Text(#PB_Any, "TrackBar", WebUI::#Heading)
+      Case 12 : WebUI::Text(#PB_Any, "ProgressBar", WebUI::#Heading)
+      Case 13 : WebUI::Text(#PB_Any, "Bild", WebUI::#Heading)
+      Case 14 : WebUI::Text(#PB_Any, "ComboBox", WebUI::#Heading)
+      Case 15 : WebUI::Text(#PB_Any, "Editor", WebUI::#Heading)
+      Case 16 : WebUI::Text(#PB_Any, "Datum", WebUI::#Heading)
+      Case 17 : WebUI::Text(#PB_Any, "Uhrzeit", WebUI::#Heading)
+      Case 18 : WebUI::Text(#PB_Any, "SpinBox", WebUI::#Heading)
+    EndSelect
+    WebUI::Text(#PB_Any, "Zuerst ohne, dann mit Schatten.", WebUI::#Caption)
+    For Variant = 0 To 1
+      Gadget = #ShadowBase + Kind * 2 + Variant
+      Flags = 0
+      If Variant : Flags = WebUI::#Shadow : EndIf
+      Select Kind
+        Case 0
+          If WebUI::OpenContainer(Gadget, Flags)
+            WebUI::Text(#PB_Any, "Container")
+            WebUI::CloseContainer()
+          EndIf
+        Case 1
+          WebUI::Card(Gadget, "Karte", "Schattenbeispiel", WebUI::#None, Flags)
+        Case 2
+          If WebUI::OpenAccordion(Gadget, "Akkordeon", Flags)
+            WebUI::Text(#PB_Any, "Akkordeon-Inhalt")
+            WebUI::CloseAccordion()
+          EndIf
+        Case 3
+          If WebUI::OpenTabBar(Gadget, Flags)
+            If WebUI::OpenTab("TabBar")
+              WebUI::Text(#PB_Any, "Registerinhalt")
+              WebUI::CloseTab()
+            EndIf
+            WebUI::CloseTabBar()
+          EndIf
+        Case 4
+          WebUI::Button(Gadget, "Schaltfläche", Flags)
+        Case 5
+          WebUI::Text(Gadget, "Text", Flags)
+        Case 6
+          WebUI::Input(Gadget, "", "Eingabe", Flags)
+        Case 7
+          WebUI::Switch(Gadget, Flags)
+        Case 8
+          WebUI::CheckBox(Gadget, "CheckBox", Flags)
+        Case 9
+          WebUI::Option(Gadget, "Option", "shadow-" + Str(Gadget), Flags)
+        Case 10
+          WebUI::List(Gadget, Flags)
+          WebUI::AddItem(Gadget, "Listeneintrag", -1, WebUI::#Tappable)
+        Case 11
+          WebUI::TrackBar(Gadget, 0, 100, 5, Flags)
+        Case 12
+          WebUI::ProgressBar(Gadget, Flags)
+        Case 13
+          If IsImage(Demo\Image) : WebUI::Image(Gadget, ImageID(Demo\Image), Flags) : EndIf
+        Case 14
+          WebUI::ComboBox(Gadget, Flags)
+          WebUI::AddItem(Gadget, "ComboBox")
+        Case 15
+          WebUI::Editor(Gadget, "Editor", 2, Flags)
+        Case 16
+          WebUI::DatePicker(Gadget, WebUI::#None, Flags)
+        Case 17
+          WebUI::TimePicker(Gadget, 0, Flags)
+        Case 18
+          WebUI::SpinBox(Gadget, 0, 10, 1, Flags)
+      EndSelect
+    Next
+  Next
+  WebUI::Text(#PB_Any, "Dateiauswahl und Palette: jeweils ohne und mit Schatten.", WebUI::#Heading)
+  For Variant = 0 To 1
+    Flags = 0
+    If Variant : Flags = WebUI::#Shadow : EndIf
+    WebUI::FilePicker(#ShadowBase + 38 + Variant, "", Flags)
+    WebUI::PaletteGadget(#ShadowBase + 40 + Variant, RGB(40, 70, 91), Flags | WebUI::#Popup)
+  Next
+  EndPage(#Shadows, "WebUI::SetCSS(#Gadget, " + #DQUOTE$ + "box-shadow" + #DQUOTE$ + ", " + #DQUOTE$ + "none" + #DQUOTE$ + ") : WebUI::ResetCSS(#Gadget, " + #DQUOTE$ + "box-shadow" + #DQUOTE$ + ")")
+EndProcedure
+
+Procedure CSSAttributesPage()
+  If Not BeginPage(#CSSAttributes, "CSS-Anpassungen", "SetCSS(), GetCSS() und ResetCSS() ändern ausschließlich optionale CSS-Werte.")
+    ProcedureReturn
+  EndIf
+  WebUI::Card(#CSSSample, "Beispielkarte", "Individuelle CSS-Werte wirken nur auf diese Karte.", #IconLayout)
+  WebUI::Button(#CSSRadius, "Eckenradius wechseln")
+  WebUI::Button(#CSSBorder, "Rahmen ändern")
+  WebUI::Button(#CSSShadow, "Schatten ändern")
+  WebUI::Button(#CSSSpacing, "Margin und Padding ändern")
+  WebUI::Button(#CSSWidth, "Breite: Auto / fest / Prozent")
+  WebUI::Button(#CSSDimensions, "Minimale und maximale Abmessungen")
+  WebUI::Button(#CSSOpacity, "Transparenz ändern")
+  WebUI::Button(#CSSRead, "Werte abfragen")
+  WebUI::Button(#CSSResetOne, "Radius zurücksetzen")
+  WebUI::Button(#CSSResetAll, "Alle CSS-Werte zurücksetzen")
+  WebUI::Button(#CSSTheme, "Theme wechseln")
+  EndPage(#CSSAttributes, "WebUI::SetCSS(#Karte, " + #DQUOTE$ + "border-radius" + #DQUOTE$ + ", " + #DQUOTE$ + "25px" + #DQUOTE$ + ")")
+EndProcedure
+
+Procedure DemoTable(Gadget.i, Flags.i)
+  If Not WebUI::Table(Gadget, Flags)
+    Debug "Demo: could not create table " + Str(Gadget)
+    ProcedureReturn
+  EndIf
+  WebUI::AddColumn(Gadget, "Bezeichnung", 140)
+  WebUI::AddColumn(Gadget, "Anzahl")
+  WebUI::AddColumn(Gadget, "Beschreibung")
+  WebUI::AddItem(Gadget, "Alpha")
+  WebUI::SetItemText(Gadget, 0, "10", 1)
+  WebUI::SetItemText(Gadget, 0, "Ein längerer neutraler Beispieltext für den Zeilenumbruch.", 2)
+  WebUI::AddItem(Gadget, "Beta")
+  WebUI::SetItemText(Gadget, 1, "2", 1)
+  WebUI::SetItemText(Gadget, 1, "Zweiter Datensatz", 2)
+  WebUI::AddItem(Gadget, "Gamma")
+  WebUI::SetItemText(Gadget, 2, "2", 1)
+  WebUI::SetItemText(Gadget, 2, "Dritter Datensatz", 2)
+EndProcedure
+
+Procedure DemoColumnTable(Gadget.i, Flags.i)
+  If Not WebUI::Table(Gadget, Flags | WebUI::#MobileColumns)
+    Debug "Demo: could not create table " + Str(Gadget)
+    ProcedureReturn
+  EndIf
+  WebUI::AddColumn(Gadget, "Eigenschaft", 140)
+  WebUI::AddColumn(Gadget, "Alpha", 120)
+  WebUI::AddColumn(Gadget, "Beta", 120)
+  WebUI::AddColumn(Gadget, "Gamma", 120)
+  WebUI::AddItem(Gadget, "Anzahl")
+  WebUI::SetItemText(Gadget, 0, "10", 1)
+  WebUI::SetItemText(Gadget, 0, "2", 2)
+  WebUI::SetItemText(Gadget, 0, "2", 3)
+  WebUI::AddItem(Gadget, "Beschreibung")
+  WebUI::SetItemText(Gadget, 1, "Ein längerer neutraler Beispieltext für den Zeilenumbruch.", 1)
+  WebUI::SetItemText(Gadget, 1, "Zweiter Datensatz", 2)
+  WebUI::SetItemText(Gadget, 1, "Dritter Datensatz", 3)
+EndProcedure
+
+Procedure TablePage()
+  Protected i.i
+  If Not BeginPage(#TablePage, "Tabellen", "Mobile Ansichten zeigen Zeilen oder Spalten als Datensätze. Sortierung verändert nur die sichtbare Reihenfolge.")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Zeilen: Karten", WebUI::#Heading)
+  DemoTable(#TableSortable, WebUI::#Sortable | WebUI::#MobileRows | WebUI::#MobileCards)
+  WebUI::Button(#TableAdd, "Zeile hinzufügen")
+  WebUI::Button(#TableRemove, "Letzte Zeile entfernen")
+  WebUI::Button(#TableModify, "Erste Zelle ändern")
+  WebUI::Button(#TableSelect, "Zweite Zeile auswählen")
+  WebUI::Button(#TableColumnSelect, "Zweite Datenspalte auswählen")
+  WebUI::Button(#TableRead, "Tabellenwerte abfragen")
+  WebUI::Button(#TableTheme, "Theme wechseln")
+  WebUI::Button(#TableStyle, "Tabellenrahmen ändern")
+  WebUI::Button(#TableReset, "Tabellenrahmen zurücksetzen")
+  WebUI::Text(#PB_Any, "Zeilen: kompakt", WebUI::#Heading)
+  DemoTable(#TableRowsCompact, WebUI::#Sortable | WebUI::#Striped | WebUI::#MobileRows | WebUI::#MobileCompact)
+  WebUI::Text(#PB_Any, "Zeilen: horizontal scrollen", WebUI::#Heading)
+  DemoTable(#TableRowsScroll, WebUI::#Sortable | WebUI::#MobileRows | WebUI::#MobileScroll)
+  WebUI::Text(#PB_Any, "Spalten: Karten", WebUI::#Heading)
+  DemoColumnTable(#TableColumnsCards, WebUI::#Sortable | WebUI::#MobileCards)
+  WebUI::Text(#PB_Any, "Spalten: kompakt", WebUI::#Heading)
+  DemoColumnTable(#TableColumnsCompact, WebUI::#Sortable | WebUI::#GridLines | WebUI::#MobileCompact)
+  WebUI::Text(#PB_Any, "Spalten: horizontal scrollen", WebUI::#Heading)
+  DemoColumnTable(#TableColumnsScroll, WebUI::#Sortable | WebUI::#Shadow | WebUI::#MobileScroll)
+  WebUI::Text(#PB_Any, "Lange Spaltenüberschriften", WebUI::#Heading)
+  If WebUI::Table(#TableHeaderWidth, WebUI::#Sortable | WebUI::#MobileScroll)
+    WebUI::AddColumn(#TableHeaderWidth, "Eindeutige Referenznummer")
+    WebUI::AddColumn(#TableHeaderWidth, "Zugeordnete Organisationseinheit")
+    WebUI::AddColumn(#TableHeaderWidth, "Aktueller Bearbeitungsstatus")
+    WebUI::AddItem(#TableHeaderWidth, "R-104")
+    WebUI::SetItemText(#TableHeaderWidth, 0, "Vertrieb", 1)
+    WebUI::SetItemText(#TableHeaderWidth, 0, "Offen", 2)
+    WebUI::AddItem(#TableHeaderWidth, "R-105")
+    WebUI::SetItemText(#TableHeaderWidth, 1, "Service", 1)
+    WebUI::SetItemText(#TableHeaderWidth, 1, "Erledigt", 2)
+  EndIf
+  WebUI::Text(#PB_Any, "Fixierter, sortierbarer Tabellenkopf", WebUI::#Heading)
+  If WebUI::Table(#TableSticky, WebUI::#StickyHeader | WebUI::#Sortable | WebUI::#Striped | WebUI::#MobileScroll)
+    WebUI::AddColumn(#TableSticky, "Datensatz")
+    WebUI::AddColumn(#TableSticky, "Kategorie")
+    WebUI::AddColumn(#TableSticky, "Wert")
+    For i = 1 To 20
+      WebUI::AddItem(#TableSticky, "Eintrag " + Str(i))
+      WebUI::SetItemText(#TableSticky, i - 1, "Gruppe " + Str(i), 1)
+      WebUI::SetItemText(#TableSticky, i - 1, Str(i * 7), 2)
+    Next
+  EndIf
+  WebUI::Text(#TableStickyAfter, "Inhalt nach der Tabelle: Der fixierte Kopf soll am Tabellenende stoppen.")
+  WebUI::Text(#PB_Any, "Standardtabelle", WebUI::#Heading)
+  DemoTable(#TableStandard, 0)
+  WebUI::Text(#PB_Any, "Wechselnde Zeilenfarben", WebUI::#Heading)
+  DemoTable(#TableStriped, WebUI::#Striped)
+  WebUI::Text(#PB_Any, "Gitternetzlinien", WebUI::#Heading)
+  DemoTable(#TableGrid, WebUI::#GridLines)
+  WebUI::Text(#PB_Any, "Schatten", WebUI::#Heading)
+  DemoTable(#TableShadow, WebUI::#Shadow)
+  EndPage(#TablePage, "WebUI::Table(#Tabelle, WebUI::#Sortable) : WebUI::AddColumn(#Tabelle, " + #DQUOTE$ + "Titel" + #DQUOTE$ + ") : WebUI::AddItem(#Tabelle, " + #DQUOTE$ + "Text" + #DQUOTE$ + ")")
+EndProcedure
+
+Procedure DialogsPage()
+  Protected i.i, LongText$
+  If Not BeginPage(#DialogsPage, "Dialoge und Benachrichtigungen", "Dialoge bewahren Eingaben und liefern Antworten asynchron.")
+    ProcedureReturn
+  EndIf
+  If WebUI::OpenDialog(#DialogModal, "Eintrag bearbeiten", WebUI::#Modal | WebUI::#Closable)
+    If WebUI::OpenContainer(#PB_Any)
+      WebUI::Input(#DialogInput, "Beispiel", "Bezeichnung")
+      WebUI::SetToolTip(#DialogInput, "Bezeichnung des Eintrags")
+      WebUI::CheckBox(#DialogCheck, "Aktiv")
+      WebUI::CloseContainer()
+    EndIf
+    WebUI::Button(#DialogClose, "Schließen")
+    For i = 1 To 28
+      LongText$ + "Abschnitt " + Str(i) + ": Dieser längere Inhalt demonstriert das Scrollen im Dialog. Eingaben bleiben beim Schließen erhalten. "
+    Next
+    WebUI::Text(#PB_Any, LongText$)
+    WebUI::CloseDialog()
+  EndIf
+  If WebUI::OpenDialog(#DialogPopup, "Nicht modales Popup", WebUI::#Popup | WebUI::#Closable)
+    WebUI::Text(#PB_Any, "Die übrige Seite bleibt bedienbar.")
+    WebUI::CloseDialog()
+  EndIf
+  If WebUI::OpenDialog(#DialogInline, "Eingebetteter Dialog", WebUI::#Inline | WebUI::#Closable | WebUI::#Shadow)
+    WebUI::Text(#PB_Any, "Dieser Inhalt verschiebt nachfolgende Elemente.")
+    WebUI::CloseDialog()
+  EndIf
+  WebUI::Button(#DialogShowModal, "Modalen Dialog öffnen")
+  WebUI::Button(#DialogShowPopup, "Popup öffnen")
+  WebUI::Button(#DialogShowInline, "Inline anzeigen")
+  WebUI::Button(#DialogHideInline, "Inline ausblenden")
+  WebUI::Button(#DialogTheme, "Theme wechseln")
+  WebUI::Text(#PB_Any, "Meldungsfenster", WebUI::#Heading)
+  WebUI::Button(#DialogAskOK, "Meldung: OK")
+  WebUI::Button(#DialogAskOKCancel, "Meldung: OK und Abbrechen")
+  WebUI::Button(#DialogAskYesNo, "Meldung: Ja und Nein")
+  WebUI::Button(#DialogAskYesNoCancel, "Meldung: Ja, Nein und Abbrechen")
+  WebUI::Text(#PB_Any, "Benachrichtigungen", WebUI::#Heading)
+  WebUI::Button(#DialogNoticeInfo, "Information")
+  WebUI::Button(#DialogNoticeSuccess, "Erfolg")
+  WebUI::Button(#DialogNoticeWarning, "Warnung")
+  WebUI::Button(#DialogNoticeError, "Fehler")
+  WebUI::Button(#DialogNoticePersistent, "Dauerhafte Benachrichtigung")
+  EndPage(#DialogsPage, "WebUI::OpenDialog(#Dialog, " + #DQUOTE$ + "Titel" + #DQUOTE$ + ") : WebUI::CloseDialog() : WebUI::ShowDialog(#Dialog)")
+EndProcedure
+
+Procedure ActionMenusPage()
+  If Not BeginPage(#ActionMenus, "Aktionsmenüs", "Zwei Menüs können mehreren Schaltflächen zugeordnet werden.")
+    ProcedureReturn
+  EndIf
+  If WebUI::OpenMenu(#ActionsMenu, WebUI::#ActionMenu)
+    WebUI::AddMenuItem(#ActionsEdit, WebUI::#None, "Bearbeiten", #IconControls)
+    WebUI::AddMenuItem(#ActionsDuplicate, WebUI::#None, "Duplizieren")
+    WebUI::AddMenuItem(#ActionsDetails, WebUI::#None, "Details", #IconLayout)
+    WebUI::CloseMenu()
+  EndIf
+  If WebUI::OpenMenu(#ActionsOtherMenu, WebUI::#ActionMenu)
+    WebUI::AddMenuItem(#ActionsExport, WebUI::#None, "Exportieren", #IconDesign)
+    WebUI::CloseMenu()
+  EndIf
+  WebUI::Text(#PB_Any, "Text- und Symbolschaltfläche teilen sich ein Menü:", WebUI::#Heading)
+  WebUI::Button(#ActionsText, "Aktionen", WebUI::#Primary, #IconControls)
+  WebUI::Button(#ActionsIcon, "", WebUI::#Outline, #IconControls)
+  WebUI::SetToolTip(#ActionsIcon, "Gemeinsames Aktionsmenü")
+  WebUI::Button(#ActionsOther, "Weiteres Menü", WebUI::#Secondary)
+  WebUI::SetMenu(#ActionsText, #ActionsMenu)
+  WebUI::SetMenu(#ActionsIcon, #ActionsMenu)
+  WebUI::SetMenu(#ActionsOther, #ActionsOtherMenu)
+  WebUI::Button(#ActionsChange, "Textschaltfläche: Menü wechseln")
+  WebUI::Button(#ActionsRemove, "Zuordnung entfernen")
+  WebUI::Button(#ActionsRestore, "Zuordnung wiederherstellen")
+  WebUI::Button(#ActionsTheme, "Hell/Dunkel wechseln")
+  If WebUI::OpenDialog(#ActionsDialog, "Aktionsmenü im Dialog", WebUI::#Modal | WebUI::#Closable)
+    WebUI::Text(#PB_Any, "Das Menü bleibt im Interaktionsbereich des Dialogs.")
+    WebUI::Button(#ActionsDialogButton, "Dialogaktionen", WebUI::#Outline, #IconControls)
+    WebUI::CloseDialog()
+  EndIf
+  WebUI::SetMenu(#ActionsDialogButton, #ActionsMenu)
+  WebUI::Button(#ActionsShowDialog, "Dialog öffnen")
+  WebUI::Text(#PB_Any, "Für die Randprüfung bis zum Seitenende scrollen.")
+  WebUI::Text(#PB_Any, "Ergebnis und Ereignisse", WebUI::#Heading)
+  WebUI::Text(#ResultBase + #ActionMenus, "Ergebnis: Noch keine Aktion. | Ereignisse: 0")
+  WebUI::Text(#PB_Any, "SpiderBasic-Beispiel", WebUI::#Heading)
+  WebUI::Text(#PB_Any, "WebUI::OpenMenu(#Menü, WebUI::#ActionMenu) : WebUI::AddMenuItem(#Aktion, WebUI::#None, " + #DQUOTE$ + "Bearbeiten" + #DQUOTE$ + ") : WebUI::CloseMenu() : WebUI::SetMenu(#Knopf, #Menü)", WebUI::#Caption)
+  WebUI::Button(#ActionsEdge, "Rand", WebUI::#Outline, #IconControls)
+  WebUI::SetToolTip(#ActionsEdge, "Menü am rechten unteren Rand")
+  WebUI::SetMenu(#ActionsEdge, #ActionsMenu)
+  WebUI::SetCSS(#ActionsEdge, "width", "96px")
+  WebUI::SetCSS(#ActionsEdge, "margin", "0 0 0 auto")
+  WebUI::ClosePage()
+EndProcedure
+
+; ===== Event Handling =====
+
+Procedure UpdateResult(Page.i)
+  Protected Theme.i, Color.i, DateState.i, SelectedEvent.i, ImageState.i, EventTitle$, ImageState$, OwnerText$
+  Protected Value.d, Minimum.d, Maximum.d
+  Protected SelectedCount.i, DayIndex.i, DayValue.i, SelectedText$, SelectedDates$
+  Select Page
+    Case #Layout
+      ShowResult(Page, "Eingabe " + Str(#LayoutInput) + ": " + WebUI::GetText(#LayoutInput))
+    Case #Spacing
+      ShowResult(Page, "CSS width Auto=" + WidthDescription(#SpacingAutoA) + ", 50/50=" +
+                 WidthDescription(#SpacingHalfA) + "/" + WidthDescription(#SpacingHalfB) + ", ungleich=" +
+                 WidthDescription(#SpacingUnequalA) + "/" + WidthDescription(#SpacingUnequalB))
+    Case #Cards
+      ShowResult(Page, "Karte " + Str(#CardExample) + ", CSS padding: " + WebUI::GetCSS(#CardExample, "padding"))
+    Case #Accordion
+      ShowResult(Page, "ID " + Str(#AccordionClosed) + ", Zustand " + Str(WebUI::GetState(#AccordionClosed)) +
+                 ", Eingabe " + WebUI::GetText(#AccordionName) + ", Option " + Str(WebUI::GetState(#AccordionCheck)))
+    Case #Tabs
+      ShowResult(Page, "TabBar " + Str(#TabsMain) + ": Index " + Str(WebUI::GetState(#TabsMain)) +
+                 ", zweite TabBar: Index " + Str(WebUI::GetState(#TabsOther)) + ", Eingabe " + WebUI::GetText(#TabsInput))
+    Case #Buttons
+      ShowResult(Page, "ID " + Str(#ButtonPrimary) + ", Text " + WebUI::GetText(#ButtonPrimary))
+    Case #IconButtons
+      ShowResult(Page, "Icon-ID " + Str(WebUI::GetIcon(#IconButtonSample)) + ", Text " + WebUI::GetText(#IconButtonSample) +
+                 ", Tooltip " + WebUI::GetToolTip(#IconButtonSample))
+    Case #ActionMenus
+      ShowResult(Page, "Menü Text: " + Str(WebUI::GetMenu(#ActionsText)) + ", Menü Symbol: " + Str(WebUI::GetMenu(#ActionsIcon)) +
+                 ", Auslöser: " + Str(WebUI::GetMenuSource()))
+    Case #TextInput
+      ShowResult(Page, "ID " + Str(#InputName) + ", Name " + WebUI::GetText(#InputName) + ", Notiz " + WebUI::GetText(#EditorNotes))
+    Case #Selection
+      ShowResult(Page, "Switch " + Str(WebUI::GetState(#ChoiceSwitch)) + ", CheckBox " + Str(WebUI::GetState(#ChoiceCheck)) +
+                 ", Option A " + Str(WebUI::GetState(#ChoiceA)) + ", Option B " + Str(WebUI::GetState(#ChoiceB)))
+    Case #Lists
+      ShowResult(Page, "Liste " + Str(#ListExample) + ": " + Str(WebUI::CountItems(#ListExample)) +
+                 " Einträge; ComboBox " + Str(#ComboExample) + ": " + Str(WebUI::CountItems(#ComboExample)) +
+                 " Einträge, Index " + Str(WebUI::GetState(#ComboExample)))
+    Case #DateTime
+      ShowResult(Page, "Datum " + Str(WebUI::GetState(#DateExample)) + ", Zeit in Sekunden " + Str(WebUI::GetState(#TimeExample)))
+    Case #CalendarPage
+      DateState = WebUI::GetState(Demo\CalendarOwner)
+      EventTitle$ = "Bezugsmonat " + FormatDate("%mm.%yyyy", DateState)
+      SelectedEvent = WebUI::GetAttribute(Demo\CalendarOwner, "SelectedItem")
+      If SelectedEvent >= 0
+        EventTitle$ + ", Ereignis: " + WebUI::GetItemText(Demo\CalendarOwner, SelectedEvent)
+      Else
+        EventTitle$ + ", kein Ereignis ausgewählt"
+      EndIf
+      ShowResult(Page, "Kalender " + Str(Demo\CalendarOwner) + ", " + EventTitle$ +
+                 ", Ereignisse: " + Str(WebUI::CountItems(Demo\CalendarOwner)))
+    Case #CalendarDayPage
+      DateState = WebUI::GetState(#CalendarDay)
+      EventTitle$ = "Bezugsdatum " + FormatDate("%dd.%mm.%yyyy", DateState)
+      SelectedEvent = WebUI::GetAttribute(#CalendarDay, "SelectedItem")
+      If SelectedEvent >= 0
+        EventTitle$ + ", Ereignis: " + WebUI::GetItemText(#CalendarDay, SelectedEvent)
+      Else
+        EventTitle$ + ", kein Ereignis ausgewählt"
+      EndIf
+      Select WebUI::GetAttribute(#CalendarDay, "View")
+        Case WebUI::#DayView
+          OwnerText$ = "Tagesansicht"
+        Case WebUI::#WeekView
+          OwnerText$ = "Wochenansicht"
+        Case WebUI::#AgendaView
+          OwnerText$ = "Agendaansicht"
+        Default
+          OwnerText$ = "Monatsansicht"
+      EndSelect
+      ShowResult(Page, EventTitle$ + ", Ansicht: " +
+                 OwnerText$ +
+                 ", Zeitachse: " + Str(WebUI::GetAttribute(#CalendarDay, "StartHour")) +
+                 "–" + Str(WebUI::GetAttribute(#CalendarDay, "EndHour")) +
+                 " Uhr, Intervall: " + Str(WebUI::GetAttribute(#CalendarDay, "TimeInterval")) +
+                 " Min., AgendaDays: " + Str(WebUI::GetAttribute(#CalendarDay, "AgendaDays")) +
+                 ", Datumsauswahl: " + Str(WebUI::GetAttribute(#CalendarDay, "CountSelections")) +
+                 ", Ereignisse: " + Str(WebUI::CountItems(#CalendarDay)))
+    Case #TimetablePage
+      SelectedEvent = WebUI::GetAttribute(#TimetableExample, "SelectedItem")
+      If SelectedEvent >= 0
+        EventTitle$ = WebUI::GetItemText(#TimetableExample, SelectedEvent)
+      Else
+        EventTitle$ = "keine Auswahl"
+      EndIf
+      ShowResult(Page, "Bezugswochentag: " + Str(WebUI::GetState(#TimetableExample)) +
+                 ", Eintrag: " + EventTitle$ +
+                 ", aktive Plan-ID: " + Str(WebUI::GetAttribute(#TimetableExample, "ActivePlan")) +
+                 ", Pläne: " + Str(WebUI::GetAttribute(#TimetableExample, "PlanCount")) +
+                 ", Einträge: " + Str(WebUI::CountItems(#TimetableExample)) +
+                 ", Zeitabschnitte: " + Str(WebUI::CountTimeSlots(#TimetableExample)) +
+                 ", Uhrzeiten: " + Str(WebUI::GetAttribute(#TimetableExample, "ShowTimes")) +
+                 ", Pausen: " + Str(WebUI::GetAttribute(#TimetableExample, "ShowBreaks")) +
+                 ", proportional: " + Str(WebUI::GetAttribute(#TimetableExample, "Proportional")))
+    Case #ChartPage
+      SelectedEvent = WebUI::GetState(Demo\ChartOwner)
+      If SelectedEvent >= 0
+        Value = WebUI::GetItemAttributeDouble(Demo\ChartOwner, SelectedEvent, "Value")
+        EventTitle$ = WebUI::GetItemText(Demo\ChartOwner, SelectedEvent)
+        If IsNaN(Value)
+          EventTitle$ + " (ohne gültigen Messwert)"
+        Else
+          EventTitle$ + ": " + StrD(Value, 3) + " " + WebUI::GetAttributeText(Demo\ChartOwner, "Unit")
+        EndIf
+        OwnerText$ = Str(WebUI::GetItemAttribute(Demo\ChartOwner, SelectedEvent, "Series"))
+        DateState = WebUI::GetItemAttribute(Demo\ChartOwner, SelectedEvent, "Date")
+        If DateState <> WebUI::#None
+          EventTitle$ + ", Reihe " + OwnerText$ + ", " + FormatDate("%dd.%mm.%yyyy %hh:%ii", DateState)
+        Else
+          EventTitle$ + ", Reihe " + OwnerText$
+        EndIf
+      Else
+        EventTitle$ = "kein Punkt ausgewählt"
+      EndIf
+      Minimum = WebUI::GetAttributeDouble(Demo\ChartOwner, "Minimum")
+      Maximum = WebUI::GetAttributeDouble(Demo\ChartOwner, "Maximum")
+      If IsNaN(Minimum) Or IsNaN(Maximum)
+        OwnerText$ = "automatisch"
+      Else
+        OwnerText$ = StrD(Minimum, 1) + "–" + StrD(Maximum, 1)
+      EndIf
+      ShowResult(Page, "Ausgewählt (" + Str(Demo\ChartOwner) + "): " + EventTitle$ +
+                 "; Datenreihen: " + Str(WebUI::CountSeries(Demo\ChartOwner)) +
+                 ", Punkte: " + Str(WebUI::CountItems(Demo\ChartOwner)) +
+                 "; ChartType: " + Str(WebUI::GetAttribute(Demo\ChartOwner, "ChartType")) +
+                 ", AxisType: " + Str(WebUI::GetAttribute(Demo\ChartOwner, "AxisType")) +
+                 ", Stacked/ShowValues: " + Str(WebUI::GetAttribute(Demo\ChartOwner, "Stacked")) + "/" +
+                 Str(WebUI::GetAttribute(Demo\ChartOwner, "ShowValues")) +
+                 ", ShowPercent/Total: " + Str(WebUI::GetAttribute(Demo\ChartOwner, "ShowPercent")) + "/" +
+                 Str(WebUI::GetAttribute(Demo\ChartOwner, "ShowTotal")) +
+                 ", DonutHole/PercentDecimals: " + Str(WebUI::GetAttribute(Demo\ChartOwner, "DonutHole")) + "/" +
+                 Str(WebUI::GetAttribute(Demo\ChartOwner, "PercentDecimals")) +
+                 ", ShowPoints/Grid/Legend: " + Str(WebUI::GetAttribute(Demo\ChartOwner, "ShowPoints")) + "/" +
+                 Str(WebUI::GetAttribute(Demo\ChartOwner, "ShowGrid")) + "/" +
+                 Str(WebUI::GetAttribute(Demo\ChartOwner, "ShowLegend")) +
+                 "; AutoScale: " + Str(WebUI::GetAttribute(Demo\ChartOwner, "AutoScale")) +
+                 " (" + OwnerText$ + "), AutoTimeRange: " + Str(WebUI::GetAttribute(Demo\ChartOwner, "AutoTimeRange")) +
+                 "; Titel: " + WebUI::GetAttributeText(Demo\ChartOwner, "Title") +
+                 ", Einheit: " + WebUI::GetAttributeText(Demo\ChartOwner, "Unit") +
+                 "; Ereignisse: " + Str(Demo\Events[Page]))
+    Case #DateSelectionPage
+      SelectedCount = WebUI::GetAttribute(Demo\SelectionOwner, "CountSelections")
+      SelectedDates$ = WebUI::GetAttributeText(Demo\SelectionOwner, "SelectedDates")
+      For DayIndex = 1 To SelectedCount
+        If DayIndex >= 10 : SelectedText$ + " …" : Break : EndIf
+        DayValue = Val(StringField(SelectedDates$, DayIndex, #LF$))
+        If SelectedText$ <> "" : SelectedText$ + ", " : EndIf
+        SelectedText$ + FormatDate("%dd.%mm.%yyyy", DayValue)
+      Next
+      If SelectedText$ = "" : SelectedText$ = "keine" : EndIf
+      DateState = WebUI::GetState(#SelectionDatePicker)
+      If DateState = WebUI::#None : EventTitle$ = "kein Datum" : Else : EventTitle$ = FormatDate("%dd.%mm.%yyyy", DateState) : EndIf
+      DayValue = WebUI::GetAttribute(#SelectionRangePicker, "SelectionStart")
+      If DayValue = WebUI::#None : SelectedText$ + "; Zeitraum: keiner" : Else : SelectedText$ + "; Zeitraum: " + FormatDate("%dd.%mm.%yyyy", DayValue) : EndIf
+      DayValue = WebUI::GetAttribute(#SelectionRangePicker, "SelectionEnd")
+      If DayValue <> WebUI::#None : SelectedText$ + " – " + FormatDate("%dd.%mm.%yyyy", DayValue) : EndIf
+      ShowResult(Page, "Kalender " + Str(Demo\SelectionOwner) + ": " + Str(SelectedCount) +
+                 " Tage, " + SelectedText$ + " (" + Str(WebUI::GetAttribute(#SelectionRangePicker, "CountSelections")) +
+                 " Tage); DatePicker " + EventTitle$)
+    Case #Numbers
+      ShowResult(Page, "Regler " + Str(WebUI::GetState(#TrackExample)) + ", Fortschritt " + Str(WebUI::GetState(#ProgressExample)) +
+                 ", SpinBox " + Str(WebUI::GetState(#SpinExample)))
+    Case #Files
+      ImageState = WebUI::GetState(#ImageExample)
+      If ImageState = ImageID(Demo\Image)
+        ImageState$ = "Original " + Str(Demo\Image)
+      ElseIf ImageState = ImageID(Demo\AlternateImage)
+        ImageState$ = "Alternative " + Str(Demo\AlternateImage)
+      Else
+        ImageState$ = "unbekannte Ressource"
+      EndIf
+      ShowResult(Page, "Bildressource " + ImageState$)
+    Case #Themes
+      Theme = WebUI::GetTheme()
+      ShowResult(Page, "Theme " + Str(Theme) + ", Modus " + Str(WebUI::GetThemeMode()) +
+                 ", Primär " + ColorDescription(WebUI::GetThemeColor(Theme, WebUI::#PrimaryColor)) +
+                 ", Hintergrund " + ColorDescription(WebUI::GetThemeColor(Theme, WebUI::#BackColor)) +
+                 ", Button-Hintergrund " + ColorDescription(WebUI::GetThemeColor(Theme, WebUI::#BackColor, #True, WebUI::#Button)))
+    Case #Palette
+      Color = WebUI::GetState(Demo\PaletteOwner)
+      ShowResult(Page, "Palette " + Str(Demo\PaletteOwner) + ": " + ColorDescription(Color) +
+                 ", Theme " + Str(WebUI::GetTheme()) + ", Paletten-Benutzerereignisse " + Str(Demo\PaletteEvents))
+    Case #Icons
+      ShowResult(Page, "Eigenständiges Icon " + Str(#IconStandalone) + ", Ressourcen-ID " + Str(WebUI::GetState(#IconStandalone)) +
+                 ", Karten " + Str(#IconCardOne) + " und " + Str(#IconCardTwo))
+    Case #Navigation
+      ShowResult(Page, "Logo " + Str(WebUI::GetAttribute(Page, "Logo")) +
+                 ", PositionLogo " + Str(WebUI::GetAttribute(Page, "PositionLogo")) +
+                 ", MenuIcon " + Str(WebUI::GetAttribute(Page, "MenuIcon")) +
+                 ", PositionMenu " + Str(WebUI::GetAttribute(Page, "PositionMenu")) +
+                 ", Title " + WebUI::GetAttributeText(Page, "Title"))
+    Case #Shadows
+      ShowResult(Page, "CSS box-shadow: " + WebUI::GetCSS(#ShadowBase, "box-shadow") + "; Modus " + Str(WebUI::GetThemeMode()))
+    Case #CSSAttributes
+      ShowResult(Page, "border-radius: " + WebUI::GetCSS(#CSSSample, "border-radius") +
+                 ", width: " + WebUI::GetCSS(#CSSSample, "width") +
+                 ", opacity: " + WebUI::GetCSS(#CSSSample, "opacity"))
+    Case #TablePage
+      ShowResult(Page, "Tabelle " + Str(Demo\TableOwner) + ", Auswahl: " + Str(WebUI::GetState(Demo\TableOwner)) +
+                 ", Zeilenauswahl: " + Str(WebUI::GetState(#TableSortable)) +
+                 ", Spaltenauswahl: " + Str(WebUI::GetState(#TableColumnsCards)) +
+                 ", Zeilen: " + Str(WebUI::CountItems(#TableSortable)) +
+                 ", Spalten: " + Str(WebUI::CountColumns(#TableSortable)) +
+                 ", erste Zelle: " + WebUI::GetItemText(#TableSortable, 0))
+    Case #DialogsPage
+      If Demo\DialogOwner
+        ShowResult(Page, "Antwort: " + Str(WebUI::GetState(Demo\DialogOwner)) + ", Eingabe: " + WebUI::GetText(#DialogInput) + ", Aktiv: " + Str(WebUI::GetState(#DialogCheck)))
+      Else
+        ShowResult(Page, "Noch keine Antwort, Eingabe: " + WebUI::GetText(#DialogInput))
+      EndIf
+    Default
+      ShowResult(Page, "Gadget " + Demo\LastEvent[Page])
+  EndSelect
+EndProcedure
+
+Procedure MobileEvents()
+  Protected Gadget.i = EventMobile(), Event.i = EventType(), Page.i = Demo\Page
+  Protected Owner.i, Index.i, ItemCount.i, Handled.i, ChartDate.i, ChartItem.i, OwnerText$, Outcome$
+  Protected StatisticsValue.d, StatisticsResult$
+  If Gadget >= #CardBase And Gadget < #CardBase + #PageCount And Event = #PB_EventType_LeftClick
+    Page = Gadget - #CardBase
+    RememberDemoPage(Page)
+    WebUI::ShowPage(Page)
+    ProcedureReturn
+  EndIf
+  If Gadget >= #NavBase And Gadget < #NavBase + #PageCount And Event = #PB_EventType_LeftClick
+    RememberDemoPage(#Home)
+    ProcedureReturn
+  EndIf
+  If Gadget >= #NavExtraBase And Gadget < #NavExtraBase + #PageCount And Event = #PB_EventType_LeftClick
+    RememberDemoPage(Gadget - #NavExtraBase)
+    ProcedureReturn
+  EndIf
+  If Gadget >= #MainMenuItemBase And Gadget < #MainMenuItemBase + #PageCount And Event = #PB_EventType_LeftClick
+    RememberDemoPage(Gadget - #MainMenuItemBase)
+    ProcedureReturn
+  EndIf
+  If Page <= #Home Or Page >= #PageCount
+    ProcedureReturn
+  EndIf
+
+  Owner = WebUI::GetPaletteGadget(Gadget)
+  If Page = #Palette And Owner >= 0
+    Demo\PaletteOwner = Owner
+    If Owner = #PaletteTheme And (Event = #PB_EventType_LeftClick Or Event = #PB_EventType_Change)
+      If WebUI::GetState(Owner) = WebUI::#Auto
+        WebUI::SetTheme(WebUI::#Theme_Default)
+      Else
+        WebUI::SetThemeColor(#PaletteThemeID, WebUI::#PrimaryColor, WebUI::GetState(Owner))
+        WebUI::SetTheme(#PaletteThemeID)
+      EndIf
+    EndIf
+    Demo\PaletteEvents + 1
+    Demo\Events[Page] + 1
+    Demo\LastEvent[Page] = "Palette " + Str(Owner) + ", Gadget " + Str(Gadget) + ", Typ " + Str(Event)
+    UpdateResult(Page)
+    ProcedureReturn
+  EndIf
+
+  If Event <> #PB_EventType_LeftClick And Event <> #PB_EventType_Change And
+     Event <> #PB_EventType_Focus And Event <> #PB_EventType_LostFocus
+    ProcedureReturn
+  EndIf
+  Select Page
+    Case #Accordion
+      If Event = #PB_EventType_LeftClick And (Gadget < #AccordionClosed Or Gadget > #AccordionRead)
+        OwnerText$ = Mid("x" + GetMobileAttribute(Gadget, "data-webui-accordion-owner"), 2)
+        If Str(Val(OwnerText$)) = OwnerText$ : Gadget = Val(OwnerText$) : EndIf
+      EndIf
+    Case #Tabs
+      If Event = #PB_EventType_LeftClick And (Gadget < #TabsMain Or Gadget > #TabsRead)
+        OwnerText$ = Mid("x" + GetMobileAttribute(Gadget, "data-webui-tab-owner"), 2)
+        If Str(Val(OwnerText$)) = OwnerText$ : Gadget = Val(OwnerText$) : EndIf
+      EndIf
+  EndSelect
+  Select Page
+    Case #Layout
+      Handled = Bool(Gadget = #LayoutInput)
+    Case #Spacing
+      Handled = Bool(Gadget >= #SpacingMargin And Gadget <= #SpacingTheme)
+    Case #Navigation
+      Handled = Bool(Gadget = #NavForward Or Gadget = #NavBack Or Gadget = #NavTheme Or
+                     (Gadget >= #NavLogoCycle And Gadget <= #NavIconColor))
+    Case #Cards
+      Handled = Bool(Gadget >= #CardExample And Gadget <= #CardTheme)
+    Case #Accordion
+      Handled = Bool(Gadget >= #AccordionClosed And Gadget <= #AccordionRead)
+    Case #Tabs
+      Handled = Bool(Gadget >= #TabsMain And Gadget <= #TabsRead)
+    Case #Buttons
+      Handled = Bool(Gadget >= #ButtonPrimary And Gadget <= #ButtonRename)
+    Case #IconButtons
+      Handled = Bool(Gadget >= #IconButtonSample And Gadget <= #IconButtonTipRemove)
+    Case #ActionMenus
+      Handled = Bool(Gadget >= #ActionsEdit And Gadget <= #ActionsTheme)
+    Case #TextInput
+      Handled = Bool(Gadget >= #InputName And Gadget <= #TextChange)
+    Case #Selection
+      Handled = Bool(Gadget >= #ChoiceSwitch And Gadget <= #ChoiceSet)
+    Case #Lists
+      Handled = Bool(Gadget >= #ListExample And Gadget <= #ListReset)
+    Case #DateTime
+      Handled = Bool(Gadget >= #DateExample And Gadget <= #DateSet)
+    Case #CalendarPage
+      Handled = Bool(Gadget >= #CalendarEmpty And Gadget <= #CalendarTheme)
+    Case #CalendarDayPage
+      Handled = Bool(Gadget >= #CalendarDay And Gadget <= #CalendarDayTheme)
+    Case #TimetablePage
+      Handled = Bool(Gadget = #TimetableExample Or (Gadget >= #TimetableWeekdays And Gadget <= #TimetableTheme))
+    Case #ChartPage
+      Handled = Bool((Gadget >= #ChartCategory And Gadget <= #ChartStatisticsUpdate) Or
+                     (Gadget >= #ChartType And Gadget <= #ChartPieColor))
+    Case #DateSelectionPage
+      Handled = Bool(Gadget >= #SelectionSingleCalendar And Gadget <= #SelectionTheme)
+    Case #Numbers
+      Handled = Bool(Gadget >= #TrackExample And Gadget <= #NumbersSystem)
+    Case #Files
+      Handled = Bool(Gadget >= #FileExample And Gadget <= #ImageSwap)
+    Case #Themes
+      Handled = Bool(Gadget >= #ThemeDefaultButton And Gadget <= #ThemeSampleInput)
+    Case #Palette
+      Handled = Bool(Gadget >= #PaletteSet And Gadget <= #PaletteEventsReset)
+    Case #Icons
+      Handled = Bool(Gadget >= #IconCardOne And Gadget <= #IconStateNone)
+    Case #Shadows
+      Handled = Bool((Gadget >= #ShadowToggle And Gadget <= #ShadowDark) Or (Gadget >= #ShadowBase And Gadget < #ShadowBase + 42))
+    Case #CSSAttributes
+      Handled = Bool(Gadget >= #CSSSample And Gadget <= #CSSTheme)
+    Case #TablePage
+      Handled = Bool((Gadget >= #TableStandard And Gadget <= #TableReset) Or
+                     (Gadget >= #TableRowsCompact And Gadget <= #TableStickyAfter))
+    Case #DialogsPage
+      Handled = Bool(Gadget >= #DialogModal And Gadget <= #DialogRequestYesNoCancel)
+  EndSelect
+  If Not Handled
+    ProcedureReturn
+  EndIf
+  If Page = #TablePage And Gadget >= #TableAdd And Gadget <= #TableReset And Event <> #PB_EventType_LeftClick
+    ProcedureReturn
+  EndIf
+  If Page = #DialogsPage And Gadget >= #DialogClose And Event <> #PB_EventType_LeftClick
+    ProcedureReturn
+  EndIf
+
+  Select Gadget
+    Case #ChartCategory, #ChartWeight, #ChartBars, #ChartPie, #ChartStatistics
+      Demo\ChartOwner = Gadget
+      Outcome$ = ", Diagrammpunkt ausgewählt"
+    Case #ChartType
+      If WebUI::GetAttribute(#ChartWeight, "ChartType") = WebUI::#Area
+        Index = WebUI::#Line
+      Else
+        Index = WebUI::#Area
+      EndIf
+      Outcome$ = ", ChartType: " + Str(WebUI::SetAttribute(#ChartWeight, "ChartType", Index))
+    Case #ChartAxis
+      If WebUI::GetAttribute(#ChartWeight, "AxisType") = WebUI::#TimeAxis
+        Index = WebUI::#CategoryAxis
+      Else
+        Index = WebUI::#TimeAxis
+      EndIf
+      Outcome$ = ", AxisType: " + Str(WebUI::SetAttribute(#ChartWeight, "AxisType", Index))
+    Case #ChartScale
+      Outcome$ = ", AutoScale: " + Str(WebUI::SetAttribute(#ChartWeight, "AutoScale", Bool(Not WebUI::GetAttribute(#ChartWeight, "AutoScale"))))
+    Case #ChartTimeRange
+      Outcome$ = ", AutoTimeRange: " + Str(WebUI::SetAttribute(#ChartWeight, "AutoTimeRange", Bool(Not WebUI::GetAttribute(#ChartWeight, "AutoTimeRange"))))
+    Case #ChartPoints
+      Outcome$ = ", ShowPoints: " + Str(WebUI::SetAttribute(#ChartWeight, "ShowPoints", Bool(Not WebUI::GetAttribute(#ChartWeight, "ShowPoints"))))
+    Case #ChartGrid
+      Outcome$ = ", ShowGrid: " + Str(WebUI::SetAttribute(#ChartWeight, "ShowGrid", Bool(Not WebUI::GetAttribute(#ChartWeight, "ShowGrid"))))
+    Case #ChartLegend
+      Outcome$ = ", ShowLegend: " + Str(WebUI::SetAttribute(#ChartWeight, "ShowLegend", Bool(Not WebUI::GetAttribute(#ChartWeight, "ShowLegend"))))
+    Case #ChartAddMeasurement
+      ChartDate = Date()
+      ChartItem = WebUI::AddItem(#ChartWeight, FormatDate("%dd.%mm.%yyyy %hh:%ii", ChartDate))
+      If ChartItem >= 0
+        WebUI::SetItemAttribute(#ChartWeight, ChartItem, "Series", 0)
+        WebUI::SetItemAttribute(#ChartWeight, ChartItem, "Date", ChartDate)
+        WebUI::SetItemAttributeDouble(#ChartWeight, ChartItem, "Value", 79.1)
+        Demo\ChartAddedItem = ChartItem
+        Outcome$ = ", Messung hinzugefügt, Punkte: " + Str(WebUI::CountItems(#ChartWeight))
+      Else
+        Demo\ChartAddedItem = WebUI::#None
+        Outcome$ = ", Messung konnte nicht hinzugefügt werden"
+      EndIf
+    Case #ChartRemoveMeasurement
+      If Demo\ChartAddedItem >= 0
+        WebUI::RemoveItem(#ChartWeight, Demo\ChartAddedItem)
+        Demo\ChartAddedItem = WebUI::#None
+        Outcome$ = ", hinzugefügte Messung entfernt"
+      Else
+        Outcome$ = ", keine hinzugefügte Messung zum Entfernen"
+      EndIf
+    Case #ChartTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+      EndIf
+    Case #ChartBarType
+      Select WebUI::GetAttribute(#ChartBars, "ChartType")
+        Case WebUI::#Column : Index = WebUI::#Bar
+        Case WebUI::#Bar : Index = WebUI::#Line
+        Case WebUI::#Line : Index = WebUI::#Area
+        Default : Index = WebUI::#Column
+      EndSelect
+      Demo\ChartOwner = #ChartBars
+      Outcome$ = ", ChartType: " + Str(WebUI::SetAttribute(#ChartBars, "ChartType", Index))
+    Case #ChartBarAxis
+      If WebUI::GetAttribute(#ChartBars, "AxisType") = WebUI::#TimeAxis
+        Index = WebUI::#CategoryAxis
+      Else
+        Index = WebUI::#TimeAxis
+      EndIf
+      Demo\ChartOwner = #ChartBars
+      Outcome$ = ", AxisType: " + Str(WebUI::SetAttribute(#ChartBars, "AxisType", Index))
+    Case #ChartBarStacked
+      Demo\ChartOwner = #ChartBars
+      Outcome$ = ", Stacked: " + Str(WebUI::SetAttribute(#ChartBars, "Stacked", Bool(Not WebUI::GetAttribute(#ChartBars, "Stacked"))))
+    Case #ChartBarValues
+      Demo\ChartOwner = #ChartBars
+      Outcome$ = ", ShowValues: " + Str(WebUI::SetAttribute(#ChartBars, "ShowValues", Bool(Not WebUI::GetAttribute(#ChartBars, "ShowValues"))))
+    Case #ChartBarScale
+      Demo\ChartOwner = #ChartBars
+      Outcome$ = ", AutoScale: " + Str(WebUI::SetAttribute(#ChartBars, "AutoScale", Bool(Not WebUI::GetAttribute(#ChartBars, "AutoScale"))))
+    Case #ChartPieType
+      Select WebUI::GetAttribute(#ChartPie, "ChartType")
+        Case WebUI::#Pie : Index = WebUI::#Donut
+        Case WebUI::#Donut : Index = WebUI::#Column
+        Case WebUI::#Column : Index = WebUI::#Bar
+        Case WebUI::#Bar : Index = WebUI::#Line
+        Case WebUI::#Line : Index = WebUI::#Area
+        Default : Index = WebUI::#Pie
+      EndSelect
+      Demo\ChartOwner = #ChartPie
+      Outcome$ = ", ChartType: " + Str(WebUI::SetAttribute(#ChartPie, "ChartType", Index))
+    Case #ChartPieValues
+      Demo\ChartOwner = #ChartPie
+      Outcome$ = ", ShowValues: " + Str(WebUI::SetAttribute(#ChartPie, "ShowValues", Bool(Not WebUI::GetAttribute(#ChartPie, "ShowValues"))))
+    Case #ChartPiePercent
+      Demo\ChartOwner = #ChartPie
+      Outcome$ = ", ShowPercent: " + Str(WebUI::SetAttribute(#ChartPie, "ShowPercent", Bool(Not WebUI::GetAttribute(#ChartPie, "ShowPercent"))))
+    Case #ChartPieTotal
+      Demo\ChartOwner = #ChartPie
+      Outcome$ = ", ShowTotal: " + Str(WebUI::SetAttribute(#ChartPie, "ShowTotal", Bool(Not WebUI::GetAttribute(#ChartPie, "ShowTotal"))))
+    Case #ChartPieHole
+      Demo\ChartOwner = #ChartPie
+      Select WebUI::GetAttribute(#ChartPie, "DonutHole")
+        Case 45 : Index = 65
+        Case 65 : Index = 80
+        Default : Index = 45
+      EndSelect
+      Outcome$ = ", DonutHole: " + Str(WebUI::SetAttribute(#ChartPie, "DonutHole", Index))
+    Case #ChartPieColor
+      Demo\ChartOwner = #ChartPie
+      If WebUI::GetItemAttribute(#ChartPie, Demo\ChartPieColorItem, "Color") = WebUI::#Auto
+        WebUI::SetItemAttribute(#ChartPie, Demo\ChartPieColorItem, "Color", RGB(142, 36, 36))
+      Else
+        WebUI::SetItemAttribute(#ChartPie, Demo\ChartPieColorItem, "Color", WebUI::#Auto)
+      EndIf
+      Outcome$ = ", Segmentfarbe: " + Str(WebUI::GetItemAttribute(#ChartPie, Demo\ChartPieColorItem, "Color"))
+    Case #ChartStatisticsQuery
+      Demo\ChartOwner = #ChartStatistics
+      StatisticsResult$ = "n=" + StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#Count, 0), 0) +
+                          ", Summe=" + StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#Sum, 0), 3) +
+                          ", Min/Max=" + StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#Minimum, 0), 3) + "/" +
+                          StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#Maximum, 0), 3) +
+                          ", Mittel/Median=" + StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#Average, 0), 3) + "/" +
+                          StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#Median, 0), 3) +
+                          ", Spanne=" + StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#Range, 0), 3) +
+                          ", Änderung=" + StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#Change, 0), 3) +
+                          " (" + StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#PercentChange, 0), 3) + "%)" +
+                          ", Populationsvarianz/-abweichung=" +
+                          StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#Variance, 0), 3) + "/" +
+                          StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#StandardDeviation, 0), 3) +
+                          ", Ringwerte=" + StrD(WebUI::GetStatistic(#ChartPie, WebUI::#Count, WebUI::#All, WebUI::#VisibleOnly), 0) +
+                          "/" + StrD(WebUI::GetStatistic(#ChartPie, WebUI::#Sum, WebUI::#All, WebUI::#VisibleOnly), 3)
+      Outcome$ = ", " + StatisticsResult$
+    Case #ChartStatisticsSample
+      StatisticsValue = WebUI::GetStatistic(#ChartStatistics, WebUI::#Variance, 0, WebUI::#Sample)
+      StatisticsResult$ = "Stichprobenvarianz=" + StrD(StatisticsValue, 3) +
+                          ", Stichprobenabweichung=" +
+                          StrD(WebUI::GetStatistic(#ChartStatistics, WebUI::#StandardDeviation, 0, WebUI::#Sample), 3)
+      Outcome$ = ", " + StatisticsResult$
+    Case #ChartStatisticsVisible
+      StatisticsValue = WebUI::GetStatistic(#ChartWeight, WebUI::#Count)
+      StatisticsResult$ = "alle gültigen Zeitwerte=" + StrD(StatisticsValue, 0) +
+                          ", sichtbare Zeitwerte=" +
+                          StrD(WebUI::GetStatistic(#ChartWeight, WebUI::#Count, WebUI::#All, WebUI::#VisibleOnly), 0)
+      Outcome$ = ", " + StatisticsResult$
+    Case #ChartStatisticsSeries
+      Demo\ChartOwner = #ChartWeight
+      Select WebUI::GetAttribute(#ChartWeight, "StatisticsSeries")
+        Case WebUI::#All : Index = 0
+        Case 0 : Index = 1
+        Default : Index = WebUI::#All
+      EndSelect
+      Outcome$ = ", StatisticsSeries: " + Str(WebUI::SetAttribute(#ChartWeight, "StatisticsSeries", Index))
+    Case #ChartStatisticsLines
+      Index = Bool(Not WebUI::GetAttribute(#ChartWeight, "ShowAverage"))
+      WebUI::SetAttribute(#ChartWeight, "ShowAverage", Index)
+      WebUI::SetAttribute(#ChartWeight, "ShowMinimum", Index)
+      WebUI::SetAttribute(#ChartWeight, "ShowMaximum", Index)
+      WebUI::SetAttribute(#ChartWeight, "ShowMedian", Index)
+      Outcome$ = ", Referenzlinien: " + Str(Index)
+    Case #ChartStatisticsSummary
+      Index = Bool(Not WebUI::GetAttribute(#ChartWeight, "ShowStatistics"))
+      Outcome$ = ", Statistikübersicht: " + Str(WebUI::SetAttribute(#ChartWeight, "ShowStatistics", Index))
+    Case #ChartStatisticsPie
+      Index = Bool(Not WebUI::GetAttribute(#ChartPie, "ShowStatistics"))
+      Outcome$ = ", Kreisdiagramm-Übersicht: " + Str(WebUI::SetAttribute(#ChartPie, "ShowStatistics", Index))
+    Case #ChartStatisticsUpdate
+      If WebUI::GetItemAttributeDouble(#ChartStatistics, Demo\ChartStatisticsItem, "Value") = 9
+        StatisticsValue = 10
+      Else
+        StatisticsValue = 9
+      EndIf
+      Outcome$ = ", Beispielwert geändert: " +
+                 Str(WebUI::SetItemAttributeDouble(#ChartStatistics, Demo\ChartStatisticsItem, "Value", StatisticsValue))
+    Case #TimetableWeekdays
+      If WebUI::GetAttribute(#TimetableExample, "LastWeekday") = 5
+        Outcome$ = ", LastWeekday: " + Str(WebUI::SetAttribute(#TimetableExample, "LastWeekday", 7))
+      Else
+        Outcome$ = ", LastWeekday: " + Str(WebUI::SetAttribute(#TimetableExample, "LastWeekday", 5))
+      EndIf
+    Case #TimetableTimes
+      Outcome$ = ", ShowTimes: " + Str(WebUI::SetAttribute(#TimetableExample, "ShowTimes", Bool(Not WebUI::GetAttribute(#TimetableExample, "ShowTimes"))))
+    Case #TimetableBreaks
+      Outcome$ = ", ShowBreaks: " + Str(WebUI::SetAttribute(#TimetableExample, "ShowBreaks", Bool(Not WebUI::GetAttribute(#TimetableExample, "ShowBreaks"))))
+    Case #TimetableProportional
+      Outcome$ = ", Proportional: " + Str(WebUI::SetAttribute(#TimetableExample, "Proportional", Bool(Not WebUI::GetAttribute(#TimetableExample, "Proportional"))))
+    Case #TimetablePlan
+      Outcome$ = ", ActivePlan: " + Str(WebUI::SetAttribute(#TimetableExample, "ActivePlan", 1 - WebUI::GetAttribute(#TimetableExample, "ActivePlan")))
+    Case #TimetableTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+        WebUI::SetColor(#TimetableExample, WebUI::#ActiveColor, RGB(40, 70, 91))
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+        WebUI::SetColor(#TimetableExample, WebUI::#ActiveColor, RGB(53, 90, 48))
+      EndIf
+    Case #ActionsChange
+      If WebUI::GetMenu(#ActionsText) = #ActionsOtherMenu
+        Outcome$ = ", SetMenu: " + Str(WebUI::SetMenu(#ActionsText, #ActionsMenu))
+      Else
+        Outcome$ = ", SetMenu: " + Str(WebUI::SetMenu(#ActionsText, #ActionsOtherMenu))
+      EndIf
+    Case #ActionsRemove
+      Outcome$ = ", SetMenu: " + Str(WebUI::SetMenu(#ActionsText, WebUI::#None))
+    Case #ActionsRestore
+      Outcome$ = ", SetMenu: " + Str(WebUI::SetMenu(#ActionsText, #ActionsMenu))
+    Case #ActionsShowDialog
+      WebUI::ShowDialog(#ActionsDialog)
+    Case #ActionsTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+      EndIf
+    Case #ActionsEdit, #ActionsDuplicate, #ActionsDetails, #ActionsExport
+      Outcome$ = ", Auslöser " + Str(WebUI::GetMenuSource())
+    Case #NavForward
+      RememberDemoPage(#Cards)
+      WebUI::ShowPage(#Cards)
+      ProcedureReturn
+    Case #NavBack
+      If ListSize(DemoPages()) > 1 And LastElement(DemoPages())
+        DeleteElement(DemoPages())
+        If LastElement(DemoPages()) : Demo\Page = DemoPages() : EndIf
+      EndIf
+      WebUI::GoBack()
+      ProcedureReturn
+    Case #NavTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+      EndIf
+    Case #NavLogoCycle
+      Select WebUI::GetAttribute(#Navigation, "Logo")
+        Case WebUI::#None : Index = #IconHome
+        Case #IconHome : Index = #IconFontResource
+        Default : Index = WebUI::#None
+      EndSelect
+      Outcome$ = ", SetAttribute Logo: " + Str(WebUI::SetAttribute(#Navigation, "Logo", Index))
+    Case #NavLogoPosition
+      If WebUI::GetAttribute(#Navigation, "PositionLogo") = WebUI::#Left
+        Index = WebUI::#Right
+      Else
+        Index = WebUI::#Left
+      EndIf
+      Outcome$ = ", SetAttribute PositionLogo: " + Str(WebUI::SetAttribute(#Navigation, "PositionLogo", Index))
+    Case #NavMenuPosition
+      Select WebUI::GetAttribute(#Navigation, "PositionMenu")
+        Case WebUI::#None : Index = WebUI::#Left
+        Case WebUI::#Left : Index = WebUI::#Right
+        Default : Index = WebUI::#None
+      EndSelect
+      Outcome$ = ", SetAttribute PositionMenu: " + Str(WebUI::SetAttribute(#Navigation, "PositionMenu", Index))
+    Case #NavMenuIcon
+      Select WebUI::GetAttribute(#Navigation, "MenuIcon")
+        Case #IconLayout : Index = #IconFontResource
+        Case #IconFontResource : Index = WebUI::#None
+        Default : Index = #IconLayout
+      EndSelect
+      Outcome$ = ", SetAttribute MenuIcon: " + Str(WebUI::SetAttribute(#Navigation, "MenuIcon", Index))
+    Case #NavTitle
+      If WebUI::GetAttributeText(#Navigation, "Title") = "Navigation"
+        Outcome$ = ", SetAttributeText Title: " + Str(WebUI::SetAttributeText(#Navigation, "Title", "Seitenattribute"))
+      Else
+        Outcome$ = ", SetAttributeText Title: " + Str(WebUI::SetAttributeText(#Navigation, "Title", "Navigation"))
+      EndIf
+    Case #NavIconColor
+      Select Demo\TitleIconColorMode
+        Case 0
+          Index = RGB(210, 65, 75)
+          Demo\TitleIconColorMode = 1
+        Case 1
+          Index = WebUI::#Auto
+          Demo\TitleIconColorMode = 2
+        Default
+          Index = WebUI::#OriginalColor
+          Demo\TitleIconColorMode = 0
+      EndSelect
+      Outcome$ = ", SetIconColor: " + Str(WebUI::SetIconColor(#IconFontResource, Index))
+    Case #NavReset
+      WebUI::SetAttribute(#Navigation, "Logo", WebUI::#None)
+      WebUI::SetAttribute(#Navigation, "PositionLogo", WebUI::#Left)
+      WebUI::SetAttribute(#Navigation, "MenuIcon", #IconLayout)
+      WebUI::SetAttribute(#Navigation, "PositionMenu", WebUI::#Right)
+      WebUI::SetAttributeText(#Navigation, "Title", "Navigation")
+      Outcome$ = ", TitleBar-Attribute zurückgesetzt"
+    Case #CardChange
+      WebUI::SetColor(#CardExample, WebUI::#BackColor, RGB(210, 230, 245))
+    Case #CardReset
+      Outcome$ = ", ResetColor: " + Str(WebUI::ResetColor(#CardExample))
+    Case #CardPadding
+      WebUI::SetCSS(#CardExample, "padding", "20px 32px 20px 20px")
+    Case #CardTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+      EndIf
+    Case #SpacingMargin
+      WebUI::SetCSS(#SpacingAutoA, "margin", "8px 12px")
+    Case #SpacingPadding
+      WebUI::SetCSS(#SpacingContainer, "padding", "12px 20px")
+    Case #SpacingGap
+      WebUI::SetCSS(#SpacingContainer, "gap", "24px")
+    Case #SpacingWidths
+      WebUI::SetCSS(#SpacingHalfA, "width", "30%")
+      WebUI::SetCSS(#SpacingHalfB, "width", "70%")
+    Case #SpacingReset
+      WebUI::ResetCSS(#SpacingAutoA, "margin")
+      WebUI::ResetCSS(#SpacingContainer)
+      WebUI::ResetCSS(#SpacingHalfA, "width")
+      WebUI::ResetCSS(#SpacingHalfB, "width")
+      WebUI::ResetCSS(#SpacingQuarterA, "width")
+      WebUI::ResetCSS(#SpacingQuarterB, "width")
+      WebUI::ResetCSS(#SpacingQuarterC, "width")
+      WebUI::ResetCSS(#SpacingQuarterD, "width")
+      WebUI::ResetCSS(#SpacingUnequalA, "width")
+      WebUI::ResetCSS(#SpacingUnequalB, "width")
+    Case #SpacingTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+      EndIf
+    Case #AccordionOpen
+      Outcome$ = ", SetState: " + Str(WebUI::SetState(#AccordionClosed, #True))
+    Case #AccordionClose
+      Outcome$ = ", SetState: " + Str(WebUI::SetState(#AccordionClosed, #False))
+    Case #TabsSelect
+      Outcome$ = ", SetState: " + Str(WebUI::SetState(#TabsMain, 1))
+    Case #ButtonRename
+      WebUI::SetText(#ButtonPrimary, "Geänderter Primärtext")
+    Case #TextChange
+      WebUI::SetText(#InputName, "Beispielname")
+      WebUI::SetText(#EditorNotes, "Programmatisch geänderte Notiz")
+    Case #ChoiceSet
+      WebUI::SetState(#ChoiceSwitch, #True)
+      WebUI::SetState(#ChoiceCheck, #True)
+      WebUI::SetState(#ChoiceB, #True)
+    Case #ListAdd
+      Outcome$ = ", AddItem: " + Str(WebUI::AddItem(#ComboExample, "Eintrag " + Str(WebUI::CountItems(#ComboExample) + 1)))
+    Case #ListRemove
+      ItemCount = WebUI::CountItems(#ComboExample)
+      If ItemCount > 0 : WebUI::RemoveItem(#ComboExample, ItemCount - 1) : EndIf
+    Case #ListClear
+      WebUI::ClearItems(#ComboExample)
+    Case #ListReset
+      WebUI::ClearItems(#ComboExample)
+      WebUI::AddItem(#ComboExample, "Alpha")
+      WebUI::AddItem(#ComboExample, "Beta")
+      WebUI::SetState(#ComboExample, 0)
+    Case #DateSet
+      WebUI::SetState(#DateExample, Date(2025, 6, 15, 0, 0, 0))
+      WebUI::SetState(#TimeExample, 14 * 3600 + 30 * 60)
+    Case #NumbersSet
+      WebUI::SetState(#TrackExample, 50)
+      WebUI::SetState(#ProgressExample, 50)
+      WebUI::SetState(#SpinExample, 50)
+    Case #NumbersBrown
+      WebUI::SetTheme(#BrownTheme)
+    Case #NumbersGreen
+      WebUI::SetTheme(#GreenTheme)
+    Case #NumbersLight
+      WebUI::SetThemeMode(WebUI::#LightMode)
+    Case #NumbersDark
+      WebUI::SetThemeMode(WebUI::#DarkMode)
+    Case #NumbersSystem
+      WebUI::SetThemeMode(WebUI::#SystemMode)
+    Case #ThemeDefaultButton
+      WebUI::SetTheme(WebUI::#Theme_Default)
+    Case #ThemeCustomButton
+      WebUI::SetTheme(#CustomTheme)
+    Case #ThemePrimaryButton
+      WebUI::SetTheme(#CustomTheme)
+      WebUI::SetThemeColor(#CustomTheme, WebUI::#PrimaryColor, RGB(64, 126, 1))
+    Case #ThemeLightButton, #ShadowLight
+      WebUI::SetThemeMode(WebUI::#LightMode)
+    Case #ThemeDarkButton, #ShadowDark
+      WebUI::SetThemeMode(WebUI::#DarkMode)
+    Case #ThemeSystemButton
+      WebUI::SetThemeMode(WebUI::#SystemMode)
+    Case #ThemeCommonButton
+      WebUI::SetTheme(#CustomTheme)
+      WebUI::SetThemeColor(#CustomTheme, WebUI::#BackColor, RGB(235, 240, 245))
+    Case #ThemeElementButton
+      WebUI::SetTheme(#CustomTheme)
+      WebUI::SetThemeColor(#CustomTheme, WebUI::#BackColor, RGB(180, 215, 235), WebUI::#Button)
+    Case #ThemeAutoButton
+      WebUI::SetTheme(#CustomTheme)
+      WebUI::SetThemeColor(#CustomTheme, WebUI::#BackColor, WebUI::#Auto)
+      WebUI::SetThemeColor(#CustomTheme, WebUI::#BackColor, WebUI::#Auto, WebUI::#Button)
+    Case #PaletteSet
+      Demo\PaletteOwner = #PaletteDetailed
+      Outcome$ = ", SetState: " + Str(WebUI::SetState(#PaletteDetailed, RGB(40, 70, 91)))
+    Case #PaletteAuto
+      Demo\PaletteOwner = #PaletteDetailed
+      Outcome$ = ", SetState: " + Str(WebUI::SetState(#PaletteDetailed, WebUI::#Auto))
+    Case #PaletteEventsReset
+      Demo\PaletteEvents = 0
+    Case #IconOriginal
+      Outcome$ = ", SetIconColor: " + Str(WebUI::SetIconColor(#IconLayout, WebUI::#OriginalColor))
+    Case #IconTint
+      Outcome$ = ", SetIconColor: " + Str(WebUI::SetIconColor(#IconLayout, RGB(225, 75, 58)))
+    Case #IconAuto
+      Outcome$ = ", SetIconColor: " + Str(WebUI::SetIconColor(#IconLayout, WebUI::#Auto))
+    Case #IconRemove
+      Outcome$ = ", SetIcon: " + Str(WebUI::SetIcon(#IconCardOne, WebUI::#None))
+    Case #IconRestore
+      Outcome$ = ", SetIcon: " + Str(WebUI::SetIcon(#IconCardOne, #IconLayout))
+    Case #IconStateSVG
+      Outcome$ = ", SetState SVG: " + Str(WebUI::SetState(#IconStandalone, #IconLayout))
+    Case #IconStateFont
+      Outcome$ = ", SetState Font: " + Str(WebUI::SetState(#IconStandalone, #IconFontResource))
+    Case #IconStateNone
+      Outcome$ = ", SetState #None: " + Str(WebUI::SetState(#IconStandalone, WebUI::#None))
+    Case #ImageSwap
+      If WebUI::GetState(#ImageExample) = ImageID(Demo\Image)
+        Outcome$ = ", SetState: " + Str(WebUI::SetState(#ImageExample, ImageID(Demo\AlternateImage)))
+      Else
+        Outcome$ = ", SetState: " + Str(WebUI::SetState(#ImageExample, ImageID(Demo\Image)))
+      EndIf
+    Case #IconButtonAdd
+      WebUI::SetIcon(#IconButtonSample, #IconLayout)
+    Case #IconButtonSwap
+      WebUI::SetIcon(#IconButtonSample, #IconDesign)
+    Case #IconButtonRemove
+      WebUI::SetIcon(#IconButtonSample, WebUI::#None)
+    Case #IconButtonRename
+      If WebUI::GetText(#IconButtonSample) = ""
+        WebUI::SetText(#IconButtonSample, "Bearbeiten")
+      Else
+        WebUI::SetText(#IconButtonSample, "")
+      EndIf
+    Case #IconButtonOriginal
+      WebUI::SetIconColor(#IconLayout, WebUI::#OriginalColor)
+      WebUI::SetIconColor(#IconDesign, WebUI::#OriginalColor)
+    Case #IconButtonTint
+      WebUI::SetIconColor(#IconLayout, RGB(225, 75, 58))
+      WebUI::SetIconColor(#IconDesign, RGB(225, 75, 58))
+    Case #IconButtonAuto
+      WebUI::SetIconColor(#IconLayout, WebUI::#Auto)
+      WebUI::SetIconColor(#IconDesign, WebUI::#Auto)
+    Case #IconButtonTipChange
+      WebUI::SetToolTip(#IconButtonSample, "Geänderter Hinweis: Eintrag öffnen")
+    Case #IconButtonTipRemove
+      WebUI::SetToolTip(#IconButtonSample, "")
+    Case #ShadowToggle
+      Demo\ShadowOverride = Bool(Not Demo\ShadowOverride)
+      For Index = 0 To 41
+        If Demo\ShadowOverride
+          If Index % 2
+            WebUI::SetCSS(#ShadowBase + Index, "box-shadow", "none")
+          Else
+            WebUI::SetCSS(#ShadowBase + Index, "box-shadow", "0 3px 8px rgba(0,0,0,0.3)")
+          EndIf
+        Else
+          WebUI::ResetCSS(#ShadowBase + Index, "box-shadow")
+        EndIf
+      Next
+    Case #CSSRadius
+      Demo\CSSRadiusStep = (Demo\CSSRadiusStep + 1) % 2
+      If Demo\CSSRadiusStep
+        WebUI::SetCSS(#CSSSample, "border-radius", "25px")
+      Else
+        WebUI::SetCSS(#CSSSample, "border-radius", "50px 20px")
+      EndIf
+    Case #CSSBorder
+      WebUI::SetCSS(#CSSSample, "border", "2px solid #28465B")
+    Case #CSSShadow
+      WebUI::SetCSS(#CSSSample, "box-shadow", "0 4px 12px rgba(0,0,0,0.2)")
+    Case #CSSSpacing
+      WebUI::SetCSS(#CSSSample, "margin", "10px 20px")
+      WebUI::SetCSS(#CSSSample, "padding", "16px")
+    Case #CSSWidth
+      Demo\CSSWidthStep = (Demo\CSSWidthStep + 1) % 3
+      Select Demo\CSSWidthStep
+        Case 0 : WebUI::SetCSS(#CSSSample, "width", "auto")
+        Case 1 : WebUI::SetCSS(#CSSSample, "width", "240px")
+        Case 2 : WebUI::SetCSS(#CSSSample, "width", "50%")
+      EndSelect
+    Case #CSSDimensions
+      WebUI::SetCSS(#CSSSample, "min-height", "120px")
+      WebUI::SetCSS(#CSSSample, "max-width", "600px")
+    Case #CSSOpacity
+      WebUI::SetCSS(#CSSSample, "opacity", "0.8")
+    Case #CSSResetOne
+      WebUI::ResetCSS(#CSSSample, "border-radius")
+    Case #CSSResetAll
+      WebUI::ResetCSS(#CSSSample)
+    Case #CSSTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+      EndIf
+    Case #TableAdd
+      ItemCount = WebUI::CountItems(#TableSortable)
+      Outcome$ = ", AddItem: " + Str(WebUI::AddItem(#TableSortable, "Delta " + Str(ItemCount + 1)))
+      If WebUI::CountItems(#TableSortable) > ItemCount
+        WebUI::SetItemText(#TableSortable, ItemCount, Str(ItemCount + 1), 1)
+        WebUI::SetItemText(#TableSortable, ItemCount, "Hinzugefügt", 2)
+      EndIf
+    Case #TableRemove
+      ItemCount = WebUI::CountItems(#TableSortable)
+      If ItemCount > 0 : WebUI::RemoveItem(#TableSortable, ItemCount - 1) : EndIf
+    Case #TableModify
+      If WebUI::CountItems(#TableSortable) > 0 : WebUI::SetItemText(#TableSortable, 0, "Geändert") : EndIf
+    Case #TableSelect
+      Outcome$ = ", SetState: " + Str(WebUI::SetState(#TableSortable, 1))
+      Demo\TableOwner = #TableSortable
+    Case #TableColumnSelect
+      Outcome$ = ", SetState: " + Str(WebUI::SetState(#TableColumnsCards, 2))
+      Demo\TableOwner = #TableColumnsCards
+    Case #TableTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+      EndIf
+    Case #TableStyle
+      Outcome$ = ", SetAttribute: " + Str(WebUI::SetCSS(#TableSortable, "border-radius", "24px"))
+    Case #TableReset
+      WebUI::ResetCSS(#TableSortable, "border-radius")
+    Case #DialogClose
+      WebUI::HideDialog(#DialogModal)
+    Case #DialogShowModal
+      WebUI::ShowDialog(#DialogModal)
+    Case #DialogShowPopup
+      WebUI::ShowDialog(#DialogPopup)
+    Case #DialogShowInline
+      WebUI::ShowDialog(#DialogInline)
+    Case #DialogHideInline
+      WebUI::HideDialog(#DialogInline)
+    Case #DialogTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode : WebUI::SetThemeMode(WebUI::#LightMode) : Else : WebUI::SetThemeMode(WebUI::#DarkMode) : EndIf
+    Case #DialogAskOK
+      If Demo\DialogRequesters & 1 : WebUI::ShowDialog(#DialogRequestOK) : ElseIf WebUI::Message(#DialogRequestOK, "Information", "Ein Hinweis.", #PB_MessageRequester_Ok | WebUI::#Info | WebUI::#Closable) : Demo\DialogRequesters | 1 : EndIf
+    Case #DialogAskOKCancel
+      If Demo\DialogRequesters & 2 : WebUI::ShowDialog(#DialogRequestOKCancel) : ElseIf WebUI::Message(#DialogRequestOKCancel, "Fortfahren", "Möchten Sie fortfahren?", WebUI::#OKCancel | WebUI::#Popup | WebUI::#Warning | WebUI::#Closable) : Demo\DialogRequesters | 2 : EndIf
+    Case #DialogAskYesNo
+      If Demo\DialogRequesters & 4 : WebUI::ShowDialog(#DialogRequestYesNo) : ElseIf WebUI::Message(#DialogRequestYesNo, "Frage", "Ist das Beispiel verständlich?", #PB_MessageRequester_YesNo | WebUI::#Question | WebUI::#Closable) : Demo\DialogRequesters | 4 : EndIf
+    Case #DialogAskYesNoCancel
+      If Demo\DialogRequesters & 8 : WebUI::ShowDialog(#DialogRequestYesNoCancel) : ElseIf WebUI::Message(#DialogRequestYesNoCancel, "Auswahl", "Bitte auswählen.", WebUI::#YesNoCancel | WebUI::#Inline | WebUI::#Success | WebUI::#Closable) : Demo\DialogRequesters | 8 : EndIf
+    Case #DialogNoticeInfo
+      WebUI::Notification("Eine Information.", WebUI::#Info)
+    Case #DialogNoticeSuccess
+      WebUI::Notification("Eintrag gespeichert.", WebUI::#Success, 2000)
+    Case #DialogNoticeWarning
+      WebUI::Notification("Eingaben überprüfen.", WebUI::#Warning, 5000)
+    Case #DialogNoticeError
+      WebUI::Notification("Vorgang fehlgeschlagen.", WebUI::#ErrorMessage, 5000)
+    Case #DialogNoticePersistent
+      WebUI::Notification("Diese Meldung bleibt sichtbar.", WebUI::#Info, 0)
+    Case #DialogRequestOK, #DialogRequestOKCancel, #DialogRequestYesNo, #DialogRequestYesNoCancel
+      Demo\DialogOwner = Gadget
+    Case #CalendarSet
+      WebUI::SetState(#CalendarMain, Date(2027, 1, 1, 0, 0, 0))
+    Case #CalendarAdd
+      Demo\CalendarAddedEvent = WebUI::AddItem(#CalendarMain, "Dynamisches Ereignis")
+      WebUI::SetItemAttribute(#CalendarMain, Demo\CalendarAddedEvent, "EndDate", Date(2026, 12, 16, 11, 30, 0))
+      WebUI::SetItemAttribute(#CalendarMain, Demo\CalendarAddedEvent, "StartDate", Date(2026, 12, 16, 11, 0, 0))
+      WebUI::SetItemAttribute(#CalendarMain, Demo\CalendarAddedEvent, "Icon", #IconDesign)
+    Case #CalendarRemove
+      If Demo\CalendarAddedEvent >= 0
+        WebUI::RemoveItem(#CalendarMain, Demo\CalendarAddedEvent)
+        Demo\CalendarAddedEvent = WebUI::#None
+      EndIf
+    Case #CalendarTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+      EndIf
+    Case #CalendarDayViewToggle
+      Select WebUI::GetAttribute(#CalendarDay, "View")
+        Case WebUI::#MonthView
+          WebUI::SetAttribute(#CalendarDay, "View", WebUI::#DayView)
+        Case WebUI::#DayView
+          WebUI::SetAttribute(#CalendarDay, "View", WebUI::#WeekView)
+        Case WebUI::#WeekView
+          WebUI::SetAttribute(#CalendarDay, "View", WebUI::#AgendaView)
+        Default
+          WebUI::SetAttribute(#CalendarDay, "View", WebUI::#MonthView)
+      EndSelect
+    Case #CalendarAgendaDays
+      If WebUI::GetAttribute(#CalendarDay, "AgendaDays") = 0
+        WebUI::SetAttribute(#CalendarDay, "AgendaDays", 14)
+      Else
+        WebUI::SetAttribute(#CalendarDay, "AgendaDays", 0)
+      EndIf
+    Case #CalendarDayWorkHours
+      WebUI::SetAttribute(#CalendarDay, "EndHour", 22)
+      WebUI::SetAttribute(#CalendarDay, "StartHour", 6)
+      WebUI::SetAttribute(#CalendarDay, "TimeInterval", 30)
+    Case #CalendarDayFullHours
+      WebUI::SetAttribute(#CalendarDay, "StartHour", 0)
+      WebUI::SetAttribute(#CalendarDay, "EndHour", 24)
+      WebUI::SetAttribute(#CalendarDay, "TimeInterval", 60)
+    Case #CalendarDayTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+      EndIf
+    Case #SelectionSet
+      WebUI::SetAttribute(#SelectionRangeCalendar, "ResetSelection", #True)
+      WebUI::SetState(#SelectionRangeCalendar, Date(2026, 12, 7, 0, 0, 0))
+      WebUI::SetAttribute(#SelectionRangeCalendar, "SelectionStart", Date(2026, 12, 7, 0, 0, 0))
+      WebUI::SetAttribute(#SelectionRangeCalendar, "SelectionEnd", Date(2026, 12, 14, 0, 0, 0))
+      Demo\SelectionOwner = #SelectionRangeCalendar
+    Case #SelectionAdd
+      WebUI::SetAttribute(#SelectionMultiCalendar, "AddSelection", Date(2026, 12, 10, 0, 0, 0))
+      Demo\SelectionOwner = #SelectionMultiCalendar
+    Case #SelectionRemove
+      WebUI::SetAttribute(#SelectionMultiCalendar, "RemoveSelection", Date(2026, 12, 10, 0, 0, 0))
+      Demo\SelectionOwner = #SelectionMultiCalendar
+    Case #SelectionClear
+      WebUI::SetAttribute(#SelectionSingleCalendar, "ResetSelection", #True)
+      WebUI::SetAttribute(#SelectionRangeCalendar, "ResetSelection", #True)
+      WebUI::SetAttribute(#SelectionMultiCalendar, "ResetSelection", #True)
+      WebUI::SetAttribute(#SelectionLimitedCalendar, "ResetSelection", #True)
+      WebUI::SetAttribute(#SelectionRangePicker, "ResetSelection", #True)
+      Demo\SelectionOwner = #SelectionRangeCalendar
+    Case #SelectionTheme
+      If WebUI::GetThemeMode() = WebUI::#DarkMode
+        WebUI::SetThemeMode(WebUI::#LightMode)
+      Else
+        WebUI::SetThemeMode(WebUI::#DarkMode)
+      EndIf
+  EndSelect
+
+  If Page = #CalendarPage And (Gadget = #CalendarEmpty Or Gadget = #CalendarMain Or Gadget = #CalendarNarrow)
+    Demo\CalendarOwner = Gadget
+  EndIf
+  If Page = #DateSelectionPage And Gadget >= #SelectionSingleCalendar And Gadget <= #SelectionLimitedCalendar
+    Demo\SelectionOwner = Gadget
+  EndIf
+  If Page = #TablePage And ((Gadget >= #TableStandard And Gadget <= #TableShadow) Or
+                             (Gadget >= #TableRowsCompact And Gadget <= #TableStickyAfter))
+    Demo\TableOwner = Gadget
+  EndIf
+  Demo\Events[Page] + 1
+  Demo\LastEvent[Page] = "Gadget " + Str(Gadget) + ", Typ " + Str(Event) + Outcome$
+  UpdateResult(Page)
+EndProcedure
+
+; ===== Application Start =====
+
+RegisterDemoResources()
+HomePage()
+LayoutPage()
+SpacingPage()
+NavigationPage()
+CardsPage()
+AccordionPage()
+TabsPage()
+ButtonsPage()
+IconButtonsPage()
+TextInputPage()
+SelectionPage()
+ListsPage()
+DateTimePage()
+CalendarPage()
+CalendarDayPage()
+DateSelectionPage()
+NumbersPage()
+FilesPage()
+ThemesPage()
+PalettePage()
+IconsPage()
+ShadowsPage()
+CSSAttributesPage()
+TablePage()
+TimetablePage()
+ChartPage()
+DialogsPage()
+ActionMenusPage()
+RememberDemoPage(#Home)
+WebUI::Start(#Home)
+BindEvent(#PB_Event_Mobile, @MobileEvents())

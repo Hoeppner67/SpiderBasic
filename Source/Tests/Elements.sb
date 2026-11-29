@@ -1,0 +1,536 @@
+﻿XIncludeFile "..\..\WebUI.sbi"
+
+Global Errors.i
+Global ErrorMessages$
+Global TestTheme.i
+Global StickyObserverReleases.i
+Global StickyDataReleased.i
+Global ContainerMarkupReleased.i
+Global LifecycleMapCountsBefore$
+Global LifecycleMapCountsAfter$
+Global LifecycleMarkersBefore.i
+Global LifecycleMarkersAfter.i
+Global LifecycleDOMNodesBefore.i
+Global LifecycleDOMNodesAfter.i
+Global LifecycleAttributeRuleCountBefore.i
+Global LifecycleAttributeRuleCountAfter.i
+Global LifecycleMobileCountBefore.i
+Global LifecycleMobileCountAfter.i
+
+Procedure Check(Condition.i, Message$)
+  If Not Condition
+    Errors + 1
+    If ErrorMessages$ <> "" : ErrorMessages$ + ", " : EndIf
+    ErrorMessages$ + Message$
+    Debug "FAIL: " + Message$
+  EndIf
+EndProcedure
+
+Procedure RunElementTests()
+  Protected AutoButton.i, Iteration.i, TestImageA.i, TestImageB.i, OriginalMode.i, ExpectedDates$
+  Check(Bool(WebUI::OpenPage(0, "Invalid menu", 999) = 0), "invalid page menu is rejected before creation")
+  Check(WebUI::IconSVG(0, "../../Demo/icons/home.svg"), "register icon ID 0")
+  Check(WebUI::IconSVG(1, "../../Demo/icons/classes.svg"), "register second icon")
+  Check(Bool(WebUI::IconFont(2, Chr($2605)) = 1), "register font icon")
+  If WebUI::OpenPage(99, "First-created page", #False, 2)
+    Check(Bool(WebUI::GetAttribute(99, "MenuIcon") = 2), "OpenPage accepts a font menu icon while hidden")
+    Check(Bool(WebUI::SetAttribute(99, "PositionLogo", WebUI::#Right) And
+               WebUI::GetAttribute(99, "PositionLogo") = WebUI::#Right), "page logo position attribute")
+    Check(Bool(WebUI::SetAttribute(99, "Logo", 0) And WebUI::GetAttribute(99, "Logo") = 0), "page logo accepts icon ID zero")
+    Check(Bool(Not WebUI::SetAttribute(99, "Logo", 9999) And WebUI::GetAttribute(99, "Logo") = 0), "invalid page logo preserves assignment")
+    Check(Bool(WebUI::SetAttribute(99, "Logo", WebUI::#None) And
+               WebUI::GetAttribute(99, "Logo") = WebUI::#None), "page logo removal")
+    Check(Bool(WebUI::SetAttribute(99, "MenuIcon", 2) And WebUI::GetAttribute(99, "MenuIcon") = 2), "page menu accepts font icon")
+    Check(Bool(WebUI::SetAttribute(99, "MenuIcon", 0) And WebUI::GetAttribute(99, "MenuIcon") = 0), "page menu switches to SVG icon")
+    Check(Bool(Not WebUI::SetAttribute(99, "MenuIcon", 9999) And WebUI::GetAttribute(99, "MenuIcon") = 0),
+          "invalid page menu icon preserves assignment")
+    Check(Bool(WebUI::SetAttribute(99, "MenuIcon", WebUI::#None) And
+               WebUI::GetAttribute(99, "MenuIcon") = WebUI::#None), "page menu icon removal")
+    Check(Bool(WebUI::SetAttribute(99, "PositionMenu", WebUI::#Right) And
+               WebUI::GetAttribute(99, "PositionMenu") = WebUI::#Right), "show hidden page menu trigger")
+    Check(Bool(Not WebUI::SetAttribute(99, "PositionMenu", 9999) And
+               WebUI::GetAttribute(99, "PositionMenu") = WebUI::#Right), "invalid menu position preserves state")
+    Check(Bool(WebUI::SetAttribute(99, "PositionMenu", WebUI::#None) And
+               WebUI::GetAttribute(99, "PositionMenu") = WebUI::#None), "hide page menu trigger")
+    Check(Bool(WebUI::SetAttributeText(99, "Title", "Startseite ä & <Test>") And
+               WebUI::GetAttributeText(99, "Title") = "Startseite ä & <Test>"), "page title text round trip")
+    Check(Bool(WebUI::SetAttributeText(99, "Title", "") And WebUI::GetAttributeText(99, "Title") = ""),
+          "empty page title is supported")
+    Check(Bool(Not WebUI::SetAttribute(99, "Title", 1) And WebUI::GetAttribute(99, "Title") = WebUI::#Error),
+          "text attributes reject numeric access")
+    Check(Bool(Not WebUI::SetAttributeText(99, "Logo", "invalid") And WebUI::GetAttributeText(99, "Logo") = ""),
+          "numeric attributes reject text access")
+    WebUI::ClosePage()
+  Else
+    Errors + 1
+  EndIf
+  Check(Bool(Not WebUI::SetAttribute(9999, "Logo", 0) And
+             WebUI::GetAttribute(9999, "Logo") = WebUI::#Error), "invalid page attribute target")
+  Check(Bool(Not WebUI::SetAttributeText(9999, "Title", "invalid") And
+             WebUI::GetAttributeText(9999, "Title") = ""), "invalid page text attribute target")
+  If Not WebUI::OpenPage(0, "WebUI 0.3.27.5 Elementtests")
+    Debug "FAIL: page creation"
+    ProcedureReturn
+  EndIf
+  Check(Bool(WebUI::SetAttribute(99, "Logo", 2) And WebUI::GetAttribute(99, "Logo") = 2),
+        "update hidden page logo without selecting the page")
+  Check(Bool(WebUI::SetAttributeText(99, "Title", "Hidden page") And
+             WebUI::GetAttributeText(99, "Title") = "Hidden page"), "update hidden page title")
+  Check(Bool(WebUI::Calendar(977, WebUI::#RangeSelection)), "create range calendar")
+  Check(Bool(WebUI::GetState(977) = Date(Year(Date()), Month(Date()), 1, 0, 0, 0) And
+             WebUI::GetAttribute(977, "CountSelections") = 0), "range calendar starts with an independent reference month")
+  Check(Bool(Not WebUI::Calendar(978, WebUI::#RangeSelection | WebUI::#MultiSelect)), "conflicting selection modes are rejected")
+  ExpectedDates$ = Str(Date(2026, 3, 28, 0, 0, 0)) + #LF$ + Str(Date(2026, 3, 29, 0, 0, 0)) + #LF$ + Str(Date(2026, 3, 30, 0, 0, 0))
+  Check(Bool(WebUI::SetState(977, Date(2026, 3, 28, 12, 0, 0)) And
+             WebUI::GetState(977) = Date(2026, 3, 1, 0, 0, 0) And
+             WebUI::SetAttribute(977, "SelectionStart", Date(2026, 3, 28, 12, 0, 0)) And
+             WebUI::SetAttribute(977, "SELECTIONEND", Date(2026, 3, 30, 12, 0, 0)) And
+             WebUI::GetAttribute(977, "countselections") = 3 And
+             WebUI::GetAttributeText(977, "SelectedDates") = ExpectedDates$),
+        "range selection lists local days across daylight-saving transition")
+  Check(Bool(Not WebUI::SetAttribute(977, "SelectionStart", Date(2026, 3, 31, 0, 0, 0)) And
+             WebUI::GetAttribute(977, "SelectionStart") = Date(2026, 3, 28, 0, 0, 0) And
+             Not WebUI::SetAttribute(977, "StartDate", Date(2026, 3, 29, 0, 0, 0))),
+        "invalid range and removed selection aliases preserve state")
+  Check(Bool(WebUI::SetAttribute(977, "MinDate", Date(2026, 3, 29, 0, 0, 0)) And
+             WebUI::GetAttribute(977, "CountSelections") = 2 And
+             Not WebUI::SetAttribute(977, "SelectionStart", Date(2026, 3, 28, 0, 0, 0))),
+        "date limit trims range and rejects invalid selection")
+  Check(Bool(Not WebUI::SetAttribute(977, "MaxDate", Date(2026, 3, 28, 0, 0, 0)) And
+             WebUI::GetAttribute(977, "MaxDate") = WebUI::#None And
+             Not WebUI::SetAttribute(977, "CountSelections", 3)), "invalid and read-only attributes are rejected")
+  ExpectedDates$ = Str(Date(2026, 3, 29, 0, 0, 0)) + #LF$ + Str(Date(2026, 3, 30, 0, 0, 0)) + #LF$ + Str(Date(2026, 4, 1, 0, 0, 0))
+  Check(Bool(WebUI::SetAttribute(977, "SelectionMode", WebUI::#MultiSelect) And
+             WebUI::SetAttribute(977, "AddSelection", Date(2026, 4, 1, 0, 0, 0)) And
+             WebUI::SetAttribute(977, "AddSelection", Date(2026, 3, 29, 0, 0, 0)) And
+             WebUI::GetAttribute(977, "CountSelections") = 3 And
+             WebUI::GetAttributeText(977, "SelectedDates") = ExpectedDates$),
+        "multiple days remain unique and chronologically sorted")
+  ExpectedDates$ = Str(Date(2026, 4, 5, 0, 0, 0)) + #LF$ + Str(Date(2026, 4, 10, 0, 0, 0)) + #LF$ + Str(Date(2026, 4, 20, 0, 0, 0))
+  Check(Bool(WebUI::Calendar(975, WebUI::#MultiSelect) And
+             WebUI::GetAttributeText(975, "SelectedDates") = "" And
+             WebUI::SetAttribute(975, "AddSelection", Date(2026, 4, 20, 0, 0, 0)) And
+             WebUI::SetAttribute(975, "AddSelection", Date(2026, 4, 5, 0, 0, 0)) And
+             WebUI::SetAttribute(975, "AddSelection", Date(2026, 4, 10, 0, 0, 0)) And
+             WebUI::GetAttributeText(975, "SelectedDates") = ExpectedDates$ And
+             WebUI::SetAttribute(975, "RemoveSelection", Date(2026, 4, 10, 0, 0, 0)) And
+             WebUI::SetState(975, Date(2026, 5, 1, 0, 0, 0)) And
+             WebUI::SetAttribute(975, "SelectionMode", WebUI::#SingleSelection) And
+             WebUI::GetState(975) = Date(2026, 5, 1, 0, 0, 0) And
+             WebUI::GetAttributeText(975, "SelectedDates") = Str(Date(2026, 4, 5, 0, 0, 0))),
+        "sorted output preserves insertion order and selection mode preserves reference month")
+  Check(WebUI::FreeElement(975), "free multiple-selection calendar")
+  Check(Bool(WebUI::ComboBox(974) And
+             WebUI::AddItem(974, "First") And WebUI::AddItem(974, "Second") And
+             WebUI::GetItemText(974, 0) = "First" And
+             WebUI::AddItem(974, "Third") And
+             WebUI::CountItems(974) = 3 And WebUI::GetItemText(974, 0) = "First" And
+             WebUI::GetItemText(974, 1) = "Second" And WebUI::GetItemText(974, 2) = "Third"),
+        "combo box appends after item lookup")
+  Check(Bool(WebUI::SetState(974, 1) And WebUI::AddItem(974, "Inserted", 1) And
+             WebUI::GetState(974) = 2 And WebUI::GetItemText(974, 0) = "First" And
+             WebUI::AddItem(974, "Fourth") And WebUI::GetState(974) = 2 And
+             WebUI::GetItemText(974, 1) = "Inserted" And WebUI::GetItemText(974, 4) = "Fourth"),
+        "combo box insertion and append preserve selected item")
+  Check(WebUI::FreeElement(974), "free combo box")
+  Check(Bool(WebUI::SetAttribute(977, "RemoveSelection", Date(2026, 3, 29, 0, 0, 0)) And
+             WebUI::GetAttribute(977, "CountSelections") = 2 And
+             WebUI::SetState(977, Date(2026, 5, 5, 0, 0, 0)) And
+             WebUI::GetState(977) = Date(2026, 5, 1, 0, 0, 0) And
+             WebUI::GetAttribute(977, "CountSelections") = 2 And
+             WebUI::SetAttribute(977, "ResetSelection", #True) And
+             WebUI::GetAttribute(977, "CountSelections") = 0 And
+             WebUI::GetState(977) = Date(2026, 5, 1, 0, 0, 0)),
+        "remove and reset preserve the independent reference month")
+  Check(Bool(WebUI::SetAttribute(977, "MinDate", WebUI::#None) And WebUI::SetState(977, 0) And
+             WebUI::GetState(977) = Date(Year(0), Month(0), 1, 0, 0, 0)), "date zero is accepted as a reference date")
+  Check(Bool(WebUI::SetState(977, Date(2026, 3, 5, 0, 0, 0)) And
+             WebUI::AddItem(977, "Unvollständiges Ereignis") = 0 And
+             WebUI::CountItems(977) = 1 And
+             WebUI::SetItemAttribute(977, 0, "EndDate", Date(2026, 3, 10, 10, 0, 0)) And
+             Not WebUI::SetItemAttribute(977, 0, "StartDate", Date(2026, 3, 10, 11, 0, 0)) And
+             WebUI::GetItemAttribute(977, 0, "StartDate") = WebUI::#None And
+             WebUI::SetItemAttribute(977, 0, "startdate", Date(2026, 3, 10, 9, 0, 0)) And
+             WebUI::SetItemAttribute(977, 0, "Color", RGB(40, 70, 91)) And
+             WebUI::SetItemAttribute(977, 0, "AllDay", #True) And
+             WebUI::GetItemAttribute(977, 0, "allday") = #True And
+             WebUI::GetAttribute(977, "SelectedItem") = WebUI::#None And
+             WebUI::GetAttribute(977, "SelectedCount") = WebUI::#Error),
+        "universal event creation, sequential attributes and removed aliases")
+  WebUI::SetItemText(977, 0, "Konfiguriert")
+  Check(Bool(WebUI::GetItemText(977, 0) = "Konfiguriert"), "shared item text updates calendar event titles")
+  Check(Bool(WebUI::SetAttribute(977, "AddSelection", Date(2026, 3, 12, 0, 0, 0)) And
+             WebUI::SetState(977, Date(2026, 4, 1, 0, 0, 0)) And
+             WebUI::GetState(977) = Date(2026, 4, 1, 0, 0, 0) And
+             WebUI::GetAttribute(977, "CountSelections") = 1 And
+             WebUI::CountItems(977) = 1), "reference date and item storage stay independent of date selection")
+  WebUI::ClearItems(977)
+  Check(Bool(WebUI::CountItems(977) = 0 And WebUI::GetState(977) = Date(2026, 4, 1, 0, 0, 0) And
+             WebUI::GetAttribute(977, "CountSelections") = 1), "clearing events preserves reference date and selection")
+  Check(Bool(WebUI::SetAttribute(977, "ResetSelection", #True) And
+             WebUI::CountItems(977) = 0 And WebUI::GetState(977) = Date(2026, 4, 1, 0, 0, 0) And
+             WebUI::GetAttribute(977, "CountSelections") = 0), "resetting selection preserves reference date and event count")
+  Check(WebUI::FreeElement(977), "free range calendar")
+  Check(Bool(WebUI::DatePicker(976, Date(2026, 3, 28, 12, 0, 0), WebUI::#RangeSelection) = 976 And
+             WebUI::GetAttribute(976, "SelectionStart") = Date(2026, 3, 28, 0, 0, 0) And
+             WebUI::GetAttribute(976, "SelectionEnd") = WebUI::#None), "range picker starts with one selected day")
+  Check(Bool(WebUI::SetAttribute(976, "SelectionEnd", Date(2026, 3, 30, 0, 0, 0)) And
+             WebUI::GetAttribute(976, "CountSelections") = 3 And
+             WebUI::GetState(976) = Date(2026, 3, 30, 0, 0, 0)), "range picker shares calendar selection")
+  Check(Bool(Not WebUI::SetAttribute(976, "SelectionMode", WebUI::#MultiSelect) And
+             WebUI::SetAttribute(976, "ResetSelection", #True) And WebUI::GetAttribute(976, "CountSelections") = 0),
+        "range picker rejects multiple selection and clears")
+  Check(Bool(WebUI::SetAttribute(976, "SelectionMode", WebUI::#SingleSelection) And
+             WebUI::SetState(976, Date(2026, 3, 29, 0, 0, 0)) And
+             WebUI::GetState(976) = Date(2026, 3, 29, 0, 0, 0) And
+             WebUI::GetAttribute(976, "CountSelections") = 1 And
+             WebUI::SetAttribute(976, "MinDate", Date(2026, 3, 29, 0, 0, 0)) And
+             Not WebUI::SetState(976, Date(2026, 3, 28, 0, 0, 0)) And
+             WebUI::SetAttribute(976, "SelectionMode", WebUI::#RangeSelection) And
+             WebUI::GetAttribute(976, "SelectionStart") = Date(2026, 3, 29, 0, 0, 0)),
+        "date picker switches modes while preserving the latest day")
+  Check(Bool(WebUI::CountItems(976) = WebUI::#Error And
+             WebUI::AddItem(976, "invalid") = #False And
+             Not WebUI::SetItemAttribute(976, 0, "StartDate", Date()) And
+             WebUI::GetItemAttribute(976, 0, "StartDate") = WebUI::#Error), "date picker does not expose calendar events")
+  Check(WebUI::FreeElement(976), "free range picker")
+  WebUI::Button(0, "ID 0")
+  Check(Bool(IsMobile(0) And GetMobileText(0) = "ID 0"), "button ID 0")
+  Check(Bool(WebUI::Button(0, "duplicate") = 0), "duplicate ID")
+  Check(Bool(IsMobile(0) And GetMobileText(0) = "ID 0"), "duplicate ID 0 leaves existing element unchanged")
+  Check(Bool(WebUI::SetAttribute(0, "Logo", 1) And WebUI::GetAttribute(0, "Logo") = 1),
+        "page functional attributes remain unambiguous when gadget ID matches page ID")
+  Check(Bool(WebUI::SetAttribute(0, "PositionMenu", WebUI::#Right) And
+             WebUI::GetAttribute(0, "PositionMenu") = WebUI::#Right), "initial page menu position is retained for Start")
+  Check(WebUI::FreeElement(0), "free button ID 0")
+  If WebUI::OpenMenu(0, WebUI::#ActionMenu)
+    WebUI::AddMenuItem(988, WebUI::#None, "Action")
+    WebUI::CloseMenu()
+    WebUI::Button(986, "First")
+    WebUI::Button(987, "Second")
+    Check(Bool(WebUI::SetMenu(986, 0) And WebUI::GetMenu(986) = 0), "action menu ID zero")
+    Check(Bool(WebUI::SetMenu(987, 0) And WebUI::GetMenu(987) = 0), "shared action menu")
+    Check(Bool(Not WebUI::SetMenu(987, 9999) And WebUI::GetMenu(987) = 0), "invalid menu preserves assignment")
+    Check(Bool(WebUI::GetMenu(988) = WebUI::#Error), "menu item is not an assignable button")
+    Check(Bool(WebUI::FreeElement(986) And WebUI::GetMenu(987) = 0), "freeing button preserves shared menu")
+    Check(Bool(WebUI::FreeElement(0) And WebUI::GetMenu(987) = WebUI::#None), "freeing menu clears assignments")
+    Check(Bool(Not IsMobile(988) And WebUI::FreeElement(987)), "freeing menu releases items")
+  Else
+    Check(#False, "action menu ID zero creation")
+  EndIf
+  Check(Bool(WebUI::Icon(990, 0) = 990 And WebUI::GetState(990) = 0), "standalone icon state accepts ID zero")
+  WebUI::SetToolTip(990, "Standalone icon tooltip")
+  Check(WebUI::SetCSS(990, "width", "52px"), "standalone icon custom CSS")
+  Check(Bool(WebUI::SetState(990, 2) And WebUI::GetState(990) = 2 And GetMobileAttribute(990, "data-webui-icon-type") = "font"), "set font icon state")
+  Check(Bool(WebUI::SetState(990, 0) And WebUI::GetState(990) = 0 And GetMobileAttribute(990, "data-webui-icon-type") = "svg"), "switch back to SVG icon state")
+  Check(Bool(Not WebUI::SetState(990, 9999) And WebUI::GetState(990) = 0), "invalid icon state preserves current resource")
+  Check(Bool(WebUI::SetIconColor(2, RGB(225, 75, 58)) And WebUI::SetState(990, 2) And WebUI::GetState(990) = 2), "font icon respects shared color registration")
+  Check(Bool(WebUI::SetState(990, WebUI::#None) And WebUI::GetState(990) = WebUI::#None), "clear standalone icon state")
+  Check(Bool(WebUI::GetCSS(990, "width") = "52px" And WebUI::GetToolTip(990) = "Standalone icon tooltip"), "icon state preserves attributes and tooltip")
+  Check(WebUI::FreeElement(990), "free standalone icon")
+  TestImageA = CreateImage(#PB_Any, 16, 16, 32, RGB(40, 70, 91))
+  TestImageB = CreateImage(#PB_Any, 16, 16, 32, RGB(225, 75, 58))
+  Check(Bool(IsImage(TestImageA) And IsImage(TestImageB)), "create image state resources")
+  Check(Bool(WebUI::Image(991, ImageID(TestImageA)) = 991 And WebUI::GetState(991) = ImageID(TestImageA)), "image state reports assigned resource")
+  Check(Bool(WebUI::SetState(991, ImageID(TestImageB)) And WebUI::GetState(991) = ImageID(TestImageB)), "set image state resource")
+  Check(Bool(Not WebUI::SetState(991, 9999) And WebUI::GetState(991) = ImageID(TestImageB)), "invalid image state preserves current resource")
+  Check(WebUI::FreeElement(991), "free image state gadget")
+  FreeImage(TestImageA)
+  FreeImage(TestImageB)
+  Check(Bool(WebUI::Button(980, "", WebUI::#Outline, 0) = 980), "icon-only button")
+  WebUI::SetToolTip(980, "Bearbeiten: ä & <Test>")
+  Check(Bool(WebUI::GetIcon(980) = 0 And WebUI::GetToolTip(980) = "Bearbeiten: ä & <Test>"), "icon zero and tooltip text")
+  WebUI::SetToolTip(980, "")
+  Check(Bool(WebUI::GetToolTip(980) = ""), "remove tooltip")
+  WebUI::SetToolTip(980, "Bearbeiten: ä & <Test>")
+  Check(WebUI::SetCSS(980, "border-radius", "14px"), "button custom CSS")
+  Check(Bool(Not WebUI::SetIcon(980, 9999) And WebUI::GetIcon(980) = 0), "invalid icon preserves assignment")
+  Check(Bool(WebUI::SetIcon(980, 1) And WebUI::GetIcon(980) = 1), "replace icon")
+  WebUI::SetText(980, "Text")
+  Check(Bool(WebUI::GetText(980) = "Text" And WebUI::GetIcon(980) = 1), "button text change preserves icon")
+  Check(Bool(WebUI::SetIcon(980, WebUI::#None) And WebUI::GetIcon(980) = WebUI::#None), "remove icon")
+  Check(Bool(WebUI::GetCSS(980, "border-radius") = "14px"), "icon changes preserve custom CSS")
+  OriginalMode = WebUI::GetThemeMode()
+  Check(Bool(WebUI::SetThemeMode(WebUI::#DarkMode) And WebUI::GetCSS(980, "border-radius") = "14px"),
+        "custom CSS persists across theme changes")
+  WebUI::SetThemeMode(OriginalMode)
+  Check(Bool(WebUI::SetCSS(980, "width", "50%") And WebUI::GetCSS(980, "width") = "50%"),
+        "CSS property read before reset")
+  WebUI::ResetCSS(980, "width")
+  Check(Bool(WebUI::GetCSS(980, "width") = ""), "reset one CSS property")
+  WebUI::SetCSS(980, "width", "50%")
+  WebUI::ResetCSS(980)
+  Check(Bool(WebUI::GetCSS(980, "width") = "" And WebUI::GetCSS(980, "border-radius") = ""),
+        "reset all CSS properties")
+  Check(Bool(WebUI::SetIcon(980, 0)), "restore shared icon")
+  Check(Bool(WebUI::Card(981, "Shared", "Icon", 0) = 981 And WebUI::GetIcon(981) = 0), "card shared icon")
+  Check(WebUI::FreeElement(980), "free button with icon and tooltip")
+  Check(Bool(WebUI::GetIcon(981) = 0 And WebUI::SetIconColor(0, WebUI::#Auto)), "shared icon survives button release")
+  Check(Bool(WebUI::SetIcon(981, WebUI::#None) And WebUI::GetIcon(981) = WebUI::#None), "remove card icon")
+  Check(WebUI::FreeElement(981), "free icon card")
+  If WebUI::OpenMenu(982)
+    Check(Bool(WebUI::CountItems(982) = 0), "empty menu item count")
+    WebUI::AddMenuItem(983, 0, "Menu", 0)
+    Check(Bool(WebUI::CountItems(982) = 1), "menu item count")
+    Check(Bool(WebUI::GetIcon(983) = 0 And WebUI::SetIcon(983, 1) And WebUI::GetIcon(983) = 1), "dropdown icon change")
+    Check(Bool(WebUI::SetIcon(983, WebUI::#None) And WebUI::GetIcon(983) = WebUI::#None), "dropdown icon removal")
+    WebUI::CloseMenu()
+    Check(Bool(WebUI::FreeElement(983) And WebUI::GetIcon(983) = WebUI::#Error And
+               WebUI::CountItems(982) = 0), "free dropdown item")
+  Else
+    Check(#False, "dropdown icon setup")
+  EndIf
+  If WebUI::OpenNavBar(984)
+    Check(Bool(WebUI::CountItems(984) = 0), "empty navigation item count")
+    WebUI::AddMenuItem(985, 0, "Navigation", 0)
+    Check(Bool(WebUI::CountItems(984) = 1), "navigation item count")
+    Check(Bool(WebUI::GetIcon(985) = 0 And WebUI::SetIcon(985, 1) And WebUI::GetIcon(985) = 1), "navigation icon change")
+    WebUI::CloseNavBar()
+    Check(Bool(WebUI::FreeElement(985) And WebUI::GetIcon(985) = WebUI::#Error And
+               WebUI::CountItems(984) = 0), "free navigation item")
+  Else
+    Check(#False, "navigation icon setup")
+  EndIf
+  Check(Bool(WebUI::GetIcon(9999) = WebUI::#Error And WebUI::GetToolTip(9999) = ""), "unknown icon and tooltip target")
+  If WebUI::OpenTabBar(0)
+    If WebUI::OpenTab("ID zero")
+      WebUI::CloseTab()
+      Check(Bool(WebUI::GetState(0) = 0), "tab bar ID 0 selection")
+    Else
+      Check(#False, "tab bar ID 0 tab creation")
+    EndIf
+    WebUI::CloseTabBar()
+    Check(WebUI::FreeElement(0), "free tab bar ID 0")
+  Else
+    Check(#False, "tab bar ID 0 creation")
+  EndIf
+  WebUI::Text(0, "Text ID 0: <b>kein HTML</b> & Unicode ä", WebUI::#Heading)
+  Check(IsMobile(0), "text ID 0 after reuse")
+  SetMobileText(0, "Geänderter Text <b>ä</b>")
+  Check(Bool(GetMobileText(0) = "Geänderter Text <b>ä</b>"), "native text")
+
+  AutoButton = WebUI::Button(#PB_Any, "Auto", WebUI::#Secondary)
+  Check(Bool(AutoButton > 0 And IsMobile(AutoButton)), "automatic button ID")
+  Check(Bool(WebUI::Button(900, "invalid", WebUI::#Primary | WebUI::#TextOnly) = 0 And Not IsMobile(900)), "conflicting variants")
+  Check(Bool(WebUI::Input(901, "", "", WebUI::#Search | WebUI::#Password) = 0 And Not IsMobile(901)), "conflicting input types")
+  Check(Bool(WebUI::Option(902, "invalid", "bad" + #DQUOTE$ + "group") = 0 And Not IsMobile(902)), "unsafe option group")
+
+  WebUI::Input(903, "start", "placeholder")
+  WebUI::Switch(904)
+  WebUI::CheckBox(905, "checkbox")
+  WebUI::Option(906, "first", "test-group")
+  WebUI::Option(907, "second", "test-group")
+  Check(Bool(IsMobile(903) And IsMobile(904) And IsMobile(905) And IsMobile(906) And IsMobile(907)), "native controls created")
+  SetMobileText(903, "updated")
+  SetMobileState(904, #True)
+  SetMobileState(905, #True)
+  SetMobileState(906, #True)
+  DisableMobile(AutoButton, #True)
+  WebUI::SetColor(903, WebUI::#BorderColor, RGB(180, 60, 60))
+  Check(Bool(WebUI::OpenAccordion(950, "Accordion-Test", WebUI::#Expanded)), "accordion creation")
+  WebUI::Input(951, "accordion value")
+  Check(Bool(WebUI::GetState(950) = #True), "accordion initial state")
+  Check(Bool(WebUI::SetState(950, #False) And WebUI::GetState(950) = #False), "accordion programmatic close")
+  Check(Bool(WebUI::SetState(950, #True) And WebUI::GetState(950) = #True), "accordion programmatic open")
+  WebUI::CloseAccordion()
+  If WebUI::OpenTabBar(952, WebUI::#Shadow)
+    Check(Bool(WebUI::GetState(952) = WebUI::#None), "empty tab bar state")
+    Check(Bool(WebUI::CountItems(952) = 0), "empty tab bar item count")
+    If WebUI::OpenTab("First")
+      WebUI::Input(953, "tab value")
+      WebUI::CloseTab()
+    Else
+      Check(#False, "first tab creation")
+    EndIf
+    If WebUI::OpenTab("Second")
+      WebUI::Text(954, "Second tab content")
+      WebUI::CloseTab()
+    Else
+      Check(#False, "second tab creation")
+    EndIf
+    Check(Bool(WebUI::GetState(952) = 0), "first tab initially selected")
+    Check(Bool(WebUI::SetState(952, 1) And WebUI::GetState(952) = 1), "tab bar programmatic selection")
+    Check(Bool(WebUI::CountItems(952) = 2), "tab count includes inactive tabs")
+    Check(Bool(Not WebUI::SetState(952, 2) And WebUI::GetState(952) = 1), "invalid tab selection preserves state")
+    WebUI::CloseTabBar()
+  Else
+    Check(#False, "tab bar creation")
+  EndIf
+  Check(Bool(WebUI::ResetColor(903, WebUI::#ActiveColor) = #False), "invalid input color type")
+  Check(WebUI::FreeElement(903), "free input")
+  Check(Bool(Not IsMobile(903)), "input freed")
+  WebUI::Input(903, "reused", "")
+  Check(Bool(IsMobile(903)), "input ID reused")
+  WebUI::SetColor(903, WebUI::#BorderColor, RGB(180, 60, 60))
+  TestTheme = WebUI::CreateTheme(#PB_Any, RGB(64, 126, 1))
+  Check(Bool(TestTheme > 0), "theme creation")
+  Check(Bool(WebUI::GetThemeColor(TestTheme, WebUI::#BackColor, #False, WebUI::#Input) = WebUI::#Auto), "new theme color starts automatic")
+  Check(WebUI::SetThemeColor(TestTheme, WebUI::#BackColor, RGB(230, 240, 220), WebUI::#Input), "new theme color update")
+  Check(WebUI::SetThemeColor(TestTheme, WebUI::#BackColor, RGB(10, 20, 30), WebUI::#Card), "card theme color update")
+  Check(Bool(WebUI::GetThemeColor(TestTheme, WebUI::#BackColor, #False, WebUI::#Input) = RGB(230, 240, 220) And WebUI::GetThemeColor(TestTheme, WebUI::#BackColor, #False, WebUI::#Card) = RGB(10, 20, 30)), "element types retain separate colors")
+  Check(WebUI::SetThemeColor(TestTheme, WebUI::#BackColor, RGB(30, 40, 50), WebUI::#All), "all-elements theme color update")
+  Check(Bool(WebUI::GetThemeColor(TestTheme, WebUI::#BackColor, #False) = RGB(30, 40, 50) And WebUI::GetThemeColor(TestTheme, WebUI::#BackColor, #False, WebUI::#All) = RGB(30, 40, 50)), "default and all-elements theme colors agree")
+  Check(Bool(Not WebUI::SetThemeColor(TestTheme, WebUI::#BackColor, 0, 0) And WebUI::GetThemeColor(TestTheme, WebUI::#BackColor, #False, 0) = WebUI::#Error), "old numeric all-elements value is rejected")
+  Check(WebUI::SetThemeColor(TestTheme, WebUI::#BackColor, WebUI::#Auto, WebUI::#All), "restore general background")
+  If WebUI::OpenContainer(960)
+    WebUI::Button(961, "Container child")
+    If WebUI::OpenContainer(966)
+      WebUI::Button(967, "Nested child")
+      WebUI::CloseContainer()
+    Else
+      Check(#False, "nested container lifecycle setup")
+    EndIf
+    WebUI::CloseContainer()
+    Check(WebUI::FreeElement(960), "free container")
+    Check(Bool(Not IsMobile(960) And Not IsMobile(961) And Not IsMobile(966) And Not IsMobile(967)), "container frees child state")
+    Check(Bool(WebUI::Button(961, "Reused child") = 961 And IsMobile(961)), "container child ID reuse")
+    Check(WebUI::FreeElement(961), "free reused container child")
+  Else
+    Check(#False, "container lifecycle setup")
+  EndIf
+  If WebUI::OpenGrid(962)
+    WebUI::Button(963, "Grid child")
+    WebUI::CloseGrid()
+    Check(WebUI::FreeElement(962), "free grid")
+    Check(Bool(Not IsMobile(962) And Not IsMobile(963)), "grid frees child state")
+    Check(Bool(WebUI::Button(963, "Reused grid child") = 963 And IsMobile(963)), "grid child ID reuse")
+    Check(WebUI::FreeElement(963), "free reused grid child")
+  Else
+    Check(#False, "grid lifecycle setup")
+  EndIf
+  If WebUI::OpenField(964, "Field")
+    WebUI::Input(965, "Field child")
+    WebUI::CloseField()
+    Check(WebUI::FreeElement(964), "free field")
+    Check(Bool(Not IsMobile(964) And Not IsMobile(965)), "field frees child state")
+    Check(Bool(WebUI::Input(965, "Reused field child") = 965 And IsMobile(965)), "field child ID reuse")
+    Check(WebUI::FreeElement(965), "free reused field child")
+  Else
+    Check(#False, "field lifecycle setup")
+  EndIf
+  WebUI::Table(970, WebUI::#StickyHeader)
+  WebUI::AddColumn(970, "Sticky")
+  WebUI::AddItem(970, "Row")
+  ! window.webuiTestObserverReleases=0;if(window.ResizeObserver&&!window.webuiTestOriginalUnobserve){window.webuiTestOriginalUnobserve=ResizeObserver.prototype.unobserve;ResizeObserver.prototype.unobserve=function(target){window.webuiTestObserverReleases++;return window.webuiTestOriginalUnobserve.call(this,target);};}
+  ! g_lifecyclemapcountsbefore$=[spider_MapSize(webui$m_Layouts),spider_MapSize(webui$m_Elements),spider_MapSize(webui$m_NativeControls),spider_MapSize(webui$m_Tables),spider_MapSize(webui$m_ComboBoxes),spider_MapSize(webui$m_SpinButtons),spider_MapSize(webui$m_Accordions),spider_MapSize(webui$m_TabBars),spider_MapSize(webui$m_Tabs),spider_MapSize(webui$m_Cards),spider_MapSize(webui$m_Palettes),spider_MapSize(webui$m_PaletteChildren),spider_MapSize(webui$m_Dialogs)].join(',');
+  ! g_lifecyclemarkersbefore=document.querySelectorAll('[data-webui-layout-marker]').length;
+  ! g_lifecycledomnodesbefore=document.body.querySelectorAll('*').length;
+  ! g_lifecycleattributerulecountbefore=Object.keys(window.webuiAttributeRules||{}).length;
+  ! g_lifecyclemobilecountbefore=Object.keys(spider.mobile.objects.map).length;
+  For Iteration = 1 To 500
+    If Not WebUI::OpenContainer(960)
+      Check(#False, "container lifecycle stress setup")
+      Break
+    EndIf
+    WebUI::Button(961, "Cycle")
+    If Not WebUI::SetCSS(961, "border-radius", "12px")
+      Check(#False, "container lifecycle stress attribute setup")
+      Break
+    EndIf
+    WebUI::CloseContainer()
+    If Not WebUI::FreeElement(960) Or IsMobile(960) Or IsMobile(961)
+      Check(#False, "container lifecycle stress release")
+      Break
+    EndIf
+    If Not WebUI::Button(961, "Cycle reuse") Or Not IsMobile(961) Or Not WebUI::FreeElement(961)
+      Check(#False, "container lifecycle stress reuse")
+      Break
+    EndIf
+  Next
+  For Iteration = 1 To 500
+    If Not WebUI::OpenGrid(962)
+      Check(#False, "grid lifecycle stress setup")
+      Break
+    EndIf
+    WebUI::Button(963, "Cycle")
+    WebUI::CloseGrid()
+    If Not WebUI::FreeElement(962) Or IsMobile(962) Or IsMobile(963)
+      Check(#False, "grid lifecycle stress release")
+      Break
+    EndIf
+    If Not WebUI::Button(963, "Cycle reuse") Or Not IsMobile(963) Or Not WebUI::FreeElement(963)
+      Check(#False, "grid lifecycle stress reuse")
+      Break
+    EndIf
+  Next
+  For Iteration = 1 To 500
+    If Not WebUI::OpenField(964, "Cycle")
+      Check(#False, "field lifecycle stress setup")
+      Break
+    EndIf
+    WebUI::Input(965, "Cycle")
+    WebUI::CloseField()
+    If Not WebUI::FreeElement(964) Or IsMobile(964) Or IsMobile(965)
+      Check(#False, "field lifecycle stress release")
+      Break
+    EndIf
+    If Not WebUI::Input(965, "Cycle reuse") Or Not IsMobile(965) Or Not WebUI::FreeElement(965)
+      Check(#False, "field lifecycle stress reuse")
+      Break
+    EndIf
+  Next
+  For Iteration = 1 To 500
+    If Not WebUI::SpinBox(968, -10, 10)
+      Check(#False, "spin box lifecycle stress setup")
+      Break
+    EndIf
+    If Not WebUI::FreeElement(968) Or IsMobile(968)
+      Check(#False, "spin box lifecycle stress release")
+      Break
+    EndIf
+  Next
+  ! g_lifecyclemapcountsafter$=[spider_MapSize(webui$m_Layouts),spider_MapSize(webui$m_Elements),spider_MapSize(webui$m_NativeControls),spider_MapSize(webui$m_Tables),spider_MapSize(webui$m_ComboBoxes),spider_MapSize(webui$m_SpinButtons),spider_MapSize(webui$m_Accordions),spider_MapSize(webui$m_TabBars),spider_MapSize(webui$m_Tabs),spider_MapSize(webui$m_Cards),spider_MapSize(webui$m_Palettes),spider_MapSize(webui$m_PaletteChildren),spider_MapSize(webui$m_Dialogs)].join(',');
+  ! g_lifecyclemarkersafter=document.querySelectorAll('[data-webui-layout-marker]').length;
+  ! g_lifecycledomnodesafter=document.body.querySelectorAll('*').length;
+  ! g_lifecycleattributerulecountafter=Object.keys(window.webuiAttributeRules||{}).length;
+  ! g_lifecyclemobilecountafter=Object.keys(spider.mobile.objects.map).length;
+  TextMobile(908, "Element-Selbsttest läuft.")
+  ButtonMobile(909, "Element-Selbsttest ausführen")
+  WebUI::ClosePage()
+  WebUI::Start(0)
+EndProcedure
+
+Procedure FinishElementTests()
+  Protected Iteration.i
+  If EventMobile() <> 909 Or EventType() <> #PB_EventType_LeftClick
+    ProcedureReturn
+  EndIf
+  DisableMobile(909, #True)
+  Check(Bool(GetMobileText(951) = "accordion value"), "accordion child initial state")
+  SetMobileText(951, "runtime accordion value")
+  Check(Bool(WebUI::SetState(950, #False)), "accordion runtime close")
+  Check(Bool(WebUI::SetState(950, #True)), "accordion runtime open")
+  Check(Bool(GetMobileText(951) = "runtime accordion value"), "accordion child state")
+  Check(Bool(GetMobileText(953) = "tab value"), "tab child state")
+  Check(WebUI::FreeElement(950), "free accordion")
+  Check(Bool(Not IsMobile(950) And Not IsMobile(951)), "accordion frees child state")
+  Check(WebUI::FreeElement(952), "free tab bar")
+  Check(Bool(Not IsMobile(952) And Not IsMobile(953) And Not IsMobile(954)), "tab bar frees child state")
+  Check(WebUI::FreeElement(970), "free sticky table")
+  ! g_stickyobserverreleases=window.webuiTestObserverReleases||0;if(window.webuiTestOriginalUnobserve)ResizeObserver.prototype.unobserve=window.webuiTestOriginalUnobserve;
+  ! g_stickydatareleased=window.webuiTableData&&window.webuiTableData[970]===undefined;
+  Check(Bool(StickyObserverReleases > 0), "sticky table observer released")
+  Check(Bool(StickyDataReleased), "sticky table data released")
+  ! g_containermarkupreleased=!document.querySelector('[data-webui-layout-marker="g960"],[data-webui-layout-marker="g962"],[data-webui-layout-marker="g964"]');
+  Check(Bool(ContainerMarkupReleased), "freed container markup removed")
+  Check(Bool(LifecycleMapCountsBefore$ = LifecycleMapCountsAfter$), "lifecycle map sizes stable after 1500 cycles")
+  Check(Bool(LifecycleMarkersBefore = LifecycleMarkersAfter), "layout DOM marker count stable (" + Str(LifecycleMarkersBefore) + " vs " + Str(LifecycleMarkersAfter) + ")")
+  Check(Bool(LifecycleDOMNodesBefore = LifecycleDOMNodesAfter), "WebUI DOM node count stable (" + Str(LifecycleDOMNodesBefore) + " vs " + Str(LifecycleDOMNodesAfter) + ")")
+  Check(Bool(LifecycleAttributeRuleCountBefore = LifecycleAttributeRuleCountAfter), "attribute CSSOM rule count stable after 500 cycles")
+  Check(Bool(LifecycleMobileCountBefore = LifecycleMobileCountAfter), "MobileUI object count stable after 2000 cycles (" + Str(LifecycleMobileCountBefore) + " vs " + Str(LifecycleMobileCountAfter) + ")")
+  Check(Bool(GetMobileText(903) = "reused"), "reused input initial text")
+  SetMobileText(903, "updated")
+  For Iteration = 1 To 50
+    WebUI::SetTheme(TestTheme)
+    WebUI::SetTheme(WebUI::#Theme_Default)
+  Next
+  Check(Bool(GetMobileText(903) = "updated"), "input preserved across theme changes")
+  Check(Bool(GetMobileState(904) And GetMobileState(905) And GetMobileState(906)), "states preserved across theme changes")
+  Check(WebUI::ResetColor(903, WebUI::#BorderColor), "individual reset")
+  Check(WebUI::ResetColor(903), "reset all")
+  Check(WebUI::FreeTheme(TestTheme), "free inactive theme")
+  SetMobileText(908, "Element-Selbsttest: " + Str(Errors) + " Fehler. " + ErrorMessages$ + " Maps " + LifecycleMapCountsBefore$ + "->" + LifecycleMapCountsAfter$ + "; Marker " + Str(LifecycleMarkersBefore) + "->" + Str(LifecycleMarkersAfter) + "; DOM " + Str(LifecycleDOMNodesBefore) + "->" + Str(LifecycleDOMNodesAfter) + "; CSS " + Str(LifecycleAttributeRuleCountBefore) + "->" + Str(LifecycleAttributeRuleCountAfter) + "; Mobile " + Str(LifecycleMobileCountBefore) + "->" + Str(LifecycleMobileCountAfter))
+EndProcedure
+
+BindEvent(#PB_Event_Mobile, @FinishElementTests())
+RunElementTests()

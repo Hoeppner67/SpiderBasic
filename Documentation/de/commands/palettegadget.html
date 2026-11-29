@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline-Entwicklerhandbuch und API-Referenz für WebUI 1.0.0 und SpiderBasic 4.00.">
+  <title>WebUI::PaletteGadget() — WebUI 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Hauptnavigation"><a class="" href="../index.html">Übersicht</a><a class="" href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Befehlskapitel</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/commands/palettegadget.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p>
+      <a class="" href="../index.html">Übersicht</a><a class="" href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Befehlskapitel</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a>
+      <hr>
+      <p class="sidebar-label">Themes und Farben</p><a href="../chapters/themes-and-colors.html">Kapitelübersicht</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/createtheme.html">CreateTheme()</a><a class="sidebar-command" href="../commands/freetheme.html">FreeTheme()</a><a class="sidebar-command" href="../commands/getpalettegadget.html">GetPaletteGadget()</a><a class="sidebar-command" href="../commands/gettheme.html">GetTheme()</a><a class="sidebar-command" href="../commands/getthemecolor.html">GetThemeColor()</a><a class="sidebar-command" href="../commands/getthememode.html">GetThemeMode()</a><a class="sidebar-command" href="../commands/istheme.html">IsTheme()</a><a class="sidebar-command active" href="../commands/palettegadget.html" aria-current="page">PaletteGadget()</a><a class="sidebar-command" href="../commands/resetcolor.html">ResetColor()</a><a class="sidebar-command" href="../commands/setcolor.html">SetColor()</a><a class="sidebar-command" href="../commands/settheme.html">SetTheme()</a><a class="sidebar-command" href="../commands/setthemecolor.html">SetThemeColor()</a><a class="sidebar-command" href="../commands/setthememode.html">SetThemeMode()</a></div><hr>
+      <a href="../chapters/index.html">Befehlskapitel</a>
+      <a href="../commands/index.html#all-commands">Alphabetischer Befehlsindex</a>
+      <a href="../commands/index.html#all-constants">Alphabetischer Konstantenindex</a>
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen, Signaturen, Flags suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine API-Einträge passen zu dieser Suche.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Befehlskapitel</a><span aria-hidden="true">/</span><a href="../chapters/themes-and-colors.html">Themes und Farben</a></nav><header class="page-heading"><p class="eyebrow">Themes und Farben</p><h1>WebUI::PaletteGadget()</h1><p>Erstellt eine Farbpalette.</p></header><nav class="command-toc" aria-label="Auf dieser Seite"><strong>Auf dieser Seite</strong><ol><li><a href="#signature">Deklaration</a></li><li><a href="#parameters">Parameter</a></li><li><a href="#flags">Flags</a></li><li><a href="#return">Rückgabewert</a></li><li><a href="#example">Beispiel</a></li><li><a href="#related">Weiterführende Informationen</a></li></ol></nav><section class="command-section" id="signature"><h2>Deklaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">WebUI::PaletteGadget(Gadget.i, Color.i = $333333, Flags.i = 0)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameter</h2><table><thead><tr><th>Parameter</th><th>Typ</th><th>Standard</th><th>Bedeutung</th></tr></thead><tbody><tr><td><code>Gadget.i</code></td><td>Integer</td><td><code></code></td><td>Neue unbenutzte nichtnegative Gadget-ID einschließlich 0 oder #PB_Any für automatische Vergabe.</td></tr><tr><td><code>Color.i</code></td><td>Integer</td><td><code>$333333</code></td><td>Anfängliche RGB-Farbe 0–16777215 einschließlich 0 oder #Auto. Sie ist zugleich der Rücksetzwert der Palette.</td></tr><tr><td><code>Flags.i</code></td><td>Integer</td><td><code>0</code></td><td>Die unten aufgeführten Flags.</td></tr></tbody></table></section><section class="command-section" id="flags"><h2>Flags</h2><h3>Unterstützte Flags</h3><p>0 verwendet die eingebettete Standardpalette. Diese Optionen sind kombinierbar; #Modal und #Inline sind keine Palettenflags.</p><table><thead><tr><th>Flag</th><th>Herkunft</th><th>Wirkung</th></tr></thead><tbody><tr><td><a href="index.html#const-popup"><code>#Popup</code></a></td><td>WebUI</td><td>Die Popup-Darstellung verwenden.</td></tr><tr><td><a href="index.html#const-shownames"><code>#ShowNames</code></a></td><td>WebUI</td><td>Palettenfarbnamen anzeigen.</td></tr><tr><td><a href="index.html#const-showvalues"><code>#ShowValues</code></a></td><td>WebUI</td><td>Diagrammdaten- oder Palettenfarbwerte anzeigen.</td></tr><tr><td><a href="index.html#const-compact"><code>#Compact</code></a></td><td>WebUI</td><td>Das kompakte Palettenlayout verwenden.</td></tr><tr><td><a href="index.html#const-customcolor"><code>#CustomColor</code></a></td><td>WebUI</td><td>Benutzerdefinierte Palettenfarben ermöglichen.</td></tr><tr><td><a href="index.html#const-allowauto"><code>#AllowAuto</code></a></td><td>WebUI</td><td>Automatische Farbwahl in der Palette erlauben.</td></tr><tr><td><a href="index.html#const-showreset"><code>#ShowReset</code></a></td><td>WebUI</td><td>Das Zurücksetzen der Palette anbieten.</td></tr><tr><td><a href="index.html#const-showmode"><code>#ShowMode</code></a></td><td>WebUI</td><td>Die Auswahl des Palettenmodus anzeigen.</td></tr><tr><td><a href="index.html#const-shadow"><code>#Shadow</code></a></td><td>WebUI</td><td>Einen Schatten aktivieren.</td></tr></tbody></table></section><section class="command-section" id="return"><h2>Rückgabewert</h2><p><code>Integer</code> — Die vergebene Gadget-ID bei #PB_Any; 1 bei expliziter ID; 0 bei Fehler.</p></section><section class="command-section" id="example"><h2>Beispiel</h2><p>Eine Farbpalette erstellen und ihre Farbe lesen.</p><p class="muted">Speichere diesen vollständigen Quelltext neben WebUI.sbi und führe ihn in der SpiderBasic-IDE aus.</p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">XIncludeFile &quot;WebUI.sbi&quot;
+
+Enumeration
+  #ExamplePage
+  #ExamplePalette
+EndEnumeration
+
+If WebUI::OpenPage(#ExamplePage, &quot;WebUI Component Example&quot;)
+  WebUI::PaletteGadget(#ExamplePalette, RGB(40, 100, 180))
+  Color = WebUI::GetState(#ExamplePalette)
+  WebUI::ClosePage()
+  WebUI::Start(#ExamplePage)
+EndIf</code></pre></div></section><section class="command-section" id="related"><h2>Weiterführende Informationen</h2><ul><li><a href="../chapters/themes-and-colors.html">Themes und Farben</a></li><li><a href="../index.html#themes-css">Weiterführender Handbuchabschnitt</a></li><li><a href="index.html#all-commands">Alphabetischer Befehlsindex</a></li></ul></section><nav class="page-navigation" aria-label="Befehlsnavigation"><a rel="prev" href="istheme.html">← Vorheriger Befehl: IsTheme()</a><a rel="next" href="resetcolor.html">Nächster Befehl: ResetColor() →</a></nav>
+      <footer class="footer"><p>Die HTML-Referenz verwendet ausschließlich relative lokale Ressourcen und kann direkt über Documentation/index.html geöffnet werden. Sie lädt keine Skripte, Schriften, Bilder oder Daten aus dem Internet.</p><p>WebUI 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

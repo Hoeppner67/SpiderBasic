@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline developer guide and API reference for WebUI 1.0.0 and SpiderBasic 4.00.">
+  <title>WebUI::IconFont() — WebUI 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/commands/iconfont.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      <p class="sidebar-label">Images, Icons and HTML</p><a href="../chapters/images-icons-and-html.html">Chapter overview</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/geticon.html">GetIcon()</a><a class="sidebar-command" href="../commands/html.html">Html()</a><a class="sidebar-command" href="../commands/icon.html">Icon()</a><a class="sidebar-command active" href="../commands/iconfont.html" aria-current="page">IconFont()</a><a class="sidebar-command" href="../commands/iconsvg.html">IconSVG()</a><a class="sidebar-command" href="../commands/image.html">Image()</a><a class="sidebar-command" href="../commands/seticon.html">SetIcon()</a><a class="sidebar-command" href="../commands/seticoncolor.html">SetIconColor()</a></div><hr>
+      <a href="../chapters/index.html">Command chapters</a>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Alphabetical constant index</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, flags…" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No API entries match this search.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Command chapters</a><span aria-hidden="true">/</span><a href="../chapters/images-icons-and-html.html">Images, Icons and HTML</a></nav><header class="page-heading"><p class="eyebrow">Images, Icons and HTML</p><h1>WebUI::IconFont()</h1><p>Register a font glyph</p></header><nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#signature">Declaration</a></li><li><a href="#parameters">Parameters</a></li><li><a href="#return">Return value</a></li><li><a href="#related">Related information</a></li></ol></nav><section class="command-section" id="signature"><h2>Declaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">WebUI::IconFont(Icon.i, Glyph$, FontFamily$ = &quot;&quot;)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameters</h2><table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Icon.i</code></td><td>Integer</td><td><code></code></td><td>A new unused nonnegative icon ID, including 0, or #PB_Any to allocate the lowest free ID.</td></tr><tr><td><code>Glyph$</code></td><td>String</td><td><code></code></td><td>Glyph text that is not empty or whitespace-only.</td></tr><tr><td><code>FontFamily$</code></td><td>String</td><td><code>&quot;&quot;</code></td><td>Optional available font family; only letters, digits, spaces, hyphens and underscores are accepted.</td></tr></tbody></table></section><section class="command-section" id="return"><h2>Return value</h2><p><code>Integer</code> — With #PB_Any, the allocated icon ID (which can be 0); with an explicit ID, 1. Failure returns #None (-1).</p></section><section class="command-section" id="related"><h2>Related information</h2><ul><li><a href="../chapters/images-icons-and-html.html">Images, Icons and HTML</a></li><li><a href="../index.html#themes-css">Related guide</a></li><li><a href="index.html#all-commands">Alphabetical command index</a></li></ul></section><nav class="page-navigation" aria-label="Command navigation"><a rel="prev" href="icon.html">← Previous command: Icon()</a><a rel="next" href="iconsvg.html">Next command: IconSVG() →</a></nav>
+      <footer class="footer"><p>The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data.</p><p>WebUI 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

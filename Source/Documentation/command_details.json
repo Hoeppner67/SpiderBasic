@@ -1,0 +1,802 @@
+{
+  "elementCreators": ["Button", "Text", "Input", "Switch", "CheckBox", "Option", "ComboBox", "Editor", "DatePicker", "TimePicker", "SpinBox", "FilePicker", "TrackBar", "ProgressBar", "Image", "List", "Card", "AddMenuItem"],
+  "statusCreators": ["Calendar", "Table", "Chart", "Timetable", "OpenDialog", "OpenTabBar", "PaletteGadget"],
+  "summariesDe": {
+    "AddColumn": "Fügt eine Tabellenspalte hinzu.",
+    "AddItem": "Fügt einen Eintrag hinzu.",
+    "AddMenuItem": "Fügt einen Menü- oder Navigationseintrag hinzu.",
+    "AddSeries": "Fügt eine Diagrammreihe hinzu.",
+    "AddTimeSlot": "Fügt ein Stundenplan-Zeitfenster hinzu.",
+    "Button": "Erstellt eine Schaltfläche.",
+    "Calendar": "Erstellt einen Kalender.",
+    "Card": "Erstellt eine Karte.",
+    "Chart": "Erstellt ein Diagramm.",
+    "CheckBox": "Erstellt ein Kontrollkästchen.",
+    "ClearItems": "Entfernt alle Einträge.",
+    "ClearSeries": "Entfernt alle Diagrammreihen.",
+    "ClearTimeSlots": "Entfernt alle Stundenplan-Zeitfenster.",
+    "CloseAccordion": "Schließt die Akkordeondefinition.",
+    "CloseContainer": "Schließt den Container.",
+    "CloseDialog": "Schließt die Dialogdefinition.",
+    "CloseField": "Schließt das Feld.",
+    "CloseGrid": "Schließt das Grid.",
+    "CloseListItem": "Schließt den Listeneintrag.",
+    "CloseMenu": "Schließt die Menüdefinition.",
+    "CloseNavBar": "Schließt die Navigationsleiste.",
+    "ClosePage": "Schließt die Seitendefinition.",
+    "CloseTab": "Schließt die Tabdefinition.",
+    "CloseTabBar": "Schließt die Tab-Leisten-Definition.",
+    "ComboBox": "Erstellt ein Kombinationsfeld.",
+    "CountColumns": "Zählt Tabellenspalten.",
+    "CountItems": "Zählt Einträge.",
+    "CountSeries": "Zählt Diagrammreihen.",
+    "CountTimeSlots": "Zählt Stundenplan-Zeitfenster.",
+    "CreateTheme": "Erstellt ein Theme.",
+    "DatePicker": "Erstellt eine Datumsauswahl.",
+    "Editor": "Erstellt einen Editor.",
+    "FilePicker": "Erstellt eine Dateiauswahl.",
+    "FreeElement": "Entfernt eine Komponente.",
+    "FreeTheme": "Entfernt ein Theme.",
+    "GetAttribute": "Liest ein Integer-Attribut.",
+    "GetAttributeDouble": "Liest ein Dezimalattribut.",
+    "GetAttributeText": "Liest ein Textattribut.",
+    "GetCSS": "Liest eine konfigurierte CSS-Eigenschaft.",
+    "GetIcon": "Liest das zusätzliche Symbol einer Komponente.",
+    "GetItemAttribute": "Liest ein Integer-Eintragsattribut.",
+    "GetItemAttributeDouble": "Liest ein Dezimal-Eintragsattribut.",
+    "GetItemText": "Liest einen Eintragstext.",
+    "GetMenu": "Liest das einer Schaltfläche zugeordnete Menü.",
+    "GetMenuSource": "Liefert den letzten Auslöser eines Aktionsmenüs.",
+    "GetPaletteGadget": "Ermittelt die zugehörige Farbpalette.",
+    "GetState": "Liest den Zustand einer unterstützten Komponente.",
+    "GetStatistic": "Berechnet eine Diagrammstatistik.",
+    "GetText": "Liest den Text einer unterstützten Komponente.",
+    "GetTheme": "Liefert das aktive Theme.",
+    "GetThemeColor": "Liest eine Theme-Farbe.",
+    "GetThemeMode": "Liest den Darstellungsmodus.",
+    "GetToolTip": "Liest den Tooltip einer Komponente.",
+    "GoBack": "Navigiert zur vorherigen Seite.",
+    "HideDialog": "Blendet einen Dialog oder Meldungsdialog aus.",
+    "Html": "Fügt HTML-Inhalt ein.",
+    "Icon": "Erstellt ein eigenständiges Symbol.",
+    "IconFont": "Registriert ein Schriftzeichen als Symbol.",
+    "IconSVG": "Registriert ein SVG-Symbol.",
+    "Image": "Erstellt eine Komponente aus einer nativen Bildressource.",
+    "Input": "Erstellt ein Eingabefeld.",
+    "IsTheme": "Prüft, ob ein Theme existiert.",
+    "List": "Erstellt eine Liste.",
+    "Message": "Erstellt und zeigt einen asynchronen Meldungsdialog.",
+    "Notification": "Zeigt eine Benachrichtigung.",
+    "OpenAccordion": "Öffnet einen aufklappbaren Inhaltsbereich.",
+    "OpenContainer": "Öffnet einen Container.",
+    "OpenDialog": "Öffnet eine Dialogdefinition.",
+    "OpenField": "Öffnet ein Feld.",
+    "OpenGrid": "Öffnet ein Grid.",
+    "OpenListItem": "Öffnet einen Listeneintrag.",
+    "OpenMenu": "Öffnet eine Menüdefinition.",
+    "OpenNavBar": "Öffnet eine Navigationsleiste.",
+    "OpenPage": "Öffnet eine Seitendefinition.",
+    "OpenTab": "Öffnet einen Tab-Inhalt.",
+    "OpenTabBar": "Öffnet eine Tab-Leiste.",
+    "Option": "Erstellt eine Option.",
+    "PaletteGadget": "Erstellt eine Farbpalette.",
+    "ProgressBar": "Erstellt eine Fortschrittsanzeige.",
+    "RemoveColumn": "Entfernt eine Tabellenspalte.",
+    "RemoveItem": "Entfernt einen Eintrag.",
+    "RemoveSeries": "Entfernt eine Diagrammreihe.",
+    "RemoveTimeSlot": "Entfernt ein Stundenplan-Zeitfenster.",
+    "ResetColor": "Setzt eine oder mehrere Komponentenfarben zurück.",
+    "ResetCSS": "Setzt eine oder alle konfigurierten CSS-Eigenschaften zurück.",
+    "SetAttribute": "Setzt ein Integer-Attribut.",
+    "SetAttributeDouble": "Setzt ein Dezimalattribut.",
+    "SetAttributeText": "Setzt ein Textattribut.",
+    "SetColor": "Setzt eine Komponentenfarbe.",
+    "SetCSS": "Setzt eine CSS-Eigenschaft.",
+    "SetIcon": "Setzt das zusätzliche Symbol einer Komponente.",
+    "SetIconColor": "Setzt die Farbe eines registrierten Symbols.",
+    "SetItemAttribute": "Setzt ein Integer-Eintragsattribut.",
+    "SetItemAttributeDouble": "Setzt ein Dezimal-Eintragsattribut.",
+    "SetItemText": "Setzt einen Eintragstext.",
+    "SetMenu": "Ordnet einer Schaltfläche ein Menü zu.",
+    "SetState": "Setzt den Zustand einer unterstützten Komponente.",
+    "SetText": "Setzt den Text einer unterstützten Komponente.",
+    "SetTheme": "Wählt ein Theme aus.",
+    "SetThemeColor": "Setzt eine Theme-Farbe.",
+    "SetThemeMode": "Setzt den Darstellungsmodus.",
+    "SetToolTip": "Setzt den Tooltip einer Komponente.",
+    "ShowDialog": "Zeigt einen Dialog oder Meldungsdialog.",
+    "ShowPage": "Navigiert zu einer Seite.",
+    "SpinBox": "Erstellt ein Drehfeld.",
+    "Start": "Startet die Anwendung.",
+    "Switch": "Erstellt einen Schalter.",
+    "Table": "Erstellt eine Tabelle.",
+    "TestProbe": "Prüft oder steuert die Testinstrumentierung.",
+    "Text": "Erstellt eine Textkomponente.",
+    "TimePicker": "Erstellt eine Zeitauswahl.",
+    "Timetable": "Erstellt einen Wochenstundenplan.",
+    "TrackBar": "Erstellt einen Schieberegler."
+  },
+  "textParameters": {
+    "AddColumn": {"en": "Column header text.", "de": "Text der Spaltenüberschrift."},
+    "AddMenuItem": {"en": "Menu item's visible label.", "de": "Sichtbare Beschriftung des Menüeintrags."},
+    "AddSeries": {"en": "Chart series name, used in its legend.", "de": "Name der Diagrammreihe für die Legende."},
+    "AddTimeSlot": {"en": "Label for the timetable slot.", "de": "Beschriftung des Stundenplan-Zeitfensters."},
+    "Button": {"en": "Button label.", "de": "Beschriftung der Schaltfläche."},
+    "Card": {"en": "Visible card title or body text.", "de": "Sichtbarer Kartentitel beziehungsweise Kartentext."},
+    "CheckBox": {"en": "Checkbox label.", "de": "Beschriftung des Kontrollkästchens."},
+    "Editor": {"en": "Initial editor content.", "de": "Anfänglicher Inhalt des Editors."},
+    "Input": {"en": "Initial input value.", "de": "Anfänglicher Wert des Eingabefelds."},
+    "Message": {"en": "Visible requester title or message text.", "de": "Sichtbarer Titel beziehungsweise Meldungstext des Dialogs."},
+    "Notification": {"en": "Visible notification text.", "de": "Sichtbarer Benachrichtigungstext."},
+    "OpenAccordion": {"en": "Accordion header text.", "de": "Text des Akkordeonkopfs."},
+    "OpenDialog": {"en": "Dialog title.", "de": "Dialogtitel."},
+    "OpenListItem": {"en": "List item label.", "de": "Beschriftung des Listeneintrags."},
+    "OpenPage": {"en": "Page toolbar title.", "de": "Titel der Seitenwerkzeugleiste."},
+    "OpenTab": {"en": "Tab label.", "de": "Beschriftung des Tabs."},
+    "Option": {"en": "Option label.", "de": "Beschriftung der Option."},
+    "SetItemText": {"en": "Replacement text for the specified item or cell.", "de": "Neuer Text für den angegebenen Eintrag beziehungsweise die Tabellenzelle."},
+    "Text": {"en": "Initial visible text.", "de": "Anfänglicher sichtbarer Text."}
+  },
+  "stateDefaults": {
+    "Chart": {"en": "#None.", "de": "#None."},
+    "Timetable": {"en": "1 (Monday).", "de": "1 (Montag)."},
+    "Calendar": {"en": "Today; GetState() returns the month's first day in month view.", "de": "Heute; GetState() liefert in der Monatsansicht den Monatsersten."},
+    "DatePicker": {"en": "DateValue from creation; default #None.", "de": "DateValue bei Erstellung; Standard #None."},
+    "Table": {"en": "#None.", "de": "#None."},
+    "TabBar": {"en": "#None without tabs; first tab (0) once available.", "de": "#None ohne Tabs; erster Tab (0), sobald vorhanden."},
+    "Accordion": {"en": "#False unless #Expanded is supplied.", "de": "#False, sofern #Expanded nicht gesetzt ist."},
+    "PaletteGadget": {"en": "Color from creation.", "de": "Color bei Erstellung."},
+    "ComboBox": {"en": "#None.", "de": "#None."},
+    "TimePicker": {"en": "TimeValue from creation; default 0 (midnight).", "de": "TimeValue bei Erstellung; Standard 0 (Mitternacht)."},
+    "SpinBox": {"en": "Minimum from creation.", "de": "Minimum bei Erstellung."},
+    "Switch / CheckBox / Option": {"en": "Native MobileUI default.", "de": "Nativer MobileUI-Standard."},
+    "Image": {"en": "ImageID from creation, except for the explicit gadget ID 0 limitation.", "de": "ImageID bei Erstellung, außer bei der Einschränkung für explizite Gadget-ID 0."},
+    "Icon": {"en": "IconID from creation.", "de": "IconID bei Erstellung."},
+    "List": {"en": "Native MobileUI default.", "de": "Nativer MobileUI-Standard."},
+    "TrackBar / ProgressBar": {"en": "Native MobileUI default.", "de": "Nativer MobileUI-Standard."},
+    "Message": {"en": "#None until a response.", "de": "#None bis zu einer Antwort."}
+  },
+  "colorCompatibility": [
+    {"component": "Button", "roles": ["#BackColor", "#TextColor", "#BorderColor", "#HoverColor", "#FocusColor"]},
+    {"component": "Text", "roles": ["#TextColor"]},
+    {"component": "Input / ComboBox / Editor / TimePicker / FilePicker", "roles": ["#BackColor", "#TextColor", "#BorderColor", "#PlaceHolderColor", "#FocusColor"]},
+    {"component": "SpinBox", "roles": ["#BackColor", "#TextColor", "#BorderColor", "#FocusColor", "#ActiveColor", "#InactiveColor", "#HoverColor", "#IconColor"]},
+    {"component": "Switch", "roles": ["#ActiveColor", "#InactiveColor", "#ThumbColor", "#FocusColor"]},
+    {"component": "CheckBox / Option", "roles": ["#ActiveColor", "#TextColor", "#BorderColor", "#FocusColor"]},
+    {"component": "Card", "roles": ["#TitleColor", "#TextColor", "#BackColor", "#HoverColor", "#BorderColor"]},
+    {"component": "Accordion", "roles": ["#BackColor", "#TextColor", "#TitleColor", "#BorderColor", "#HoverColor", "#FocusColor"]},
+    {"component": "TabBar", "roles": ["#BackColor", "#TextColor", "#TitleColor", "#BorderColor", "#HoverColor", "#ActiveColor", "#InactiveColor", "#FocusColor"]},
+    {"component": "TrackBar", "roles": ["#BackColor", "#ActiveColor", "#InactiveColor", "#ThumbColor", "#FocusColor"]},
+    {"component": "ProgressBar", "roles": ["#BackColor", "#ActiveColor", "#InactiveColor"]},
+    {"component": "Chart", "roles": ["#BackColor", "#SurfaceColor", "#TextColor", "#TitleColor", "#BorderColor", "#HoverColor", "#ActiveColor", "#FocusColor", "#ShadowColor"]},
+    {"component": "Calendar / Table / Timetable", "roles": ["#BackColor", "#SurfaceColor", "#TextColor", "#TitleColor", "#BorderColor", "#HoverColor", "#ActiveColor", "#FocusColor", "#IconColor", "#ShadowColor"]},
+    {"component": "DatePicker", "roles": ["#BackColor", "#SurfaceColor", "#TextColor", "#TitleColor", "#BorderColor", "#HoverColor", "#ActiveColor", "#FocusColor", "#IconColor", "#ShadowColor", "#PlaceHolderColor"]},
+    {"component": "Dialog / Message", "roles": ["#BackColor", "#SurfaceColor", "#TextColor", "#TitleColor", "#BorderColor", "#IconColor", "#AccentColor", "#HoverColor", "#FocusColor", "#ShadowColor"]},
+    {"component": "Menu / NavBar", "roles": ["#BackColor", "#TextColor", "#BorderColor", "#HoverColor", "#ActiveColor", "#FocusColor", "#IconColor"]},
+    {"component": "Menu item", "roles": ["#BackColor", "#TextColor", "#HoverColor", "#ActiveColor", "#FocusColor", "#IconColor"]}
+  ],
+  "itemTextCompatibility": [
+    {"component": "Table", "en": "Existing zero-based row and column; column 0 is valid.", "de": "Vorhandene nullbasierte Zeile und Spalte; Spalte 0 ist gültig."},
+    {"component": "Chart / Timetable / Calendar / ComboBox", "en": "Existing zero-based item index; Column must be 0. DatePicker events are not supported.", "de": "Vorhandener nullbasierter Eintragsindex; Column muss 0 sein. DatePicker-Ereignisse werden nicht unterstützt."}
+  ],
+  "itemCompatibility": [
+    {"component": "Chart / Timetable / Calendar", "add": true, "remove": true, "clear": true, "count": true, "en": "Calendar counts events; DatePicker is not supported.", "de": "Calendar zählt Ereignisse; DatePicker wird nicht unterstützt."},
+    {"component": "Table", "add": true, "remove": true, "clear": true, "count": true, "en": "Operations address rows. Adding a row requires at least one column.", "de": "Operationen beziehen sich auf Zeilen. Zum Hinzufügen einer Zeile ist mindestens eine Spalte nötig."},
+    {"component": "ComboBox", "add": true, "remove": true, "clear": true, "count": true, "en": "Operations address selectable entries.", "de": "Operationen beziehen sich auf auswählbare Einträge."},
+    {"component": "List", "add": true, "remove": true, "clear": true, "count": true, "en": "Adding is append-only; container entries require OpenListItem().", "de": "Hinzufügen ist nur am Ende möglich; Containereinträge erfordern OpenListItem()."},
+    {"component": "TabBar", "add": false, "remove": false, "clear": false, "count": true, "en": "CountItems() counts tabs; create tabs with OpenTab().", "de": "CountItems() zählt Tabs; Tabs werden mit OpenTab() erstellt."},
+    {"component": "Menu / NavBar", "add": false, "remove": false, "clear": false, "count": true, "en": "CountItems() counts menu items; create them with AddMenuItem().", "de": "CountItems() zählt Menüeinträge; diese werden mit AddMenuItem() erstellt."},
+    {"component": "FilePicker", "add": false, "remove": false, "clear": false, "count": true, "en": "CountItems() counts currently selected files.", "de": "CountItems() zählt aktuell ausgewählte Dateien."},
+    {"component": "PaletteGadget", "add": false, "remove": false, "clear": false, "count": true, "en": "CountItems() counts color swatches.", "de": "CountItems() zählt Farbfelder."}
+  ],
+  "stateCompatibility": [
+    {"component": "Chart", "read": {"en": "Selected item index or #None.", "de": "Ausgewählter Eintragsindex oder #None."}, "write": {"en": "Existing zero-based item index or #None.", "de": "Vorhandener nullbasierter Eintragsindex oder #None."}},
+    {"component": "Timetable", "read": {"en": "Reference weekday, 1–7.", "de": "Bezugswochentag, 1–7."}, "write": {"en": "Reference weekday, 1–7; separate from selected item.", "de": "Bezugswochentag, 1–7; unabhängig vom ausgewählten Eintrag."}},
+    {"component": "Calendar", "read": {"en": "Reference date; month view returns the first day of its month.", "de": "Bezugsdatum; die Monatsansicht liefert den ersten Tag des Monats."}, "write": {"en": "Valid SpiderBasic reference date; changes the view without replacing selection.", "de": "Gültiges SpiderBasic-Bezugsdatum; ändert die Ansicht ohne die Auswahl zu ersetzen."}},
+    {"component": "DatePicker", "read": {"en": "Selected date or #None.", "de": "Ausgewähltes Datum oder #None."}, "write": {"en": "Date or #None, subject to the selection limits and mode.", "de": "Datum oder #None unter Beachtung von Auswahlgrenzen und -modus."}},
+    {"component": "Table", "read": {"en": "Selected row or column index, or #None.", "de": "Ausgewählter Zeilen- oder Spaltenindex oder #None."}, "write": {"en": "Existing row index, or column index greater than 0 in column mode; #None clears selection.", "de": "Vorhandener Zeilenindex beziehungsweise Spaltenindex größer als 0 im Spaltenmodus; #None hebt die Auswahl auf."}},
+    {"component": "TabBar", "read": {"en": "Selected zero-based tab index, or #None if empty.", "de": "Nullbasierter Index des ausgewählten Tabs oder #None bei leerer TabBar."}, "write": {"en": "Existing zero-based tab index.", "de": "Vorhandener nullbasierter Tab-Index."}},
+    {"component": "Accordion", "read": {"en": "Open/closed state.", "de": "Geöffnet-/geschlossen-Zustand."}, "write": {"en": "#True opens; #False closes.", "de": "#True öffnet; #False schließt."}},
+    {"component": "PaletteGadget", "read": {"en": "Current RGB color or #Auto.", "de": "Aktuelle RGB-Farbe oder #Auto."}, "write": {"en": "RGB color 0–16777215 or #Auto.", "de": "RGB-Farbe 0–16777215 oder #Auto."}},
+    {"component": "ComboBox", "read": {"en": "Selected zero-based item index or #None.", "de": "Nullbasierter Index des ausgewählten Eintrags oder #None."}, "write": {"en": "Existing zero-based item index or #None.", "de": "Vorhandener nullbasierter Eintragsindex oder #None."}},
+    {"component": "TimePicker", "read": {"en": "Seconds since midnight or #None.", "de": "Sekunden seit Mitternacht oder #None."}, "write": {"en": "Seconds since midnight 0–86399, or #None.", "de": "Sekunden seit Mitternacht 0–86399 oder #None."}},
+    {"component": "SpinBox", "read": {"en": "Current numeric value.", "de": "Aktueller numerischer Wert."}, "write": {"en": "Value within its inclusive minimum and maximum.", "de": "Wert innerhalb der inklusiven Mindest- und Höchstgrenze."}},
+    {"component": "Switch / CheckBox / Option", "read": {"en": "Native control state.", "de": "Nativer Zustand des Steuerelements."}, "write": {"en": "State passed to the native control.", "de": "An das native Steuerelement übergebener Zustand."}},
+    {"component": "Image", "read": {"en": "Assigned native image resource.", "de": "Zugeordnete native Bildressource."}, "write": {"en": "Valid native image resource.", "de": "Gültige native Bildressource."}},
+    {"component": "Icon", "read": {"en": "Assigned registered icon ID or #None.", "de": "Zugeordnete registrierte Symbol-ID oder #None."}, "write": {"en": "Registered icon ID, including 0, or #None.", "de": "Registrierte Symbol-ID einschließlich 0 oder #None."}},
+    {"component": "List", "read": {"en": "Native list state.", "de": "Nativer Listenzustand."}, "write": {"en": "Native state, at least -1.", "de": "Nativer Zustand, mindestens -1."}},
+    {"component": "TrackBar / ProgressBar", "read": {"en": "Native control state.", "de": "Nativer Zustand des Steuerelements."}, "write": {"en": "State passed to the native control.", "de": "An das native Steuerelement übergebener Zustand."}},
+    {"component": "Message", "read": {"en": "Requester response; #None before a response.", "de": "Antwort der Meldung; vor einer Antwort #None."}, "write": null}
+  ],
+  "nativeFlagDescriptions": {
+    "#BackButton": "Display a native back button.",
+    "#Center": "Place the element in the center.",
+    "#Chevron": "Display a chevron on the list item.",
+    "#Circular": "Display circular progress.",
+    "#Container": "Open the list item as a container.",
+    "#Expandable": "Create an expandable list item.",
+    "#Header": "Display the list item as a header.",
+    "#Indeterminate": "Display indeterminate progress.",
+    "#Left": "Place the element on the left.",
+    "#ListBorder": "Use the native InSet list style.",
+    "#LongDivider": "Display a long divider.",
+    "#NoDivider": "Hide the divider.",
+    "#Numeric": "Use a numeric input.",
+    "#Password": "Use a password input.",
+    "#Right": "Place the element on the right.",
+    "#Search": "Use a search input.",
+    "#Tappable": "Make the list item tappable and emit #PB_EventType_LeftClick."
+  },
+  "flagDescriptions": {
+    "#ActionMenu": "Ein zuweisbares Aktionsmenü erstellen.",
+    "#AgendaView": "Die Agendaansicht des Kalenders anzeigen.",
+    "#AllDay": "Den Kalendereintrag als ganztägig markieren.",
+    "#AllowAuto": "Automatische Farbwahl in der Palette erlauben.",
+    "#Area": "Ein Flächendiagramm anzeigen.",
+    "#AutoHeight": "Die Editorhöhe an den Inhalt anpassen.",
+    "#BackButton": "Eine native Zurück-Schaltfläche darstellen.",
+    "#Bar": "Ein Balkendiagramm anzeigen.",
+    "#Body": "Den Fließtextstil verwenden.",
+    "#Caption": "Den Beschriftungsstil verwenden.",
+    "#CategoryAxis": "Eine Kategorieachse verwenden.",
+    "#Center": "Das Element mittig positionieren.",
+    "#Chevron": "Einen Pfeil am Listeneintrag anzeigen.",
+    "#Circular": "Einen kreisförmigen Fortschritt anzeigen.",
+    "#Closable": "Das Schließen des Dialogs ermöglichen.",
+    "#Column": "Ein Säulendiagramm anzeigen.",
+    "#Compact": "Das kompakte Palettenlayout verwenden.",
+    "#Container": "Einen Listeneintrag als Container öffnen.",
+    "#CustomColor": "Benutzerdefinierte Palettenfarben ermöglichen.",
+    "#DayView": "Die Tagesansicht anzeigen.",
+    "#Donut": "Ein Ringdiagramm anzeigen.",
+    "#ErrorMessage": "Den Fehlermeldungstyp verwenden.",
+    "#Expandable": "Einen aufklappbaren Listeneintrag erstellen.",
+    "#Expanded": "Das Akkordeon zunächst geöffnet anzeigen.",
+    "#GridLines": "Tabellen-Gitterlinien anzeigen.",
+    "#Header": "Den Listeneintrag als Überschrift darstellen.",
+    "#Heading": "Den Überschriftenstil verwenden.",
+    "#Indeterminate": "Einen unbestimmten Fortschritt anzeigen.",
+    "#Info": "Den Informationstyp verwenden.",
+    "#Inline": "Den Dialog eingebettet darstellen.",
+    "#Left": "Das Element links positionieren.",
+    "#Line": "Ein Liniendiagramm anzeigen.",
+    "#ListBorder": "Den nativen InSet-Listenstil verwenden.",
+    "#LongDivider": "Eine lange Trennlinie anzeigen.",
+    "#MobileCards": "Vollständige mobile Karten anzeigen.",
+    "#MobileColumns": "Tabellenspalten als Datensätze behandeln.",
+    "#MobileCompact": "Aufklappbare kompakte mobile Karten anzeigen.",
+    "#MobileRows": "Tabellenzeilen als Datensätze behandeln.",
+    "#MobileScroll": "Die Tabelle mobil scrollbar halten.",
+    "#Modal": "Den Dialog modal darstellen.",
+    "#MonthView": "Die Monatsansicht anzeigen.",
+    "#MultiSelect": "Mehrere Dateien oder Kalendertage auswählbar machen.",
+    "#NoDivider": "Die Trennlinie ausblenden.",
+    "#Numeric": "Ein numerisches Eingabefeld verwenden.",
+    "#OK": "Eine OK-Schaltfläche anzeigen.",
+    "#OKCancel": "OK und Abbrechen anzeigen.",
+    "#Outline": "Die umrandete Schaltflächenvariante verwenden.",
+    "#Password": "Ein Passwort-Eingabefeld verwenden.",
+    "#Pie": "Ein Kreisdiagramm anzeigen.",
+    "#Popup": "Die Popup-Darstellung verwenden.",
+    "#Primary": "Die primäre Schaltflächenvariante verwenden.",
+    "#Proportional": "Zeilenhöhen entsprechend der Zeitdauer skalieren.",
+    "#Question": "Den Fragetyp verwenden.",
+    "#RangeSelection": "Die Auswahl eines Datumsbereichs ermöglichen.",
+    "#ReadOnly": "Den Editor schreibgeschützt machen.",
+    "#Right": "Das Element rechts positionieren.",
+    "#Sample": "Stichprobenvarianz und -standardabweichung berechnen.",
+    "#Search": "Ein Sucheingabefeld verwenden.",
+    "#Secondary": "Die sekundäre Schaltflächenvariante verwenden.",
+    "#Shadow": "Einen Schatten aktivieren.",
+    "#ShowAverage": "Die Durchschnittsreferenzlinie anzeigen.",
+    "#ShowBreaks": "Pausen zwischen Zeitfenstern anzeigen.",
+    "#ShowCurrent": "Das aktuelle Zeitfenster hervorheben.",
+    "#ShowEmptyDays": "Leere Agendatage anzeigen.",
+    "#ShowGrid": "Diagramm-Gitterlinien anzeigen.",
+    "#ShowLegend": "Die Diagrammlegende anzeigen.",
+    "#ShowMaximum": "Die Maximum-Referenzlinie anzeigen.",
+    "#ShowMedian": "Die Median-Referenzlinie anzeigen.",
+    "#ShowMinimum": "Die Minimum-Referenzlinie anzeigen.",
+    "#ShowMode": "Die Auswahl des Palettenmodus anzeigen.",
+    "#ShowNames": "Palettenfarbnamen anzeigen.",
+    "#ShowPercent": "Diagrammsegment-Prozentwerte anzeigen.",
+    "#ShowPoints": "Diagrammdatenpunkte anzeigen.",
+    "#ShowReset": "Das Zurücksetzen der Palette anbieten.",
+    "#ShowStatistics": "Die Diagrammstatistik anzeigen.",
+    "#ShowTimes": "Zeitbereiche anzeigen.",
+    "#ShowToday": "Den aktuellen Tag hervorheben.",
+    "#ShowTotal": "Die Gesamtsumme des Ringdiagramms anzeigen.",
+    "#ShowValues": "Diagrammdaten- oder Palettenfarbwerte anzeigen.",
+    "#ShowWeekNumbers": "ISO-Kalenderwochen anzeigen.",
+    "#SingleSelection": "Die Auswahl eines Kalendertags ermöglichen.",
+    "#Sortable": "Das Sortieren der Tabelle ermöglichen.",
+    "#Stacked": "Werte nach Kategorie oder Zeit stapeln.",
+    "#StickyHeader": "Tabellenköpfe beim Scrollen sichtbar halten.",
+    "#Striped": "Abwechselnde Tabellenzeilenfarben verwenden.",
+    "#Success": "Den Erfolgsmeldungstyp verwenden.",
+    "#Tappable": "Den Listeneintrag antippbar machen; erzeugt #PB_EventType_LeftClick.",
+    "#TextOnly": "Die reine Text-Schaltflächenvariante verwenden.",
+    "#TimeAxis": "Eine Zeitachse verwenden.",
+    "#Title": "Den Titeltextstil verwenden.",
+    "#VisibleOnly": "Nur im Diagramm sichtbare Werte berechnen.",
+    "#Warning": "Den Warnungstyp verwenden.",
+    "#WeekView": "Die Wochenansicht anzeigen.",
+    "#YesNo": "Ja und Nein anzeigen.",
+    "#YesNoCancel": "Ja, Nein und Abbrechen anzeigen."
+  },
+  "flags": {
+    "AddItem": {"names": ["#AllDay", "#Chevron", "#NoDivider", "#LongDivider", "#Tappable", "#Header"], "en": "Calendar events accept #AllDay (0 creates a timed event). Chart, timetable and table accept only 0. ComboBox ignores Flags. For native lists the documented native flags below are passed through to AddListMobileItem without validating their combinations; #Container and #Expandable are rejected and require OpenListItem. Undocumented native flag values are not validated by WebUI.", "de": "Kalendereinträge unterstützen #AllDay (0 erstellt einen zeitgebundenen Eintrag). Diagramm, Stundenplan und Tabelle akzeptieren nur 0. ComboBox ignoriert Flags. Bei nativen Listen werden die unten aufgeführten dokumentierten nativen Flags ohne Prüfung ihrer Kombinationen an AddListMobileItem weitergegeben; #Container und #Expandable werden abgelehnt und erfordern OpenListItem. Nicht dokumentierte native Flagwerte prüft WebUI nicht."},
+    "AddTimeSlot": {"names": [], "en": "No flag options are supported; Flags must be 0.", "de": "Es werden keine Flag-Optionen unterstützt; Flags muss 0 sein."},
+    "Button": {"names": ["#Left", "#Center", "#Right", "#BackButton", "#Primary", "#Secondary", "#Outline", "#TextOnly", "#Shadow"], "en": "0 selects the default button. Choose at most one position and one variant; #Shadow is independent.", "de": "0 wählt die Standardschaltfläche. Höchstens eine Position und eine Variante wählen; #Shadow ist unabhängig."},
+    "Text": {"names": ["#Left", "#Center", "#Right", "#Title", "#Heading", "#Body", "#Caption", "#Shadow"], "en": "0 selects the default text style. Choose at most one position and one text role; #Shadow is independent.", "de": "0 wählt den Standardtextstil. Höchstens eine Position und eine Textrolle wählen; #Shadow ist unabhängig."},
+    "Input": {"names": ["#Left", "#Center", "#Right", "#Search", "#Password", "#Numeric", "#Shadow"], "en": "0 selects the default input. Choose at most one position and one input type.", "de": "0 wählt das Standard-Eingabefeld. Höchstens eine Position und einen Eingabetyp wählen."},
+    "Switch": {"names": ["#Left", "#Center", "#Right", "#Shadow"], "en": "0 uses the default position without a shadow. Positions are mutually exclusive.", "de": "0 verwendet die Standardposition ohne Schatten. Positionen schließen sich gegenseitig aus."},
+    "CheckBox": {"names": ["#Left", "#Right", "#Shadow"], "en": "0 uses the default position without a shadow. #Left and #Right are mutually exclusive; #Center is rejected.", "de": "0 verwendet die Standardposition ohne Schatten. #Left und #Right schließen sich aus; #Center wird abgelehnt."},
+    "Option": {"names": ["#Left", "#Right", "#Shadow"], "en": "0 uses the default position without a shadow. #Left and #Right are mutually exclusive; #Center is rejected.", "de": "0 verwendet die Standardposition ohne Schatten. #Left und #Right schließen sich aus; #Center wird abgelehnt."},
+    "ComboBox": {"names": ["#Left", "#Center", "#Right", "#Shadow"], "en": "0 uses the default position without a shadow. Positions are mutually exclusive.", "de": "0 verwendet die Standardposition ohne Schatten. Positionen schließen sich gegenseitig aus."},
+    "Editor": {"names": ["#Left", "#Center", "#Right", "#ReadOnly", "#AutoHeight", "#Shadow"], "en": "0 uses the default editable editor. Positions are mutually exclusive; behavior flags and #Shadow can be combined.", "de": "0 verwendet den standardmäßig editierbaren Editor. Positionen schließen sich aus; Verhaltensflags und #Shadow sind kombinierbar."},
+    "DatePicker": {"names": ["#Left", "#Center", "#Right", "#SingleSelection", "#RangeSelection", "#Shadow"], "en": "0 uses single selection. Select one position and at most one selection mode; multiple selection is not supported.", "de": "0 verwendet Einzelauswahl. Höchstens eine Position und einen Auswahlmodus wählen; Mehrfachauswahl wird nicht unterstützt."},
+    "TimePicker": {"names": ["#Left", "#Center", "#Right", "#Shadow"], "en": "0 uses the default position without a shadow. Positions are mutually exclusive.", "de": "0 verwendet die Standardposition ohne Schatten. Positionen schließen sich gegenseitig aus."},
+    "SpinBox": {"names": ["#Left", "#Center", "#Right", "#Shadow"], "en": "0 uses the default position without a shadow. Positions are mutually exclusive.", "de": "0 verwendet die Standardposition ohne Schatten. Positionen schließen sich gegenseitig aus."},
+    "FilePicker": {"names": ["#Left", "#Center", "#Right", "#MultiSelect", "#Shadow"], "en": "0 allows one file. Positions are mutually exclusive; #MultiSelect and #Shadow can be combined.", "de": "0 erlaubt eine Datei. Positionen schließen sich aus; #MultiSelect und #Shadow sind kombinierbar."},
+    "Card": {"names": ["#Shadow"], "en": "0 creates a card without a shadow.", "de": "0 erstellt eine Karte ohne Schatten."},
+    "OpenContainer": {"names": ["#Shadow"], "en": "0 creates a container without a shadow.", "de": "0 erstellt einen Container ohne Schatten."},
+    "OpenAccordion": {"names": ["#Expanded", "#Shadow"], "en": "0 creates a closed accordion without a shadow. The two flags can be combined.", "de": "0 erstellt ein geschlossenes Akkordeon ohne Schatten. Beide Flags sind kombinierbar."},
+    "OpenTabBar": {"names": ["#Shadow"], "en": "0 creates a tab bar without a shadow.", "de": "0 erstellt eine TabBar ohne Schatten."},
+    "OpenMenu": {"names": ["#ActionMenu"], "en": "0 creates the shared navigation menu; #ActionMenu creates an assignable action menu.", "de": "0 erstellt das gemeinsame Navigationsmenü; #ActionMenu erstellt ein zuweisbares Aktionsmenü."},
+    "OpenDialog": {"names": ["#Modal", "#Popup", "#Inline", "#Closable", "#Shadow"], "en": "0 uses modal presentation. Choose at most one presentation; #Closable and #Shadow can be combined with it.", "de": "0 verwendet die modale Darstellung. Höchstens eine Darstellungsart wählen; #Closable und #Shadow sind damit kombinierbar."},
+    "List": {"names": ["#ListBorder", "#Shadow"], "en": "0 uses the native default list without a shadow. Both flags can be combined.", "de": "0 verwendet die native Standardliste ohne Schatten. Beide Flags sind kombinierbar."},
+    "OpenListItem": {"names": ["#Chevron", "#NoDivider", "#LongDivider", "#Expandable", "#Tappable", "#Header", "#Container"], "en": "0 creates a container item. #NoDivider and #LongDivider conflict; #Expandable and #Container conflict.", "de": "0 erstellt einen Container-Eintrag. #NoDivider und #LongDivider sowie #Expandable und #Container schließen sich jeweils aus."},
+    "TrackBar": {"names": ["#Left", "#Center", "#Right", "#Shadow"], "en": "0 uses the default position without a shadow. Positions are mutually exclusive.", "de": "0 verwendet die Standardposition ohne Schatten. Positionen schließen sich gegenseitig aus."},
+    "ProgressBar": {"names": ["#Circular", "#Indeterminate", "#Left", "#Center", "#Right", "#Shadow"], "en": "0 uses the native default progress bar. Positions are mutually exclusive; progress options and #Shadow can be combined.", "de": "0 verwendet den nativen Standard-Fortschrittsbalken. Positionen schließen sich aus; Fortschrittsoptionen und #Shadow sind kombinierbar."},
+    "Image": {"names": ["#Left", "#Center", "#Right", "#Shadow"], "en": "0 uses the default position without a shadow. Positions are mutually exclusive.", "de": "0 verwendet die Standardposition ohne Schatten. Positionen schließen sich gegenseitig aus."},
+    "Table": {"names": ["#Sortable", "#Striped", "#GridLines", "#StickyHeader", "#MobileRows", "#MobileColumns", "#MobileCards", "#MobileCompact", "#MobileScroll", "#Shadow"], "en": "0 uses row-oriented mobile cards. #MobileRows and #MobileColumns conflict; choose at most one of #MobileCards, #MobileCompact and #MobileScroll. One orientation can be combined with one presentation and the independent styling flags.", "de": "0 verwendet zeilenorientierte mobile Karten. #MobileRows und #MobileColumns schließen sich aus; höchstens eines von #MobileCards, #MobileCompact und #MobileScroll wählen. Eine Orientierung lässt sich mit einer Darstellung und den unabhängigen Stilflags kombinieren."},
+    "Calendar": {"names": ["#MonthView", "#DayView", "#WeekView", "#AgendaView", "#SingleSelection", "#RangeSelection", "#MultiSelect", "#ShowWeekNumbers", "#ShowEmptyDays", "#ShowToday", "#Shadow"], "en": "0 uses the default month view and single selection. Choose at most one view and one selection mode; display flags and #Shadow can be combined.", "de": "0 verwendet die Standard-Monatsansicht und Einzelauswahl. Höchstens eine Ansicht und einen Auswahlmodus wählen; Darstellungsflags und #Shadow sind kombinierbar."},
+    "Chart": {"names": ["#Line", "#Area", "#Column", "#Bar", "#Pie", "#Donut", "#CategoryAxis", "#TimeAxis", "#Stacked", "#ShowValues", "#ShowPercent", "#ShowTotal", "#ShowPoints", "#ShowGrid", "#ShowLegend", "#ShowAverage", "#ShowMinimum", "#ShowMaximum", "#ShowMedian", "#ShowStatistics", "#Shadow"], "en": "0 selects a line chart with a category axis. Choose at most one nonzero chart type; #TimeAxis selects a time axis. Other flags can be combined, but their effects depend on the chart type.", "de": "0 wählt ein Liniendiagramm mit Kategorieachse. Höchstens einen Diagrammtyp ungleich 0 wählen; #TimeAxis wählt die Zeitachse. Weitere Flags sind kombinierbar, wirken aber abhängig vom Diagrammtyp."},
+    "Timetable": {"names": ["#ShowTimes", "#ShowBreaks", "#Proportional", "#ShowCurrent", "#Shadow"], "en": "0 disables these optional presentation features. The flags can be combined.", "de": "0 deaktiviert diese optionalen Darstellungsfunktionen. Die Flags sind kombinierbar."},
+    "PaletteGadget": {"names": ["#Popup", "#ShowNames", "#ShowValues", "#Compact", "#CustomColor", "#AllowAuto", "#ShowReset", "#ShowMode", "#Shadow"], "en": "0 uses the inline default palette. These options can be combined; #Modal and #Inline are not palette flags.", "de": "0 verwendet die eingebettete Standardpalette. Diese Optionen sind kombinierbar; #Modal und #Inline sind keine Palettenflags."},
+    "Message": {"names": ["#Modal", "#Popup", "#Inline", "#Closable", "#Shadow", "#OK", "#YesNo", "#OKCancel", "#YesNoCancel", "#Info", "#Success", "#Warning", "#ErrorMessage", "#Question"], "en": "0 selects a modal message with an OK button and the default type. Choose at most one presentation, button set and message type; #Closable and #Shadow are independent.", "de": "0 wählt eine modale Meldung mit OK und dem Standardtyp. Höchstens eine Darstellungsart, Schaltflächengruppe und einen Meldungstyp wählen; #Closable und #Shadow sind unabhängig."},
+    "Notification": {"names": ["#Info", "#Success", "#Warning", "#ErrorMessage", "#Question"], "en": "0 uses the default type. Choose at most one message type; combining types is rejected.", "de": "0 verwendet den Standardtyp. Höchstens einen Meldungstyp wählen; kombinierte Typen werden abgelehnt."},
+    "GetStatistic": {"names": ["#VisibleOnly", "#Sample"], "en": "Calculation flags, not creation flags. 0 includes eligible data without a visible-range filter and uses population variance/deviation. Both flags can be combined; #Sample affects variance and standard deviation.", "de": "Berechnungsflags, keine Erstellungsflags. 0 berücksichtigt geeignete Daten ohne Sichtbarkeitsfilter und verwendet Populationsvarianz/-abweichung. Beide Flags sind kombinierbar; #Sample wirkt auf Varianz und Standardabweichung."}
+  },
+  "commands": {
+    "ShowDialog": {
+      "parameters": {"Gadget": {"en": "Existing dialog or message requester ID. After Start(), it must belong to the current page; an already visible modal dialog prevents showing it. Showing a requester resets its response to #None.", "de": "ID eines vorhandenen Dialogs oder Meldungsdialogs. Nach Start() muss er zur aktuellen Seite gehören; ein bereits sichtbarer modaler Dialog verhindert die Anzeige. Beim Anzeigen eines Meldungsdialogs wird dessen Antwort auf #None zurückgesetzt."}}
+    },
+    "HideDialog": {
+      "parameters": {"Gadget": {"en": "Existing dialog or message requester ID; hiding preserves the component.", "de": "ID eines vorhandenen Dialogs oder Meldungsdialogs; das Ausblenden erhält die Komponente."}}
+    },
+    "Html": {
+      "parameters": {"Content": {"en": "Trusted HTML passed directly to HtmlMobile(); an open page is required. Do not pass untrusted markup.", "de": "Vertrauenswürdiges HTML, das direkt an HtmlMobile() übergeben wird; eine Seite muss geöffnet sein. Kein nicht vertrauenswürdiges Markup übergeben."}}
+    },
+    "FilePicker": {
+      "parameters": {"Accept": {"en": "Browser file input accept filter, such as a MIME type or extension; an empty string sets no filter.", "de": "accept-Filter des Browser-Dateifelds, etwa MIME-Typ oder Erweiterung; eine leere Zeichenfolge setzt keinen Filter."}}
+    },
+    "Option": {
+      "parameters": {"Group": {"en": "Native option-group name. Double quotes, <, >, &, line breaks and NUL are rejected.", "de": "Name der nativen Optionsgruppe. Doppelte Anführungszeichen, <, >, &, Zeilenumbrüche und NUL werden abgelehnt."}}
+    },
+    "PaletteGadget": {
+      "parameters": {"Color": {"en": "Initial RGB color 0–16777215, including 0, or #Auto. It is also the palette reset value.", "de": "Anfängliche RGB-Farbe 0–16777215 einschließlich 0 oder #Auto. Sie ist zugleich der Rücksetzwert der Palette."}}
+    },
+    "Notification": {
+      "parameters": {"Duration": {"en": "Lifetime in milliseconds; 0 stays visible until dismissed, and negative values are rejected. Start() is required.", "de": "Anzeigedauer in Millisekunden; 0 bleibt bis zum Schließen sichtbar, negative Werte werden abgelehnt. Start() ist erforderlich."}}
+    },
+    "CountColumns": {
+      "parameters": {"Gadget": {"en": "ID of an existing table.", "de": "ID einer vorhandenen Tabelle."}},
+      "return": {"en": "Number of columns, including 0; #Error for an unknown table.", "de": "Anzahl der Spalten einschließlich 0; #Error bei unbekannter Tabelle."}
+    },
+    "CountSeries": {
+      "parameters": {"Gadget": {"en": "ID of an existing chart.", "de": "ID eines vorhandenen Diagramms."}},
+      "return": {"en": "Number of series, including 0; #Error for an unknown chart.", "de": "Anzahl der Reihen einschließlich 0; #Error bei unbekanntem Diagramm."}
+    },
+    "CountTimeSlots": {
+      "parameters": {"Gadget": {"en": "ID of an existing timetable.", "de": "ID eines vorhandenen Stundenplans."}},
+      "return": {"en": "Number of slots, including 0; #Error for an unknown timetable.", "de": "Anzahl der Zeitfenster einschließlich 0; #Error bei unbekanntem Stundenplan."}
+    },
+    "ClearSeries": {
+      "parameters": {"Gadget": {"en": "ID of an existing chart. Clearing series also removes all chart items and resets selection and StatisticsSeries.", "de": "ID eines vorhandenen Diagramms. Das Löschen der Reihen entfernt auch alle Diagrammeinträge und setzt Auswahl und StatisticsSeries zurück."}}
+    },
+    "RemoveSeries": {
+      "parameters": {
+        "Gadget": {"en": "ID of an existing chart.", "de": "ID eines vorhandenen Diagramms."},
+        "Series": {"en": "Existing zero-based series index, including 0. Removing it also removes its chart items.", "de": "Vorhandener nullbasierter Reihenindex einschließlich 0. Das Entfernen löscht auch zugehörige Diagrammeinträge."}
+      }
+    },
+    "ClearTimeSlots": {
+      "parameters": {"Gadget": {"en": "ID of an existing timetable. Clearing slots also removes all timetable items and resets selection.", "de": "ID eines vorhandenen Stundenplans. Das Löschen der Zeitfenster entfernt auch alle Stundenplaneinträge und setzt die Auswahl zurück."}}
+    },
+    "RemoveColumn": {
+      "parameters": {
+        "Gadget": {"en": "ID of an existing table.", "de": "ID einer vorhandenen Tabelle."},
+        "Column": {"en": "Existing zero-based column index, including 0; cells in that column are also removed.", "de": "Vorhandener nullbasierter Spaltenindex einschließlich 0; die Zellen dieser Spalte werden ebenfalls entfernt."}
+      }
+    },
+    "GetMenu": {
+      "parameters": {"Gadget": {"en": "ID of an existing button.", "de": "ID einer vorhandenen Schaltfläche."}},
+      "return": {"en": "Assigned action-menu ID, including 0, or #None; #Error for an unknown or unsupported button.", "de": "Zugeordnete Aktionsmenü-ID einschließlich 0 oder #None; #Error bei unbekannter oder nicht unterstützter Schaltfläche."}
+    },
+    "GetMenuSource": {
+      "return": {"en": "ID of the button that last opened an action menu, or #None if unavailable.", "de": "ID der Schaltfläche, die zuletzt ein Aktionsmenü öffnete, oder #None, falls nicht verfügbar."}
+    },
+    "SetToolTip": {
+      "parameters": {
+        "Gadget": {"en": "Existing native target: supported controls except Text, ComboBox and Editor; cards, menu items, native controls, palettes, accordions and tab bars are also supported.", "de": "Vorhandenes natives Ziel: unterstützte Steuerelemente außer Text, ComboBox und Editor; außerdem Karten, Menüeinträge, native Controls, Paletten, Akkordeons und TabBars."},
+        "Text": {"en": "Tooltip text; an empty string removes the displayed tooltip.", "de": "Tooltiptext; eine leere Zeichenfolge entfernt den angezeigten Tooltip."}
+      }
+    },
+    "GetToolTip": {
+      "parameters": {"Gadget": {"en": "An existing supported tooltip target as described for SetToolTip().", "de": "Ein vorhandenes unterstütztes Tooltipziel wie bei SetToolTip()."}},
+      "return": {"en": "Configured tooltip text; an empty string also indicates an unset tooltip or invalid target.", "de": "Eingestellter Tooltiptext; eine leere Zeichenfolge kann auch einen nicht gesetzten Tooltip oder ein ungültiges Ziel anzeigen."}
+    },
+    "FreeElement": {
+      "parameters": {"Gadget": {"en": "ID of an existing removable component. Close any open component definition or list item first.", "de": "ID einer vorhandenen entfernbaren Komponente. Zuvor offene Komponentendefinitionen beziehungsweise Listeneinträge schließen."}},
+      "return": {"en": "1 on success; 0 for an unknown component or an open definition that cannot be freed.", "de": "1 bei Erfolg; 0 bei unbekannter Komponente oder einer offenen Definition, die nicht entfernt werden kann."}
+    },
+    "Start": {
+      "parameters": {"Page": {"en": "ID of an already defined starting page, including 0. Close the page and nested definitions before calling.", "de": "ID einer bereits definierten Startseite einschließlich 0. Seite und verschachtelte Definitionen vor dem Aufruf schließen."}}
+    },
+    "ShowPage": {
+      "parameters": {"Page": {"en": "ID of an already defined page, including 0. Start() must have been called; navigation is asynchronous and is rejected while a transition or modal dialog is active.", "de": "ID einer bereits definierten Seite einschließlich 0. Start() muss aufgerufen sein; die Navigation ist asynchron und wird während eines Übergangs oder modalen Dialogs abgelehnt."}}
+    },
+    "FreeTheme": {
+      "parameters": {"Theme": {"en": "Existing nondefault theme ID that is not currently active.", "de": "Vorhandene Theme-ID, die weder das Standardtheme noch derzeit aktiv ist."}},
+      "return": {"en": "1 on success; 0 for unknown, active or protected themes.", "de": "1 bei Erfolg; 0 bei unbekanntem, aktivem oder geschütztem Theme."}
+    },
+    "IsTheme": {
+      "parameters": {"Theme": {"en": "Theme ID to check, including #Theme_Default.", "de": "Zu prüfende Theme-ID einschließlich #Theme_Default."}},
+      "return": {"en": "1 if the theme exists, otherwise 0.", "de": "1, wenn das Theme existiert, sonst 0."}
+    },
+    "SetTheme": {
+      "parameters": {"Theme": {"en": "Existing theme ID, including #Theme_Default.", "de": "Vorhandene Theme-ID einschließlich #Theme_Default."}},
+      "return": {"en": "1 on success; 0 for an unknown theme.", "de": "1 bei Erfolg; 0 bei unbekanntem Theme."}
+    },
+    "GetTheme": {
+      "return": {"en": "Active theme ID; #Theme_Default (0) is valid.", "de": "Aktive Theme-ID; #Theme_Default (0) ist gültig."}
+    },
+    "SetThemeMode": {
+      "parameters": {"Mode": {"en": "#LightMode, #DarkMode or #SystemMode.", "de": "#LightMode, #DarkMode oder #SystemMode."}},
+      "return": {"en": "1 on success; 0 for an unsupported mode.", "de": "1 bei Erfolg; 0 bei nicht unterstütztem Modus."}
+    },
+    "GetThemeMode": {
+      "return": {"en": "Configured #LightMode, #DarkMode or #SystemMode; system mode is returned even when its effective appearance is light or dark.", "de": "Eingestellter #LightMode, #DarkMode oder #SystemMode; bei Systemmodus wird dieser auch dann zurückgegeben, wenn die effektive Darstellung hell oder dunkel ist."}
+    },
+    "SetColor": {
+      "parameters": {
+        "Gadget": {"en": "Existing component listed in the compatibility table.", "de": "Vorhandene Komponente aus der Kompatibilitätstabelle."},
+        "ColorType": {"en": "One of the color roles supported by the component in the table below.", "de": "Eine der für die Komponente in der folgenden Tabelle unterstützten Farbrollen."},
+        "Color": {"en": "RGB color 0–16777215, including 0, or #Auto to restore automatic theming.", "de": "RGB-Farbe 0–16777215 einschließlich 0 oder #Auto für automatische Theme-Farbe."}
+      }
+    },
+    "ResetColor": {
+      "parameters": {
+        "Gadget": {"en": "Existing component listed in the compatibility table.", "de": "Vorhandene Komponente aus der Kompatibilitätstabelle."},
+        "ColorType": {"en": "A supported color role from the table, or #All to reset all roles for this component.", "de": "Eine unterstützte Farbrolle aus der Tabelle oder #All zum Zurücksetzen aller Farbrollen dieser Komponente."}
+      },
+      "return": {"en": "1 on success; 0 for an unknown component or unsupported color role.", "de": "1 bei Erfolg; 0 bei unbekannter Komponente oder nicht unterstützter Farbrolle."}
+    },
+    "SetIconColor": {
+      "parameters": {
+        "Icon": {"en": "Existing registered SVG or font icon ID, including 0.", "de": "Vorhandene registrierte SVG- oder Font-Symbol-ID einschließlich 0."},
+        "Color": {"en": "RGB color 0–16777215, #Auto for theme color, or #OriginalColor to preserve the original resource color.", "de": "RGB-Farbe 0–16777215, #Auto für die Theme-Farbe oder #OriginalColor für die ursprüngliche Ressourcenfarbe."}
+      },
+      "return": {"en": "1 on success; 0 for an unknown icon or invalid color.", "de": "1 bei Erfolg; 0 bei unbekanntem Symbol oder ungültiger Farbe."}
+    },
+    "SetCSS": {
+      "parameters": {
+        "Gadget": {"en": "Existing component or supported layout target.", "de": "Vorhandene Komponente oder unterstütztes Layoutziel."},
+        "Property": {"en": "Browser-supported CSS property; layout-protected properties and custom properties beginning --webui- are rejected. gap, row-gap and column-gap require a layout container.", "de": "Vom Browser unterstützte CSS-Eigenschaft; layoutgeschützte Eigenschaften und benutzerdefinierte Eigenschaften mit --webui- werden abgelehnt. gap, row-gap und column-gap erfordern einen Layoutcontainer."},
+        "Value": {"en": "Nonempty CSS value supported by the browser for Property.", "de": "Nichtleerer, vom Browser für Property unterstützter CSS-Wert."}
+      },
+      "return": {"en": "1 if stored; 0 for an unknown target or rejected property/value.", "de": "1 bei Speicherung; 0 bei unbekanntem Ziel oder abgelehnter Eigenschaft beziehungsweise abgelehntem Wert."}
+    },
+    "GetCSS": {
+      "parameters": {
+        "Gadget": {"en": "Existing component or supported layout target.", "de": "Vorhandene Komponente oder unterstütztes Layoutziel."},
+        "Property": {"en": "CSS property name previously supplied to SetCSS().", "de": "Zuvor mit SetCSS() verwendeter CSS-Eigenschaftsname."}
+      },
+      "return": {"en": "Stored custom value, not the computed CSS value; empty string when unset or the target is invalid.", "de": "Gespeicherter benutzerdefinierter Wert, nicht der berechnete CSS-Wert; leere Zeichenfolge bei fehlender Einstellung oder ungültigem Ziel."}
+    },
+    "ResetCSS": {
+      "parameters": {
+        "Gadget": {"en": "Existing component or supported layout target.", "de": "Vorhandene Komponente oder unterstütztes Layoutziel."},
+        "Property": {"en": "A configured CSS property name, or an empty string to remove all custom CSS for the target.", "de": "Name einer eingestellten CSS-Eigenschaft oder leere Zeichenfolge zum Entfernen aller benutzerdefinierten CSS-Werte des Ziels."}
+      }
+    },
+    "OpenContainer": {
+      "parameters": {
+        "Container": {"en": "New unused nonnegative container ID, or #PB_Any for automatic allocation.", "de": "Neue unbenutzte nichtnegative Container-ID oder #PB_Any für automatische Vergabe."}
+      },
+      "return": {"en": "The allocated container ID for #PB_Any, 1 for an explicit ID, or 0 on failure.", "de": "Die vergebene Container-ID bei #PB_Any, 1 bei expliziter ID oder 0 bei Fehler."}
+    },
+      "OpenAccordion": {
+        "parameters": {
+          "Gadget": {"en": "New unused nonnegative accordion ID, including 0, or #PB_Any for automatic allocation.", "de": "Neue unbenutzte nichtnegative Akkordeon-ID einschließlich 0 oder #PB_Any für automatische Vergabe."}
+        },
+        "return": {"en": "With #PB_Any, the allocated accordion ID; with an explicit ID, the native container-creation result. Validation or creation failure returns 0.", "de": "Bei #PB_Any die vergebene Akkordeon-ID; bei expliziter ID das native Container-Erstellungsergebnis. Bei Validierungs- oder Erstellungsfehler 0."}
+      },
+      "Message": {
+        "parameters": {
+          "Gadget": {"en": "New unused nonnegative requester ID, including 0, or #PB_Any to allocate from the requester ID sequence starting at 1000000000.", "de": "Neue unbenutzte nichtnegative Meldungs-ID einschließlich 0 oder #PB_Any für die Vergabe aus der Meldungs-ID-Folge ab 1000000000."}
+        },
+        "return": {"en": "The allocated requester ID for #PB_Any, 1 for an explicit ID, or 0 on failure. The requester is asynchronous; use GetState() to read its response.", "de": "Die vergebene Meldungs-ID bei #PB_Any, 1 bei expliziter ID oder 0 bei Fehler. Die Meldung ist asynchron; ihre Antwort wird mit GetState() gelesen."}
+      },
+      "Card": {
+        "parameters": {
+          "Icon": {"en": "Registered SVG icon ID, including 0, or #None; font icons are not accepted.", "de": "Registrierte SVG-Symbol-ID einschließlich 0 oder #None; Font-Symbole werden nicht akzeptiert."}
+        }
+      },
+      "AddMenuItem": {
+        "parameters": {
+          "Page": {"en": "Nonnegative page ID, including 0, or #None for no automatic navigation. The page must exist when navigation occurs.", "de": "Nichtnegative Seiten-ID einschließlich 0 oder #None ohne automatische Navigation. Bei der Navigation muss die Seite existieren."},
+          "Icon": {"en": "Registered SVG icon ID, including 0, or #None; font icons are rejected.", "de": "Registrierte SVG-Symbol-ID einschließlich 0 oder #None; Font-Symbole werden abgelehnt."}
+        }
+      },
+      "OpenTab": {
+        "parameters": {
+          "Icon": {"en": "Registered SVG icon ID, including 0, or #None; font icons are rejected.", "de": "Registrierte SVG-Symbol-ID einschließlich 0 oder #None; Font-Symbole werden abgelehnt."}
+        },
+        "return": {"en": "Automatically allocated native tab-content ID; 0 on failure. This is not the tab index.", "de": "Automatisch vergebene native Tab-Inhalts-ID; bei Fehler 0. Dies ist nicht der Tab-Index."}
+      },
+      "Button": {
+        "parameters": {
+          "Icon": {"en": "Registered SVG icon ID, including 0, or #None. Font icons pass the initial registration check but SetIcon() rejects them, so they are not assigned.", "de": "Registrierte SVG-Symbol-ID einschließlich 0 oder #None. Font-Symbole bestehen zwar die erste Registrierungsprüfung, werden aber von SetIcon() abgelehnt und nicht zugewiesen."}
+        }
+      },
+      "SetIcon": {
+        "parameters": {
+          "Gadget": {"en": "ID of an existing card, menu item or button; standalone Icon components use SetState().", "de": "ID einer vorhandenen Karte, eines Menüeintrags oder Buttons; eigenständige Icon-Komponenten verwenden SetState()."},
+          "Icon": {"en": "Registered SVG icon ID, including 0, or #None; font icons are rejected.", "de": "Registrierte SVG-Symbol-ID einschließlich 0 oder #None; Font-Symbole werden abgelehnt."}
+        },
+        "return": {"en": "1 on success; 0 for an unsupported component or invalid icon.", "de": "1 bei Erfolg; 0 bei nicht unterstützter Komponente oder ungültigem Symbol."}
+      },
+      "GetIcon": {
+        "parameters": {
+          "Gadget": {"en": "ID of an existing card, menu item or button; standalone Icon components use GetState().", "de": "ID einer vorhandenen Karte, eines Menüeintrags oder Buttons; eigenständige Icon-Komponenten verwenden GetState()."}
+        },
+        "return": {"en": "Registered SVG icon ID, including 0, or #None when unassigned; #Error for an unsupported or unknown component.", "de": "Registrierte SVG-Symbol-ID einschließlich 0 oder #None ohne Zuordnung; #Error bei nicht unterstützter oder unbekannter Komponente."}
+      },
+      "GetPaletteGadget": {
+        "parameters": {"Gadget": {"en": "ID of a palette or one of its child gadgets.", "de": "ID einer Palette oder eines ihrer Kind-Gadgets."}},
+        "return": {"en": "Owning palette ID, including 0; #Error if no palette is found.", "de": "ID der zugehörigen Palette einschließlich 0; #Error, wenn keine Palette gefunden wurde."}
+      },
+      "RemoveItem": {
+        "parameters": {
+          "Gadget": {"en": "Existing chart, timetable, calendar, table, combo box or native list.", "de": "Vorhandenes Diagramm, Stundenplan, Kalender, Tabelle, ComboBox oder native Liste."},
+          "Position": {"en": "Existing zero-based item or row index, including 0.", "de": "Vorhandener nullbasierter Eintrags- beziehungsweise Zeilenindex einschließlich 0."}
+        },
+        "return": {"en": "The public declaration specifies an integer, but the implementation has no explicit return value. Do not rely on a success result.", "de": "Die öffentliche Deklaration gibt einen Integer an, die Implementierung liefert jedoch keinen expliziten Rückgabewert. Das Ergebnis nicht als Erfolgswert verwenden."}
+      },
+      "ClearItems": {
+        "parameters": {
+          "Gadget": {"en": "Existing chart, timetable, calendar, table, combo box or native list.", "de": "Vorhandenes Diagramm, Stundenplan, Kalender, Tabelle, ComboBox oder native Liste."}
+        }
+      },
+    "OpenField": {
+      "parameters": {
+        "Container": {"en": "New unused nonnegative field ID, or #PB_Any for automatic allocation.", "de": "Neue unbenutzte nichtnegative Feld-ID oder #PB_Any für automatische Vergabe."},
+        "Label": {"en": "Label displayed for the field.", "de": "Angezeigte Beschriftung des Felds."}
+      },
+      "return": {"en": "The allocated field ID for #PB_Any, 1 for an explicit ID, or 0 on failure.", "de": "Die vergebene Feld-ID bei #PB_Any, 1 bei expliziter ID oder 0 bei Fehler."}
+    },
+    "OpenMenu": {
+      "parameters": {
+        "MenuGadget": {"en": "New unused nonnegative menu ID, or #PB_Any for automatic allocation.", "de": "Neue unbenutzte nichtnegative Menü-ID oder #PB_Any für automatische Vergabe."}
+      },
+      "return": {"en": "The allocated menu ID for #PB_Any, 1 for an explicit ID, or 0 on failure.", "de": "Die vergebene Menü-ID bei #PB_Any, 1 bei expliziter ID oder 0 bei Fehler."}
+    },
+    "OpenNavBar": {
+      "parameters": {
+        "MenuGadget": {"en": "New unused nonnegative navigation-bar ID, or #PB_Any for automatic allocation.", "de": "Neue unbenutzte nichtnegative Navigationsleisten-ID oder #PB_Any für automatische Vergabe."}
+      },
+      "return": {"en": "The allocated navigation-bar ID for #PB_Any, 1 for an explicit ID, or 0 on failure.", "de": "Die vergebene Navigationsleisten-ID bei #PB_Any, 1 bei expliziter ID oder 0 bei Fehler."}
+    },
+    "OpenListItem": {
+      "parameters": {
+        "ListGadget": {"en": "ID of an existing native list on the page currently being created.", "de": "ID einer vorhandenen nativen Liste auf der aktuell erstellten Seite."}
+      },
+      "return": {"en": "1 on success, 0 on invalid list, flags or creation failure.", "de": "1 bei Erfolg, 0 bei ungültiger Liste, ungültigen Flags oder Erstellungsfehler."}
+    },
+    "Image": {
+      "parameters": {
+        "ImageID": {"en": "Nonnegative native SpiderBasic image resource ID; 0 is valid.", "de": "Nichtnegative native SpiderBasic-Bildressourcen-ID; 0 ist gültig."}
+      },
+      "return": {"en": "The gadget ID, including for an explicit ID; 0 on failure. Explicit gadget ID 0 is ambiguous and the current implementation does not initialize its stored image state; use a positive ID or #PB_Any.", "de": "Die Gadget-ID, auch bei expliziter ID; bei Fehler 0. Die explizite Gadget-ID 0 ist mehrdeutig und die aktuelle Implementierung initialisiert dabei den gespeicherten Bildzustand nicht; eine positive ID oder #PB_Any verwenden."}
+    },
+    "GetState": {
+      "parameters": {"Gadget": {"en": "ID of a supported existing component in the table below.", "de": "ID einer unterstützten vorhandenen Komponente aus der folgenden Tabelle."}},
+      "return": {"en": "The component state shown below; 0 and negative sentinel values can be valid. Unsupported or unknown components return #Error.", "de": "Der unten beschriebene Komponentenzustand; 0 und negative Sonderwerte können gültig sein. Nicht unterstützte oder unbekannte Komponenten liefern #Error."}
+    },
+    "SetState": {
+      "parameters": {
+        "Gadget": {"en": "ID of a supported existing component in the table below.", "de": "ID einer unterstützten vorhandenen Komponente aus der folgenden Tabelle."},
+        "State": {"en": "Component-specific value from the table below.", "de": "Komponentenspezifischer Wert aus der folgenden Tabelle."}
+      },
+      "return": {"en": "1 on success; 0 for an unsupported component or rejected value.", "de": "1 bei Erfolg; 0 bei nicht unterstützter Komponente oder abgelehntem Wert."}
+    },
+    "Input": {
+      "parameters": {"PlaceHolder": {"en": "Hint displayed when the input is empty.", "de": "Hinweis, der bei leerem Eingabefeld angezeigt wird."}}
+    },
+    "Editor": {
+      "parameters": {"Rows": {"en": "Initial visible row count; must be at least 1.", "de": "Anzahl anfangs sichtbarer Zeilen; mindestens 1."}}
+    },
+    "DatePicker": {
+      "parameters": {"DateValue": {"en": "Valid SpiderBasic date or #None for no initial selection.", "de": "Gültiges SpiderBasic-Datum oder #None ohne anfängliche Auswahl."}}
+    },
+    "TimePicker": {
+      "parameters": {"TimeValue": {"en": "Seconds since midnight, 0–86399, or #None for an empty value; 0 means midnight.", "de": "Sekunden seit Mitternacht, 0–86399, oder #None für einen leeren Wert; 0 bedeutet Mitternacht."}}
+    },
+    "SpinBox": {
+      "parameters": {
+        "Minimum": {"en": "Inclusive lower bound and initial value; must not exceed Maximum.", "de": "Inklusive Untergrenze und Anfangswert; darf Maximum nicht überschreiten."},
+        "Maximum": {"en": "Inclusive upper bound; must be at least Minimum.", "de": "Inklusive Obergrenze; muss mindestens Minimum sein."},
+        "StepValue": {"en": "Positive increment.", "de": "Positive Schrittweite."}
+      }
+    },
+    "TrackBar": {
+      "parameters": {
+        "Minimum": {"en": "Inclusive lower bound; must be less than Maximum.", "de": "Inklusive Untergrenze; muss kleiner als Maximum sein."},
+        "Maximum": {"en": "Upper bound; must be greater than Minimum.", "de": "Obergrenze; muss größer als Minimum sein."},
+        "StepValue": {"en": "Positive increment.", "de": "Positive Schrittweite."}
+      }
+    },
+    "Icon": {
+      "parameters": {
+        "Gadget": {"en": "New unused positive gadget ID or #PB_Any for automatic allocation. ID 0 does not finish initialization in the current implementation.", "de": "Neue unbenutzte positive Gadget-ID oder #PB_Any für automatische Vergabe. ID 0 schließt die Initialisierung in der aktuellen Implementierung nicht ab."},
+        "IconID": {"en": "Registered icon resource ID, including 0, or #None for no icon.", "de": "Registrierte Symbolressourcen-ID einschließlich 0 oder #None für kein Symbol."}
+      },
+      "return": {"en": "The gadget ID, also for an explicit ID; 0 on failure.", "de": "Die Gadget-ID, auch bei expliziter ID; bei Fehler 0."}
+    },
+    "GetText": {
+      "parameters": {"Gadget": {"en": "ID of an existing Input, Editor, Text, Button, CheckBox or Option.", "de": "ID eines vorhandenen Input, Editor, Text, Button, CheckBox oder Option."}},
+      "return": {"en": "The text; an empty string may also indicate an unsupported or unknown component.", "de": "Der Text; eine leere Zeichenfolge kann auch eine nicht unterstützte oder unbekannte Komponente anzeigen."}
+    },
+    "SetText": {
+      "parameters": {
+        "Gadget": {"en": "ID of an existing Input, Editor, Text, Button, CheckBox or Option.", "de": "ID eines vorhandenen Input, Editor, Text, Button, CheckBox oder Option."},
+        "Text": {"en": "New text for the component.", "de": "Neuer Text der Komponente."}
+      }
+    },
+    "AddColumn": {
+      "parameters": {
+        "Gadget": {"en": "ID of an existing table.", "de": "ID einer vorhandenen Tabelle."},
+        "Width": {"en": "#Auto or a positive width in CSS pixels.", "de": "#Auto oder eine positive Breite in CSS-Pixeln."}
+      },
+      "return": {"en": "Zero-based index of the added column, including 0; #Error for an invalid table or width.", "de": "Nullbasierter Index der hinzugefügten Spalte einschließlich 0; #Error bei ungültiger Tabelle oder Breite."}
+    },
+    "AddSeries": {
+      "parameters": {
+        "Gadget": {"en": "ID of an existing chart.", "de": "ID eines vorhandenen Diagramms."},
+        "Color": {"en": "RGB color 0–16777215 or #Auto; 0 (black) is valid.", "de": "RGB-Farbe 0–16777215 oder #Auto; 0 (Schwarz) ist gültig."}
+      },
+      "return": {"en": "Zero-based index of the new series, including 0; #Error for invalid arguments.", "de": "Nullbasierter Index der neuen Reihe einschließlich 0; #Error bei ungültigen Argumenten."}
+    },
+    "AddTimeSlot": {
+      "parameters": {
+        "Gadget": {"en": "ID of an existing timetable.", "de": "ID eines vorhandenen Stundenplans."},
+        "StartTime": {"en": "Start in seconds since midnight, 0–86399; must precede EndTime.", "de": "Beginn in Sekunden seit Mitternacht, 0–86399; muss vor EndTime liegen."},
+        "EndTime": {"en": "Exclusive end in seconds since midnight, 1–86400; the interval must not overlap another slot.", "de": "Exklusives Ende in Sekunden seit Mitternacht, 1–86400; das Zeitfenster darf kein anderes überschneiden."}
+      },
+      "return": {"en": "Stable slot ID, including 0; #Error for invalid arguments or overlapping slots.", "de": "Stabile Zeitfenster-ID einschließlich 0; #Error bei ungültigen Argumenten oder sich überschneidenden Zeitfenstern."}
+    },
+    "CountItems": {
+      "parameters": {
+        "Gadget": {"en": "Existing chart, timetable, tab bar, menu, calendar, table, combo box, native list, file picker or palette.", "de": "Vorhandenes Diagramm, Stundenplan, TabBar, Menü, Kalender, Tabelle, ComboBox, native Liste, FilePicker oder Palette."}
+      },
+      "return": {"en": "The number of entries, selected files or palette colors; 0 is valid. #Error indicates an unsupported or unknown component.", "de": "Anzahl der Einträge, ausgewählten Dateien oder Palettenfarben; 0 ist gültig. #Error zeigt eine nicht unterstützte oder unbekannte Komponente an."}
+    },
+    "TestProbe": {
+      "parameters": {
+        "Command": {"en": "Test-build-only operation: #TestProbe_State, #TestProbe_FailNextNativeCreation, #TestProbe_DropNextNavigatorChange, #TestProbe_EnableNativeTracking, #TestProbe_ResetNativeTracking, #TestProbe_NativeCreationLeaks, #TestProbe_SetNavigationTimeout or #TestProbe_SetNavigationFault.", "de": "Nur in Test-Builds: #TestProbe_State, #TestProbe_FailNextNativeCreation, #TestProbe_DropNextNavigatorChange, #TestProbe_EnableNativeTracking, #TestProbe_ResetNativeTracking, #TestProbe_NativeCreationLeaks, #TestProbe_SetNavigationTimeout oder #TestProbe_SetNavigationFault."},
+        "Value": {"en": "For failure injection, a #TestFail_* stage; for tracking or fault, a boolean; for timeout, 0 or 500–7000 milliseconds. Other operations ignore it.", "de": "Für Fehler-Injektion eine #TestFail_*-Stufe; für Tracking oder Fault ein boolescher Wert; für das Zeitlimit 0 oder 500–7000 Millisekunden. Andere Operationen ignorieren ihn."}
+      },
+      "return": {"en": "Test state, count or operation result as text; invalid commands or values return \"0\".", "de": "Testzustand, Anzahl oder Operationsergebnis als Text; ungültige Befehle oder Werte liefern \"0\"."}
+    },
+    "GetItemText": {
+      "parameters": {
+        "Gadget": {"en": "ID of a supported existing component in the table below.", "de": "ID einer unterstützten vorhandenen Komponente aus der folgenden Tabelle."},
+        "Item": {"en": "Existing zero-based item or table-row index, including 0.", "de": "Vorhandener nullbasierter Eintrags- beziehungsweise Tabellenzeilenindex einschließlich 0."},
+        "Column": {"en": "Zero-based table column index; for other components this must be 0.", "de": "Nullbasierter Tabellenspaltenindex; bei anderen Komponenten muss dieser 0 sein."}
+      },
+      "return": {"en": "Item or cell text. An empty string may be valid or indicate an invalid target, index or column.", "de": "Eintrags- oder Zellentext. Eine leere Zeichenfolge kann gültig sein oder ein ungültiges Ziel, einen ungültigen Index oder eine ungültige Spalte anzeigen."}
+    },
+    "SetItemText": {
+      "parameters": {
+        "Gadget": {"en": "ID of a supported existing component in the table below.", "de": "ID einer unterstützten vorhandenen Komponente aus der folgenden Tabelle."},
+        "Item": {"en": "Existing zero-based item or table-row index, including 0.", "de": "Vorhandener nullbasierter Eintrags- beziehungsweise Tabellenzeilenindex einschließlich 0."},
+        "Column": {"en": "Zero-based table column index; for other components this must be 0.", "de": "Nullbasierter Tabellenspaltenindex; bei anderen Komponenten muss dieser 0 sein."}
+      }
+    },
+    "SetMenu": {
+      "parameters": {
+        "Gadget": {"en": "ID of an existing button.", "de": "ID einer vorhandenen Schaltfläche."},
+        "Menu": {"en": "ID of a completed #ActionMenu, including 0, or #None to remove the assignment.", "de": "ID eines abgeschlossenen #ActionMenu einschließlich 0 oder #None zum Entfernen der Zuordnung."}
+      },
+      "return": {"en": "1 on success; 0 for an invalid button or unfinished or unknown action menu.", "de": "1 bei Erfolg; 0 bei ungültiger Schaltfläche oder unbekanntem beziehungsweise nicht abgeschlossenem Aktionsmenü."}
+    },
+    "RemoveTimeSlot": {
+      "parameters": {
+        "Gadget": {"en": "ID of an existing timetable.", "de": "ID eines vorhandenen Stundenplans."},
+        "Slot": {"en": "Stable time-slot ID returned by AddTimeSlot(), including 0; this is not a list position. Removing a slot also removes entries referring to it.", "de": "Stabile, von AddTimeSlot() gelieferte Zeitfenster-ID einschließlich 0; kein Listenindex. Beim Entfernen werden auch zugehörige Einträge entfernt."}
+      }
+    },
+    "GetThemeColor": {
+      "parameters": {
+        "Theme": {"en": "Existing theme ID, including #Theme_Default.", "de": "Vorhandene Theme-ID einschließlich #Theme_Default."},
+        "ColorType": {"en": "One of the public theme color roles listed below.", "de": "Eine der unten aufgeführten öffentlichen Theme-Farbrollen."},
+        "Resolved": {"en": "#True resolves automatic and inherited colors; #False returns the stored raw value, which can be #Auto.", "de": "#True löst automatische und geerbte Farben auf; #False liefert den gespeicherten Rohwert, der #Auto sein kann."},
+        "ElementType": {"en": "#All for the global theme color, or a supported element-type constant from #PageElement through #Chart.", "de": "#All für die globale Theme-Farbe oder eine unterstützte Elementtypkonstante von #PageElement bis #Chart."}
+      },
+      "return": {"en": "RGB color (0 is valid), or #Auto for a raw automatic color; #Error for invalid arguments.", "de": "RGB-Farbe (0 ist gültig) oder #Auto für eine automatische Rohfarbe; #Error bei ungültigen Argumenten."}
+    },
+    "SetThemeColor": {
+      "parameters": {
+        "Theme": {"en": "Existing nondefault theme ID; #Theme_Default is protected.", "de": "Vorhandene Theme-ID außer #Theme_Default; das Standardtheme ist geschützt."},
+        "ColorType": {"en": "One of the public theme color roles listed below.", "de": "Eine der unten aufgeführten öffentlichen Theme-Farbrollen."},
+        "Color": {"en": "RGB color 0–16777215, including 0, or #Auto except for #PrimaryColor.", "de": "RGB-Farbe 0–16777215 einschließlich 0 oder #Auto außer für #PrimaryColor."},
+        "ElementType": {"en": "#All for the global theme color, or a supported element-type constant from #PageElement through #Chart.", "de": "#All für die globale Theme-Farbe oder eine unterstützte Elementtypkonstante von #PageElement bis #Chart."}
+      },
+      "return": {"en": "1 on success; 0 for an invalid or protected theme, role, element type or color.", "de": "1 bei Erfolg; 0 bei ungültigem oder geschütztem Theme, ungültiger Farbrolle, ungültigem Elementtyp oder ungültiger Farbe."}
+    },
+    "AddItem": {
+      "parameters": {
+        "Gadget": {"en": "Existing chart, timetable, calendar, table, combo box or native list.", "de": "Vorhandenes Diagramm, Stundenplan, Kalender, Tabelle, ComboBox oder native Liste."},
+        "Text": {"en": "Item title or text; for a table this becomes the first cell.", "de": "Titel oder Text des Eintrags; bei Tabellen der Inhalt der ersten Zelle."},
+        "Position": {"en": "Zero-based insertion index or -1 to append; native lists only accept -1.", "de": "Nullbasierter Einfügeindex oder -1 zum Anhängen; native Listen akzeptieren nur -1."}
+      },
+      "return": {"en": "Chart, timetable and calendar return the inserted zero-based index (0 is valid) or #Error. Table and combo box return 1 on success or 0 on failure; unsupported targets return 0. For native lists, returns 1 after validating the list and append-only arguments and invoking AddListMobileItem(); returns 0 for an unsupported target, position or flags requiring OpenListItem().", "de": "Diagramm, Stundenplan und Kalender liefern den nullbasierten Einfügeindex (0 ist gültig) oder #Error. Tabelle und ComboBox liefern 1 bei Erfolg oder 0 bei Fehler; nicht unterstützte Ziele liefern 0. Bei nativen Listen wird nach Prüfung der Liste und der Nur-Anhängen-Argumente sowie Aufruf von AddListMobileItem() 1 geliefert; bei nicht unterstütztem Ziel, Einfügeindex oder Flags, die OpenListItem() erfordern, 0."}
+    },
+    "OpenGrid": {
+      "parameters": {
+        "Grid": {"en": "A new unused nonnegative grid ID, or #PB_Any to allocate one automatically.", "de": "Neue, unbenutzte nichtnegative Grid-ID oder #PB_Any für automatische Vergabe."},
+        "MinWidth": {"en": "Minimum column width in CSS pixels, 1–2000.", "de": "Mindest-Spaltenbreite in CSS-Pixeln, 1–2000."},
+        "MaxColumns": {"en": "Maximum column count, 1–12.", "de": "Maximale Spaltenzahl, 1–12."},
+        "Gap": {"en": "Gap in CSS pixels, 0–200.", "de": "Abstand in CSS-Pixeln, 0–200."}
+      },
+      "return": {"en": "With #PB_Any, the allocated grid ID; with an explicit ID, 1. Failure returns 0.", "de": "Bei #PB_Any die vergebene Grid-ID, bei expliziter ID 1. Bei Fehler 0."}
+    },
+    "OpenPage": {
+      "parameters": {
+        "Page": {"en": "A new page ID not already registered; page ID 0 is valid.", "de": "Neue, noch nicht registrierte Seiten-ID; Seiten-ID 0 ist gültig."},
+        "ShowMenu": {"en": "#False hides the menu; #Left or #Right displays it in that position.", "de": "#False verbirgt das Menü; #Left oder #Right zeigt es an dieser Position."},
+        "MenuIcon": {"en": "Registered icon ID, including 0, or #None for no icon.", "de": "Registrierte Symbol-ID einschließlich 0 oder #None für kein Symbol."}
+      },
+      "return": {"en": "1 on success, 0 on invalid arguments, duplicate page, or creation failure.", "de": "1 bei Erfolg, 0 bei ungültigen Argumenten, doppelter Seite oder Erstellungsfehler."}
+    },
+    "IconSVG": {
+      "parameters": {
+        "Icon": {"en": "A new unused nonnegative icon ID, including 0, or #PB_Any to allocate the lowest free ID.", "de": "Neue unbenutzte nichtnegative Symbol-ID einschließlich 0 oder #PB_Any für die niedrigste freie ID."},
+        "File": {"en": "Nonempty relative .svg path; absolute paths and URLs are rejected.", "de": "Nichtleerer relativer .svg-Pfad; absolute Pfade und URLs werden abgelehnt."}
+      },
+      "return": {"en": "With #PB_Any, the allocated icon ID (which can be 0); with an explicit ID, 1. Failure returns #None (-1).", "de": "Bei #PB_Any die vergebene Symbol-ID (auch 0), bei expliziter ID 1. Bei Fehler #None (-1)."}
+    },
+    "IconFont": {
+      "parameters": {
+        "Icon": {"en": "A new unused nonnegative icon ID, including 0, or #PB_Any to allocate the lowest free ID.", "de": "Neue unbenutzte nichtnegative Symbol-ID einschließlich 0 oder #PB_Any für die niedrigste freie ID."},
+        "Glyph": {"en": "Glyph text that is not empty or whitespace-only.", "de": "Glyphentext, der weder leer ist noch ausschließlich aus Leerzeichen besteht."},
+        "FontFamily": {"en": "Optional available font family; only letters, digits, spaces, hyphens and underscores are accepted.", "de": "Optionale verfügbare Schriftfamilie; nur Buchstaben, Ziffern, Leerzeichen, Binde- und Unterstriche sind zulässig."}
+      },
+      "return": {"en": "With #PB_Any, the allocated icon ID (which can be 0); with an explicit ID, 1. Failure returns #None (-1).", "de": "Bei #PB_Any die vergebene Symbol-ID (auch 0), bei expliziter ID 1. Bei Fehler #None (-1)."}
+    },
+    "CreateTheme": {
+      "parameters": {
+        "Theme": {"en": "A new unused positive theme ID, or #PB_Any to allocate the lowest free positive ID. Theme 0 is reserved for #Theme_Default.", "de": "Neue unbenutzte positive Theme-ID oder #PB_Any für die niedrigste freie positive ID. Theme 0 ist für #Theme_Default reserviert."},
+        "Primary": {"en": "Primary RGB color 0–16777215; 0 (black) is valid. #Auto is not accepted.", "de": "Primäre RGB-Farbe 0–16777215; 0 (Schwarz) ist gültig. #Auto ist nicht zulässig."},
+        "Accent": {"en": "Accent RGB color 0–16777215, or #Auto.", "de": "Akzent-RGB-Farbe 0–16777215 oder #Auto."},
+        "Back": {"en": "Background RGB color 0–16777215, or #Auto.", "de": "Hintergrund-RGB-Farbe 0–16777215 oder #Auto."},
+        "Surface": {"en": "Surface RGB color 0–16777215, or #Auto.", "de": "Oberflächen-RGB-Farbe 0–16777215 oder #Auto."},
+        "Text": {"en": "Text RGB color 0–16777215, or #Auto.", "de": "Text-RGB-Farbe 0–16777215 oder #Auto."},
+        "Border": {"en": "Border RGB color 0–16777215, or #Auto.", "de": "Rahmen-RGB-Farbe 0–16777215 oder #Auto."}
+      },
+      "return": {"en": "With #PB_Any, the allocated positive theme ID; with an explicit ID, 1. Failure returns 0.", "de": "Bei #PB_Any die vergebene positive Theme-ID, bei expliziter ID 1. Bei Fehler 0."}
+    },
+    "GetStatistic": {
+      "parameters": {
+        "Gadget": {"en": "ID of an existing chart.", "de": "ID eines vorhandenen Diagramms."},
+        "Statistic": {"en": "#Count, #Sum, #Minimum, #Maximum, #Average, #Median, #Range, #Change, #PercentChange, #Variance or #StandardDeviation.", "de": "#Count, #Sum, #Minimum, #Maximum, #Average, #Median, #Range, #Change, #PercentChange, #Variance oder #StandardDeviation."},
+        "Series": {"en": "Existing zero-based series index, including 0, or #All for all series.", "de": "Vorhandener nullbasierter Reihenindex einschließlich 0 oder #All für alle Reihen."},
+        "Flags": {"en": "Calculation options listed below.", "de": "Die unten aufgeführten Berechnungsoptionen."}
+      },
+      "return": {"en": "The requested double, including valid zero or negative values; NaN for invalid arguments or an unavailable result. Check with IsNaN().", "de": "Der angeforderte Double-Wert, einschließlich gültiger Null- und negativer Werte; NaN bei ungültigen Argumenten oder nicht verfügbarem Ergebnis. Mit IsNaN() prüfen."}
+    }
+  }
+}

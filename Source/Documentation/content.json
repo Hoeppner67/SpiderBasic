@@ -1,0 +1,458 @@
+{
+  "groups": {
+    "de": {
+      "Application and Page Navigation": "Anwendung und Seitennavigation",
+      "Containers and Layout": "Container und Layout",
+      "Menus and Navigation Bars": "Menüs und Navigationsleisten",
+      "Basic Controls": "Grundlegende Steuerelemente",
+      "Cards, Accordions and Tabs": "Karten, Akkordeons und Tabs",
+      "Lists and Shared Item Management": "Listen und gemeinsame Elementverwaltung",
+      "Responsive Tables": "Responsive Tabellen",
+      "Charts": "Diagramme",
+      "Timetables": "Stundenpläne",
+      "Calendars": "Kalender",
+      "Images, Icons and HTML": "Bilder, Symbole und HTML",
+      "Dialogs and Notifications": "Dialoge und Benachrichtigungen",
+      "Gadget State, Text and Lifecycle": "Gadget-Zustand, Text und Lebenszyklus",
+      "Themes and Colors": "Themes und Farben",
+      "CSS Customization": "CSS-Anpassungen",
+      "Functional Attributes": "Funktionale Attribute",
+      "Test Commands (test builds only)": "Testbefehle (nur Test-Builds)",
+      "Chart Implementation Helpers (not for direct calls)": "Diagramm-Implementierungshelfer (nicht direkt aufrufen)",
+      "General Values and Sentinels": "Allgemeine Werte und Platzhalter",
+      "Themes and Appearance Modes": "Themes und Darstellungsmodi",
+      "General Presentation and Control Flags": "Allgemeine Darstellungs- und Steuerungsflags",
+      "Table Layout and Sorting": "Tabellenlayout und Sortierung",
+      "Mobile Table Presentation": "Mobile Tabellendarstellung",
+      "Timetable Presentation": "Stundenplandarstellung",
+      "Calendar Views and Events": "Kalenderansichten und Ereignisse",
+      "Chart Presentation": "Diagrammdarstellung",
+      "Chart Statistics": "Diagrammstatistiken",
+      "Dialog and Popup Presentation": "Dialog- und Popupdarstellung",
+      "Message Requester Buttons and Results": "Schaltflächen und Ergebnisse von Meldungsdialogen",
+      "Message and Notification Types": "Meldungs- und Benachrichtigungstypen",
+      "Color Palette Options": "Farbpalettenoptionen",
+      "Native MobileUI Alignment and Platform Aliases": "Native MobileUI-Ausrichtungs- und Plattformaliase",
+      "Native MobileUI Input and Progress Aliases": "Native MobileUI-Eingabe- und Fortschrittsaliase",
+      "Native MobileUI List Aliases": "Native MobileUI-Listenaliase",
+      "Native MobileUI Navigation and Layout Aliases": "Native MobileUI-Navigations- und Layoutaliase",
+      "Theme and Element Color Roles": "Theme- und Elementfarbrollen",
+      "Button Variants": "Schaltflächenvarianten",
+      "Text Variants": "Textvarianten",
+      "Element Types for Theme Customization": "Elementtypen für Theme-Anpassungen",
+      "Test Probe Commands (test builds only)": "Testsonden-Befehle (nur Test-Builds)",
+      "Test Failure Stages (test builds only)": "Testfehler-Stufen (nur Test-Builds)"
+    },
+    "en": {}
+  },
+  "parameterNotes": {
+    "en": {
+      "Gadget": "Identifier of the target component.",
+      "Page": "Application-defined page identifier; it must be known before navigation to it.",
+      "Flags": "Flags supported by this procedure. Their meanings are specific to the component.",
+      "Text": "Plain text unless the procedure explicitly documents raw HTML.",
+      "Title": "User-visible title or label.",
+      "Icon": "Registered icon ID or a context-specific icon value; see the procedure notes.",
+      "IconID": "Registered SVG or font icon identifier.",
+      "Color": "SpiderBasic RGB value or a documented automatic/sentinel value.",
+      "ColorType": "Supported theme or element color role.",
+      "Attribute": "Supported functional attribute name; supported names depend on the target component.",
+      "Value": "Value assigned to the documented state, color or attribute.",
+      "Position": "Position or zero-based item index as defined by this operation.",
+      "Item": "Zero-based logical item identifier or index.",
+      "Series": "Zero-based chart-series index, or #All where documented.",
+      "Theme": "Theme identifier returned by CreateTheme() or #Theme_Default.",
+      "Mode": "Appearance mode constant.",
+      "Duration": "Notification lifetime in milliseconds; zero keeps it open until dismissed.",
+      "Minimum": "Inclusive lower bound or minimum value.",
+      "Maximum": "Upper bound or maximum value.",
+      "StepValue": "Positive increment used by the control.",
+      "DateValue": "SpiderBasic date value, not a JavaScript timestamp.",
+      "TimeValue": "Time value in seconds since midnight where documented.",
+      "Rows": "Initial number of visible editor rows.",
+      "Width": "Column width in CSS pixels or #Auto where supported.",
+      "Property": "CSS property name supported by the browser and WebUI CSS policy.",
+      "Content": "HTML content inserted as trusted application markup.",
+      "File": "Relative SVG path or browser file-filter string, depending on the command.",
+      "FontFamily": "Optional font family already made available by the application.",
+      "Glyph": "Font glyph text registered as an icon.",
+      "Group": "Native option-group name.",
+      "StartTime": "Slot start in seconds since local midnight.",
+      "EndTime": "Slot end in seconds since local midnight.",
+      "StartHour": "First visible local hour.",
+      "EndHour": "Exclusive end hour on the 0–24 hour axis.",
+      "TimeInterval": "Calendar timeline interval in minutes.",
+      "SeriesIndex": "Zero-based chart-series identifier.",
+      "Column": "Zero-based table column index; zero is the default where documented.",
+      "MinimumWidth": "Minimum grid column width in CSS pixels.",
+      "MaxColumns": "Maximum number of grid columns.",
+      "Gap": "Layout gap in CSS pixels.",
+      "Accept": "Browser file-picker accept filter.",
+      "RowsCount": "Number of rows requested for an editor."
+    },
+    "de": {
+      "Gadget": "ID der Zielkomponente.",
+      "Page": "Von der Anwendung festgelegte Seiten-ID; die Seite muss vor der Navigation definiert sein.",
+      "Flags": "Von dieser Prozedur unterstützte Flags; ihre Bedeutung ist komponentenspezifisch.",
+      "Text": "Normaler Text, sofern die Prozedur nicht ausdrücklich rohes HTML dokumentiert.",
+      "Title": "Sichtbarer Titel oder Bezeichnung.",
+      "Icon": "Registrierte Symbol-ID oder kontextabhängiger Symbolwert; siehe Prozedurhinweise.",
+      "IconID": "ID eines registrierten SVG- oder Font-Symbols.",
+      "Color": "SpiderBasic-RGB-Wert oder ein dokumentierter Automatik-/Platzhalterwert.",
+      "ColorType": "Unterstützte Theme- oder Elementfarbrolle.",
+      "Attribute": "Name eines unterstützten funktionalen Attributs; die Namen hängen von der Komponente ab.",
+      "Value": "Wert für den dokumentierten Zustand oder das Attribut.",
+      "Position": "Position oder nullbasierter Elementindex gemäß dieser Operation.",
+      "Item": "Nullbasierte logische Element-ID oder Position.",
+      "Series": "Nullbasierter Diagrammreihenindex oder, sofern dokumentiert, #All.",
+      "Theme": "Von CreateTheme() zurückgegebene Theme-ID oder #Theme_Default.",
+      "Mode": "Konstante für den Darstellungsmodus.",
+      "Duration": "Anzeigedauer einer Benachrichtigung in Millisekunden; null lässt sie geöffnet, bis sie geschlossen wird.",
+      "Minimum": "Inklusive Untergrenze oder Minimalwert.",
+      "Maximum": "Obergrenze oder Maximalwert.",
+      "StepValue": "Positive Schrittweite des Steuerelements.",
+      "DateValue": "SpiderBasic-Datumswert, kein JavaScript-Zeitstempel.",
+      "TimeValue": "Zeitwert in Sekunden seit Mitternacht, sofern dokumentiert.",
+      "Rows": "Anfängliche Anzahl sichtbarer Editorzeilen.",
+      "Width": "Spaltenbreite in CSS-Pixeln oder #Auto, sofern unterstützt.",
+      "Property": "CSS-Eigenschaft, die vom Browser und der WebUI-CSS-Richtlinie unterstützt wird.",
+      "Content": "HTML-Inhalt, der als vertrauenswürdiges Anwendungs-Markup eingefügt wird.",
+      "File": "Relativer SVG-Pfad oder Dateifilter des Browsers, abhängig vom Befehl.",
+      "FontFamily": "Optionale, von der Anwendung bereitgestellte Schriftfamilie.",
+      "Glyph": "Als Symbol registrierter Text eines Font-Glyphs.",
+      "Group": "Gruppenname der nativen Option.",
+      "StartTime": "Beginn eines Zeitfensters in Sekunden ab lokaler Mitternacht.",
+      "EndTime": "Ende eines Zeitfensters in Sekunden ab lokaler Mitternacht.",
+      "StartHour": "Erste sichtbare lokale Stunde.",
+      "EndHour": "Exklusive Endstunde der 0–24-Stunden-Achse.",
+      "TimeInterval": "Intervall der Kalender-Zeitachse in Minuten.",
+      "SeriesIndex": "Nullbasierte Kennung einer Diagrammreihe.",
+      "Column": "Nullbasierter Tabellen-Spaltenindex; sofern dokumentiert, ist 0 der Standard.",
+      "MinWidth": "Mindestbreite einer Grid-Spalte in CSS-Pixeln.",
+      "MaxColumns": "Maximale Anzahl von Grid-Spalten.",
+      "Gap": "Layoutabstand in CSS-Pixeln.",
+      "Accept": "Filter des Dateiauswahldialogs im Browser.",
+      "RowsCount": "Anzahl der für einen Editor angeforderten Zeilen."
+    }
+  },
+  "returnLabels": {
+    "en": {
+      "i": "SpiderBasic integer. The exact ID, success value, error sentinel or count is command-specific.",
+      "s": "SpiderBasic string. Empty-string and invalid-result behavior is documented for the command where applicable.",
+      "d": "SpiderBasic double. Some numeric getters return NaN when a value is unavailable or invalid.",
+      "void": "No return value."
+    },
+    "de": {
+      "i": "SpiderBasic-Integer. ID, Erfolgswert, Fehler-Platzhalter oder Anzahl hängen vom Befehl ab.",
+      "s": "SpiderBasic-Zeichenfolge. Verhalten bei leerem oder ungültigem Ergebnis ist bei Bedarf beim Befehl beschrieben.",
+      "d": "SpiderBasic-Double. Einige numerische Getter liefern NaN, wenn ein Wert fehlt oder ungültig ist.",
+      "void": "Kein Rückgabewert."
+    }
+  },
+  "pages": {
+    "en": {
+      "language": "English",
+      "title": "WebUI Reference",
+      "tagline": "Offline developer guide and API reference for WebUI 1.0.0 and SpiderBasic 4.00.",
+      "licensePage": {
+        "title": "License and Terms of Use",
+        "paragraphs": [
+          "WebUI Free Use License (WFUL), Version 1.0; final approval remains with the copyright holder. Copyright © 2026 Thorsten Hoeppner. The English license is authoritative; the German version is a translation.",
+          "WebUI is an independently developed, free-to-use, source-available extension module for SpiderBasic, not an official SpiderBasic component or distribution. WFUL is not an OSI-approved open-source license.",
+          "Private, educational, organizational and commercial use, modifications and free redistribution are allowed under the license. Independent applications incorporating WebUI may be sold or kept proprietary, without disclosing application source code. Genuine paid services are allowed.",
+          "Standalone commercial distribution of WebUI as a reusable developer component requires prior express permission. Renaming, modification or bundling does not bypass this restriction.",
+          "Redistribution requires the original copyright and license notices and a copy of the license. Modified module versions must identify changes and must not be presented as unchanged originals. Include notices with applications containing WebUI; no visible logo or promotional notice is required.",
+          "The license covers WebUI project materials. The demo uses locally stored Tabler Icons under the separate MIT License; WFUL restrictions do not apply to those icons. SpiderBasic and generated runtimes have separate terms.",
+          "Contact Thorsten Hoeppner about bug reports, suggestions, licensing questions or permission for standalone commercial module distribution. No general entitlement to support, fixes or future updates exists, subject to applicable law."
+        ],
+        "full": "English license",
+        "translation": "German license",
+        "notices": "Third-party and provenance notices",
+        "tabler": "Tabler Icons MIT license",
+        "contact": "Contact"
+      },
+      "nav": {
+        "home": "Overview",
+        "commands": "Commands and constants",
+        "chapters": "Command chapters",
+        "examples": "Examples",
+        "license": "License",
+        "search": "Search the reference",
+        "searchPlaceholder": "Search names, signatures, flags…",
+        "theme": "Toggle light / dark",
+        "language": "Deutsch",
+        "contents": "On this page",
+        "source": "Shared source"
+      },
+      "intro": [
+        "WebUI is an independently developed extension module for SpiderBasic designed to create responsive user interfaces. It builds on SpiderBasic's native MobileUI functionality, is made available to other developers, and is not an official component of SpiderBasic.",
+        "This reference is generated from the current WebUI.sbi declarations and their public command/constant reference. The examples and behavioral notes are checked against README.md, Demo/Demo.sb and the implementation."
+      ],
+      "chapters": [
+        {
+          "id": "quick-start",
+          "title": "Quick start",
+          "body": [
+            "The standalone example is embedded after EndModule and guarded by #PB_Compiler_IsMainFile. Compile WebUI.sbi directly to run it; include the module in an application with XIncludeFile \"WebUI.sbi\" to exclude the example.",
+            "A SpiderBasic 4.00 project with its native MobileUI functionality is required. WebUI itself is independently developed and is not part of the SpiderBasic distribution. Keep WebUI.sbi and source files containing non-ASCII text in UTF-8 with a BOM. Demo/Demo.sb is the larger interactive component catalog and has its own SVG assets in Demo/icons; the standalone example does not need those assets."
+          ],
+          "code": "XIncludeFile \"WebUI.sbi\"\n\nEnumeration\n  #Welcome\n  #Controls\nEndEnumeration\n\nEnumeration 1\n  #ExampleTheme\nEndEnumeration\n\nEnumeration 100\n  #NameInput\n  #EnabledSwitch\n  #ApplyButton\n  #ResultText\n  #ControlsCard\nEndEnumeration\n\nProcedure MobileEvents()\n  Select EventMobile()\n    Case #ControlsCard\n      If EventType() = #PB_EventType_LeftClick\n        WebUI::ShowPage(#Controls)\n      EndIf\n    Case #ApplyButton\n      If EventType() = #PB_EventType_LeftClick\n        Name$ = WebUI::GetText(#NameInput)\n        If WebUI::GetState(#EnabledSwitch)\n          WebUI::SetText(#ResultText, \"Hello, \" + Name$ + \" — enabled\")\n        Else\n          WebUI::SetText(#ResultText, \"Hello, \" + Name$)\n        EndIf\n      EndIf\n  EndSelect\nEndProcedure\n\nWebUI::CreateTheme(#ExampleTheme, RGB(40, 70, 91))\nWebUI::SetTheme(#ExampleTheme)\n\nIf WebUI::OpenPage(#Welcome, \"Welcome\")\n  WebUI::Text(#PB_Any, \"WebUI Example\", WebUI::#Title)\n  WebUI::Card(#ControlsCard, \"Controls\", \"Open the form example.\")\n  WebUI::ClosePage()\nEndIf\n\nIf WebUI::OpenPage(#Controls, \"Controls\")\n  WebUI::Input(#NameInput, \"\", \"Your name\")\n  WebUI::Switch(#EnabledSwitch)\n  WebUI::Button(#ApplyButton, \"Apply\")\n  WebUI::Text(#ResultText, \"Your result will appear here.\")\n  WebUI::ClosePage()\nEndIf\n\nWebUI::Start(#Welcome)\nBindEvent(#PB_Event_Mobile, @MobileEvents())",
+          "codeTitle": "Minimal two-page application"
+        },
+        {
+          "id": "lifecycle",
+          "title": "Application and page lifecycle",
+          "body": [
+            "Define all pages before calling WebUI::Start(). OpenPage() begins a page definition and ClosePage() closes it after all nested containers are closed. Start() creates the native navigator for the chosen initial page.",
+            "ShowPage() pushes a previously defined page; GoBack() returns through the existing native navigation stack. Navigation requests can be rejected while a transition is active. The built-in shared menu can navigate automatically to a defined page.",
+            "OpenContainer(), OpenGrid(), OpenField(), OpenAccordion(), OpenTabBar() and OpenListItem() use nested definitions. Close the most recently opened definition with its corresponding close command."
+          ]
+        },
+        {
+          "id": "state-events",
+          "title": "State, text and events",
+          "body": [
+            "Use GetState()/SetState() for a component's primary state and GetText()/SetText() for its text. For an Image the primary state is its SpiderBasic image resource ID; for a standalone Icon it is its registered icon resource ID. These operations do not synthesize user events.",
+            "Bind the regular SpiderBasic mobile event with BindEvent(#PB_Event_Mobile, @Handler()). Read EventMobile() and EventType() in the callback. Native controls keep their gadget IDs. Buttons and selection controls generally report #PB_EventType_LeftClick; text inputs also report their documented change and focus events.",
+            "Use AddItem(), RemoveItem(), ClearItems(), CountItems(), SetItemText() and GetItemText() for supported item-based components. Additional item properties use SetItemAttribute()/GetItemAttribute(); decimal values use their Double counterparts."
+          ],
+          "code": "Procedure MobileEvents()\n  Gadget = EventMobile()\n  If EventType() = #PB_EventType_LeftClick And Gadget = #ApplyButton\n    Name$ = WebUI::GetText(#NameInput)\n    Enabled = WebUI::GetState(#EnabledSwitch)\n    WebUI::SetText(#ResultText, Name$ + \" / \" + Str(Enabled))\n  EndIf\nEndProcedure\n\nBindEvent(#PB_Event_Mobile, @MobileEvents())",
+          "codeTitle": "Regular native event handling"
+        },
+        {
+          "id": "themes-css",
+          "title": "Themes, colors and CSS",
+          "body": [
+            "CreateTheme() registers a theme; SetTheme() activates it. SetThemeMode() selects light, dark or system appearance. Automatically derived colors follow the active theme and mode, while explicit theme and individual colors remain set.",
+            "SetCSS()/GetCSS()/ResetCSS() provide optional CSS customization. They do not replace component behavior, state, navigation or semantic theme operations. Resetting a CSS property restores the underlying WebUI style. Structural layout properties are protected.",
+            "Custom CSS values persist across theme changes. Use the shared #Shadow flag for supported components rather than component-specific shadow APIs."
+          ],
+          "code": "WebUI::CreateTheme(#ExampleTheme, RGB(40, 70, 91))\nWebUI::SetTheme(#ExampleTheme)\nWebUI::SetThemeMode(WebUI::#DarkMode)\nWebUI::SetCSS(#ControlsCard, \"border-radius\", \"12px\")\nWebUI::ResetCSS(#ControlsCard, \"border-radius\")",
+          "codeTitle": "Theme and optional CSS override"
+        },
+        {
+          "id": "functional-attributes",
+          "title": "Functional attributes",
+          "body": [
+            "SetAttribute() and GetAttribute() handle supported integer-valued functional attributes. Text attributes use SetAttributeText() and GetAttributeText(); decimal attributes use SetAttributeDouble() and GetAttributeDouble(). Do not use CSS to replace these semantic APIs.",
+            "Only attributes explicitly supported by the target component are accepted. Invalid setters return a failure value without changing the existing value. Missing or invalid decimal getter results are NaN; test them with IsNaN(). Item attributes are separate from gadget attributes.",
+            "The table lists the functional attributes supported by the current implementation, including scope, type, read/write access and accepted values. The linked API entries describe the shared getter and setter procedures."
+          ],
+          "attributes": true
+        },
+        {
+          "id": "flags-and-events",
+          "title": "Flags and events",
+          "body": [
+            "Flags are interpreted by the procedure that accepts them. Constants with equal numeric values are not interchangeable across components. Conflicting exclusive flag groups are rejected and reported through SpiderBasic Debug output.",
+            "The generated constants catalog documents every declared public constant, its source value or native alias, and its reference group. Test probes are marked as test-build-only and are not part of normal application builds.",
+            "Programmatic state, theme, item and attribute changes do not fabricate user events. Calendar selection, TabBar selection, palette actions and native controls use the documented regular MobileUI event channel."
+          ]
+        },
+        {
+          "id": "known-limits",
+          "title": "Known limitations",
+          "body": [
+            "WebUI builds on SpiderBasic's native MobileUI functionality and the browser's native controls. FilePicker() delegates file selection to the browser and does not expose local file contents through this API. SVG file paths are registered by the module but the application must ship the referenced files.",
+            "Page templates and card records live for the application lifetime; there is no public page/card destruction command. WebUI manages one native navigator per module instance. Dynamic Card() content is plain text; Html() inserts raw trusted markup and does not sanitize it.",
+            "The logo layout uses CSS :has(); table cards use container queries, and striped table rows use color-mix(). Several responsive observers have a window-resize fallback when ResizeObserver is unavailable. Unsupported CSS features can reduce styling or responsive behavior. Physical-device and non-Chromium compatibility depends on SpiderBasic's MobileUI runtime."
+          ]
+        }
+      ],
+      "previewTitle": "Component preview",
+      "previewLabel": "Static HTML preview",
+      "previewText": "A simple responsive card, input, switch and button. The preview is illustrative; it is not a running SpiderBasic application.",
+      "commandsTitle": "Commands and constants",
+      "commandsIntro": "Browse the commands by topic or alphabetically. Open a chapter for its command list and follow a command link for the complete reference.",
+      "chaptersIntro": "Explore the public API by topic. Each chapter lists its commands and links to complete command references.",
+      "chapterCommands": "Commands in this chapter",
+      "chapterOverview": "Chapter overview",
+      "furtherInfo": "Further information",
+      "exampleLink": "Open example",
+      "searchEmpty": "No API entries match this search.",
+      "searchCount": "matching entries",
+      "commandHeading": "Procedures",
+      "constantHeading": "Constants and flags",
+      "testHeading": "Test-build-only interface",
+      "internalHeading": "Internal implementation helpers — not for direct calls",
+      "signature": "Declaration",
+      "parameters": "Parameters",
+      "parameter": "Parameter",
+      "type": "Type",
+      "default": "Default",
+      "meaning": "Meaning",
+      "return": "Return value",
+      "value": "Declared value",
+      "group": "Reference group",
+      "open": "Open",
+      "close": "Close",
+      "allCommands": "Alphabetical command index",
+      "allConstants": "Alphabetical constant index",
+      "examplesTitle": "Examples and practical workflows",
+      "examplesIntro": "The examples use the public WebUI API and documented SpiderBasic runtime calls only. All code is local and copyable.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Copy failed",
+      "standaloneTitle": "Embedded standalone example",
+      "standaloneText": "This is the actual example from WebUI.sbi, extracted during generation so the documentation does not drift from the module.",
+      "compileTitle": "Compile and include",
+      "compileCode": "sbcompiler.exe WebUI.sbi /CHECK\nsbcompiler.exe WebUI.sbi /OUTPUT WebUIExample.html\n\n; In an application source:\nXIncludeFile \"WebUI.sbi\"",
+      "attributesTitle": "Functional-attribute overview",
+      "eventsTitle": "Regular event model",
+      "requirementsTitle": "Requirements",
+      "footnote": "The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data."
+    },
+    "de": {
+      "language": "Deutsch",
+      "title": "WebUI-Referenz",
+      "tagline": "Offline-Entwicklerhandbuch und API-Referenz für WebUI 1.0.0 und SpiderBasic 4.00.",
+      "licensePage": {
+        "title": "Lizenz und Nutzungsbedingungen",
+        "paragraphs": [
+          "WebUI Free Use License (WFUL), Version 1.0; die endgültige Freigabe liegt beim Rechteinhaber. Copyright © 2026 Thorsten Hoeppner. Die englische Lizenzfassung ist maßgeblich; die deutsche Fassung ist eine Übersetzung.",
+          "WebUI ist ein unabhängig entwickeltes, kostenlos nutzbares Erweiterungsmodul für SpiderBasic mit verfügbarem Quellcode, aber kein offizieller Bestandteil oder Teil der Distribution von SpiderBasic. Die WFUL ist keine von der OSI anerkannte Open-Source-Lizenz.",
+          "Private, Bildungs-, organisationsinterne und kommerzielle Nutzung, Änderungen und kostenlose Weitergabe sind unter den Lizenzbedingungen erlaubt. Eigenständige Anwendungen mit WebUI dürfen verkauft oder proprietär bleiben, ohne den Anwendungscode offenzulegen. Tatsächlich erbrachte kostenpflichtige Dienstleistungen sind erlaubt.",
+          "Der eigenständige kommerzielle Vertrieb von WebUI als wiederverwendbare Entwicklerkomponente erfordert eine vorherige ausdrückliche Genehmigung. Umbenennung, Änderung oder Bündelung umgehen diese Einschränkung nicht.",
+          "Bei Weitergabe sind ursprüngliche Urheberrechts- und Lizenzhinweise sowie eine Kopie der Lizenz erforderlich. Änderungen an Modulversionen müssen gekennzeichnet werden; diese dürfen nicht als unveränderte Originale ausgegeben werden. Anwendungen mit WebUI benötigen die Hinweise, aber kein sichtbares Logo oder Werbung.",
+          "Die Lizenz gilt für die WebUI-Projektmaterialien. Die Demo verwendet lokal gespeicherte Tabler Icons unter der gesonderten MIT-Lizenz; die WFUL-Einschränkungen gelten nicht für diese Icons. Für SpiderBasic und erzeugte Laufzeitdateien gelten gesonderte Bedingungen.",
+          "Kontaktieren Sie Thorsten Hoeppner für Fehlerberichte, Vorschläge, Lizenzfragen oder die Genehmigung des eigenständigen kommerziellen Modulvertriebs. Es besteht kein allgemeiner Anspruch auf Unterstützung, Fehlerbehebung oder zukünftige Updates, soweit gesetzlich zulässig."
+        ],
+        "full": "Englischer Lizenztext",
+        "translation": "Deutscher Lizenztext",
+        "notices": "Drittanbieter- und Herkunftshinweise",
+        "tabler": "MIT-Lizenz der Tabler Icons",
+        "contact": "Kontakt"
+      },
+      "nav": {
+        "home": "Übersicht",
+        "commands": "Befehle und Konstanten",
+        "chapters": "Befehlskapitel",
+        "examples": "Beispiele",
+        "license": "Lizenz",
+        "search": "Referenz durchsuchen",
+        "searchPlaceholder": "Namen, Signaturen, Flags suchen …",
+        "theme": "Hell-/Dunkelmodus umschalten",
+        "language": "English",
+        "contents": "Auf dieser Seite",
+        "source": "Gemeinsame Quelle"
+      },
+      "intro": [
+        "WebUI ist ein unabhängig entwickeltes Erweiterungsmodul für SpiderBasic zur Erstellung responsiver Benutzeroberflächen. Es baut auf der nativen MobileUI-Funktionalität von SpiderBasic auf, wird anderen Entwicklern zur Verfügung gestellt und ist kein offizieller Bestandteil von SpiderBasic.",
+        "Diese Referenz wird aus den aktuellen WebUI.sbi-Deklarationen und dem öffentlichen Befehls- und Konstantenverzeichnis erzeugt. Beispiele und Verhaltenshinweise wurden anhand von README.md, Demo/Demo.sb und Implementierung abgeglichen."
+      ],
+      "chapters": [
+        {
+          "id": "quick-start",
+          "title": "Schnellstart",
+          "body": [
+            "Das Standalone-Beispiel befindet sich nach EndModule und ist durch #PB_Compiler_IsMainFile geschützt. Kompilieren Sie WebUI.sbi direkt, um es auszuführen; binden Sie das Modul in einer Anwendung mit XIncludeFile \"WebUI.sbi\" ein, damit das Beispiel ausgeschlossen bleibt.",
+            "Voraussetzung ist SpiderBasic 4.00 mit seiner nativen MobileUI-Funktionalität. WebUI selbst ist unabhängig entwickelt und kein Bestandteil der SpiderBasic-Distribution. Speichern Sie WebUI.sbi und Quelltextdateien mit Nicht-ASCII-Zeichen mit UTF-8-BOM. Demo/Demo.sb ist der ausführlichere interaktive Komponentenkatalog und besitzt eigene SVG-Ressourcen in Demo/icons; das Standalone-Beispiel benötigt diese Dateien nicht."
+          ],
+          "code": "XIncludeFile \"WebUI.sbi\"\n\nEnumeration\n  #Welcome\n  #Controls\nEndEnumeration\n\nEnumeration 1\n  #ExampleTheme\nEndEnumeration\n\nEnumeration 100\n  #NameInput\n  #EnabledSwitch\n  #ApplyButton\n  #ResultText\n  #ControlsCard\nEndEnumeration\n\nProcedure MobileEvents()\n  Select EventMobile()\n    Case #ControlsCard\n      If EventType() = #PB_EventType_LeftClick\n        WebUI::ShowPage(#Controls)\n      EndIf\n    Case #ApplyButton\n      If EventType() = #PB_EventType_LeftClick\n        Name$ = WebUI::GetText(#NameInput)\n        If WebUI::GetState(#EnabledSwitch)\n          WebUI::SetText(#ResultText, \"Hello, \" + Name$ + \" — enabled\")\n        Else\n          WebUI::SetText(#ResultText, \"Hello, \" + Name$)\n        EndIf\n      EndIf\n  EndSelect\nEndProcedure\n\nWebUI::CreateTheme(#ExampleTheme, RGB(40, 70, 91))\nWebUI::SetTheme(#ExampleTheme)\n\nIf WebUI::OpenPage(#Welcome, \"Welcome\")\n  WebUI::Text(#PB_Any, \"WebUI Example\", WebUI::#Title)\n  WebUI::Card(#ControlsCard, \"Controls\", \"Open the form example.\")\n  WebUI::ClosePage()\nEndIf\n\nIf WebUI::OpenPage(#Controls, \"Controls\")\n  WebUI::Input(#NameInput, \"\", \"Your name\")\n  WebUI::Switch(#EnabledSwitch)\n  WebUI::Button(#ApplyButton, \"Apply\")\n  WebUI::Text(#ResultText, \"Your result will appear here.\")\n  WebUI::ClosePage()\nEndIf\n\nWebUI::Start(#Welcome)\nBindEvent(#PB_Event_Mobile, @MobileEvents())",
+          "codeTitle": "Minimale Anwendung mit zwei Seiten"
+        },
+        {
+          "id": "lifecycle",
+          "title": "Anwendungs- und Seitenlebenszyklus",
+          "body": [
+            "Definieren Sie alle Seiten, bevor Sie WebUI::Start() aufrufen. OpenPage() beginnt eine Seitendefinition; ClosePage() beendet sie, nachdem alle verschachtelten Container geschlossen wurden. Start() erstellt die native Navigation für die gewählte Startseite.",
+            "ShowPage() öffnet eine zuvor definierte Seite auf dem Navigationsstapel; GoBack() kehrt über den bestehenden nativen Navigationsstapel zurück. Während eines Übergangs können Navigationsaufrufe abgewiesen werden. Das integrierte gemeinsame Menü navigiert automatisch zu definierten Seiten.",
+            "OpenContainer(), OpenGrid(), OpenField(), OpenAccordion(), OpenTabBar() und OpenListItem() verwenden verschachtelte Definitionen. Schließen Sie die zuletzt geöffnete Definition mit dem passenden Close-Befehl."
+          ]
+        },
+        {
+          "id": "state-events",
+          "title": "Zustand, Text und Ereignisse",
+          "body": [
+            "Verwenden Sie GetState() und SetState() für den primären Zustand einer Komponente sowie GetText() und SetText() für ihren Text. Beim Image ist der primäre Zustand die SpiderBasic-Bildressourcen-ID; beim eigenständigen Icon ist es die registrierte Symbol-ID. Diese Operationen erzeugen keine künstlichen Benutzereignisse.",
+            "Binden Sie das reguläre SpiderBasic-Mobile-Ereignis mit BindEvent(#PB_Event_Mobile, @Handler()). Lesen Sie EventMobile() und EventType() im Callback aus. Native Steuerelemente behalten ihre Gadget-IDs. Schaltflächen und Auswahlsteuerelemente melden üblicherweise #PB_EventType_LeftClick; Texteingaben melden zusätzlich die dokumentierten Änderungs- und Fokusereignisse.",
+            "Verwenden Sie AddItem(), RemoveItem(), ClearItems(), CountItems(), SetItemText() und GetItemText() bei unterstützten Komponenten mit Elementen. Zusätzliche Elementwerte werden mit SetItemAttribute() und GetItemAttribute() verwaltet; Dezimalwerte verwenden die Double-Varianten."
+          ],
+          "code": "Procedure MobileEvents()\n  Gadget = EventMobile()\n  If EventType() = #PB_EventType_LeftClick And Gadget = #ApplyButton\n    Name$ = WebUI::GetText(#NameInput)\n    Enabled = WebUI::GetState(#EnabledSwitch)\n    WebUI::SetText(#ResultText, Name$ + \" / \" + Str(Enabled))\n  EndIf\nEndProcedure\n\nBindEvent(#PB_Event_Mobile, @MobileEvents())",
+          "codeTitle": "Reguläre native Ereignisverarbeitung"
+        },
+        {
+          "id": "themes-css",
+          "title": "Themes, Farben und CSS",
+          "body": [
+            "CreateTheme() registriert ein Theme; SetTheme() aktiviert es. SetThemeMode() wählt die helle, dunkle oder systemabhängige Darstellung. Automatisch abgeleitete Farben folgen dem aktiven Theme und Modus; explizite Theme- und individuelle Farben bleiben gesetzt.",
+            "SetCSS()/GetCSS()/ResetCSS() dienen optionalen CSS-Anpassungen. Sie ersetzen weder Komponentenverhalten noch Zustand, Navigation oder semantische Theme-Operationen. Das Zurücksetzen einer CSS-Eigenschaft stellt den zugrunde liegenden WebUI-Stil wieder her. Strukturelle Layouteigenschaften sind geschützt.",
+            "Individuelle CSS-Werte bleiben bei Theme-Wechseln erhalten. Verwenden Sie für unterstützte Komponenten das gemeinsame Flag #Shadow anstelle komponentenspezifischer Schattenbefehle."
+          ],
+          "code": "WebUI::CreateTheme(#ExampleTheme, RGB(40, 70, 91))\nWebUI::SetTheme(#ExampleTheme)\nWebUI::SetThemeMode(WebUI::#DarkMode)\nWebUI::SetCSS(#ControlsCard, \"border-radius\", \"12px\")\nWebUI::ResetCSS(#ControlsCard, \"border-radius\")",
+          "codeTitle": "Theme und optionale CSS-Anpassung"
+        },
+        {
+          "id": "functional-attributes",
+          "title": "Funktionale Attribute",
+          "body": [
+            "SetAttribute() und GetAttribute() verwalten unterstützte ganzzahlige Funktionsattribute. Textattribute verwenden SetAttributeText() und GetAttributeText(); Dezimalattribute verwenden SetAttributeDouble() und GetAttributeDouble(). Verwenden Sie CSS nicht als Ersatz für diese semantischen APIs.",
+            "Es werden nur Attribute akzeptiert, die für die Zielkomponente ausdrücklich unterstützt sind. Ungültige Setter melden einen Fehler, ohne den vorhandenen Wert zu ändern. Fehlende oder ungültige Dezimalwerte liefern NaN; prüfen Sie sie mit IsNaN(). Elementattribute sind von Gadget-Attributen getrennt.",
+            "Die Tabelle listet die von der aktuellen Implementierung unterstützten funktionalen Attribute einschließlich Bereich, Typ, Lese-/Schreibzugriff und zulässiger Werte. Die verknüpften API-Einträge beschreiben die gemeinsamen Getter- und Setter-Prozeduren."
+          ],
+          "attributes": true
+        },
+        {
+          "id": "flags-and-events",
+          "title": "Flags und Ereignisse",
+          "body": [
+            "Flags werden im Kontext der Prozedur interpretiert, die sie annimmt. Konstanten mit gleichem Zahlenwert sind zwischen Komponenten nicht austauschbar. Unvereinbare exklusive Flag-Gruppen werden abgewiesen und mit einer SpiderBasic-Debugmeldung angezeigt.",
+            "Der generierte Konstantenkatalog dokumentiert jede deklarierte öffentliche Konstante mit Quellwert oder nativem Alias und Referenzgruppe. Testsonden sind als ausschließlich für Test-Builds markiert und gehören nicht zu normalen Anwendungs-Builds.",
+            "Programmatische Zustands-, Theme-, Element- und Attributänderungen erzeugen keine künstlichen Benutzereignisse. Kalenderauswahl, TabBar-Auswahl, Palettenaktionen und native Steuerelemente verwenden den dokumentierten regulären MobileUI-Ereigniskanal."
+          ]
+        },
+        {
+          "id": "known-limits",
+          "title": "Bekannte Einschränkungen",
+          "body": [
+            "WebUI baut auf der nativen MobileUI-Funktionalität von SpiderBasic und den nativen Steuerelementen des Browsers auf. FilePicker() überlässt die Dateiauswahl dem Browser und stellt den Dateiinhalt über diese API nicht bereit. SVG-Pfade werden registriert, die Anwendung muss die referenzierten Dateien jedoch mitliefern.",
+            "Seitentemplates und Karten-Datensätze bleiben während der Anwendungslebensdauer bestehen; es gibt keinen öffentlichen Befehl zum Löschen von Seiten oder Karten. WebUI verwaltet eine native Navigation pro Modulinstanz. Dynamische Inhalte von Card() sind Klartext; Html() fügt rohes, vertrauenswürdiges Markup ein und bereinigt es nicht.",
+            "Das Logo-Layout verwendet CSS :has(); Tabellenkarten verwenden Container Queries und gestreifte Tabellenzeilen color-mix(). Für mehrere responsive Beobachter gibt es einen Resize-Fallback über Fenstergrößenänderungen. Nicht unterstützte CSS-Funktionen können Darstellung oder Responsivität einschränken. Kompatibilität mit physischen Geräten und anderen Browsern hängt von der SpiderBasic-MobileUI-Laufzeit ab."
+          ]
+        }
+      ],
+      "previewTitle": "Komponentenvorschau",
+      "previewLabel": "Statische HTML-Vorschau",
+      "previewText": "Eine einfache responsive Karte mit Eingabe, Schalter und Schaltfläche. Die Vorschau dient nur zur Illustration und ist keine laufende SpiderBasic-Anwendung.",
+      "commandsTitle": "Befehle und Konstanten",
+      "commandsIntro": "Befehle thematisch oder alphabetisch durchsuchen. Ein Kapitel bietet die Befehlsübersicht; ein Befehlslink führt zur vollständigen Referenz.",
+      "chaptersIntro": "Entdecke die öffentliche API nach Themen. Jedes Kapitel listet seine Befehle und verlinkt auf die vollständigen Befehlsreferenzen.",
+      "chapterCommands": "Befehle in diesem Kapitel",
+      "chapterOverview": "Kapitelübersicht",
+      "furtherInfo": "Weiterführende Informationen",
+      "exampleLink": "Beispiel öffnen",
+      "searchEmpty": "Keine API-Einträge passen zu dieser Suche.",
+      "searchCount": "passende Einträge",
+      "commandHeading": "Prozeduren",
+      "constantHeading": "Konstanten und Flags",
+      "testHeading": "Schnittstelle nur für Test-Builds",
+      "internalHeading": "Interne Implementierungshelfer — nicht direkt aufrufen",
+      "signature": "Deklaration",
+      "parameters": "Parameter",
+      "parameter": "Parameter",
+      "type": "Typ",
+      "default": "Standard",
+      "meaning": "Bedeutung",
+      "return": "Rückgabewert",
+      "value": "Deklarierter Wert",
+      "group": "Referenzgruppe",
+      "open": "Öffnen",
+      "close": "Schließen",
+      "allCommands": "Alphabetischer Befehlsindex",
+      "allConstants": "Alphabetischer Konstantenindex",
+      "examplesTitle": "Beispiele und praktische Abläufe",
+      "examplesIntro": "Die Beispiele verwenden ausschließlich die öffentliche WebUI-API und dokumentierte SpiderBasic-Laufzeitbefehle. Der Quelltext ist lokal eingebunden und kopierbar.",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "copyFailed": "Kopieren fehlgeschlagen",
+      "standaloneTitle": "Eingebettetes Standalone-Beispiel",
+      "standaloneText": "Dies ist das tatsächliche Beispiel aus WebUI.sbi. Es wird beim Erzeugen der Dokumentation extrahiert, damit es nicht vom Modul abweicht.",
+      "compileTitle": "Kompilieren und Einbinden",
+      "compileCode": "sbcompiler.exe WebUI.sbi /CHECK\nsbcompiler.exe WebUI.sbi /OUTPUT WebUIExample.html\n\n; In einer Anwendungsdatei:\nXIncludeFile \"WebUI.sbi\"",
+      "attributesTitle": "Übersicht funktionaler Attribute",
+      "eventsTitle": "Reguläres Ereignismodell",
+      "requirementsTitle": "Voraussetzungen",
+      "footnote": "Die HTML-Referenz verwendet ausschließlich relative lokale Ressourcen und kann direkt über Documentation/index.html geöffnet werden. Sie lädt keine Skripte, Schriften, Bilder oder Daten aus dem Internet."
+    }
+  }
+}

@@ -1,0 +1,6167 @@
+{
+  "documentationVersion": "1.0.0",
+  "moduleVersion": "1.0.0",
+  "apiBaselineVersion": "0.3.29",
+  "spiderBasicVersion": "4.00",
+  "sourceFiles": [
+    "WebUI.sbi",
+    "Demo/Demo.sb",
+    "README.md",
+    "CHANGELOG.md",
+    "Source/AGENTS.md"
+  ],
+  "procedures": [
+    {
+      "name": "AddColumn",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Responsive Tables",
+      "description": "Add a table column",
+      "descriptionDe": "Fügt eine Tabellenspalte hinzu.",
+      "declaration": "Declare.i AddColumn(Gadget.i, Title$, Width.i = #Auto)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Title$",
+          "name": "Title",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Width.i = #Auto",
+          "name": "Width",
+          "type": "i",
+          "default": "#Auto"
+        }
+      ],
+      "signature": "WebUI::AddColumn(Gadget.i, Title$, Width.i = #Auto)"
+    },
+    {
+      "name": "AddItem",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Add an item",
+      "descriptionDe": "Fügt einen Eintrag hinzu.",
+      "declaration": "Declare.i AddItem(Gadget.i, Text$, Position.i = -1, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Position.i = -1",
+          "name": "Position",
+          "type": "i",
+          "default": "-1"
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::AddItem(Gadget.i, Text$, Position.i = -1, Flags.i = 0)"
+    },
+    {
+      "name": "AddMenuItem",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Menus and Navigation Bars",
+      "description": "Add a menu or navigation item",
+      "descriptionDe": "Fügt einen Menü- oder Navigationseintrag hinzu.",
+      "declaration": "Declare.i AddMenuItem(Gadget.i, Page.i, Title$, Icon.i = #None)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Page.i",
+          "name": "Page",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Title$",
+          "name": "Title",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Icon.i = #None",
+          "name": "Icon",
+          "type": "i",
+          "default": "#None"
+        }
+      ],
+      "signature": "WebUI::AddMenuItem(Gadget.i, Page.i, Title$, Icon.i = #None)"
+    },
+    {
+      "name": "AddSeries",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Charts",
+      "description": "Add a chart data series",
+      "descriptionDe": "Fügt eine Diagrammreihe hinzu.",
+      "declaration": "Declare.i AddSeries(Gadget.i, Title$, Color.i = #Auto)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Title$",
+          "name": "Title",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Color.i = #Auto",
+          "name": "Color",
+          "type": "i",
+          "default": "#Auto"
+        }
+      ],
+      "signature": "WebUI::AddSeries(Gadget.i, Title$, Color.i = #Auto)"
+    },
+    {
+      "name": "AddTimeSlot",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Timetables",
+      "description": "Add a timetable time slot",
+      "descriptionDe": "Fügt ein Stundenplan-Zeitfenster hinzu.",
+      "declaration": "Declare.i AddTimeSlot(Gadget.i, Title$, StartTime.i, EndTime.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Title$",
+          "name": "Title",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "StartTime.i",
+          "name": "StartTime",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "EndTime.i",
+          "name": "EndTime",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::AddTimeSlot(Gadget.i, Title$, StartTime.i, EndTime.i, Flags.i = 0)"
+    },
+    {
+      "name": "Button",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create a button",
+      "descriptionDe": "Erstellt eine Schaltfläche.",
+      "declaration": "Declare.i Button(Gadget.i, Text$, Flags.i = 0, Icon.i = #None)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        },
+        {
+          "source": "Icon.i = #None",
+          "name": "Icon",
+          "type": "i",
+          "default": "#None"
+        }
+      ],
+      "signature": "WebUI::Button(Gadget.i, Text$, Flags.i = 0, Icon.i = #None)"
+    },
+    {
+      "name": "Calendar",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Calendars",
+      "description": "Create a responsive month calendar",
+      "descriptionDe": "Erstellt einen Kalender.",
+      "declaration": "Declare.i Calendar(Gadget.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Calendar(Gadget.i, Flags.i = 0)"
+    },
+    {
+      "name": "Card",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Cards, Accordions and Tabs",
+      "description": "Create a card",
+      "descriptionDe": "Erstellt eine Karte.",
+      "declaration": "Declare.i Card(Gadget.i, Title$, Text$, Icon.i = -1, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Title$",
+          "name": "Title",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Icon.i = -1",
+          "name": "Icon",
+          "type": "i",
+          "default": "-1"
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Card(Gadget.i, Title$, Text$, Icon.i = -1, Flags.i = 0)"
+    },
+    {
+      "name": "Chart",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Charts",
+      "description": "Create a responsive chart",
+      "descriptionDe": "Erstellt ein Diagramm.",
+      "declaration": "Declare.i Chart(Gadget.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Chart(Gadget.i, Flags.i = 0)"
+    },
+    {
+      "name": "CheckBox",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create a checkbox",
+      "descriptionDe": "Erstellt ein Kontrollkästchen.",
+      "declaration": "Declare.i CheckBox(Gadget.i, Text$, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::CheckBox(Gadget.i, Text$, Flags.i = 0)"
+    },
+    {
+      "name": "ClearItems",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Clear items",
+      "descriptionDe": "Entfernt alle Einträge.",
+      "declaration": "Declare ClearItems(Gadget.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::ClearItems(Gadget.i)"
+    },
+    {
+      "name": "ClearSeries",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Charts",
+      "description": "Remove all chart data series",
+      "descriptionDe": "Entfernt alle Diagrammreihen.",
+      "declaration": "Declare ClearSeries(Gadget.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::ClearSeries(Gadget.i)"
+    },
+    {
+      "name": "ClearTimeSlots",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Timetables",
+      "description": "Remove all timetable time slots",
+      "descriptionDe": "Entfernt alle Stundenplan-Zeitfenster.",
+      "declaration": "Declare ClearTimeSlots(Gadget.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::ClearTimeSlots(Gadget.i)"
+    },
+    {
+      "name": "CloseAccordion",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Cards, Accordions and Tabs",
+      "description": "Close the accordion definition",
+      "descriptionDe": "Schließt die Akkordeondefinition.",
+      "declaration": "Declare CloseAccordion()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::CloseAccordion()"
+    },
+    {
+      "name": "CloseContainer",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Containers and Layout",
+      "description": "Close a container",
+      "descriptionDe": "Schließt den Container.",
+      "declaration": "Declare CloseContainer()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::CloseContainer()"
+    },
+    {
+      "name": "CloseDialog",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Dialogs and Notifications",
+      "description": "End a dialog definition",
+      "descriptionDe": "Schließt die Dialogdefinition.",
+      "declaration": "Declare CloseDialog()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::CloseDialog()"
+    },
+    {
+      "name": "CloseField",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Containers and Layout",
+      "description": "Close a field",
+      "descriptionDe": "Schließt das Feld.",
+      "declaration": "Declare CloseField()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::CloseField()"
+    },
+    {
+      "name": "CloseGrid",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Containers and Layout",
+      "description": "Close a grid",
+      "descriptionDe": "Schließt das Grid.",
+      "declaration": "Declare CloseGrid()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::CloseGrid()"
+    },
+    {
+      "name": "CloseListItem",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Close a list item",
+      "descriptionDe": "Schließt den Listeneintrag.",
+      "declaration": "Declare CloseListItem()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::CloseListItem()"
+    },
+    {
+      "name": "CloseMenu",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Menus and Navigation Bars",
+      "description": "Close the dropdown menu definition",
+      "descriptionDe": "Schließt die Menüdefinition.",
+      "declaration": "Declare CloseMenu()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::CloseMenu()"
+    },
+    {
+      "name": "CloseNavBar",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Menus and Navigation Bars",
+      "description": "Close a navigation bar",
+      "descriptionDe": "Schließt die Navigationsleiste.",
+      "declaration": "Declare CloseNavBar()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::CloseNavBar()"
+    },
+    {
+      "name": "ClosePage",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Application and Page Navigation",
+      "description": "Close a page definition",
+      "descriptionDe": "Schließt die Seitendefinition.",
+      "declaration": "Declare ClosePage()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::ClosePage()"
+    },
+    {
+      "name": "CloseTab",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Cards, Accordions and Tabs",
+      "description": "Close the tab definition",
+      "descriptionDe": "Schließt die Tabdefinition.",
+      "declaration": "Declare CloseTab()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::CloseTab()"
+    },
+    {
+      "name": "CloseTabBar",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Cards, Accordions and Tabs",
+      "description": "Close the tab bar definition",
+      "descriptionDe": "Schließt die Tab-Leisten-Definition.",
+      "declaration": "Declare CloseTabBar()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::CloseTabBar()"
+    },
+    {
+      "name": "ComboBox",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create a combo box",
+      "descriptionDe": "Erstellt ein Kombinationsfeld.",
+      "declaration": "Declare.i ComboBox(Gadget.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::ComboBox(Gadget.i, Flags.i = 0)"
+    },
+    {
+      "name": "CountColumns",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Responsive Tables",
+      "description": "Count table columns",
+      "descriptionDe": "Zählt Tabellenspalten.",
+      "declaration": "Declare.i CountColumns(Gadget.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::CountColumns(Gadget.i)"
+    },
+    {
+      "name": "CountItems",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Count items",
+      "descriptionDe": "Zählt Einträge.",
+      "declaration": "Declare.i CountItems(Gadget.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::CountItems(Gadget.i)"
+    },
+    {
+      "name": "CountSeries",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Charts",
+      "description": "Count chart data series",
+      "descriptionDe": "Zählt Diagrammreihen.",
+      "declaration": "Declare.i CountSeries(Gadget.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::CountSeries(Gadget.i)"
+    },
+    {
+      "name": "CountTimeSlots",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Timetables",
+      "description": "Count timetable time slots",
+      "descriptionDe": "Zählt Stundenplan-Zeitfenster.",
+      "declaration": "Declare.i CountTimeSlots(Gadget.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::CountTimeSlots(Gadget.i)"
+    },
+    {
+      "name": "CreateTheme",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Create a theme",
+      "descriptionDe": "Erstellt ein Theme.",
+      "declaration": "Declare.i CreateTheme(Theme.i, Primary.i = $333333, Accent.i = -1, Back.i = -1, Surface.i = -1, Text.i = -1, Border.i = -1)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Theme.i",
+          "name": "Theme",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Primary.i = $333333",
+          "name": "Primary",
+          "type": "i",
+          "default": "$333333"
+        },
+        {
+          "source": "Accent.i = -1",
+          "name": "Accent",
+          "type": "i",
+          "default": "-1"
+        },
+        {
+          "source": "Back.i = -1",
+          "name": "Back",
+          "type": "i",
+          "default": "-1"
+        },
+        {
+          "source": "Surface.i = -1",
+          "name": "Surface",
+          "type": "i",
+          "default": "-1"
+        },
+        {
+          "source": "Text.i = -1",
+          "name": "Text",
+          "type": "i",
+          "default": "-1"
+        },
+        {
+          "source": "Border.i = -1",
+          "name": "Border",
+          "type": "i",
+          "default": "-1"
+        }
+      ],
+      "signature": "WebUI::CreateTheme(Theme.i, Primary.i = $333333, Accent.i = -1, Back.i = -1, Surface.i = -1, Text.i = -1, Border.i = -1)"
+    },
+    {
+      "name": "DatePicker",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create a date picker",
+      "descriptionDe": "Erstellt eine Datumsauswahl.",
+      "declaration": "Declare.i DatePicker(Gadget.i, DateValue.i = #None, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "DateValue.i = #None",
+          "name": "DateValue",
+          "type": "i",
+          "default": "#None"
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::DatePicker(Gadget.i, DateValue.i = #None, Flags.i = 0)"
+    },
+    {
+      "name": "Editor",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create an editor",
+      "descriptionDe": "Erstellt einen Editor.",
+      "declaration": "Declare.i Editor(Gadget.i, Text$ = \"\", Rows.i = 4, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$ = \"\"",
+          "name": "Text",
+          "type": "s",
+          "default": "\"\""
+        },
+        {
+          "source": "Rows.i = 4",
+          "name": "Rows",
+          "type": "i",
+          "default": "4"
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Editor(Gadget.i, Text$ = \"\", Rows.i = 4, Flags.i = 0)"
+    },
+    {
+      "name": "FilePicker",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create a file picker",
+      "descriptionDe": "Erstellt eine Dateiauswahl.",
+      "declaration": "Declare.i FilePicker(Gadget.i, Accept$ = \"\", Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Accept$ = \"\"",
+          "name": "Accept",
+          "type": "s",
+          "default": "\"\""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::FilePicker(Gadget.i, Accept$ = \"\", Flags.i = 0)"
+    },
+    {
+      "name": "FreeElement",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Gadget State, Text and Lifecycle",
+      "description": "Remove an element",
+      "descriptionDe": "Entfernt eine Komponente.",
+      "declaration": "Declare.i FreeElement(Gadget.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::FreeElement(Gadget.i)"
+    },
+    {
+      "name": "FreeTheme",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Remove a theme",
+      "descriptionDe": "Entfernt ein Theme.",
+      "declaration": "Declare.i FreeTheme(Theme.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Theme.i",
+          "name": "Theme",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::FreeTheme(Theme.i)"
+    },
+    {
+      "name": "GetAttribute",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Functional Attributes",
+      "description": "Get a supported numeric attribute",
+      "descriptionDe": "Liest ein Integer-Attribut.",
+      "declaration": "Declare.i GetAttribute(Gadget.i, Attribute.s)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Attribute.s",
+          "name": "Attribute",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetAttribute(Gadget.i, Attribute.s)"
+    },
+    {
+      "name": "GetAttributeDouble",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Functional Attributes",
+      "description": "Get a decimal functional attribute",
+      "descriptionDe": "Liest ein Dezimalattribut.",
+      "declaration": "Declare.d GetAttributeDouble(Gadget.i, Attribute.s)",
+      "returnType": "d",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Attribute.s",
+          "name": "Attribute",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetAttributeDouble(Gadget.i, Attribute.s)"
+    },
+    {
+      "name": "GetAttributeText",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Functional Attributes",
+      "description": "Get a supported text attribute",
+      "descriptionDe": "Liest ein Textattribut.",
+      "declaration": "Declare.s GetAttributeText(Gadget.i, Attribute.s)",
+      "returnType": "s",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Attribute.s",
+          "name": "Attribute",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetAttributeText(Gadget.i, Attribute.s)"
+    },
+    {
+      "name": "GetCSS",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "CSS Customization",
+      "description": "Get a configured CSS property",
+      "descriptionDe": "Liest eine konfigurierte CSS-Eigenschaft.",
+      "declaration": "Declare.s GetCSS(Gadget.i, Property.s)",
+      "returnType": "s",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Property.s",
+          "name": "Property",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetCSS(Gadget.i, Property.s)"
+    },
+    {
+      "name": "GetIcon",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Images, Icons and HTML",
+      "description": "Get a gadget icon",
+      "descriptionDe": "Liest das zusätzliche Symbol einer Komponente.",
+      "declaration": "Declare.i GetIcon(Gadget.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetIcon(Gadget.i)"
+    },
+    {
+      "name": "GetItemAttribute",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Get an item attribute",
+      "descriptionDe": "Liest ein Integer-Eintragsattribut.",
+      "declaration": "Declare.i GetItemAttribute(Gadget.i, Item.i, Attribute.s)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Item.i",
+          "name": "Item",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Attribute.s",
+          "name": "Attribute",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetItemAttribute(Gadget.i, Item.i, Attribute.s)"
+    },
+    {
+      "name": "GetItemAttributeDouble",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Get a decimal item attribute",
+      "descriptionDe": "Liest ein Dezimal-Eintragsattribut.",
+      "declaration": "Declare.d GetItemAttributeDouble(Gadget.i, Item.i, Attribute.s)",
+      "returnType": "d",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Item.i",
+          "name": "Item",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Attribute.s",
+          "name": "Attribute",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetItemAttributeDouble(Gadget.i, Item.i, Attribute.s)"
+    },
+    {
+      "name": "GetItemText",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Get item text",
+      "descriptionDe": "Liest einen Eintragstext.",
+      "declaration": "Declare.s GetItemText(Gadget.i, Item.i, Column.i = 0)",
+      "returnType": "s",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Item.i",
+          "name": "Item",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Column.i = 0",
+          "name": "Column",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::GetItemText(Gadget.i, Item.i, Column.i = 0)"
+    },
+    {
+      "name": "GetMenu",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Menus and Navigation Bars",
+      "description": "Get a button's menu assignment",
+      "descriptionDe": "Liest das einer Schaltfläche zugeordnete Menü.",
+      "declaration": "Declare.i GetMenu(Gadget.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetMenu(Gadget.i)"
+    },
+    {
+      "name": "GetMenuSource",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Menus and Navigation Bars",
+      "description": "Get the last action menu trigger",
+      "descriptionDe": "Liefert den letzten Auslöser eines Aktionsmenüs.",
+      "declaration": "Declare.i GetMenuSource()",
+      "returnType": "i",
+      "parameters": [],
+      "signature": "WebUI::GetMenuSource()"
+    },
+    {
+      "name": "GetPaletteGadget",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Find the owning palette",
+      "descriptionDe": "Ermittelt die zugehörige Farbpalette.",
+      "declaration": "Declare.i GetPaletteGadget(Gadget.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetPaletteGadget(Gadget.i)"
+    },
+    {
+      "name": "GetState",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Gadget State, Text and Lifecycle",
+      "description": "Get the state of a supported gadget",
+      "descriptionDe": "Liest den Zustand einer unterstützten Komponente.",
+      "declaration": "Declare.i GetState(Gadget.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetState(Gadget.i)"
+    },
+    {
+      "name": "GetStatistic",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Charts",
+      "description": "Get a calculated chart statistic",
+      "descriptionDe": "Berechnet eine Diagrammstatistik.",
+      "declaration": "Declare.d GetStatistic(Gadget.i, Statistic.i, Series.i = #All, Flags.i = 0)",
+      "returnType": "d",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Statistic.i",
+          "name": "Statistic",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Series.i = #All",
+          "name": "Series",
+          "type": "i",
+          "default": "#All"
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::GetStatistic(Gadget.i, Statistic.i, Series.i = #All, Flags.i = 0)"
+    },
+    {
+      "name": "GetText",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Gadget State, Text and Lifecycle",
+      "description": "Get text from a supported gadget",
+      "descriptionDe": "Liest den Text einer unterstützten Komponente.",
+      "declaration": "Declare.s GetText(Gadget.i)",
+      "returnType": "s",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetText(Gadget.i)"
+    },
+    {
+      "name": "GetTheme",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Get the active theme",
+      "descriptionDe": "Liefert das aktive Theme.",
+      "declaration": "Declare.i GetTheme()",
+      "returnType": "i",
+      "parameters": [],
+      "signature": "WebUI::GetTheme()"
+    },
+    {
+      "name": "GetThemeColor",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Get a theme color",
+      "descriptionDe": "Liest eine Theme-Farbe.",
+      "declaration": "Declare.i GetThemeColor(Theme.i, ColorType.i, Resolved.i = #True, ElementType.i = #All)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Theme.i",
+          "name": "Theme",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "ColorType.i",
+          "name": "ColorType",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Resolved.i = #True",
+          "name": "Resolved",
+          "type": "i",
+          "default": "#True"
+        },
+        {
+          "source": "ElementType.i = #All",
+          "name": "ElementType",
+          "type": "i",
+          "default": "#All"
+        }
+      ],
+      "signature": "WebUI::GetThemeColor(Theme.i, ColorType.i, Resolved.i = #True, ElementType.i = #All)"
+    },
+    {
+      "name": "GetThemeMode",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Get the appearance mode",
+      "descriptionDe": "Liest den Darstellungsmodus.",
+      "declaration": "Declare.i GetThemeMode()",
+      "returnType": "i",
+      "parameters": [],
+      "signature": "WebUI::GetThemeMode()"
+    },
+    {
+      "name": "GetToolTip",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Gadget State, Text and Lifecycle",
+      "description": "Get a gadget tooltip",
+      "descriptionDe": "Liest den Tooltip einer Komponente.",
+      "declaration": "Declare.s GetToolTip(Gadget.i)",
+      "returnType": "s",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::GetToolTip(Gadget.i)"
+    },
+    {
+      "name": "GoBack",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Application and Page Navigation",
+      "description": "Navigate back",
+      "descriptionDe": "Navigiert zur vorherigen Seite.",
+      "declaration": "Declare GoBack()",
+      "returnType": "void",
+      "parameters": [],
+      "signature": "WebUI::GoBack()"
+    },
+    {
+      "name": "HideDialog",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Dialogs and Notifications",
+      "description": "Hide a dialog or requester",
+      "descriptionDe": "Blendet einen Dialog oder Meldungsdialog aus.",
+      "declaration": "Declare HideDialog(Gadget.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::HideDialog(Gadget.i)"
+    },
+    {
+      "name": "Html",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Images, Icons and HTML",
+      "description": "Insert HTML",
+      "descriptionDe": "Fügt HTML-Inhalt ein.",
+      "declaration": "Declare Html(Content$)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Content$",
+          "name": "Content",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::Html(Content$)"
+    },
+    {
+      "name": "Icon",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Images, Icons and HTML",
+      "description": "Create a standalone icon",
+      "descriptionDe": "Erstellt ein eigenständiges Symbol.",
+      "declaration": "Declare.i Icon(Gadget.i, IconID.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "IconID.i",
+          "name": "IconID",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::Icon(Gadget.i, IconID.i)"
+    },
+    {
+      "name": "IconFont",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Images, Icons and HTML",
+      "description": "Register a font glyph",
+      "descriptionDe": "Registriert ein Schriftzeichen als Symbol.",
+      "declaration": "Declare.i IconFont(Icon.i, Glyph$, FontFamily$ = \"\")",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Icon.i",
+          "name": "Icon",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Glyph$",
+          "name": "Glyph",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "FontFamily$ = \"\"",
+          "name": "FontFamily",
+          "type": "s",
+          "default": "\"\""
+        }
+      ],
+      "signature": "WebUI::IconFont(Icon.i, Glyph$, FontFamily$ = \"\")"
+    },
+    {
+      "name": "IconSVG",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Images, Icons and HTML",
+      "description": "Register an SVG icon",
+      "descriptionDe": "Registriert ein SVG-Symbol.",
+      "declaration": "Declare.i IconSVG(Icon.i, File$)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Icon.i",
+          "name": "Icon",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "File$",
+          "name": "File",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::IconSVG(Icon.i, File$)"
+    },
+    {
+      "name": "Image",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Images, Icons and HTML",
+      "description": "Create a gadget from a native image",
+      "descriptionDe": "Erstellt eine Komponente aus einer nativen Bildressource.",
+      "declaration": "Declare.i Image(Gadget.i, ImageID.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "ImageID.i",
+          "name": "ImageID",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Image(Gadget.i, ImageID.i, Flags.i = 0)"
+    },
+    {
+      "name": "Input",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create an input",
+      "descriptionDe": "Erstellt ein Eingabefeld.",
+      "declaration": "Declare.i Input(Gadget.i, Text$, PlaceHolder$ = \"\", Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "PlaceHolder$ = \"\"",
+          "name": "PlaceHolder",
+          "type": "s",
+          "default": "\"\""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Input(Gadget.i, Text$, PlaceHolder$ = \"\", Flags.i = 0)"
+    },
+    {
+      "name": "IsTheme",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Check a theme",
+      "descriptionDe": "Prüft, ob ein Theme existiert.",
+      "declaration": "Declare.i IsTheme(Theme.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Theme.i",
+          "name": "Theme",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::IsTheme(Theme.i)"
+    },
+    {
+      "name": "List",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Create a list",
+      "descriptionDe": "Erstellt eine Liste.",
+      "declaration": "Declare.i List(Gadget.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::List(Gadget.i, Flags.i = 0)"
+    },
+    {
+      "name": "Message",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Dialogs and Notifications",
+      "description": "Create and show an asynchronous requester",
+      "descriptionDe": "Erstellt und zeigt einen asynchronen Meldungsdialog.",
+      "declaration": "Declare.i Message(Gadget.i, Title$, Text$, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Title$",
+          "name": "Title",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Message(Gadget.i, Title$, Text$, Flags.i = 0)"
+    },
+    {
+      "name": "Notification",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Dialogs and Notifications",
+      "description": "Show a temporary notification",
+      "descriptionDe": "Zeigt eine Benachrichtigung.",
+      "declaration": "Declare Notification(Text$, Flags.i = 0, Duration.i = 3000)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        },
+        {
+          "source": "Duration.i = 3000",
+          "name": "Duration",
+          "type": "i",
+          "default": "3000"
+        }
+      ],
+      "signature": "WebUI::Notification(Text$, Flags.i = 0, Duration.i = 3000)"
+    },
+    {
+      "name": "OpenAccordion",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Cards, Accordions and Tabs",
+      "description": "Open a collapsible content section",
+      "descriptionDe": "Öffnet einen aufklappbaren Inhaltsbereich.",
+      "declaration": "Declare.i OpenAccordion(Gadget.i, Title$, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Title$",
+          "name": "Title",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::OpenAccordion(Gadget.i, Title$, Flags.i = 0)"
+    },
+    {
+      "name": "OpenContainer",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Containers and Layout",
+      "description": "Open a container",
+      "descriptionDe": "Öffnet einen Container.",
+      "declaration": "Declare.i OpenContainer(Container.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Container.i",
+          "name": "Container",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::OpenContainer(Container.i, Flags.i = 0)"
+    },
+    {
+      "name": "OpenDialog",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Dialogs and Notifications",
+      "description": "Begin a dialog definition",
+      "descriptionDe": "Öffnet eine Dialogdefinition.",
+      "declaration": "Declare.i OpenDialog(Gadget.i, Title$, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Title$",
+          "name": "Title",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::OpenDialog(Gadget.i, Title$, Flags.i = 0)"
+    },
+    {
+      "name": "OpenField",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Containers and Layout",
+      "description": "Open a field",
+      "descriptionDe": "Öffnet ein Feld.",
+      "declaration": "Declare.i OpenField(Container.i, Label$)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Container.i",
+          "name": "Container",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Label$",
+          "name": "Label",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::OpenField(Container.i, Label$)"
+    },
+    {
+      "name": "OpenGrid",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Containers and Layout",
+      "description": "Open a grid",
+      "descriptionDe": "Öffnet ein Grid.",
+      "declaration": "Declare.i OpenGrid(Grid.i, MinWidth.i = 280, MaxColumns.i = 3, Gap.i = 12)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Grid.i",
+          "name": "Grid",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "MinWidth.i = 280",
+          "name": "MinWidth",
+          "type": "i",
+          "default": "280"
+        },
+        {
+          "source": "MaxColumns.i = 3",
+          "name": "MaxColumns",
+          "type": "i",
+          "default": "3"
+        },
+        {
+          "source": "Gap.i = 12",
+          "name": "Gap",
+          "type": "i",
+          "default": "12"
+        }
+      ],
+      "signature": "WebUI::OpenGrid(Grid.i, MinWidth.i = 280, MaxColumns.i = 3, Gap.i = 12)"
+    },
+    {
+      "name": "OpenListItem",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Open a list item",
+      "descriptionDe": "Öffnet einen Listeneintrag.",
+      "declaration": "Declare.i OpenListItem(ListGadget.i, Text$, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "ListGadget.i",
+          "name": "ListGadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::OpenListItem(ListGadget.i, Text$, Flags.i = 0)"
+    },
+    {
+      "name": "OpenMenu",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Menus and Navigation Bars",
+      "description": "Open a dropdown menu definition",
+      "descriptionDe": "Öffnet eine Menüdefinition.",
+      "declaration": "Declare.i OpenMenu(MenuGadget.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "MenuGadget.i",
+          "name": "MenuGadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::OpenMenu(MenuGadget.i, Flags.i = 0)"
+    },
+    {
+      "name": "OpenNavBar",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Menus and Navigation Bars",
+      "description": "Open a navigation bar",
+      "descriptionDe": "Öffnet eine Navigationsleiste.",
+      "declaration": "Declare.i OpenNavBar(MenuGadget.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "MenuGadget.i",
+          "name": "MenuGadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::OpenNavBar(MenuGadget.i)"
+    },
+    {
+      "name": "OpenPage",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Application and Page Navigation",
+      "description": "Open a page definition",
+      "descriptionDe": "Öffnet eine Seitendefinition.",
+      "declaration": "Declare.i OpenPage(Page.i, Title$, ShowMenu.i = #False, MenuIcon.i = #None)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Page.i",
+          "name": "Page",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Title$",
+          "name": "Title",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "ShowMenu.i = #False",
+          "name": "ShowMenu",
+          "type": "i",
+          "default": "#False"
+        },
+        {
+          "source": "MenuIcon.i = #None",
+          "name": "MenuIcon",
+          "type": "i",
+          "default": "#None"
+        }
+      ],
+      "signature": "WebUI::OpenPage(Page.i, Title$, ShowMenu.i = #False, MenuIcon.i = #None)"
+    },
+    {
+      "name": "OpenTab",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Cards, Accordions and Tabs",
+      "description": "Open a tab content section",
+      "descriptionDe": "Öffnet einen Tab-Inhalt.",
+      "declaration": "Declare.i OpenTab(Title$, Icon.i = #None)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Title$",
+          "name": "Title",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Icon.i = #None",
+          "name": "Icon",
+          "type": "i",
+          "default": "#None"
+        }
+      ],
+      "signature": "WebUI::OpenTab(Title$, Icon.i = #None)"
+    },
+    {
+      "name": "OpenTabBar",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Cards, Accordions and Tabs",
+      "description": "Open a responsive tab bar",
+      "descriptionDe": "Öffnet eine Tab-Leiste.",
+      "declaration": "Declare.i OpenTabBar(Gadget.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::OpenTabBar(Gadget.i, Flags.i = 0)"
+    },
+    {
+      "name": "Option",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create an option",
+      "descriptionDe": "Erstellt eine Option.",
+      "declaration": "Declare.i Option(Gadget.i, Text$, Group$, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Group$",
+          "name": "Group",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Option(Gadget.i, Text$, Group$, Flags.i = 0)"
+    },
+    {
+      "name": "PaletteGadget",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Create a color palette",
+      "descriptionDe": "Erstellt eine Farbpalette.",
+      "declaration": "Declare.i PaletteGadget(Gadget.i, Color.i = $333333, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Color.i = $333333",
+          "name": "Color",
+          "type": "i",
+          "default": "$333333"
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::PaletteGadget(Gadget.i, Color.i = $333333, Flags.i = 0)"
+    },
+    {
+      "name": "ProgressBar",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create a progress bar",
+      "descriptionDe": "Erstellt eine Fortschrittsanzeige.",
+      "declaration": "Declare.i ProgressBar(Gadget.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::ProgressBar(Gadget.i, Flags.i = 0)"
+    },
+    {
+      "name": "RemoveColumn",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Responsive Tables",
+      "description": "Remove a table column",
+      "descriptionDe": "Entfernt eine Tabellenspalte.",
+      "declaration": "Declare RemoveColumn(Gadget.i, Column.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Column.i",
+          "name": "Column",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::RemoveColumn(Gadget.i, Column.i)"
+    },
+    {
+      "name": "RemoveItem",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Remove an item",
+      "descriptionDe": "Entfernt einen Eintrag.",
+      "declaration": "Declare.i RemoveItem(Gadget.i, Position.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Position.i",
+          "name": "Position",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::RemoveItem(Gadget.i, Position.i)"
+    },
+    {
+      "name": "RemoveSeries",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Charts",
+      "description": "Remove a chart data series",
+      "descriptionDe": "Entfernt eine Diagrammreihe.",
+      "declaration": "Declare RemoveSeries(Gadget.i, Series.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Series.i",
+          "name": "Series",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::RemoveSeries(Gadget.i, Series.i)"
+    },
+    {
+      "name": "RemoveTimeSlot",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Timetables",
+      "description": "Remove a timetable time slot",
+      "descriptionDe": "Entfernt ein Stundenplan-Zeitfenster.",
+      "declaration": "Declare RemoveTimeSlot(Gadget.i, Slot.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Slot.i",
+          "name": "Slot",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::RemoveTimeSlot(Gadget.i, Slot.i)"
+    },
+    {
+      "name": "ResetColor",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Reset element colors",
+      "descriptionDe": "Setzt eine oder mehrere Komponentenfarben zurück.",
+      "declaration": "Declare.i ResetColor(Gadget.i, ColorType.i = #All)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "ColorType.i = #All",
+          "name": "ColorType",
+          "type": "i",
+          "default": "#All"
+        }
+      ],
+      "signature": "WebUI::ResetColor(Gadget.i, ColorType.i = #All)"
+    },
+    {
+      "name": "ResetCSS",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "CSS Customization",
+      "description": "Reset one or all configured CSS properties",
+      "descriptionDe": "Setzt eine oder alle konfigurierten CSS-Eigenschaften zurück.",
+      "declaration": "Declare ResetCSS(Gadget.i, Property.s = \"\")",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Property.s = \"\"",
+          "name": "Property",
+          "type": "s",
+          "default": "\"\""
+        }
+      ],
+      "signature": "WebUI::ResetCSS(Gadget.i, Property.s = \"\")"
+    },
+    {
+      "name": "SetAttribute",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Functional Attributes",
+      "description": "Set a supported functional attribute",
+      "descriptionDe": "Setzt ein Integer-Attribut.",
+      "declaration": "Declare.i SetAttribute(Gadget.i, Attribute.s, Value.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Attribute.s",
+          "name": "Attribute",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Value.i",
+          "name": "Value",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetAttribute(Gadget.i, Attribute.s, Value.i)"
+    },
+    {
+      "name": "SetAttributeDouble",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Functional Attributes",
+      "description": "Set a decimal functional attribute",
+      "descriptionDe": "Setzt ein Dezimalattribut.",
+      "declaration": "Declare.i SetAttributeDouble(Gadget.i, Attribute.s, Value.d)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Attribute.s",
+          "name": "Attribute",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Value.d",
+          "name": "Value",
+          "type": "d",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetAttributeDouble(Gadget.i, Attribute.s, Value.d)"
+    },
+    {
+      "name": "SetAttributeText",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Functional Attributes",
+      "description": "Set a supported text attribute",
+      "descriptionDe": "Setzt ein Textattribut.",
+      "declaration": "Declare.i SetAttributeText(Gadget.i, Attribute.s, Text$)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Attribute.s",
+          "name": "Attribute",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetAttributeText(Gadget.i, Attribute.s, Text$)"
+    },
+    {
+      "name": "SetColor",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Set an element color",
+      "descriptionDe": "Setzt eine Komponentenfarbe.",
+      "declaration": "Declare SetColor(Gadget.i, ColorType.i, Color.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "ColorType.i",
+          "name": "ColorType",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Color.i",
+          "name": "Color",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetColor(Gadget.i, ColorType.i, Color.i)"
+    },
+    {
+      "name": "SetCSS",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "CSS Customization",
+      "description": "Set an individual CSS property",
+      "descriptionDe": "Setzt eine CSS-Eigenschaft.",
+      "declaration": "Declare.i SetCSS(Gadget.i, Property.s, Value.s)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Property.s",
+          "name": "Property",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Value.s",
+          "name": "Value",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetCSS(Gadget.i, Property.s, Value.s)"
+    },
+    {
+      "name": "SetIcon",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Images, Icons and HTML",
+      "description": "Set a gadget icon",
+      "descriptionDe": "Setzt das zusätzliche Symbol einer Komponente.",
+      "declaration": "Declare.i SetIcon(Gadget.i, Icon.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Icon.i",
+          "name": "Icon",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetIcon(Gadget.i, Icon.i)"
+    },
+    {
+      "name": "SetIconColor",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Images, Icons and HTML",
+      "description": "Set an icon color",
+      "descriptionDe": "Setzt die Farbe eines registrierten Symbols.",
+      "declaration": "Declare.i SetIconColor(Icon.i, Color.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Icon.i",
+          "name": "Icon",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Color.i",
+          "name": "Color",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetIconColor(Icon.i, Color.i)"
+    },
+    {
+      "name": "SetItemAttribute",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Set an item attribute",
+      "descriptionDe": "Setzt ein Integer-Eintragsattribut.",
+      "declaration": "Declare.i SetItemAttribute(Gadget.i, Item.i, Attribute.s, Value.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Item.i",
+          "name": "Item",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Attribute.s",
+          "name": "Attribute",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Value.i",
+          "name": "Value",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetItemAttribute(Gadget.i, Item.i, Attribute.s, Value.i)"
+    },
+    {
+      "name": "SetItemAttributeDouble",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Set a decimal item attribute",
+      "descriptionDe": "Setzt ein Dezimal-Eintragsattribut.",
+      "declaration": "Declare.i SetItemAttributeDouble(Gadget.i, Item.i, Attribute.s, Value.d)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Item.i",
+          "name": "Item",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Attribute.s",
+          "name": "Attribute",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Value.d",
+          "name": "Value",
+          "type": "d",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetItemAttributeDouble(Gadget.i, Item.i, Attribute.s, Value.d)"
+    },
+    {
+      "name": "SetItemText",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Lists and Shared Item Management",
+      "description": "Set item text",
+      "descriptionDe": "Setzt einen Eintragstext.",
+      "declaration": "Declare SetItemText(Gadget.i, Item.i, Text$, Column.i = 0)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Item.i",
+          "name": "Item",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Column.i = 0",
+          "name": "Column",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::SetItemText(Gadget.i, Item.i, Text$, Column.i = 0)"
+    },
+    {
+      "name": "SetMenu",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Menus and Navigation Bars",
+      "description": "Assign a menu to a button",
+      "descriptionDe": "Ordnet einer Schaltfläche ein Menü zu.",
+      "declaration": "Declare.i SetMenu(Gadget.i, Menu.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Menu.i",
+          "name": "Menu",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetMenu(Gadget.i, Menu.i)"
+    },
+    {
+      "name": "SetState",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Gadget State, Text and Lifecycle",
+      "description": "Set the state of a supported gadget",
+      "descriptionDe": "Setzt den Zustand einer unterstützten Komponente.",
+      "declaration": "Declare.i SetState(Gadget.i, State.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "State.i",
+          "name": "State",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetState(Gadget.i, State.i)"
+    },
+    {
+      "name": "SetText",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Gadget State, Text and Lifecycle",
+      "description": "Set text on a supported gadget",
+      "descriptionDe": "Setzt den Text einer unterstützten Komponente.",
+      "declaration": "Declare SetText(Gadget.i, Text$)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetText(Gadget.i, Text$)"
+    },
+    {
+      "name": "SetTheme",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Select a theme",
+      "descriptionDe": "Wählt ein Theme aus.",
+      "declaration": "Declare.i SetTheme(Theme.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Theme.i",
+          "name": "Theme",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetTheme(Theme.i)"
+    },
+    {
+      "name": "SetThemeColor",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Set a theme color",
+      "descriptionDe": "Setzt eine Theme-Farbe.",
+      "declaration": "Declare.i SetThemeColor(Theme.i, ColorType.i, Color.i, ElementType.i = #All)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Theme.i",
+          "name": "Theme",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "ColorType.i",
+          "name": "ColorType",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Color.i",
+          "name": "Color",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "ElementType.i = #All",
+          "name": "ElementType",
+          "type": "i",
+          "default": "#All"
+        }
+      ],
+      "signature": "WebUI::SetThemeColor(Theme.i, ColorType.i, Color.i, ElementType.i = #All)"
+    },
+    {
+      "name": "SetThemeMode",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Themes and Colors",
+      "description": "Set the appearance mode",
+      "descriptionDe": "Setzt den Darstellungsmodus.",
+      "declaration": "Declare.i SetThemeMode(Mode.i)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Mode.i",
+          "name": "Mode",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetThemeMode(Mode.i)"
+    },
+    {
+      "name": "SetToolTip",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Gadget State, Text and Lifecycle",
+      "description": "Set a gadget tooltip",
+      "descriptionDe": "Setzt den Tooltip einer Komponente.",
+      "declaration": "Declare SetToolTip(Gadget.i, Text$)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::SetToolTip(Gadget.i, Text$)"
+    },
+    {
+      "name": "ShowDialog",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Dialogs and Notifications",
+      "description": "Show a dialog or requester",
+      "descriptionDe": "Zeigt einen Dialog oder Meldungsdialog.",
+      "declaration": "Declare ShowDialog(Gadget.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::ShowDialog(Gadget.i)"
+    },
+    {
+      "name": "ShowPage",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Application and Page Navigation",
+      "description": "Navigate to a page",
+      "descriptionDe": "Navigiert zu einer Seite.",
+      "declaration": "Declare ShowPage(Page.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Page.i",
+          "name": "Page",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::ShowPage(Page.i)"
+    },
+    {
+      "name": "SpinBox",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create a spin box",
+      "descriptionDe": "Erstellt ein Drehfeld.",
+      "declaration": "Declare.i SpinBox(Gadget.i, Minimum.i, Maximum.i, StepValue.i = 1, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Minimum.i",
+          "name": "Minimum",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Maximum.i",
+          "name": "Maximum",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "StepValue.i = 1",
+          "name": "StepValue",
+          "type": "i",
+          "default": "1"
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::SpinBox(Gadget.i, Minimum.i, Maximum.i, StepValue.i = 1, Flags.i = 0)"
+    },
+    {
+      "name": "Start",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Application and Page Navigation",
+      "description": "Start the application",
+      "descriptionDe": "Startet die Anwendung.",
+      "declaration": "Declare Start(Page.i)",
+      "returnType": "void",
+      "parameters": [
+        {
+          "source": "Page.i",
+          "name": "Page",
+          "type": "i",
+          "default": ""
+        }
+      ],
+      "signature": "WebUI::Start(Page.i)"
+    },
+    {
+      "name": "Switch",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create a switch",
+      "descriptionDe": "Erstellt einen Schalter.",
+      "declaration": "Declare.i Switch(Gadget.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Switch(Gadget.i, Flags.i = 0)"
+    },
+    {
+      "name": "Table",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Responsive Tables",
+      "description": "Create a responsive table",
+      "descriptionDe": "Erstellt eine Tabelle.",
+      "declaration": "Declare.i Table(Gadget.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Table(Gadget.i, Flags.i = 0)"
+    },
+    {
+      "name": "TestProbe",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": true,
+      "group": "Test Commands (test builds only)",
+      "description": "Inspect or control test instrumentation",
+      "descriptionDe": "Prüft oder steuert die Testinstrumentierung.",
+      "declaration": "Declare.s TestProbe(Command.i, Value.i = 0)",
+      "returnType": "s",
+      "parameters": [
+        {
+          "source": "Command.i",
+          "name": "Command",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Value.i = 0",
+          "name": "Value",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::TestProbe(Command.i, Value.i = 0)"
+    },
+    {
+      "name": "Text",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create text",
+      "descriptionDe": "Erstellt eine Textkomponente.",
+      "declaration": "Declare.i Text(Gadget.i, Text$, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Text$",
+          "name": "Text",
+          "type": "s",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Text(Gadget.i, Text$, Flags.i = 0)"
+    },
+    {
+      "name": "TimePicker",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create a time picker",
+      "descriptionDe": "Erstellt eine Zeitauswahl.",
+      "declaration": "Declare.i TimePicker(Gadget.i, TimeValue.i = 0, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "TimeValue.i = 0",
+          "name": "TimeValue",
+          "type": "i",
+          "default": "0"
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::TimePicker(Gadget.i, TimeValue.i = 0, Flags.i = 0)"
+    },
+    {
+      "name": "Timetable",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Timetables",
+      "description": "Create a responsive weekly timetable",
+      "descriptionDe": "Erstellt einen Wochenstundenplan.",
+      "declaration": "Declare.i Timetable(Gadget.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::Timetable(Gadget.i, Flags.i = 0)"
+    },
+    {
+      "name": "TrackBar",
+      "kind": "procedure",
+      "visibility": "public",
+      "testOnly": false,
+      "group": "Basic Controls",
+      "description": "Create a slider",
+      "descriptionDe": "Erstellt einen Schieberegler.",
+      "declaration": "Declare.i TrackBar(Gadget.i, Minimum.i, Maximum.i, StepValue.i, Flags.i = 0)",
+      "returnType": "i",
+      "parameters": [
+        {
+          "source": "Gadget.i",
+          "name": "Gadget",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Minimum.i",
+          "name": "Minimum",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Maximum.i",
+          "name": "Maximum",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "StepValue.i",
+          "name": "StepValue",
+          "type": "i",
+          "default": ""
+        },
+        {
+          "source": "Flags.i = 0",
+          "name": "Flags",
+          "type": "i",
+          "default": "0"
+        }
+      ],
+      "signature": "WebUI::TrackBar(Gadget.i, Minimum.i, Maximum.i, StepValue.i, Flags.i = 0)"
+    }
+  ],
+  "constants": [
+    {
+      "name": "#AccentColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Accent color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "7",
+      "numericValue": 7
+    },
+    {
+      "name": "#Accordion",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Accordion element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "23",
+      "numericValue": 23
+    },
+    {
+      "name": "#ActionMenu",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Presentation and Control Flags",
+      "description": "Define an assignable action menu",
+      "descriptionDe": "Zuweisbares Aktionsmenü definieren.",
+      "value": "$00010000",
+      "numericValue": null
+    },
+    {
+      "name": "#ActiveColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Active or selected color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "14",
+      "numericValue": 14
+    },
+    {
+      "name": "#AgendaView",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Calendar Views and Events",
+      "description": "Show the calendar agenda view",
+      "descriptionDe": "Show the Kalender Agenda-Ansicht.",
+      "value": "$00008000",
+      "numericValue": null
+    },
+    {
+      "name": "#All",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Values and Sentinels",
+      "description": "Apply to all properties or element types",
+      "descriptionDe": "Auf alle Eigenschaften oder Elementtypen anwenden.",
+      "value": "-1",
+      "numericValue": -1
+    },
+    {
+      "name": "#AllDay",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Calendar Views and Events",
+      "description": "Define an all-day calendar event",
+      "descriptionDe": "Define an all-day Kalender event.",
+      "value": "$00010000",
+      "numericValue": null
+    },
+    {
+      "name": "#AllowAuto",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Color Palette Options",
+      "description": "Allow automatic palette color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "$10000000",
+      "numericValue": null
+    },
+    {
+      "name": "#Android",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Alignment and Platform Aliases",
+      "description": "Native MobileUI Android constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Android",
+      "numericValue": null
+    },
+    {
+      "name": "#Area",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Display an area chart",
+      "descriptionDe": "Flächendiagramm anzeigen.",
+      "value": "$00010000",
+      "numericValue": null
+    },
+    {
+      "name": "#Auto",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Values and Sentinels",
+      "description": "Determine a value automatically",
+      "descriptionDe": "Determine a Wert automatisch.",
+      "value": "-1",
+      "numericValue": -1
+    },
+    {
+      "name": "#AutoHeight",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Presentation and Control Flags",
+      "description": "Resize an editor to its content",
+      "descriptionDe": "Editorhöhe an den Inhalt anpassen.",
+      "value": "$00020000",
+      "numericValue": null
+    },
+    {
+      "name": "#Average",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Average of valid chart values",
+      "descriptionDe": "Average of gültige Diagrammwerte.",
+      "value": "4",
+      "numericValue": 4
+    },
+    {
+      "name": "#BackButton",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI BackButton constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_BackButton",
+      "numericValue": null
+    },
+    {
+      "name": "#BackColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Background color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "9",
+      "numericValue": 9
+    },
+    {
+      "name": "#Bar",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Display a bar chart",
+      "descriptionDe": "Balkendiagramm anzeigen.",
+      "value": "$00800000",
+      "numericValue": null
+    },
+    {
+      "name": "#Body",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Text Variants",
+      "description": "Body text variant",
+      "descriptionDe": "Body Textvariante.",
+      "value": "$400000",
+      "numericValue": null
+    },
+    {
+      "name": "#BorderColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Border color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "12",
+      "numericValue": 12
+    },
+    {
+      "name": "#Button",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Button element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "6",
+      "numericValue": 6
+    },
+    {
+      "name": "#Calendar",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Calendar element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "32",
+      "numericValue": 32
+    },
+    {
+      "name": "#Cancel",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message Requester Buttons and Results",
+      "description": "Cancel requester result",
+      "descriptionDe": "Cancel MeldungsDialog result.",
+      "value": "8",
+      "numericValue": 8
+    },
+    {
+      "name": "#Caption",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Text Variants",
+      "description": "Caption text variant",
+      "descriptionDe": "Caption Textvariante.",
+      "value": "$800000",
+      "numericValue": null
+    },
+    {
+      "name": "#Card",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Card element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "2",
+      "numericValue": 2
+    },
+    {
+      "name": "#CategoryAxis",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Use a category horizontal axis",
+      "descriptionDe": "Kategorien auf der horizontalen Achse verwenden.",
+      "value": "0",
+      "numericValue": 0
+    },
+    {
+      "name": "#Center",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Alignment and Platform Aliases",
+      "description": "Native MobileUI Center constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Center",
+      "numericValue": null
+    },
+    {
+      "name": "#Change",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Change between first and last values",
+      "descriptionDe": "Change between ersten und letzten Werte.",
+      "value": "7",
+      "numericValue": 7
+    },
+    {
+      "name": "#Chart",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Chart element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "34",
+      "numericValue": 34
+    },
+    {
+      "name": "#CheckBox",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Checkbox element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "11",
+      "numericValue": 11
+    },
+    {
+      "name": "#Chevron",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI List Aliases",
+      "description": "Native MobileUI Chevron constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Chevron",
+      "numericValue": null
+    },
+    {
+      "name": "#Circular",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Input and Progress Aliases",
+      "description": "Native MobileUI Circular constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Circular",
+      "numericValue": null
+    },
+    {
+      "name": "#Closable",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Dialog and Popup Presentation",
+      "description": "Enable dialog dismissal",
+      "descriptionDe": "Schließen des Dialogs ermöglichen.",
+      "value": "$00400000",
+      "numericValue": null
+    },
+    {
+      "name": "#Column",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Display a column chart",
+      "descriptionDe": "Säulendiagramm anzeigen.",
+      "value": "$00400000",
+      "numericValue": null
+    },
+    {
+      "name": "#ComboBox",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Combo box element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "17",
+      "numericValue": 17
+    },
+    {
+      "name": "#Compact",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Color Palette Options",
+      "description": "Use compact palette layout",
+      "descriptionDe": "Use compact palette layout.",
+      "value": "$04000000",
+      "numericValue": null
+    },
+    {
+      "name": "#Container",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI List Aliases",
+      "description": "Native MobileUI Container constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Container",
+      "numericValue": null
+    },
+    {
+      "name": "#ContainerElement",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Container element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "5",
+      "numericValue": 5
+    },
+    {
+      "name": "#Count",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Count valid chart values",
+      "descriptionDe": "Count gültige Diagrammwerte.",
+      "value": "0",
+      "numericValue": 0
+    },
+    {
+      "name": "#CustomColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Color Palette Options",
+      "description": "Enable custom palette colors",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "$08000000",
+      "numericValue": null
+    },
+    {
+      "name": "#DarkMode",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Themes and Appearance Modes",
+      "description": "Dark appearance",
+      "descriptionDe": "Dunkle Darstellung.",
+      "value": "1",
+      "numericValue": 1
+    },
+    {
+      "name": "#DatePicker",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Date picker element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "19",
+      "numericValue": 19
+    },
+    {
+      "name": "#DayView",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Calendar Views and Events",
+      "description": "Show the calendar day view",
+      "descriptionDe": "Show the Kalender Tagesansicht.",
+      "value": "$00002000",
+      "numericValue": null
+    },
+    {
+      "name": "#Dialog",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI Dialog constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Dialog",
+      "numericValue": null
+    },
+    {
+      "name": "#DialogElement",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Dialog theme element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "28",
+      "numericValue": 28
+    },
+    {
+      "name": "#Donut",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Display a donut chart",
+      "descriptionDe": "Ringdiagramm anzeigen.",
+      "value": "$00000200",
+      "numericValue": null
+    },
+    {
+      "name": "#Editor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Editor element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "18",
+      "numericValue": 18
+    },
+    {
+      "name": "#Error",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Values and Sentinels",
+      "description": "Indicate an error",
+      "descriptionDe": "Fehler kennzeichnen.",
+      "value": "-2",
+      "numericValue": -2
+    },
+    {
+      "name": "#ErrorMessage",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message and Notification Types",
+      "description": "Error message type",
+      "descriptionDe": "Fehlermeldung.",
+      "value": "$08000000",
+      "numericValue": null
+    },
+    {
+      "name": "#Expandable",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI List Aliases",
+      "description": "Native MobileUI Expandable constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Expandable",
+      "numericValue": null
+    },
+    {
+      "name": "#Expanded",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Presentation and Control Flags",
+      "description": "Open an accordion initially",
+      "descriptionDe": "Akkordeon anfangs geöffnet anzeigen.",
+      "value": "$00400000",
+      "numericValue": null
+    },
+    {
+      "name": "#FilePicker",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "File picker element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "22",
+      "numericValue": 22
+    },
+    {
+      "name": "#FocusColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Focus color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "16",
+      "numericValue": 16
+    },
+    {
+      "name": "#GridLines",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Table Layout and Sorting",
+      "description": "Show table grid lines",
+      "descriptionDe": "Tabellengitternetz anzeigen.",
+      "value": "$00800000",
+      "numericValue": null
+    },
+    {
+      "name": "#Header",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI List Aliases",
+      "description": "Native MobileUI Header constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Header",
+      "numericValue": null
+    },
+    {
+      "name": "#Heading",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Text Variants",
+      "description": "Heading text variant",
+      "descriptionDe": "Heading Textvariante.",
+      "value": "$200000",
+      "numericValue": null
+    },
+    {
+      "name": "#HoverColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Hover color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "13",
+      "numericValue": 13
+    },
+    {
+      "name": "#Icon",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI Icon constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Icon",
+      "numericValue": null
+    },
+    {
+      "name": "#IconColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Icon color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "17",
+      "numericValue": 17
+    },
+    {
+      "name": "#Image",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Image element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "15",
+      "numericValue": 15
+    },
+    {
+      "name": "#InactiveColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Inactive color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "15",
+      "numericValue": 15
+    },
+    {
+      "name": "#Indeterminate",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Input and Progress Aliases",
+      "description": "Native MobileUI Indeterminate constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Indeterminate",
+      "numericValue": null
+    },
+    {
+      "name": "#Info",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message and Notification Types",
+      "description": "Information message type",
+      "descriptionDe": "Informationsmeldung.",
+      "value": "$01000000",
+      "numericValue": null
+    },
+    {
+      "name": "#Inline",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Dialog and Popup Presentation",
+      "description": "Use embedded dialog presentation",
+      "descriptionDe": "Eingebettete Dialogdarstellung verwenden.",
+      "value": "$00200000",
+      "numericValue": null
+    },
+    {
+      "name": "#Input",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Input element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "8",
+      "numericValue": 8
+    },
+    {
+      "name": "#iOS",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Alignment and Platform Aliases",
+      "description": "Native MobileUI iOS constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_iOS",
+      "numericValue": null
+    },
+    {
+      "name": "#Left",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Alignment and Platform Aliases",
+      "description": "Native MobileUI Left constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Left",
+      "numericValue": null
+    },
+    {
+      "name": "#LightMode",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Themes and Appearance Modes",
+      "description": "Light appearance",
+      "descriptionDe": "Helle Darstellung.",
+      "value": "0",
+      "numericValue": 0
+    },
+    {
+      "name": "#Line",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Display a line chart",
+      "descriptionDe": "Liniendiagramm anzeigen.",
+      "value": "0",
+      "numericValue": 0
+    },
+    {
+      "name": "#List",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "List element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "9",
+      "numericValue": 9
+    },
+    {
+      "name": "#ListBorder",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI List Aliases",
+      "description": "Native #PB_Mobile_InSet list style",
+      "descriptionDe": "Native #pb_mobile_inset list style.",
+      "value": "#PB_Mobile_InSet",
+      "numericValue": null
+    },
+    {
+      "name": "#LongDivider",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI List Aliases",
+      "description": "Native MobileUI LongDivider constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_LongDivider",
+      "numericValue": null
+    },
+    {
+      "name": "#Maximum",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Maximum valid chart value",
+      "descriptionDe": "Maximum valid Diagramm value.",
+      "value": "3",
+      "numericValue": 3
+    },
+    {
+      "name": "#Median",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Median of valid chart values",
+      "descriptionDe": "Median of gültige Diagrammwerte.",
+      "value": "5",
+      "numericValue": 5
+    },
+    {
+      "name": "#Menu",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Dropdown menu element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "25",
+      "numericValue": 25
+    },
+    {
+      "name": "#MenuItem",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Menu item element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "26",
+      "numericValue": 26
+    },
+    {
+      "name": "#MessageRequester",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Requester theme element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "29",
+      "numericValue": 29
+    },
+    {
+      "name": "#Minimum",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Minimum valid chart value",
+      "descriptionDe": "Minimum valid Diagramm value.",
+      "value": "2",
+      "numericValue": 2
+    },
+    {
+      "name": "#MobileCards",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Mobile Table Presentation",
+      "description": "Show full mobile cards",
+      "descriptionDe": "Vollständige mobile Karten anzeigen.",
+      "value": "$00080000",
+      "numericValue": null
+    },
+    {
+      "name": "#MobileColumns",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Mobile Table Presentation",
+      "description": "Treat table columns as records",
+      "descriptionDe": "Tabellenspalten als Datensätze behandeln.",
+      "value": "$00020000",
+      "numericValue": null
+    },
+    {
+      "name": "#MobileCompact",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Mobile Table Presentation",
+      "description": "Show expandable mobile cards",
+      "descriptionDe": "Erweiterbare mobile Karten anzeigen.",
+      "value": "$00400000",
+      "numericValue": null
+    },
+    {
+      "name": "#MobileRows",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Mobile Table Presentation",
+      "description": "Treat table rows as records",
+      "descriptionDe": "Tabellenzeilen als Datensätze behandeln.",
+      "value": "$00010000",
+      "numericValue": null
+    },
+    {
+      "name": "#MobileScroll",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Mobile Table Presentation",
+      "description": "Keep a scrollable mobile table",
+      "descriptionDe": "Mobile Tabelle scrollbar halten.",
+      "value": "$01000000",
+      "numericValue": null
+    },
+    {
+      "name": "#Modal",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Dialog and Popup Presentation",
+      "description": "Use modal dialog presentation",
+      "descriptionDe": "Modale Dialogdarstellung verwenden.",
+      "value": "$00100000",
+      "numericValue": null
+    },
+    {
+      "name": "#MonthView",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Calendar Views and Events",
+      "description": "Show the calendar month view",
+      "descriptionDe": "Show the Kalender Monatsansicht.",
+      "value": "$00080000",
+      "numericValue": null
+    },
+    {
+      "name": "#MultiSelect",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Presentation and Control Flags",
+      "description": "Allow multiple file or calendar selections",
+      "descriptionDe": "Mehrfachauswahl von Dateien oder Kalenderdaten erlauben.",
+      "value": "$00001000",
+      "numericValue": null
+    },
+    {
+      "name": "#NavBar",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Navigation element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "4",
+      "numericValue": 4
+    },
+    {
+      "name": "#No",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message Requester Buttons and Results",
+      "description": "No requester result",
+      "descriptionDe": "No MeldungsDialog result.",
+      "value": "#PB_MessageRequester_No",
+      "numericValue": null
+    },
+    {
+      "name": "#NoDivider",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI List Aliases",
+      "description": "Native MobileUI NoDivider constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_NoDivider",
+      "numericValue": null
+    },
+    {
+      "name": "#None",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Values and Sentinels",
+      "description": "No value or selection",
+      "descriptionDe": "Kein Wert oder keine Auswahl.",
+      "value": "-1",
+      "numericValue": -1
+    },
+    {
+      "name": "#Notification",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Notification theme element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "30",
+      "numericValue": 30
+    },
+    {
+      "name": "#Numeric",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Input and Progress Aliases",
+      "description": "Native MobileUI Numeric constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Numeric",
+      "numericValue": null
+    },
+    {
+      "name": "#OK",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message Requester Buttons and Results",
+      "description": "Show an OK button",
+      "descriptionDe": "Eine OK-Schaltfläche anzeigen.",
+      "value": "#PB_MessageRequester_Ok",
+      "numericValue": null
+    },
+    {
+      "name": "#OKCancel",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message Requester Buttons and Results",
+      "description": "Show OK and Cancel buttons",
+      "descriptionDe": "OK- und Abbrechen-Schaltflächen anzeigen.",
+      "value": "$00010000",
+      "numericValue": null
+    },
+    {
+      "name": "#Option",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Option element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "12",
+      "numericValue": 12
+    },
+    {
+      "name": "#OriginalColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Values and Sentinels",
+      "description": "Preserve original icon colors",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "-2",
+      "numericValue": -2
+    },
+    {
+      "name": "#Outline",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Button Variants",
+      "description": "Outlined button variant",
+      "descriptionDe": "Outlined Schaltflächenvariante.",
+      "value": "$400000",
+      "numericValue": null
+    },
+    {
+      "name": "#Page",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI Page constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Page",
+      "numericValue": null
+    },
+    {
+      "name": "#PageElement",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Page element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "1",
+      "numericValue": 1
+    },
+    {
+      "name": "#Palette",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Palette element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "16",
+      "numericValue": 16
+    },
+    {
+      "name": "#Password",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Input and Progress Aliases",
+      "description": "Native MobileUI Password constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Password",
+      "numericValue": null
+    },
+    {
+      "name": "#PercentChange",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Percentage change from the first value",
+      "descriptionDe": "Percentage change from the erster Wert.",
+      "value": "8",
+      "numericValue": 8
+    },
+    {
+      "name": "#Pie",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Display a pie chart",
+      "descriptionDe": "Kreisdiagramm anzeigen.",
+      "value": "$00000100",
+      "numericValue": null
+    },
+    {
+      "name": "#PlaceHolderColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Placeholder text color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "18",
+      "numericValue": 18
+    },
+    {
+      "name": "#Pop",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI Pop constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Pop",
+      "numericValue": null
+    },
+    {
+      "name": "#PopOver",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI PopOver constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_PopOver",
+      "numericValue": null
+    },
+    {
+      "name": "#Popup",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Dialog and Popup Presentation",
+      "description": "Use popup presentation for supported components",
+      "descriptionDe": "Popup-Darstellung für unterstützte Komponenten verwenden.",
+      "value": "$00080000",
+      "numericValue": null
+    },
+    {
+      "name": "#Primary",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Button Variants",
+      "description": "Primary button variant",
+      "descriptionDe": "Primary Schaltflächenvariante.",
+      "value": "$100000",
+      "numericValue": null
+    },
+    {
+      "name": "#PrimaryColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Primary theme color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "6",
+      "numericValue": 6
+    },
+    {
+      "name": "#ProgressBar",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Progress bar element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "14",
+      "numericValue": 14
+    },
+    {
+      "name": "#Proportional",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Timetable Presentation",
+      "description": "Scale row heights to slot duration",
+      "descriptionDe": "Zeilenhöhen an Zeitfensterdauer anpassen.",
+      "value": "$10000000",
+      "numericValue": null
+    },
+    {
+      "name": "#Push",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI Push constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Push",
+      "numericValue": null
+    },
+    {
+      "name": "#Question",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message and Notification Types",
+      "description": "Question message type",
+      "descriptionDe": "Fragemeldung.",
+      "value": "$10000000",
+      "numericValue": null
+    },
+    {
+      "name": "#Range",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Range of valid chart values",
+      "descriptionDe": "Range of gültige Diagrammwerte.",
+      "value": "6",
+      "numericValue": 6
+    },
+    {
+      "name": "#RangeSelection",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Calendar Views and Events",
+      "description": "Select a calendar date range",
+      "descriptionDe": "Einen Kalenderzeitraum auswählen.",
+      "value": "$00400000",
+      "numericValue": null
+    },
+    {
+      "name": "#ReadOnly",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Presentation and Control Flags",
+      "description": "Make an input read-only",
+      "descriptionDe": "Eingabefeld schreibgeschützt schalten.",
+      "value": "$00010000",
+      "numericValue": null
+    },
+    {
+      "name": "#Right",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Alignment and Platform Aliases",
+      "description": "Native MobileUI Right constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Right",
+      "numericValue": null
+    },
+    {
+      "name": "#Row",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI Row constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Row",
+      "numericValue": null
+    },
+    {
+      "name": "#Sample",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Use sample variance and deviation",
+      "descriptionDe": "Use sample variance and deviation.",
+      "value": "$00000002",
+      "numericValue": null
+    },
+    {
+      "name": "#Search",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Input and Progress Aliases",
+      "description": "Native MobileUI Search constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Search",
+      "numericValue": null
+    },
+    {
+      "name": "#Secondary",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Button Variants",
+      "description": "Secondary button variant",
+      "descriptionDe": "Secondary Schaltflächenvariante.",
+      "value": "$200000",
+      "numericValue": null
+    },
+    {
+      "name": "#Section",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI Section constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Section",
+      "numericValue": null
+    },
+    {
+      "name": "#Shadow",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "General Presentation and Control Flags",
+      "description": "Enable a shadow",
+      "descriptionDe": "Schatten aktivieren.",
+      "value": "$00040000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShadowColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Shadow color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "20",
+      "numericValue": 20
+    },
+    {
+      "name": "#ShowAverage",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show the average reference line",
+      "descriptionDe": "Show the average Referenzlinie.",
+      "value": "$00001000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowBreaks",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Timetable Presentation",
+      "description": "Show breaks between time slots",
+      "descriptionDe": "Show Pausen between time slots.",
+      "value": "$08000000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowCurrent",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Timetable Presentation",
+      "description": "Highlight the current time slot",
+      "descriptionDe": "Highlight the aktuelles Zeitfenster.",
+      "value": "$20000000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowEmptyDays",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Calendar Views and Events",
+      "description": "Show empty agenda days",
+      "descriptionDe": "Show leere Agenda-Tage.",
+      "value": "$01000000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowGrid",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show chart grid lines",
+      "descriptionDe": "Show Diagrammgitternetz.",
+      "value": "$00100000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowLegend",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show the chart series legend",
+      "descriptionDe": "Show the Legende der Diagrammreihen.",
+      "value": "$00200000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowMaximum",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show the maximum reference line",
+      "descriptionDe": "Show the maximum Referenzlinie.",
+      "value": "$00004000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowMedian",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show the median reference line",
+      "descriptionDe": "Show the median Referenzlinie.",
+      "value": "$00008000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowMinimum",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show the minimum reference line",
+      "descriptionDe": "Show the minimum Referenzlinie.",
+      "value": "$00002000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowMode",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Color Palette Options",
+      "description": "Show palette mode selector",
+      "descriptionDe": "Paletten-Modusauswahl anzeigen.",
+      "value": "$40000000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowNames",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Color Palette Options",
+      "description": "Show palette color names",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "$01000000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowPercent",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show chart segment percentages",
+      "descriptionDe": "Show Prozentwerte der Diagrammsegmente.",
+      "value": "$00000400",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowPoints",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show chart data points",
+      "descriptionDe": "Show Diagrammdatenpunkte.",
+      "value": "$00080000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowReset",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Color Palette Options",
+      "description": "Show palette reset",
+      "descriptionDe": "Paletten-Zurücksetzen anzeigen.",
+      "value": "$20000000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowStatistics",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show the chart statistics summary",
+      "descriptionDe": "Show the Diagramm Statistikübersicht.",
+      "value": "$20000000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowTimes",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Timetable Presentation",
+      "description": "Show time ranges",
+      "descriptionDe": "Show Zeitspannen.",
+      "value": "$04000000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowToday",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Calendar Views and Events",
+      "description": "Highlight the current day",
+      "descriptionDe": "Den aktuellen Tag hervorheben.",
+      "value": "$00200000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowTotal",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show the donut total",
+      "descriptionDe": "Show the donut total.",
+      "value": "$00000800",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowValues",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Show chart data or palette color values",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "$02000000",
+      "numericValue": null
+    },
+    {
+      "name": "#ShowWeekNumbers",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Calendar Views and Events",
+      "description": "Show ISO week numbers",
+      "descriptionDe": "Show iso Kalenderwochen.",
+      "value": "$00100000",
+      "numericValue": null
+    },
+    {
+      "name": "#SingleSelection",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Calendar Views and Events",
+      "description": "Select one calendar day",
+      "descriptionDe": "Einen Kalendertag auswählen.",
+      "value": "$00800000",
+      "numericValue": null
+    },
+    {
+      "name": "#Sortable",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Table Layout and Sorting",
+      "description": "Enable table sorting",
+      "descriptionDe": "Tabellensortierung aktivieren.",
+      "value": "$00100000",
+      "numericValue": null
+    },
+    {
+      "name": "#SpinBox",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Spin box element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "21",
+      "numericValue": 21
+    },
+    {
+      "name": "#Stacked",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Stack values by category or time",
+      "descriptionDe": "Werte nach Kategorie oder Zeit stapeln.",
+      "value": "$01000000",
+      "numericValue": null
+    },
+    {
+      "name": "#StandardDeviation",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Population or sample standard deviation",
+      "descriptionDe": "Populations- oder Stichprobenstandardabweichung.",
+      "value": "10",
+      "numericValue": 10
+    },
+    {
+      "name": "#StickyHeader",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Table Layout and Sorting",
+      "description": "Keep table headers visible while scrolling",
+      "descriptionDe": "Tabellenköpfe beim Scrollen sichtbar halten.",
+      "value": "$02000000",
+      "numericValue": null
+    },
+    {
+      "name": "#Striped",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Table Layout and Sorting",
+      "description": "Alternate table row colors",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "$00200000",
+      "numericValue": null
+    },
+    {
+      "name": "#Success",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message and Notification Types",
+      "description": "Success message type",
+      "descriptionDe": "Erfolgsmeldung.",
+      "value": "$02000000",
+      "numericValue": null
+    },
+    {
+      "name": "#Sum",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Sum valid chart values",
+      "descriptionDe": "Sum gültige Diagrammwerte.",
+      "value": "1",
+      "numericValue": 1
+    },
+    {
+      "name": "#SurfaceColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Surface color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "8",
+      "numericValue": 8
+    },
+    {
+      "name": "#Swipeable",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI Swipeable constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Swipeable",
+      "numericValue": null
+    },
+    {
+      "name": "#Switch",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Switch element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "10",
+      "numericValue": 10
+    },
+    {
+      "name": "#SystemMode",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Themes and Appearance Modes",
+      "description": "Follow system appearance",
+      "descriptionDe": "Systemdarstellung folgen.",
+      "value": "2",
+      "numericValue": 2
+    },
+    {
+      "name": "#TabActiveIcon",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI TabActiveIcon constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_TabActiveIcon",
+      "numericValue": null
+    },
+    {
+      "name": "#TabBadge",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI TabBadge constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_TabBadge",
+      "numericValue": null
+    },
+    {
+      "name": "#TabBar",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Tab bar element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "24",
+      "numericValue": 24
+    },
+    {
+      "name": "#TabIcon",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI TabIcon constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_TabIcon",
+      "numericValue": null
+    },
+    {
+      "name": "#TabLabel",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI TabLabel constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_TabLabel",
+      "numericValue": null
+    },
+    {
+      "name": "#Table",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Table element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "27",
+      "numericValue": 27
+    },
+    {
+      "name": "#Tappable",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI List Aliases",
+      "description": "Native MobileUI Tappable constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Tappable",
+      "numericValue": null
+    },
+    {
+      "name": "#Template",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Native MobileUI Navigation and Layout Aliases",
+      "description": "Native MobileUI Template constant",
+      "descriptionDe": "Nativer MobileUI-Alias; der konkrete Wert steht in der Deklaration.",
+      "value": "#PB_Mobile_Template",
+      "numericValue": null
+    },
+    {
+      "name": "#TestFail_PageTemplate",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Failure Stages (test builds only)",
+      "description": "Test native creation failure stage",
+      "descriptionDe": "Test native creation failure stage.",
+      "value": "1010",
+      "numericValue": 1010
+    },
+    {
+      "name": "#TestFail_SlotButton",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Failure Stages (test builds only)",
+      "description": "Test native creation failure stage",
+      "descriptionDe": "Test native creation failure stage.",
+      "value": "1013",
+      "numericValue": 1013
+    },
+    {
+      "name": "#TestFail_Title",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Failure Stages (test builds only)",
+      "description": "Test native creation failure stage",
+      "descriptionDe": "Test native creation failure stage.",
+      "value": "1012",
+      "numericValue": 1012
+    },
+    {
+      "name": "#TestFail_Toolbar",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Failure Stages (test builds only)",
+      "description": "Test native creation failure stage",
+      "descriptionDe": "Test native creation failure stage.",
+      "value": "1011",
+      "numericValue": 1011
+    },
+    {
+      "name": "#TestProbe_DropNextNavigatorChange",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Probe Commands (test builds only)",
+      "description": "Suppress the next navigator change",
+      "descriptionDe": "Suppress the next navigator change.",
+      "value": "1002",
+      "numericValue": 1002
+    },
+    {
+      "name": "#TestProbe_EnableNativeTracking",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Probe Commands (test builds only)",
+      "description": "Enable native resource tracking",
+      "descriptionDe": "Enable native resource tracking.",
+      "value": "1003",
+      "numericValue": 1003
+    },
+    {
+      "name": "#TestProbe_FailNextNativeCreation",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Probe Commands (test builds only)",
+      "description": "Inject a native creation failure",
+      "descriptionDe": "Inject a native creation failure.",
+      "value": "1001",
+      "numericValue": 1001
+    },
+    {
+      "name": "#TestProbe_NativeCreationLeaks",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Probe Commands (test builds only)",
+      "description": "Inspect native creation leaks",
+      "descriptionDe": "Inspect native creation leaks.",
+      "value": "1005",
+      "numericValue": 1005
+    },
+    {
+      "name": "#TestProbe_ResetNativeTracking",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Probe Commands (test builds only)",
+      "description": "Reset native resource tracking",
+      "descriptionDe": "Reset native resource tracking.",
+      "value": "1004",
+      "numericValue": 1004
+    },
+    {
+      "name": "#TestProbe_SetNavigationFault",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Probe Commands (test builds only)",
+      "description": "Inject a stale navigation fault",
+      "descriptionDe": "Inject a stale navigation fault.",
+      "value": "1007",
+      "numericValue": 1007
+    },
+    {
+      "name": "#TestProbe_SetNavigationTimeout",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Probe Commands (test builds only)",
+      "description": "Set the navigation watchdog timeout",
+      "descriptionDe": "Set the navigation watchdog timeout.",
+      "value": "1006",
+      "numericValue": 1006
+    },
+    {
+      "name": "#TestProbe_State",
+      "kind": "constant",
+      "testOnly": true,
+      "group": "Test Probe Commands (test builds only)",
+      "description": "Read test state",
+      "descriptionDe": "Read test Zustand.",
+      "value": "1000",
+      "numericValue": 1000
+    },
+    {
+      "name": "#Text",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Text element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "7",
+      "numericValue": 7
+    },
+    {
+      "name": "#TextColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Text color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "10",
+      "numericValue": 10
+    },
+    {
+      "name": "#TextOnly",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Button Variants",
+      "description": "Text-only button variant",
+      "descriptionDe": "Text-only Schaltflächenvariante.",
+      "value": "$800000",
+      "numericValue": null
+    },
+    {
+      "name": "#Theme_Default",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Themes and Appearance Modes",
+      "description": "Default theme",
+      "descriptionDe": "Standard-Theme.",
+      "value": "0",
+      "numericValue": 0
+    },
+    {
+      "name": "#ThumbColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Thumb color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "19",
+      "numericValue": 19
+    },
+    {
+      "name": "#TimeAxis",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Presentation",
+      "description": "Use a time horizontal axis",
+      "descriptionDe": "Zeit auf der horizontalen Achse verwenden.",
+      "value": "$00020000",
+      "numericValue": null
+    },
+    {
+      "name": "#TimePicker",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Time picker element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "20",
+      "numericValue": 20
+    },
+    {
+      "name": "#Timetable",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Timetable element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "33",
+      "numericValue": 33
+    },
+    {
+      "name": "#Title",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Text Variants",
+      "description": "Title text variant",
+      "descriptionDe": "Title Textvariante.",
+      "value": "$100000",
+      "numericValue": null
+    },
+    {
+      "name": "#TitleBar",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Title bar element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "3",
+      "numericValue": 3
+    },
+    {
+      "name": "#TitleColor",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Theme and Element Color Roles",
+      "description": "Title color",
+      "descriptionDe": "Farbrolle bzw. Farboption für die Komponente.",
+      "value": "11",
+      "numericValue": 11
+    },
+    {
+      "name": "#ToolTip",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Tooltip theme element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "31",
+      "numericValue": 31
+    },
+    {
+      "name": "#TrackBar",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Element Types for Theme Customization",
+      "description": "Slider element",
+      "descriptionDe": "Elementtyp für Theme-Anpassungen.",
+      "value": "13",
+      "numericValue": 13
+    },
+    {
+      "name": "#Variance",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Population or sample variance",
+      "descriptionDe": "Populations- oder Stichprobenvarianz.",
+      "value": "9",
+      "numericValue": 9
+    },
+    {
+      "name": "#VisibleOnly",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Chart Statistics",
+      "description": "Use values visible in the chart",
+      "descriptionDe": "Use values visible in the Diagramm.",
+      "value": "$00000001",
+      "numericValue": null
+    },
+    {
+      "name": "#Warning",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message and Notification Types",
+      "description": "Warning message type",
+      "descriptionDe": "Warnmeldung.",
+      "value": "$04000000",
+      "numericValue": null
+    },
+    {
+      "name": "#WeekView",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Calendar Views and Events",
+      "description": "Show the calendar week view",
+      "descriptionDe": "Show the Kalender Wochenansicht.",
+      "value": "$00004000",
+      "numericValue": null
+    },
+    {
+      "name": "#Yes",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message Requester Buttons and Results",
+      "description": "Yes requester result",
+      "descriptionDe": "Yes MeldungsDialog result.",
+      "value": "#PB_MessageRequester_Yes",
+      "numericValue": null
+    },
+    {
+      "name": "#YesNo",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message Requester Buttons and Results",
+      "description": "Show Yes and No buttons",
+      "descriptionDe": "Ja- und Nein-Schaltflächen anzeigen.",
+      "value": "#PB_MessageRequester_YesNo",
+      "numericValue": null
+    },
+    {
+      "name": "#YesNoCancel",
+      "kind": "constant",
+      "testOnly": false,
+      "group": "Message Requester Buttons and Results",
+      "description": "Show Yes, No and Cancel buttons",
+      "descriptionDe": "Ja-, Nein- und Abbrechen-Schaltflächen anzeigen.",
+      "value": "$00020000",
+      "numericValue": null
+    }
+  ],
+  "internalHelpers": [
+    {
+      "name": "ApplyChartColors",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Resolve chart colors from the active theme",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "CalculateChartStatistics",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Calculate statistics from chart data",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "ChartBridge",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Render charts and dispatch point selections",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "ChartCSS",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Create chart styles",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "ChartDataJSON",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Serialize chart state for the browser renderer",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "ChartDoubleJSON",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Serialize a finite double value",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "ChartStatisticsJSON",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Serialize calculated chart statistics",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "ChartStatisticsSeriesIndex",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Resolve the configured statistics series",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "ChartStatisticValueJSON",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Serialize an available statistic",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "GetChartAttribute",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Get a numeric chart attribute",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "GetChartAttributeDouble",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Get a decimal chart attribute",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "SetChartAttribute",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Validate and store a numeric chart attribute",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "SetChartAttributeDouble",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Validate and store a decimal chart attribute",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    },
+    {
+      "name": "SyncChart",
+      "kind": "internal",
+      "group": "Chart Implementation Helpers (not for direct calls)",
+      "description": "Synchronize chart state with its renderer",
+      "descriptionDe": "Interner Implementierungshelfer. Nicht direkt aufrufen."
+    }
+  ],
+  "functionalAttributes": [
+    {
+      "scope": "gadget",
+      "component": "Page",
+      "name": "Title",
+      "type": "text",
+      "read": true,
+      "write": true,
+      "values": "Any title text.",
+      "en": "Page title shown by the native title control.",
+      "de": "Seitentitel des nativen Titel-Steuerelements."
+    },
+    {
+      "scope": "gadget",
+      "component": "Page",
+      "name": "Logo",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Registered icon ID or #None; icon ID zero is valid.",
+      "en": "Title-bar logo resource.",
+      "de": "Symbolressource des Titelbalkens."
+    },
+    {
+      "scope": "gadget",
+      "component": "Page",
+      "name": "PositionLogo",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#Left or #Right.",
+      "en": "Title-bar logo position.",
+      "de": "Position des Titelbalken-Symbols."
+    },
+    {
+      "scope": "gadget",
+      "component": "Page",
+      "name": "MenuIcon",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Registered icon ID or #None; icon ID zero is valid.",
+      "en": "Shared menu trigger icon.",
+      "de": "Symbol des gemeinsamen Menüauslösers."
+    },
+    {
+      "scope": "gadget",
+      "component": "Page",
+      "name": "PositionMenu",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#Left, #Right or #None.",
+      "en": "Shared menu trigger position; #None hides the trigger without removing its assignment.",
+      "de": "Position des gemeinsamen Menüauslösers; #None blendet ihn aus, ohne die Zuordnung zu entfernen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar",
+      "name": "View",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#MonthView, #DayView, #WeekView or #AgendaView; not supported by DatePicker.",
+      "en": "Calendar view. Changing it preserves the reference date, selections and events.",
+      "de": "Kalenderansicht. Ein Wechsel erhält Bezugsdatum, Auswahlen und Ereignisse."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar",
+      "name": "StartHour",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "0–23 and less than EndHour; default 0.",
+      "en": "First visible hour of the day timeline.",
+      "de": "Erste sichtbare Stunde der Tages-Zeitachse."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar",
+      "name": "EndHour",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "1–24 and greater than StartHour; default 24.",
+      "en": "Exclusive end hour of the day timeline.",
+      "de": "Exklusive Endstunde der Tages-Zeitachse."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar",
+      "name": "TimeInterval",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "15, 30 or 60 minutes; default 60.",
+      "en": "Day-timeline grid interval.",
+      "de": "Rasterintervall der Tages-Zeitachse."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar",
+      "name": "AgendaDays",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "0–366; 0 means the reference month.",
+      "en": "Agenda period length in local calendar days.",
+      "de": "Länge des Agenda-Zeitraums in lokalen Kalendertagen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar and DatePicker",
+      "name": "SelectionMode",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#SingleSelection, #RangeSelection or #MultiSelect on Calendar; DatePicker supports single or range selection.",
+      "en": "Selection mode. Switching modes does not change the reference date.",
+      "de": "Auswahlmodus. Ein Wechsel ändert das Bezugsdatum nicht."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar and DatePicker",
+      "name": "SelectionStart",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Valid SpiderBasic date or #None; range mode required.",
+      "en": "Start date of a range selection. #None clears the range; values must satisfy MinDate and MaxDate.",
+      "de": "Startdatum einer Bereichsauswahl. #None löscht den Bereich; Werte müssen MinDate und MaxDate einhalten."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar and DatePicker",
+      "name": "SelectionEnd",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Valid SpiderBasic date or #None; range mode required and the end cannot precede the start.",
+      "en": "End date of a range selection. A nonempty end requires a start and must satisfy MinDate and MaxDate.",
+      "de": "Enddatum einer Bereichsauswahl. Ein gesetztes Ende erfordert einen Beginn und muss MinDate und MaxDate einhalten."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar",
+      "name": "AddSelection",
+      "type": "integer",
+      "read": false,
+      "write": true,
+      "values": "Valid in-bounds SpiderBasic date; #MultiSelect mode required.",
+      "en": "Adds one day to a multiple-date selection.",
+      "de": "Fügt einer Mehrfachauswahl einen Tag hinzu."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar",
+      "name": "RemoveSelection",
+      "type": "integer",
+      "read": false,
+      "write": true,
+      "values": "Valid SpiderBasic date; #MultiSelect mode required.",
+      "en": "Removes one day from a multiple-date selection.",
+      "de": "Entfernt einen Tag aus einer Mehrfachauswahl."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar and DatePicker",
+      "name": "ResetSelection",
+      "type": "integer",
+      "read": false,
+      "write": true,
+      "values": "#True only.",
+      "en": "Clears the current date or range selection without changing the displayed reference date.",
+      "de": "Löscht die Datums- oder Bereichsauswahl, ohne das angezeigte Bezugsdatum zu ändern."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar and DatePicker",
+      "name": "MinDate",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Valid SpiderBasic date or #None; lower selection bound.",
+      "en": "Inclusive earliest selectable date; cannot exceed MaxDate. Changing bounds removes or adjusts out-of-range selections.",
+      "de": "Frühestes auswählbares Datum (einschließlich); darf MaxDate nicht überschreiten. Geänderte Grenzen entfernen oder begrenzen Auswahlen außerhalb des Bereichs."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar and DatePicker",
+      "name": "MaxDate",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Valid SpiderBasic date or #None; upper selection bound.",
+      "en": "Inclusive latest selectable date; cannot precede MinDate. Changing bounds removes or adjusts out-of-range selections.",
+      "de": "Spätestes auswählbares Datum (einschließlich); darf nicht vor MinDate liegen. Geänderte Grenzen entfernen oder begrenzen Auswahlen außerhalb des Bereichs."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar and DatePicker",
+      "name": "CountSelections",
+      "type": "integer",
+      "read": true,
+      "write": false,
+      "values": "Read-only count.",
+      "en": "Number of selected dates.",
+      "de": "Anzahl ausgewählter Datumswerte."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar",
+      "name": "SelectedItem",
+      "type": "integer",
+      "read": true,
+      "write": false,
+      "values": "Event item index, #None or #Error for an unsupported target.",
+      "en": "Selected calendar event, independent of date selection.",
+      "de": "Ausgewähltes Kalenderereignis, unabhängig von der Datumsauswahl."
+    },
+    {
+      "scope": "gadget",
+      "component": "Calendar",
+      "name": "SelectedDates",
+      "type": "text",
+      "read": true,
+      "write": false,
+      "values": "Chronologically sorted, newline-separated SpiderBasic date values.",
+      "en": "Selected dates in any selection mode, read through GetAttributeText().",
+      "de": "Ausgewählte Datumswerte jedes Auswahlmodus, abrufbar über GetAttributeText()."
+    },
+    {
+      "scope": "item",
+      "component": "Calendar event",
+      "name": "StartDate",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Valid SpiderBasic date or #None; cannot be later than EndDate.",
+      "en": "Event start date and time; an event without a start is not rendered.",
+      "de": "Beginn des Ereignisses mit Datum und Uhrzeit; ohne Beginn wird ein Ereignis nicht dargestellt."
+    },
+    {
+      "scope": "item",
+      "component": "Calendar event",
+      "name": "EndDate",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Valid SpiderBasic date or #None; cannot precede StartDate.",
+      "en": "Event end date and time; may be left unset.",
+      "de": "Ende des Ereignisses mit Datum und Uhrzeit; kann ungesetzt bleiben."
+    },
+    {
+      "scope": "item",
+      "component": "Calendar event",
+      "name": "Color",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#Auto or a valid RGB color.",
+      "en": "Event color.",
+      "de": "Ereignisfarbe."
+    },
+    {
+      "scope": "item",
+      "component": "Calendar event",
+      "name": "Icon",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Registered SVG icon ID or #None.",
+      "en": "Event icon.",
+      "de": "Ereignissymbol."
+    },
+    {
+      "scope": "item",
+      "component": "Calendar event",
+      "name": "AllDay",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Whether the event covers whole local days.",
+      "de": "Legt fest, ob das Ereignis ganze lokale Tage umfasst."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ChartType",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#Line, #Area, #Column, #Bar, #Pie or #Donut.",
+      "en": "Chart renderer type.",
+      "de": "Diagrammtyp."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "AxisType",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#CategoryAxis or #TimeAxis.",
+      "en": "Horizontal axis mode.",
+      "de": "Modus der horizontalen Achse."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "Stacked",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Stacked grouped-chart presentation.",
+      "de": "Gestapelte Darstellung von Gruppen-Diagrammen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowValues",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show values on chart points or segments.",
+      "de": "Werte an Diagrammpunkten oder Segmenten anzeigen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowPercent",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show segment percentages on pie and donut charts.",
+      "de": "Segmentprozente in Kreis- und Ringdiagrammen anzeigen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowTotal",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show the total in a donut chart.",
+      "de": "Summe im Ringdiagramm anzeigen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "DonutHole",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "10–90 percent; default 60.",
+      "en": "Donut-hole diameter as a percentage of chart diameter.",
+      "de": "Durchmesser des Ringlochs als Prozent des Diagrammdurchmessers."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "PercentDecimals",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "0–6; default 1.",
+      "en": "Decimal places in displayed percentages.",
+      "de": "Nachkommastellen der angezeigten Prozentwerte."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowPoints",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show points on line and area charts.",
+      "de": "Punkte in Linien- und Flächendiagrammen anzeigen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowGrid",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show chart grid lines.",
+      "de": "Diagrammgitternetz anzeigen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowLegend",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show the series or segment legend.",
+      "de": "Legende der Reihen oder Segmente anzeigen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowAverage",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show the average reference line where supported.",
+      "de": "Mittelwert-Referenzlinie anzeigen, sofern unterstützt."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowMinimum",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show the minimum reference line where supported.",
+      "de": "Minimum-Referenzlinie anzeigen, sofern unterstützt."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowMaximum",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show the maximum reference line where supported.",
+      "de": "Maximum-Referenzlinie anzeigen, sofern unterstützt."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowMedian",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show the median reference line where supported.",
+      "de": "Median-Referenzlinie anzeigen, sofern unterstützt."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "ShowStatistics",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show the responsive chart statistics summary.",
+      "de": "Responsive Diagramm-Statistikübersicht anzeigen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "StatisticsSeries",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#All or an existing zero-based series index.",
+      "en": "Series used by statistics and the summary.",
+      "de": "Für Statistik und Übersicht verwendete Datenreihe."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "SelectedItem",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Existing item index or #None.",
+      "en": "Selected chart item.",
+      "de": "Ausgewähltes Diagrammelement."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "AutoScale",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False; disabling requires valid Minimum and Maximum values.",
+      "en": "Automatic value-axis scaling.",
+      "de": "Automatische Skalierung der Wertachse."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "AutoTimeRange",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False; disabling requires valid increasing TimeStart and TimeEnd.",
+      "en": "Automatic time-axis range.",
+      "de": "Automatischer Zeitachsenbereich."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "TimeStart",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Valid SpiderBasic date or #None; must precede TimeEnd.",
+      "en": "Inclusive start of a manual time-axis range. It cannot be cleared while AutoTimeRange is disabled.",
+      "de": "Einschließender Beginn eines manuellen Zeitachsenbereichs. Er kann bei deaktiviertem AutoTimeRange nicht gelöscht werden."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "TimeEnd",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Valid SpiderBasic date or #None; must follow TimeStart.",
+      "en": "Inclusive end of a manual time-axis range. It cannot be cleared while AutoTimeRange is disabled.",
+      "de": "Einschließendes Ende eines manuellen Zeitachsenbereichs. Es kann bei deaktiviertem AutoTimeRange nicht gelöscht werden."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "Decimals",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#Auto or 0–15.",
+      "en": "Decimal places for displayed chart values.",
+      "de": "Nachkommastellen der angezeigten Diagrammwerte."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "Minimum",
+      "type": "double",
+      "read": true,
+      "write": true,
+      "values": "Finite double; must be less than Maximum whenever Maximum is set.",
+      "en": "Manual lower value-axis bound; read as NaN when unset or invalid.",
+      "de": "Manuelle Untergrenze der Wertachse; bei fehlendem oder ungültigem Wert NaN."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "Maximum",
+      "type": "double",
+      "read": true,
+      "write": true,
+      "values": "Finite double; must be greater than Minimum whenever Minimum is set.",
+      "en": "Manual upper value-axis bound; read as NaN when unset or invalid.",
+      "de": "Manuelle Obergrenze der Wertachse; bei fehlendem oder ungültigem Wert NaN."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "Title",
+      "type": "text",
+      "read": true,
+      "write": true,
+      "values": "Any text.",
+      "en": "Chart title.",
+      "de": "Diagrammtitel."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "XLabel",
+      "type": "text",
+      "read": true,
+      "write": true,
+      "values": "Any text.",
+      "en": "Horizontal-axis label.",
+      "de": "Bezeichnung der horizontalen Achse."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "YLabel",
+      "type": "text",
+      "read": true,
+      "write": true,
+      "values": "Any text.",
+      "en": "Vertical-axis label.",
+      "de": "Bezeichnung der vertikalen Achse."
+    },
+    {
+      "scope": "gadget",
+      "component": "Chart",
+      "name": "Unit",
+      "type": "text",
+      "read": true,
+      "write": true,
+      "values": "Any text.",
+      "en": "Value unit.",
+      "de": "Werteinheit."
+    },
+    {
+      "scope": "item",
+      "component": "Chart item",
+      "name": "Series",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Existing zero-based series index or #None.",
+      "en": "Series containing the chart item. A valid series and Value are required for drawing.",
+      "de": "Datenreihe des Diagrammelements. Für die Darstellung sind eine gültige Reihe und Value erforderlich."
+    },
+    {
+      "scope": "item",
+      "component": "Chart item",
+      "name": "Date",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Valid SpiderBasic date or #None.",
+      "en": "Local date/time; required for drawing a time-axis item.",
+      "de": "Lokales Datum und Uhrzeit; für die Darstellung eines Zeitachsenpunkts erforderlich."
+    },
+    {
+      "scope": "item",
+      "component": "Chart item",
+      "name": "Color",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Valid RGB color or #Auto.",
+      "en": "Per-item segment or point color.",
+      "de": "Individuelle Segment- oder Punktfarbe."
+    },
+    {
+      "scope": "item",
+      "component": "Chart item",
+      "name": "Value",
+      "type": "double",
+      "read": true,
+      "write": true,
+      "values": "Finite double only; unset or invalid reads return NaN.",
+      "en": "Numeric chart data value; required for drawing and statistics.",
+      "de": "Numerischer Diagrammdatenwert; für Darstellung und Statistik erforderlich."
+    },
+    {
+      "scope": "gadget",
+      "component": "Timetable",
+      "name": "FirstWeekday",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "1 through LastWeekday; ISO Monday is 1.",
+      "en": "First visible ISO weekday.",
+      "de": "Erster sichtbarer ISO-Wochentag."
+    },
+    {
+      "scope": "gadget",
+      "component": "Timetable",
+      "name": "LastWeekday",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "FirstWeekday through 7; ISO Sunday is 7.",
+      "en": "Last visible ISO weekday.",
+      "de": "Letzter sichtbarer ISO-Wochentag."
+    },
+    {
+      "scope": "gadget",
+      "component": "Timetable",
+      "name": "PlanCount",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Positive; cannot exclude a plan that contains entries.",
+      "en": "Number of available plans.",
+      "de": "Anzahl verfügbarer Pläne."
+    },
+    {
+      "scope": "gadget",
+      "component": "Timetable",
+      "name": "ActivePlan",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Zero-based index below PlanCount.",
+      "en": "Currently displayed plan.",
+      "de": "Aktuell angezeigter Plan."
+    },
+    {
+      "scope": "gadget",
+      "component": "Timetable",
+      "name": "ShowTimes",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show time labels and slot boundaries.",
+      "de": "Zeitbeschriftungen und Zeitfenstergrenzen anzeigen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Timetable",
+      "name": "ShowBreaks",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show breaks inferred from gaps between slots.",
+      "de": "Aus Zeitfensterlücken abgeleitete Pausen anzeigen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Timetable",
+      "name": "ShowCurrent",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Show the current-time marker when it falls inside a visible slot.",
+      "de": "Aktuelle Uhrzeit markieren, wenn sie in ein sichtbares Zeitfenster fällt."
+    },
+    {
+      "scope": "gadget",
+      "component": "Timetable",
+      "name": "Proportional",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#True or #False.",
+      "en": "Scale row heights to slot duration.",
+      "de": "Zeilenhöhen an die Zeitfensterdauer anpassen."
+    },
+    {
+      "scope": "gadget",
+      "component": "Timetable",
+      "name": "SelectedItem",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Existing entry index or #None.",
+      "en": "Selected timetable entry.",
+      "de": "Ausgewählter Stundenplaneintrag."
+    },
+    {
+      "scope": "gadget",
+      "component": "Timetable",
+      "name": "PlanName:<index>",
+      "type": "text",
+      "read": true,
+      "write": true,
+      "values": "Zero-based index below PlanCount; empty text resets the name.",
+      "en": "Optional plan title; an unnamed plan reads as Plan 1, Plan 2, and so on.",
+      "de": "Optionaler Plantitel; ein unbenannter Plan wird als Plan 1, Plan 2 usw. gelesen."
+    },
+    {
+      "scope": "item",
+      "component": "Timetable item",
+      "name": "Weekday",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "1–7 or #None.",
+      "en": "ISO weekday assigned to the entry.",
+      "de": "Dem Eintrag zugewiesener ISO-Wochentag."
+    },
+    {
+      "scope": "item",
+      "component": "Timetable item",
+      "name": "StartSlot",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Stable slot ID or #None.",
+      "en": "Stable ID of the first slot; together with SlotCount it must resolve to existing chronological slots.",
+      "de": "Stabile ID des ersten Zeitfensters; zusammen mit SlotCount müssen vorhandene chronologische Zeitfenster bestimmt werden."
+    },
+    {
+      "scope": "item",
+      "component": "Timetable item",
+      "name": "SlotCount",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Positive number of consecutive chronological slots.",
+      "en": "Number of slots covered by the entry.",
+      "de": "Anzahl der vom Eintrag belegten Zeitfenster."
+    },
+    {
+      "scope": "item",
+      "component": "Timetable item",
+      "name": "Color",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "#Auto or valid RGB color.",
+      "en": "Entry color.",
+      "de": "Eintragsfarbe."
+    },
+    {
+      "scope": "item",
+      "component": "Timetable item",
+      "name": "Icon",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Registered SVG or font icon ID, or #None.",
+      "en": "Entry icon.",
+      "de": "Eintragssymbol."
+    },
+    {
+      "scope": "item",
+      "component": "Timetable item",
+      "name": "Plan",
+      "type": "integer",
+      "read": true,
+      "write": true,
+      "values": "Zero-based index below PlanCount.",
+      "en": "Plan containing the entry.",
+      "de": "Plan, dem der Eintrag zugeordnet ist."
+    }
+  ],
+  "flagUsage": [
+    {
+      "component": "Button",
+      "flags": [
+        "#Primary",
+        "#Secondary",
+        "#Outline",
+        "#TextOnly",
+        "#Shadow"
+      ],
+      "en": "Button variant flags are mutually exclusive; #Shadow is an independent presentation flag.",
+      "de": "Schaltflächenvarianten schließen sich gegenseitig aus; #Shadow ist ein unabhängiges Darstellungsflag."
+    },
+    {
+      "component": "Text",
+      "flags": [
+        "#Title",
+        "#Heading",
+        "#Body",
+        "#Caption",
+        "#Shadow"
+      ],
+      "en": "Text role flags select the semantic text style.",
+      "de": "Textrollen-Flags wählen den semantischen Textstil."
+    },
+    {
+      "component": "Input and Editor",
+      "flags": [
+        "#ReadOnly",
+        "#AutoHeight",
+        "#Search",
+        "#Password",
+        "#Numeric",
+        "#Shadow"
+      ],
+      "en": "Use only flags supported by the selected control; #AutoHeight applies to editors.",
+      "de": "Verwenden Sie nur die für das Steuerelement unterstützten Flags; #AutoHeight gilt für Editoren."
+    },
+    {
+      "component": "FilePicker and Calendar",
+      "flags": [
+        "#MultiSelect"
+      ],
+      "en": "Multiple-selection flag; supported for file or calendar selection but not by DatePicker.",
+      "de": "Mehrfachauswahl-Flag; für Datei- oder Kalenderauswahl unterstützt, nicht jedoch für DatePicker."
+    },
+    {
+      "component": "Native list items",
+      "flags": [
+        "#Chevron",
+        "#Container",
+        "#Expandable",
+        "#Header",
+        "#LongDivider",
+        "#NoDivider",
+        "#Tappable"
+      ],
+      "en": "Native list-item presentation constants accepted by OpenListItem().",
+      "de": "Native Listenzeilen-Darstellungskonstanten für OpenListItem()."
+    },
+    {
+      "component": "Table",
+      "flags": [
+        "#Sortable",
+        "#Striped",
+        "#GridLines",
+        "#StickyHeader",
+        "#MobileRows",
+        "#MobileColumns",
+        "#MobileCards",
+        "#MobileCompact",
+        "#MobileScroll",
+        "#Shadow"
+      ],
+      "en": "Choose at most one mobile orientation and one mobile presentation; the two groups can be combined.",
+      "de": "Höchstens eine mobile Orientierung und eine mobile Darstellung wählen; beide Gruppen sind kombinierbar."
+    },
+    {
+      "component": "Calendar",
+      "flags": [
+        "#MonthView",
+        "#DayView",
+        "#WeekView",
+        "#AgendaView",
+        "#SingleSelection",
+        "#RangeSelection",
+        "#MultiSelect",
+        "#ShowWeekNumbers",
+        "#ShowEmptyDays",
+        "#ShowToday",
+        "#Shadow"
+      ],
+      "en": "View and selection modes are exclusive groups.",
+      "de": "Ansichts- und Auswahlmodi bilden exklusive Gruppen."
+    },
+    {
+      "component": "Chart",
+      "flags": [
+        "#Line",
+        "#Area",
+        "#Column",
+        "#Bar",
+        "#Pie",
+        "#Donut",
+        "#CategoryAxis",
+        "#TimeAxis",
+        "#Stacked",
+        "#ShowPercent",
+        "#ShowTotal",
+        "#ShowValues",
+        "#ShowPoints",
+        "#ShowGrid",
+        "#ShowLegend",
+        "#ShowAverage",
+        "#ShowMinimum",
+        "#ShowMaximum",
+        "#ShowMedian",
+        "#ShowStatistics",
+        "#Shadow"
+      ],
+      "en": "Chart-type and axis-type flags each select one mode; the remaining flags control optional presentation.",
+      "de": "Diagrammtyp- und Achsentyp-Flags wählen jeweils einen Modus; weitere Flags steuern optionale Darstellungen."
+    },
+    {
+      "component": "Timetable",
+      "flags": [
+        "#ShowTimes",
+        "#ShowBreaks",
+        "#Proportional",
+        "#ShowCurrent",
+        "#Shadow"
+      ],
+      "en": "These flags initialize readable and writable timetable presentation attributes.",
+      "de": "Diese Flags initialisieren les- und änderbare Darstellungsattribute des Stundenplans."
+    },
+    {
+      "component": "Dialogs and notifications",
+      "flags": [
+        "#Popup",
+        "#Modal",
+        "#Inline",
+        "#Closable",
+        "#Info",
+        "#Success",
+        "#Warning",
+        "#ErrorMessage",
+        "#Question"
+      ],
+      "en": "Presentation and message-type flags apply only to the matching dialog or notification command.",
+      "de": "Darstellungs- und Meldungstyp-Flags gelten nur für den passenden Dialog- oder Benachrichtigungsbefehl."
+    },
+    {
+      "component": "Palette",
+      "flags": [
+        "#Popup",
+        "#ShowNames",
+        "#ShowValues",
+        "#Compact",
+        "#CustomColor",
+        "#AllowAuto",
+        "#ShowReset",
+        "#ShowMode",
+        "#Shadow"
+      ],
+      "en": "Palette options configure the shared palette component; popup presentation is optional.",
+      "de": "Palettenoptionen konfigurieren die gemeinsame Palettenkomponente; Popup-Darstellung ist optional."
+    },
+    {
+      "component": "Accordion, menu and card",
+      "flags": [
+        "#Expanded",
+        "#ActionMenu",
+        "#Shadow"
+      ],
+      "en": "#Expanded opens an accordion initially; #ActionMenu marks a menu as assignable.",
+      "de": "#Expanded öffnet ein Akkordeon anfangs; #ActionMenu kennzeichnet ein zuweisbares Menü."
+    }
+  ],
+  "commandChapters": {
+    "Responsive Tables": {
+      "en": "Create responsive tables, define their columns and manage row selection and cell content.",
+      "de": "Erstelle responsive Tabellen, definiere Spalten und verwalte Zeilenauswahl sowie Zellinhalte.",
+      "guide": "functional-attributes"
+    },
+    "Lists and Shared Item Management": {
+      "en": "Build native lists and choice controls, then use the shared item interface where supported.",
+      "de": "Erstelle native Listen und Auswahlfelder und verwende die gemeinsame Eintragsverwaltung, wo unterstützt.",
+      "guide": "state-events"
+    },
+    "Menus and Navigation Bars": {
+      "en": "Create page navigation menus and assign action menus to controls.",
+      "de": "Erstelle Seitennavigationsmenüs und weise Steuerelementen Aktionsmenüs zu.",
+      "guide": "lifecycle"
+    },
+    "Charts": {
+      "en": "Configure chart series and data points, then query calculated statistics.",
+      "de": "Konfiguriere Diagrammreihen und Datenpunkte und frage berechnete Statistiken ab.",
+      "guide": "functional-attributes"
+    },
+    "Timetables": {
+      "en": "Define non-overlapping time slots and place entries on weekdays and plans.",
+      "de": "Definiere überlappungsfreie Zeitfenster und ordne Einträge Wochentagen und Plänen zu.",
+      "guide": "functional-attributes"
+    },
+    "Basic Controls": {
+      "en": "Create common input, selection, date, time and progress controls.",
+      "de": "Erstelle gängige Eingabe-, Auswahl-, Datums-, Zeit- und Fortschrittssteuerelemente.",
+      "guide": "state-events"
+    },
+    "Calendars": {
+      "en": "Display date views, configure selection and manage calendar events.",
+      "de": "Zeige Datumsansichten an, konfiguriere die Auswahl und verwalte Kalenderereignisse.",
+      "guide": "functional-attributes"
+    },
+    "Cards, Accordions and Tabs": {
+      "en": "Compose reusable content from cards, expandable sections and tab bars.",
+      "de": "Setze Inhalte aus Karten, aufklappbaren Bereichen und Tab-Leisten zusammen.",
+      "guide": "lifecycle"
+    },
+    "Containers and Layout": {
+      "en": "Group controls into containers, labeled fields and responsive grids.",
+      "de": "Gruppiere Steuerelemente in Containern, beschrifteten Feldern und responsiven Grids.",
+      "guide": "lifecycle"
+    },
+    "Dialogs and Notifications": {
+      "en": "Define dialogs, show asynchronous requesters and display temporary notifications.",
+      "de": "Definiere Dialoge, zeige asynchrone Meldungsdialoge und temporäre Benachrichtigungen an.",
+      "guide": "flags-and-events"
+    },
+    "Application and Page Navigation": {
+      "en": "Define pages before starting the application, then navigate between them.",
+      "de": "Definiere Seiten vor dem Anwendungsstart und navigiere anschließend zwischen ihnen.",
+      "guide": "lifecycle"
+    },
+    "Themes and Colors": {
+      "en": "Create and activate themes, customize supported color roles and configure palettes.",
+      "de": "Erstelle und aktiviere Themes, passe unterstützte Farbrollen an und konfiguriere Paletten.",
+      "guide": "themes-css"
+    },
+    "Gadget State, Text and Lifecycle": {
+      "en": "Read and update component state and text, attach tooltips and release resources.",
+      "de": "Lies und setze Komponentenzustände und Texte, weise Tooltips zu und gib Ressourcen frei.",
+      "guide": "state-events"
+    },
+    "Functional Attributes": {
+      "en": "Use typed shared APIs for integer, decimal and text component attributes.",
+      "de": "Verwende typisierte gemeinsame APIs für Integer-, Dezimal- und Textattribute von Komponenten.",
+      "guide": "functional-attributes"
+    },
+    "CSS Customization": {
+      "en": "Apply optional CSS properties without replacing built-in component behavior.",
+      "de": "Setze optionale CSS-Eigenschaften, ohne das integrierte Komponentenverhalten zu ersetzen.",
+      "guide": "themes-css"
+    },
+    "Images, Icons and HTML": {
+      "en": "Display native images, register and use icons, and insert trusted HTML.",
+      "de": "Zeige native Bilder an, registriere und verwende Symbole und füge vertrauenswürdiges HTML ein.",
+      "guide": "themes-css"
+    }
+  }
+}
