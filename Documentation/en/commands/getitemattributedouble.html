@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Offline developer guide and API reference for WebUI 1.0.0 and SpiderBasic 4.00.">
-  <title>WebUI::GetItemAttributeDouble() — WebUI 1.0.0</title>
+  <meta name="description" content="Offline developer guide and API reference for WebUI 1.0.1 and SpiderBasic 4.00.">
+  <title>WebUI::GetItemAttributeDouble() — WebUI 1.0.1</title>
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/search-index.js"></script>
   <script defer src="../../assets/documentation.js"></script>
@@ -12,7 +12,7 @@
 <body data-language-root="../">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.0</small></span></a>
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.1</small></span></a>
     <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
     <div class="top-actions">
       <a class="language-link" href="../../de/commands/getitemattributedouble.html" lang="de">Deutsch</a>
@@ -39,7 +39,7 @@
     </aside>
     <main id="main" class="main-content">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Command chapters</a><span aria-hidden="true">/</span><a href="../chapters/lists-and-shared-item-management.html">Lists and Shared Item Management</a></nav><header class="page-heading"><p class="eyebrow">Lists and Shared Item Management</p><h1>WebUI::GetItemAttributeDouble()</h1><p>Get a decimal item attribute</p></header><nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#signature">Declaration</a></li><li><a href="#parameters">Parameters</a></li><li><a href="#attributes">Supported attributes</a></li><li><a href="#return">Return value</a></li><li><a href="#related">Related information</a></li></ol></nav><section class="command-section" id="signature"><h2>Declaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">WebUI::GetItemAttributeDouble(Gadget.i, Item.i, Attribute.s)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameters</h2><table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Gadget.i</code></td><td>Integer</td><td><code></code></td><td>ID of an existing component in the table below: Chart item.</td></tr><tr><td><code>Item.i</code></td><td>Integer</td><td><code></code></td><td>Zero-based logical index of an existing item; 0 is valid.</td></tr><tr><td><code>Attribute.s</code></td><td>String</td><td><code></code></td><td>Attribute name from the table below; case and surrounding whitespace are ignored.</td></tr></tbody></table></section><section class="command-section" id="attributes"><h2>Supported attributes</h2><h3>Supported item attributes</h3><p><a href="../index.html#functional-attributes">Complete attribute overview</a></p><table><thead><tr><th>Component</th><th>Attribute</th><th>Type</th><th>Read</th><th>Write</th><th>Default</th><th>Meaning and values</th></tr></thead><tbody><tr id="attribute-item-chart-item-value"><td>Chart item</td><td><code>Value</code></td><td>Double</td><td>✓</td><td>✓</td><td>Unset; getter returns NaN.</td><td>Numeric chart data value; required for drawing and statistics. <span class="muted">Finite double only; unset or invalid reads return NaN.</span></td></tr></tbody></table></section><section class="command-section" id="return"><h2>Return value</h2><p><code>Double</code> — The finite value, including 0 or a negative value; NaN for unset, unsupported or invalid results. Check with IsNaN().</p></section><section class="command-section" id="related"><h2>Related information</h2><ul><li><a href="../chapters/lists-and-shared-item-management.html">Lists and Shared Item Management</a></li><li><a href="../index.html#state-events">Related guide</a></li><li><a href="index.html#all-commands">Alphabetical command index</a></li></ul></section><nav class="page-navigation" aria-label="Command navigation"><a rel="prev" href="getitemattribute.html">← Previous command: GetItemAttribute()</a><a rel="next" href="getitemtext.html">Next command: GetItemText() →</a></nav>
-      <footer class="footer"><p>The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data.</p><p>WebUI 1.0.0 · SpiderBasic 4.00</p></footer>
+      <footer class="footer"><p>The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data.</p><p>WebUI 1.0.1 · SpiderBasic 4.00</p></footer>
     </main>
   </div>
 </body>

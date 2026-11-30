@@ -31,6 +31,7 @@ Enumeration
   #CalendarDayPage
   #TimetablePage
   #ChartPage
+  #ImagesPage
   #PageCount
 EndEnumeration
 
@@ -108,6 +109,12 @@ Enumeration 100
   #FileMulti
   #ImageExample
   #ImageSwap
+  #ImageClear
+  #ImageFit
+  #ImageAlign
+  #ImageInfo
+  #ImageAVIF
+  #ImageSVG
   #ThemeDefaultButton
   #ThemeCustomButton
   #ThemePrimaryButton
@@ -338,6 +345,10 @@ Enumeration 100
   #ChartPieTotal
   #ChartPieHole
   #ChartPieColor
+  #WebImageCheck
+  #WebImageRefresh
+  #WebImageCheckStatus
+  #WebImageMissingStatus
 EndEnumeration
 
 #CustomTheme = 1
@@ -351,13 +362,17 @@ EndEnumeration
 #NavExtraBase = 9400
 #MainMenu = 9500
 #MainMenuItemBase = 9600
+#WebImageCheckTimer = 99999
 
 ; ===== Structures =====
 
 Structure DemoState
   Page.i
-  Image.i
-  AlternateImage.i
+  WebImage.i
+  AlternateWebImage.i
+  MissingWebImage.i
+  WebImageCheckTimer.i
+  WebImageCheckTimerActive.i
   PaletteEvents.i
   PaletteOwner.i
   ShadowOverride.i
@@ -403,19 +418,10 @@ Procedure RegisterDemoResources()
   Demo\ChartAddedItem = WebUI::#None
   Demo\ChartStatisticsItem = WebUI::#None
   Demo\ChartPieColorItem = WebUI::#None
-  Demo\Image = CreateImage(#PB_Any, 48, 32, 32, RGB(245, 245, 245))
-  If IsImage(Demo\Image) And StartDrawing(ImageOutput(Demo\Image))
-    Box(0, 0, 16, 32, RGB(64, 126, 1))
-    Box(16, 0, 16, 32, RGB(231, 165, 0))
-    Box(32, 0, 16, 32, RGB(40, 70, 91))
-    StopDrawing()
-  EndIf
-  Demo\AlternateImage = CreateImage(#PB_Any, 48, 32, 32, RGB(245, 245, 245))
-  If IsImage(Demo\AlternateImage) And StartDrawing(ImageOutput(Demo\AlternateImage))
-    Box(0, 0, 24, 32, RGB(225, 75, 58))
-    Box(24, 0, 24, 32, RGB(40, 70, 91))
-    StopDrawing()
-  EndIf
+  Demo\WebImage = WebUI::UseWebImage(#PB_Any, "images/landscape.webp", "images/landscape.png")
+  Demo\AlternateWebImage = WebUI::UseWebImage(#PB_Any, "images/landscape.avif", "images/landscape.png")
+  Demo\MissingWebImage = WebUI::UseWebImage(#PB_Any, "images/not-found.png")
+  WebUI::UseWebImage(2, "icons/home.svg")
 EndProcedure
 
 ; ===== Demo Helpers =====
@@ -481,7 +487,7 @@ EndProcedure
 ; ===== Demo Pages =====
 
 Procedure HomePage()
-  If Not WebUI::OpenPage(#Home, "WebUI 1.0.0 – Komponenten", WebUI::#Left)
+  If Not WebUI::OpenPage(#Home, "WebUI 1.0.1 – Komponenten", WebUI::#Left)
     Debug "Demo: could not open the home page."
     ProcedureReturn
   EndIf
@@ -521,7 +527,8 @@ Procedure HomePage()
     AddDemoCard(#ChartPage, "Diagramme", "Linien-, Flächen-, Säulen-, Balken-, Kreis- und Ringdiagramme.", #IconControls)
     AddDemoCard(#DateSelectionPage, "Datumsauswahl und Zeiträume", "Einzel-, Zeitraum- und Mehrfachauswahl.", #IconControls)
     AddDemoCard(#Numbers, "Numerische Eingaben", "TrackBar, Fortschritt und SpinBox.", #IconControls)
-    AddDemoCard(#Files, "Dateien und Bilder", "Dateiauswahl, Bild und HTML.", #IconControls)
+    AddDemoCard(#Files, "Dateien und HTML", "Dateiauswahl und HTML.", #IconControls)
+    AddDemoCard(#ImagesPage, "Bilder", "Browserbilder, Format-Fallback und Ressourcenwechsel.", #IconControls)
     WebUI::CloseGrid()
   EndIf
   WebUI::Text(#PB_Any, "Gestaltung", WebUI::#Heading)
@@ -1219,17 +1226,75 @@ Procedure NumbersPage()
 EndProcedure
 
 Procedure FilesPage()
-  If Not BeginPage(#Files, "Dateien und Bilder", "Die Dateiauswahl bleibt unter Kontrolle des Browsers; das Bild wird lokal erzeugt.")
+  If Not BeginPage(#Files, "Dateien und HTML", "Die Dateiauswahl bleibt unter Kontrolle des Browsers.")
     ProcedureReturn
   EndIf
   WebUI::FilePicker(#FileExample, "image/*")
   WebUI::FilePicker(#FileMulti, ".pdf", WebUI::#MultiSelect)
-  If IsImage(Demo\Image)
-    WebUI::Image(#ImageExample, ImageID(Demo\Image))
-    WebUI::Button(#ImageSwap, "Bildressource über SetState wechseln")
-  EndIf
   WebUI::Html("<p><strong>HTML:</strong> Dieser Text stammt aus WebUI::Html().</p>")
-  EndPage(#Files, "WebUI::SetState(#Bild, ImageID(#Bildressource)) : ID = WebUI::GetState(#Bild)")
+  EndPage(#Files, "WebUI::FilePicker(#Datei, " + #DQUOTE$ + "image/*" + #DQUOTE$ + ")")
+EndProcedure
+
+Procedure ImagesPage()
+  If Not BeginPage(#ImagesPage, "Bilder", "Lokale Bilder mit browserbasiertem Format-Fallback.")
+    ProcedureReturn
+  EndIf
+  If WebUI::IsWebImage(Demo\WebImage)
+    WebUI::WebImage(#ImageExample, Demo\WebImage, "Berglandschaft", "100%", "200px", WebUI::#Cover | WebUI::#LazyLoading | WebUI::#Shadow)
+    WebUI::Button(#ImageSwap, "Bildressource über SetState wechseln")
+    WebUI::Button(#ImageClear, "Bildzuweisung entfernen")
+    WebUI::Button(#ImageFit, "Contain / Cover")
+    WebUI::Button(#ImageAlign, "Links / Zentriert")
+    WebUI::Button(#ImageInfo, "Ausgewählte Quelle anzeigen")
+  EndIf
+  WebUI::WebImage(#ImageAVIF, Demo\AlternateWebImage, "AVIF-Berglandschaft", "180px", "120px", WebUI::#Contain)
+  WebUI::WebImage(#ImageSVG, 2, "Haus", "48px", "48px")
+  WebUI::Text(#PB_Any, "Asynchrone Verfügbarkeitsprüfung", WebUI::#Heading)
+  WebUI::Button(#WebImageCheck, "Bilder prüfen")
+  WebUI::Button(#WebImageRefresh, "Erneut prüfen")
+  WebUI::Text(#WebImageCheckStatus, "Vorhandenes Bild: noch nicht geprüft")
+  WebUI::Text(#WebImageMissingStatus, "Fehlendes Bild: noch nicht geprüft")
+  EndPage(#ImagesPage, "WebUI::UseWebImage(#Foto, " + #DQUOTE$ + "images/photo.webp" + #DQUOTE$ + ") : WebUI::WebImage(#Gadget, #Foto)")
+EndProcedure
+
+Procedure.s WebImageCheckResult(Result.i)
+  Select Result
+    Case #True : ProcedureReturn "verfügbar"
+    Case #False : ProcedureReturn "nicht verfügbar"
+    Case WebUI::#Pending : ProcedureReturn "Prüfung läuft"
+    Default : ProcedureReturn "interner Fehler"
+  EndSelect
+EndProcedure
+
+Declare WebImageCheckTimerEvents()
+
+Procedure UpdateWebImageCheck(Flags.i)
+  Protected Existing.i, Missing.i
+  Existing = WebUI::IsWebImage(Demo\WebImage, Flags)
+  Missing = WebUI::IsWebImage(Demo\MissingWebImage, Flags)
+  WebUI::SetText(#WebImageCheckStatus, "Vorhandenes Bild: " + WebImageCheckResult(Existing))
+  WebUI::SetText(#WebImageMissingStatus, "Fehlendes Bild: " + WebImageCheckResult(Missing))
+  If (Existing = WebUI::#Pending Or Missing = WebUI::#Pending) And Not Demo\WebImageCheckTimer
+    BindEvent(#PB_Event_Timer, @WebImageCheckTimerEvents())
+    Demo\WebImageCheckTimer = AddTimer(#WebImageCheckTimer, 100)
+    Demo\WebImageCheckTimerActive = #True
+  EndIf
+EndProcedure
+
+Procedure WebImageCheckTimerEvents()
+  Protected Existing.i, Missing.i
+  If Demo\WebImageCheckTimerActive And EventTimer() = Demo\WebImageCheckTimer
+    Existing = WebUI::IsWebImage(Demo\WebImage, WebUI::#CheckFile)
+    Missing = WebUI::IsWebImage(Demo\MissingWebImage, WebUI::#CheckFile)
+    WebUI::SetText(#WebImageCheckStatus, "Vorhandenes Bild: " + WebImageCheckResult(Existing))
+    WebUI::SetText(#WebImageMissingStatus, "Fehlendes Bild: " + WebImageCheckResult(Missing))
+    If Existing <> WebUI::#Pending And Missing <> WebUI::#Pending
+      RemoveTimer(Demo\WebImageCheckTimer)
+      UnbindEvent(#PB_Event_Timer, @WebImageCheckTimerEvents())
+      Demo\WebImageCheckTimerActive = #False
+      Demo\WebImageCheckTimer = 0
+    EndIf
+  EndIf
 EndProcedure
 
 Procedure ThemesPage()
@@ -1375,7 +1440,7 @@ Procedure ShadowsPage()
         Case 12
           WebUI::ProgressBar(Gadget, Flags)
         Case 13
-          If IsImage(Demo\Image) : WebUI::Image(Gadget, ImageID(Demo\Image), Flags) : EndIf
+          If WebUI::IsWebImage(Demo\WebImage) : WebUI::WebImage(Gadget, Demo\WebImage, "", "", "", Flags) : EndIf
         Case 14
           WebUI::ComboBox(Gadget, Flags)
           WebUI::AddItem(Gadget, "ComboBox")
@@ -1773,15 +1838,19 @@ Procedure UpdateResult(Page.i)
       ShowResult(Page, "Regler " + Str(WebUI::GetState(#TrackExample)) + ", Fortschritt " + Str(WebUI::GetState(#ProgressExample)) +
                  ", SpinBox " + Str(WebUI::GetState(#SpinExample)))
     Case #Files
+      ShowResult(Page, "Die Dateiauswahl bleibt im Browser.")
+    Case #ImagesPage
       ImageState = WebUI::GetState(#ImageExample)
-      If ImageState = ImageID(Demo\Image)
-        ImageState$ = "Original " + Str(Demo\Image)
-      ElseIf ImageState = ImageID(Demo\AlternateImage)
-        ImageState$ = "Alternative " + Str(Demo\AlternateImage)
+      If ImageState = Demo\WebImage
+        ImageState$ = "Original " + Str(Demo\WebImage)
+      ElseIf ImageState = Demo\AlternateWebImage
+        ImageState$ = "Alternative " + Str(Demo\AlternateWebImage)
+      ElseIf ImageState = WebUI::#None
+        ImageState$ = "keine"
       Else
         ImageState$ = "unbekannte Ressource"
       EndIf
-      ShowResult(Page, "Bildressource " + ImageState$)
+      ShowResult(Page, "Bildressource " + ImageState$ + "; Quelle: " + WebUI::GetAttributeText(#ImageExample, "CurrentSource"))
     Case #Themes
       Theme = WebUI::GetTheme()
       ShowResult(Page, "Theme " + Str(Theme) + ", Modus " + Str(WebUI::GetThemeMode()) +
@@ -1927,7 +1996,10 @@ Procedure MobileEvents()
     Case #Numbers
       Handled = Bool(Gadget >= #TrackExample And Gadget <= #NumbersSystem)
     Case #Files
-      Handled = Bool(Gadget >= #FileExample And Gadget <= #ImageSwap)
+      Handled = Bool(Gadget >= #FileExample And Gadget <= #FileMulti)
+    Case #ImagesPage
+      Handled = Bool((Gadget >= #ImageExample And Gadget <= #ImageSVG) Or
+                     Gadget = #WebImageCheck Or Gadget = #WebImageRefresh)
     Case #Themes
       Handled = Bool(Gadget >= #ThemeDefaultButton And Gadget <= #ThemeSampleInput)
     Case #Palette
@@ -2371,12 +2443,34 @@ Procedure MobileEvents()
       Outcome$ = ", SetState Font: " + Str(WebUI::SetState(#IconStandalone, #IconFontResource))
     Case #IconStateNone
       Outcome$ = ", SetState #None: " + Str(WebUI::SetState(#IconStandalone, WebUI::#None))
+    Case #WebImageCheck
+      UpdateWebImageCheck(WebUI::#CheckFile)
+      Outcome$ = ", asynchrone Verfügbarkeitsprüfung gestartet"
+    Case #WebImageRefresh
+      UpdateWebImageCheck(WebUI::#CheckFile | WebUI::#Refresh)
+      Outcome$ = ", erneute Prüfung gestartet"
     Case #ImageSwap
-      If WebUI::GetState(#ImageExample) = ImageID(Demo\Image)
-        Outcome$ = ", SetState: " + Str(WebUI::SetState(#ImageExample, ImageID(Demo\AlternateImage)))
+      If WebUI::GetState(#ImageExample) = Demo\WebImage
+        Outcome$ = ", SetState: " + Str(WebUI::SetState(#ImageExample, Demo\AlternateWebImage))
       Else
-        Outcome$ = ", SetState: " + Str(WebUI::SetState(#ImageExample, ImageID(Demo\Image)))
+        Outcome$ = ", SetState: " + Str(WebUI::SetState(#ImageExample, Demo\WebImage))
       EndIf
+    Case #ImageClear
+      Outcome$ = ", SetState: " + Str(WebUI::SetState(#ImageExample, WebUI::#None))
+    Case #ImageFit
+      If WebUI::GetAttribute(#ImageExample, "Fit") = WebUI::#Cover
+        WebUI::SetAttribute(#ImageExample, "Fit", WebUI::#Contain)
+      Else
+        WebUI::SetAttribute(#ImageExample, "Fit", WebUI::#Cover)
+      EndIf
+    Case #ImageAlign
+      If WebUI::GetAttribute(#ImageExample, "Alignment") = WebUI::#Left
+        WebUI::SetAttribute(#ImageExample, "Alignment", WebUI::#Center)
+      Else
+        WebUI::SetAttribute(#ImageExample, "Alignment", WebUI::#Left)
+      EndIf
+    Case #ImageInfo
+      Outcome$ = ", CurrentSource: " + WebUI::GetAttributeText(#ImageExample, "CurrentSource")
     Case #IconButtonAdd
       WebUI::SetIcon(#IconButtonSample, #IconLayout)
     Case #IconButtonSwap
@@ -2623,6 +2717,7 @@ CalendarDayPage()
 DateSelectionPage()
 NumbersPage()
 FilesPage()
+ImagesPage()
 ThemesPage()
 PalettePage()
 IconsPage()

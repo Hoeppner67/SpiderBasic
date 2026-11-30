@@ -1,5 +1,39 @@
 ﻿# Changelog
 
+## 1.0.1 - CardDemo & Visual Showcase
+
+- Added `Demo/CardDemo.sb` as an independently executable, responsive German
+  showcase alongside the technical component catalog in `Demo/Demo.sb`.
+- Added fixed, fictional form, calendar and chart examples; live chart-type,
+  theme-color and appearance-mode selection; and a persistent shared menu and
+  bottom navigation.
+- Finalized the WebImage API and asynchronous availability checks in the
+  public 1.0.x line without changing native SpiderBasic image functions.
+- Updated the bilingual offline documentation, release metadata and package
+  contents for both demos.
+- Corrected PaletteGadget custom-color sizing and icon proportions, including
+  when the palette is placed inside OpenField().
+
+## 0.3.32.1 - WebImage API Finalization
+
+- Renamed the browser-image API to `UseWebImage()`, `IsWebImage()`,
+  `RemoveWebImage()` and `WebImage()`, with the distinct `#WebImage` element
+  type. Native SpiderBasic image functions remain unchanged.
+- Added optional asynchronous loading and decoding checks to `IsWebImage()`,
+  including cached results, `#Pending`, refresh and safe cancellation.
+- Updated the interactive demo, runnable example, bilingual reference and
+  migration guidance.
+
+## 0.3.32 - Browser-Based Image Management
+
+- Replaced the native `ImageMobile()` implementation with browser image
+  resources, optional native `picture` format fallback and lazy loading.
+- Added `ImageFile()`, `IsWebImage()` and `FreeImage()`, image attributes and
+  shared-resource lifecycle handling.
+- **Breaking change:** `Image()` now accepts registered WebUI image IDs rather
+  than native SpiderBasic image handles; its optional flags are last.
+- Updated the interactive demo and bilingual offline reference.
+
 ## 1.0.0 - First Public Release
 
 - First public release of the independently developed WebUI extension module

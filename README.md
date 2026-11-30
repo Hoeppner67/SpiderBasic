@@ -1,4 +1,4 @@
-# WebUI 1.0.0 — First Public Release
+# WebUI 1.0.1 — Responsive User Interfaces for SpiderBasic
 
 WebUI is an independently developed, free-to-use, source-available extension
 module for SpiderBasic 4.00. It builds responsive user interfaces on
@@ -22,13 +22,21 @@ Copyright © 2026 Thorsten Hoeppner
   customization, and SVG/font icon registration.
 - Dialogs, notifications, calendars, date selection and timetables.
 - Responsive line, area, bar, column, pie and donut charts with statistics.
+- Browser-based image resources with native format fallback and lazy loading.
+
+WebUI 0.3.32 introduced a breaking change to browser-image handling: register
+a browser URL with `WebUI::UseWebImage()` and pass its WebUI resource ID to
+`WebUI::WebImage()` using the distinct `#WebImage` element type.
+`WebUI::IsWebImage()` checks registration by default and can optionally check
+browser loading asynchronously with `#CheckFile`. Native SpiderBasic image
+functions and image IDs remain independent.
 
 ## Project contents
 
 - `WebUI.sbi` is the module include file and contains a compact standalone
   example that runs only when the module is compiled directly.
-- `Demo/` contains the interactive component catalog, its resources and a
-  short [demo guide](Demo/README.md).
+- `Demo/` contains the interactive component catalog, a responsive showcase
+  application, their resources and a short [demo guide](Demo/README.md).
 - `Documentation/` contains the complete German and English HTML reference.
   Open [Documentation/index.html](Documentation/index.html) directly in a
   browser; no web server or internet connection is required.
@@ -101,7 +109,14 @@ The standalone example is excluded when the module is included. See the
 offline reference in `Documentation\index.html` for the public API, supported
 attributes and flags, examples, and known limitations.
 
-## Interactive component demo
+## Demos
+
+**`Demo/Demo.sb` — interactive technical component demo.** Explore WebUI's
+components, options and behavior in a hands-on catalog.
+
+**`Demo/CardDemo.sb` — responsive visual showcase.** See a cohesive,
+German-language example application with navigation, a contact form, calendar,
+charts and theme controls.
 
 Open `Demo\Demo.sb` in the SpiderBasic IDE, or compile it from the module
 directory:
@@ -111,9 +126,22 @@ directory:
 & $Compiler Demo\Demo.sb /OUTPUT Demo\Demo.html
 ```
 
-The demo uses the SVG files in `Demo\icons`. Keep that directory beside the
-compiled HTML and preserve its relative path when running or deploying the
-demo.
+Both demos include `WebUI.sbi` independently. Keep the SVG files in
+`Demo\icons` beside the compiled HTML and preserve that relative path when
+running or deploying either demo. See the [demo guide](Demo/README.md) for
+build instructions.
+
+### CardDemo screenshots
+
+<p align="center">
+  <img src="Demo/screenshots/home-desktop.png" alt="CardDemo home page on desktop" width="620">
+  <img src="Demo/screenshots/home-mobile.png" alt="CardDemo home page on mobile" width="180">
+</p>
+<p align="center">
+  <img src="Demo/screenshots/calendar.png" alt="CardDemo calendar" width="300">
+  <img src="Demo/screenshots/charts.png" alt="CardDemo charts" width="300">
+  <img src="Demo/screenshots/theme-dark.png" alt="CardDemo in dark mode" width="300">
+</p>
 
 ## Offline HTML reference
 

@@ -1,4 +1,4 @@
-﻿; WebUI 1.0.0
+﻿; WebUI 1.0.1
 ; Copyright © 2026 Thorsten Hoeppner
 ; WebUI Free Use License (WFUL), Version 1.0; see LICENSE.
 ; Private and commercial use permitted; standalone commercial module
@@ -114,7 +114,10 @@
 ;
 ; --- Images, Icons and HTML ---
 ;
-; WebUI::Image()            - Create a gadget from a native image
+; WebUI::UseWebImage()      - Register a web image resource
+; WebUI::IsWebImage()       - Check a web image resource
+; WebUI::RemoveWebImage()   - Remove a web image resource
+; WebUI::WebImage()         - Create a web image gadget
 ; WebUI::Icon()             - Create a standalone icon
 ; WebUI::IconSVG()          - Register an SVG icon
 ; WebUI::IconFont()         - Register a font glyph
@@ -178,6 +181,12 @@
 ; WebUI::TestProbe()        - Inspect or control test instrumentation
 ;
 
+; --- WebImage Implementation Helpers (not for direct calls) ---
+;
+; WebUI::EnsureWebImageBridge()     - Prepare shared browser image creation
+; WebUI::AssignWebImageResource()   - Assign a registered image resource
+;
+
 ; --- Chart Implementation Helpers (not for direct calls) ---
 ;
 ; WebUI::ApplyChartColors()       - Resolve chart colors from the active theme
@@ -205,6 +214,7 @@
 ; WebUI::#None                              - No value or selection
 ; WebUI::#All                               - Apply to all properties or element types
 ; WebUI::#Error                             - Indicate an error
+; WebUI::#Pending                           - A browser image check is pending
 ; WebUI::#OriginalColor                     - Preserve original icon colors
 ;
 ; --- Themes and Appearance Modes ---
@@ -222,6 +232,14 @@
 ; WebUI::#MultiSelect                       - Allow multiple file or calendar selections
 ; WebUI::#Expanded                          - Open an accordion initially
 ; WebUI::#ActionMenu                        - Define an assignable action menu
+; WebUI::#Contain                           - Fit the entire image
+; WebUI::#Cover                             - Fill the image area without distortion
+; WebUI::#Fill                              - Stretch the image to its area
+; WebUI::#ScaleDown                         - Reduce the image to fit
+; WebUI::#OriginalSize                      - Display image content at its natural size
+; WebUI::#LazyLoading                       - Let the browser defer image loading
+; WebUI::#CheckFile                         - Check registered image availability asynchronously
+; WebUI::#Refresh                           - Repeat a completed image availability check
 ;
 ; --- Table Layout and Sorting ---
 ;
@@ -426,7 +444,7 @@
 ; WebUI::#Option                            - Option element
 ; WebUI::#TrackBar                          - Slider element
 ; WebUI::#ProgressBar                       - Progress bar element
-; WebUI::#Image                             - Image element
+; WebUI::#WebImage                          - Web image element
 ; WebUI::#Palette                           - Palette element
 ; WebUI::#ComboBox                          - Combo box element
 ; WebUI::#Editor                            - Editor element
@@ -485,6 +503,8 @@ DeclareModule WebUI
   #All = -1
   ; Indicate an error.
   #Error = -2
+  ; A browser image availability check is pending.
+  #Pending = 2
   ; Preserve original icon colors.
   #OriginalColor = -2
   ; Make an input read-only.
@@ -503,6 +523,22 @@ DeclareModule WebUI
   #SystemMode = 2
   ; Enable a shadow.
   #Shadow = $00040000
+  ; Fit an entire image into its display area.
+  #Contain = $00010000
+  ; Cover the display area with the image.
+  #Cover = $00020000
+  ; Stretch the image to the display area.
+  #Fill = $00080000
+  ; Reduce the image to fit when necessary.
+  #ScaleDown = $00100000
+  ; Display image content at its natural size.
+  #OriginalSize = $00200000
+  ; Let the browser defer image loading.
+  #LazyLoading = $00400000
+  ; Check a registered web image asynchronously.
+  #CheckFile = $10000000
+  ; Repeat a completed web image availability check.
+  #Refresh = $20000000
   ; Enable table sorting.
   #Sortable = $00100000
   ; Alternate table row colors.
@@ -808,8 +844,8 @@ DeclareModule WebUI
     #TrackBar
     ; Progress bar element.
     #ProgressBar
-    ; Image element.
-    #Image
+    ; Web image element.
+    #WebImage
     ; Palette element.
     #Palette
     ; Combo box element.
@@ -886,7 +922,10 @@ DeclareModule WebUI
   Declare CloseListItem()
   Declare.i TrackBar(Gadget.i, Minimum.i, Maximum.i, StepValue.i, Flags.i = 0)
   Declare.i ProgressBar(Gadget.i, Flags.i = 0)
-  Declare.i Image(Gadget.i, ImageID.i, Flags.i = 0)
+  Declare.i UseWebImage(Image.i, File$, Fallback$ = "", MimeType$ = "")
+  Declare.i IsWebImage(Image.i, Flags.i = 0)
+  Declare.i RemoveWebImage(Image.i)
+  Declare.i WebImage(Gadget.i, ImageID.i, Alt$ = "", Width$ = "", Height$ = "", Flags.i = 0)
   Declare.i Icon(Gadget.i, IconID.i)
   Declare.i ComboBox(Gadget.i, Flags.i = 0)
   Declare.i Editor(Gadget.i, Text$ = "", Rows.i = 4, Flags.i = 0)
@@ -1097,7 +1136,7 @@ Module WebUI
     #NativeControl_List
     #NativeControl_TrackBar
     #NativeControl_ProgressBar
-    #NativeControl_Image
+    #NativeControl_WebImage
     #NativeControl_Palette
     #NativeControl_Container
     #NativeControl_Table
@@ -1299,6 +1338,13 @@ Module WebUI
     Glyph$
     FontFamily$
     Color.i
+  EndStructure
+
+  Structure WebImageRecord
+    File$
+    Fallback$
+    MimeType$
+    Generation.q
   EndStructure
 
   Structure ContainerRecord
@@ -1637,6 +1683,8 @@ Module WebUI
   Global NewMap Layouts.LayoutRecord()
   Global NewMap Dialogs.DialogRecord()
   Global NewMap Icons.IconRecord()
+  Global NewMap WebImageResources.WebImageRecord()
+  Global WebImageGeneration.q
   Global NewMap MenuItems.MenuItemRecord()
   Global NewMap MenuContainers.MenuContainerRecord()
   Global NewMap Themes.i()
@@ -1667,6 +1715,8 @@ Module WebUI
 
   ; ===== Internal Declarations =====
   Declare MenuMobileEvents()
+  Declare EnsureWebImageBridge()
+  Declare.i AssignWebImageResource(Gadget.i, ImageID.i)
   Declare CloseActionMenu()
   Declare NavigatorTimerEvents()
   Declare.i HandlePaletteEvent(Gadget.i)
@@ -2174,9 +2224,10 @@ Module WebUI
                     "[data-webui-palette-action='1']:hover{background:var(--webui-menu-hover);color:var(--webui-menu-hover-text)}" +
                     "[data-webui-palette-action='1']:focus-visible{outline:3px solid var(--webui-toolbar-focus);outline-offset:2px}" +
                     "[data-webui-palette-custom],[data-webui-palette-reset]{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none;width:var(--webui-palette-size);height:var(--webui-palette-size);padding:0}" +
+                    "[data-webui-palette-custom][type='color']{flex:0 0 var(--webui-palette-size);width:var(--webui-palette-size);min-width:var(--webui-palette-size);max-width:var(--webui-palette-size);height:var(--webui-palette-size);aspect-ratio:1/1}" +
                     "[data-webui-palette-custom]{border:1px solid var(--webui-container-border);border-radius:4px;background:var(--webui-container-back)}" +
-                    "[data-webui-palette-custom]::before{content:'';width:65%;height:65%;border-radius:50%;background:conic-gradient(#e33,#eb3,#3a6,#39e,#86c,#e33)}" +
-                    "[data-webui-palette-custom]::after{content:'';position:absolute;width:35%;height:35%;border-radius:50%;background:linear-gradient(white,white) center/60% 2px no-repeat,linear-gradient(white,white) center/2px 60% no-repeat,rgba(0,0,0,.65)}" +
+                    "[data-webui-palette-custom]::before{content:'';width:65%;height:auto;aspect-ratio:1/1;flex:0 0 auto;border-radius:50%;background:conic-gradient(#e33,#eb3,#3a6,#39e,#86c,#e33)}" +
+                    "[data-webui-palette-custom]::after{content:'';position:absolute;left:50%;top:50%;width:35%;height:auto;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(white,white) center/60% 2px no-repeat,linear-gradient(white,white) center/2px 60% no-repeat,rgba(0,0,0,.65)}" +
                     "[data-webui-palette-custom]::before,[data-webui-palette-custom]::after{pointer-events:none}" +
                     "[data-webui-palette-custom] input[type=color]{position:absolute;z-index:1;inset:0;width:100%;height:100%;padding:0;opacity:0;cursor:pointer}" +
                     "[data-webui-palette-custom]:focus-within{outline:3px solid var(--webui-toolbar-focus);outline-offset:2px}" +
@@ -2273,6 +2324,9 @@ Module WebUI
   Procedure.s LayoutCSS()
     ; Build layout styles.
     ProcedureReturn "<style>" +
+                    "ons-button[data-webui-webimage]{display:table;box-sizing:border-box;width:var(--webui-webimage-width,auto)!important;flex:0 1 var(--webui-webimage-width,auto)!important;height:var(--webui-webimage-height,auto);max-width:100%;padding:0;border:0;border-radius:0;background:transparent;line-height:0;overflow:hidden;object-fit:contain;object-position:center;cursor:default}" +
+                    "ons-button[data-webui-webimage] picture{display:contents;object-fit:inherit;object-position:inherit;border-radius:inherit}ons-button[data-webui-webimage] img{display:block;width:100%;height:100%;max-width:100%;object-fit:inherit;object-position:inherit;border-radius:inherit}" +
+                    "ons-button[data-webui-webimage][data-webimage-align='center']{margin-left:auto!important;margin-right:auto!important}ons-button[data-webui-webimage][data-webimage-align='right']{margin-left:auto!important}" +
                     "ons-page .page__content{display:flex;flex-flow:row wrap;align-content:flex-start;gap:8px;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:16px!important;overflow-x:hidden}" +
                     "ons-page .page__content>*{box-sizing:border-box;min-width:0;max-width:100%}" +
                     "[data-webui-layout-marker][hidden]{display:none!important}" +
@@ -2684,18 +2738,18 @@ Module WebUI
     Bridge$ + "function renderDayView(h,d,view,selected,selectedEvent){var day=iso(view),loc=locale(),de=loc&&loc.toLowerCase().startsWith('de'),now=new Date(),today=iso(now),dt=new Intl.DateTimeFormat(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),fullDate=dt.format(view),compactDate=new Intl.DateTimeFormat(loc,{day:'numeric',month:'short',year:'numeric'}).format(view),narrowDate=new Intl.DateTimeFormat(loc,{day:'numeric',month:'numeric'}).format(view),root=el('div',{'data-webui-calendar-root':'','data-webui-calendar-dayview':''}),header=el('div',{'data-webui-calendar-dayview-header':''}),prev=el('button',{'type':'button','data-webui-calendar-nav':'prev','aria-label':de?'Vorheriger Tag':'Previous day'}),title=el('button',{'type':'button','data-webui-calendar-day':day,'data-webui-calendar-dayview-title':'','aria-pressed':selectedOn(d,day,selected)?'true':'false','data-selected':selectedOn(d,day,selected)?'1':'0','data-today':day===today&&d.showToday?'1':'0','aria-label':fullDate},fullDate),next=el('button',{'type':'button','data-webui-calendar-nav':'next','aria-label':de?'N\u00e4chster Tag':'Next day'}),todayButton=el('button',{'type':'button','data-webui-calendar-today':'','data-webui-calendar-nav':'today'},de?'Heute':'Today');title.title=fullDate;title.replaceChildren(el('span',{'data-webui-calendar-dayview-title-full':''},fullDate),el('span',{'data-webui-calendar-dayview-title-compact':''},compactDate),el('span',{'data-webui-calendar-dayview-title-narrow':''},narrowDate));header.append(prev,title,next,todayButton);if(d.weekNumbers)header.appendChild(el('span',{'data-webui-calendar-dayview-week':''},(de?'KW ':'Wk ')+week(view)));root.appendChild(header);var events=dayEvents(d,day),allDay=events.filter(function(x){return x.e.allDay;}),timed=events.filter(function(x){return !x.e.allDay;});if(allDay.length){var allBox=el('div',{'data-webui-calendar-dayview-allday':''}),allList=el('div',{'data-webui-calendar-dayview-allday-events':''});allDay.forEach(function(x){var b=eventButton(x,day,false,selectedEvent),allDayText=de?'Ganzt\u00e4gig':'All day';b.setAttribute('data-webui-calendar-timefit','');b.setAttribute('aria-label',x.e.title+', '+allDayText);b.title=x.e.title+' \u00b7 '+allDayText;b.appendChild(el('span',{'data-webui-calendar-time':'','data-webui-calendar-event-time':''},allDayText));allList.appendChild(b);});allBox.appendChild(allList);root.appendChild(allBox);}var startHour=d.startHour===undefined?0:d.startHour,endHour=d.endHour===undefined?24:d.endHour,interval=d.timeInterval||60,axis=axisBounds(view,startHour,endHour),axisStart=axis.start,axisEnd=axis.end,axisMinutes=axis.minutes,dayStart=makeDate(view.getFullYear(),view.getMonth(),view.getDate()).getTime(),dayEnd=makeDate(view.getFullYear(),view.getMonth(),view.getDate()+1).getTime(),labels=el('div',{'data-webui-calendar-dayview-labels':''}),track=el('div',{'data-webui-calendar-dayview-track':''}),timeline=el('div',{'data-webui-calendar-dayview-timeline':''});track.style.height=axisMinutes+'px';track.style.setProperty('--webui-calendar-slot-height',interval+'px');"
     Bridge$ + "for(var t=axisStart;t<axisEnd;t+=interval*60000){var mark=new Date(t),minute=mark.getHours()*60+mark.getMinutes(),label=el('div',{'data-webui-calendar-dayview-label':''},clockLabel(minute));label.style.height=Math.min(interval,(axisEnd-t)/60000)+'px';labels.appendChild(label);}var items=[];timed.forEach(function(x){var e=x.e,s=e.startDay<day?dayStart:localStamp(e.startDay,e.startTime),end=!e.endDay?s+30*60000:e.endDay>day?dayEnd:localStamp(e.endDay,e.endTime);if(end<=s)end=s+15*60000;if(end<=axisStart||s>=axisEnd)return;var visibleStart=Math.max(s,axisStart,dayStart),visibleEnd=Math.min(end,axisEnd,dayEnd);if(visibleEnd<=visibleStart)return;var top=(visibleStart-axisStart)/60000,height=Math.max(20,(visibleEnd-visibleStart)/60000),drawEnd=Math.min(axisMinutes,top+height);items.push({x:x,top:top,height:drawEnd-top,layoutEnd:drawEnd,visibleStart:visibleStart,visibleEnd:visibleEnd,dayEnd:dayEnd});});"
     Bridge$ + "var groups=layoutEventColumns(items);groups.forEach(function(g){g.forEach(function(it){var startDate=new Date(it.visibleStart),endDate=new Date(it.visibleEnd),startLabel=clockLabel(startDate.getHours()*60+startDate.getMinutes()),endLabel=it.visibleEnd>=it.dayEnd?1440:endDate.getHours()*60+endDate.getMinutes(),time=startLabel+'\u2013'+clockLabel(endLabel);track.appendChild(timedEventButton(it,day,selectedEvent,time,false));});});track.appendChild(el('div',{'data-webui-calendar-dayview-now':'','aria-hidden':'true'}));timeline.append(labels,track);root.appendChild(timeline);h.replaceChildren(root);fitCalendarEventCaptions(h);syncNowTimer(h,true);}"
-    Bridge$ + "function weekHeader(d,start,end){var loc=locale(),de=loc&&loc.toLowerCase().startsWith('de'),fullFmt=new Intl.DateTimeFormat(loc,{day:'numeric',month:'long',year:'numeric'}),compactFmt=new Intl.DateTimeFormat(loc,{day:'numeric',month:'short',year:'numeric'}),narrowFmt=new Intl.DateTimeFormat(loc,{day:'numeric',month:'numeric'}),full=fullFmt.format(start)+' – '+fullFmt.format(end),compact=compactFmt.format(start)+' – '+compactFmt.format(end),narrow=narrowFmt.format(start)+'–'+narrowFmt.format(end),header=el('div',{'data-webui-calendar-dayview-header':'','data-webui-calendar-weekview-header':''}),prev=el('button',{'type':'button','data-webui-calendar-nav':'prev','aria-label':de?'Vorherige Woche':'Previous week'}),title=el('div',{'data-webui-calendar-dayview-title':'','role':'heading','aria-label':full}),next=el('button',{'type':'button','data-webui-calendar-nav':'next','aria-label':de?'Nächste Woche':'Next week'}),today=el('button',{'type':'button','data-webui-calendar-today':'','data-webui-calendar-nav':'today'},de?'Heute':'Today');title.title=full;title.append(el('span',{'data-webui-calendar-dayview-title-full':''},full),el('span',{'data-webui-calendar-dayview-title-compact':''},compact),el('span',{'data-webui-calendar-dayview-title-narrow':''},narrow));header.append(prev,title,next,today);if(d.weekNumbers){var info=isoWeekInfo(start);header.appendChild(el('span',{'data-webui-calendar-dayview-week':''},(de?'KW ':'Wk ')+info.week+'/'+info.year));}return header;}"
+    Bridge$ + "function weekHeader(d,start,end){var loc=locale(),de=loc&&loc.toLowerCase().startsWith('de'),fullFmt=new Intl.DateTimeFormat(loc,{day:'numeric',month:'long',year:'numeric'}),compactFmt=new Intl.DateTimeFormat(loc,{day:'numeric',month:'short',year:'numeric'}),narrowFmt=new Intl.DateTimeFormat(loc,{day:'numeric',month:'numeric'}),full=fullFmt.format(start)+' \u2013 '+fullFmt.format(end),compact=compactFmt.format(start)+' \u2013 '+compactFmt.format(end),narrow=narrowFmt.format(start)+'\u2013'+narrowFmt.format(end),header=el('div',{'data-webui-calendar-dayview-header':'','data-webui-calendar-weekview-header':''}),prev=el('button',{'type':'button','data-webui-calendar-nav':'prev','aria-label':de?'Vorherige Woche':'Previous week'}),title=el('div',{'data-webui-calendar-dayview-title':'','role':'heading','aria-label':full}),next=el('button',{'type':'button','data-webui-calendar-nav':'next','aria-label':de?'N\u00e4chste Woche':'Next week'}),today=el('button',{'type':'button','data-webui-calendar-today':'','data-webui-calendar-nav':'today'},de?'Heute':'Today');title.title=full;title.append(el('span',{'data-webui-calendar-dayview-title-full':''},full),el('span',{'data-webui-calendar-dayview-title-compact':''},compact),el('span',{'data-webui-calendar-dayview-title-narrow':''},narrow));header.append(prev,title,next,today);if(d.weekNumbers){var info=isoWeekInfo(start);header.appendChild(el('span',{'data-webui-calendar-dayview-week':''},(de?'KW ':'Wk ')+info.week+'/'+info.year));}return header;}"
     Bridge$ + "function weekDayButton(day,d,selected,reference,today,mobile){var ds=iso(day),loc=locale(),full=new Intl.DateTimeFormat(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(day),shortName=new Intl.DateTimeFormat(loc,{weekday:'short'}).format(day),attrs={'type':'button','data-webui-calendar-week-day':ds,'data-weekend':day.getDay()===0||day.getDay()===6?'1':'0','data-today':d.showToday&&ds===today?'1':'0','data-selected':selectedOn(d,ds,selected)?'1':'0','data-reference':ds===reference?'1':'0','aria-label':full};attrs[mobile?'data-webui-calendar-weekview-mobile-day':'data-webui-calendar-weekview-day-header']='';if(ds===reference)attrs['aria-current']='date';var b=el('button',attrs);if(mobile)b.append(el('span',{'data-webui-calendar-weekview-mobile-weekday':''},shortName),el('span',{'data-webui-calendar-weekview-mobile-date':''},String(day.getDate())));else b.append(el('span',{'data-webui-calendar-weekview-weekday-full':''},new Intl.DateTimeFormat(loc,{weekday:'long'}).format(day)),el('span',{'data-webui-calendar-weekview-weekday-short':''},shortName),el('span',{'data-webui-calendar-weekview-date':''},String(day.getDate())));return b;}"
-    Bridge$ + "function weekRangeText(view){var start=mondayOf(view),end=makeDate(start.getFullYear(),start.getMonth(),start.getDate()+6),fmt=new Intl.DateTimeFormat(locale(),{day:'numeric',month:'long',year:'numeric'});return fmt.format(start)+' – '+fmt.format(end);}"
+    Bridge$ + "function weekRangeText(view){var start=mondayOf(view),end=makeDate(start.getFullYear(),start.getMonth(),start.getDate()+6),fmt=new Intl.DateTimeFormat(locale(),{day:'numeric',month:'long',year:'numeric'});return fmt.format(start)+' \u2013 '+fmt.format(end);}"
     Bridge$ + "function weekColumn(day,start){if(day<=iso(start))return 0;for(var i=1;i<7;i++)if(day===iso(makeDate(start.getFullYear(),start.getMonth(),start.getDate()+i)))return i;return 6;}"
-    Bridge$ + "function weekAllDayBox(d,start,end,selectedEvent){var startISO=iso(start),endISO=iso(end),items=d.events.map(function(e){return {e:e,i:e.index};}).filter(function(x){var e=x.e,last=e.endDay||e.startDay;return e.allDay&&e.startDay<=endISO&&last>=startISO;});if(!items.length)return null;items.forEach(function(x){x.startColumn=weekColumn(x.e.startDay,start);x.endColumn=weekColumn(x.e.endDay||x.e.startDay,start);});items.sort(function(a,b){return a.startColumn-b.startColumn||a.endColumn-b.endColumn||a.i-b.i;});var lanes=[];items.forEach(function(x){var lane=0;while(lane<lanes.length&&lanes[lane]>=x.startColumn)lane++;lanes[lane]=x.endColumn;x.lane=lane;});var de=locale()&&locale().toLowerCase().startsWith('de'),box=el('div',{'data-webui-calendar-weekview-all-day':''}),label=el('div',{'data-webui-calendar-weekview-all-day-label':''},de?'Ganztägig':'All day'),grid=el('div',{'data-webui-calendar-weekview-all-day-grid':''});items.forEach(function(x){var e=x.e,b=eventButton(x,startISO,false,selectedEvent),text=de?'Ganztägig':'All day';b.setAttribute('data-webui-calendar-weekview-all-day-event','');b.setAttribute('data-webui-calendar-timefit','');b.setAttribute('aria-label',e.title+', '+text);b.title=e.title+' · '+text;if(e.startDay<startISO)b.setAttribute('data-continues-before','1');if((e.endDay||e.startDay)>endISO)b.setAttribute('data-continues-after','1');b.style.gridColumn=(x.startColumn+1)+' / '+(x.endColumn+2);b.style.gridRow=String(x.lane+1);b.style.width='100%';b.appendChild(el('span',{'data-webui-calendar-event-time':'','data-webui-calendar-time':''},text));grid.appendChild(b);});box.append(label,grid);return box;}"
+    Bridge$ + "function weekAllDayBox(d,start,end,selectedEvent){var startISO=iso(start),endISO=iso(end),items=d.events.map(function(e){return {e:e,i:e.index};}).filter(function(x){var e=x.e,last=e.endDay||e.startDay;return e.allDay&&e.startDay<=endISO&&last>=startISO;});if(!items.length)return null;items.forEach(function(x){x.startColumn=weekColumn(x.e.startDay,start);x.endColumn=weekColumn(x.e.endDay||x.e.startDay,start);});items.sort(function(a,b){return a.startColumn-b.startColumn||a.endColumn-b.endColumn||a.i-b.i;});var lanes=[];items.forEach(function(x){var lane=0;while(lane<lanes.length&&lanes[lane]>=x.startColumn)lane++;lanes[lane]=x.endColumn;x.lane=lane;});var de=locale()&&locale().toLowerCase().startsWith('de'),box=el('div',{'data-webui-calendar-weekview-all-day':''}),label=el('div',{'data-webui-calendar-weekview-all-day-label':''},de?'Ganzt\u00e4gig':'All day'),grid=el('div',{'data-webui-calendar-weekview-all-day-grid':''});items.forEach(function(x){var e=x.e,b=eventButton(x,startISO,false,selectedEvent),text=de?'Ganzt\u00e4gig':'All day';b.setAttribute('data-webui-calendar-weekview-all-day-event','');b.setAttribute('data-webui-calendar-timefit','');b.setAttribute('aria-label',e.title+', '+text);b.title=e.title+' \u00b7 '+text;if(e.startDay<startISO)b.setAttribute('data-continues-before','1');if((e.endDay||e.startDay)>endISO)b.setAttribute('data-continues-after','1');b.style.gridColumn=(x.startColumn+1)+' / '+(x.endColumn+2);b.style.gridRow=String(x.lane+1);b.style.width='100%';b.appendChild(el('span',{'data-webui-calendar-event-time':'','data-webui-calendar-time':''},text));grid.appendChild(b);});box.append(label,grid);return box;}"
     Bridge$ + "function weekTimedItems(d,day,axisStart,axisEnd){var dayISO=iso(day),dayStart=makeDate(day.getFullYear(),day.getMonth(),day.getDate()).getTime(),dayEnd=makeDate(day.getFullYear(),day.getMonth(),day.getDate()+1).getTime(),items=[];dayEvents(d,dayISO).forEach(function(x){var e=x.e;if(e.allDay)return;var start=e.startDay<dayISO?dayStart:localStamp(e.startDay,e.startTime),end=!e.endDay?start+30*60000:e.endDay>dayISO?dayEnd:localStamp(e.endDay,e.endTime);if(end<=start)end=start+15*60000;var startDate=new Date(start),endDate=new Date(end),startMinute=e.startDay<dayISO?0:startDate.getHours()*60+startDate.getMinutes(),endMinute=e.endDay>dayISO?1440:endDate.getHours()*60+endDate.getMinutes();if(!e.endDay)endMinute=Math.min(1440,startMinute+30);if(endMinute<=startMinute)endMinute=startMinute+15;if(endMinute<=axisStart||startMinute>=axisEnd)return;var visibleStart=Math.max(startMinute,axisStart),visibleEnd=Math.min(endMinute,axisEnd);if(visibleEnd<=visibleStart)return;var top=visibleStart-axisStart,height=Math.max(20,visibleEnd-visibleStart),layoutEnd=Math.min(axisEnd-axisStart,top+height);items.push({x:x,top:top,height:layoutEnd-top,layoutEnd:layoutEnd,startMinute:visibleStart,endMinute:visibleEnd});});return items;}"
-    Bridge$ + "function weekDayTrack(d,day,selectedEvent,startHour,endHour,interval,today){var dayISO=iso(day),track=el('div',{'data-webui-calendar-weekview-day-track':'','data-weekend':day.getDay()===0||day.getDay()===6?'1':'0'}),axisStart=startHour*60,axisEnd=endHour*60;track.style.height=(axisEnd-axisStart)+'px';track.style.setProperty('--webui-calendar-slot-height',interval+'px');var groups=layoutEventColumns(weekTimedItems(d,day,axisStart,axisEnd));groups.forEach(function(g){g.forEach(function(it){var time=clockLabel(it.startMinute)+'–'+clockLabel(it.endMinute);track.appendChild(timedEventButton(it,dayISO,selectedEvent,time,true));});});if(dayISO===today)track.appendChild(el('div',{'data-webui-calendar-dayview-now':'','data-day':dayISO,'aria-hidden':'true'}));return track;}"
+    Bridge$ + "function weekDayTrack(d,day,selectedEvent,startHour,endHour,interval,today){var dayISO=iso(day),track=el('div',{'data-webui-calendar-weekview-day-track':'','data-weekend':day.getDay()===0||day.getDay()===6?'1':'0'}),axisStart=startHour*60,axisEnd=endHour*60;track.style.height=(axisEnd-axisStart)+'px';track.style.setProperty('--webui-calendar-slot-height',interval+'px');var groups=layoutEventColumns(weekTimedItems(d,day,axisStart,axisEnd));groups.forEach(function(g){g.forEach(function(it){var time=clockLabel(it.startMinute)+'\u2013'+clockLabel(it.endMinute);track.appendChild(timedEventButton(it,dayISO,selectedEvent,time,true));});});if(dayISO===today)track.appendChild(el('div',{'data-webui-calendar-dayview-now':'','data-day':dayISO,'aria-hidden':'true'}));return track;}"
     Bridge$ + "function renderWeekView(h,d,view,selected,selectedEvent,compact){var start=mondayOf(view),end=makeDate(start.getFullYear(),start.getMonth(),start.getDate()+6),startISO=iso(start),endISO=iso(end),today=iso(new Date()),root=el('div',{'data-webui-calendar-root':'','data-webui-calendar-weekview':'','data-layout':compact?'compact':'desktop'});root.appendChild(weekHeader(d,start,end));var days=[];for(var i=0;i<7;i++)days.push(makeDate(start.getFullYear(),start.getMonth(),start.getDate()+i));if(compact){var mobile=el('div',{'data-webui-calendar-weekview-mobile':''}),dayStrip=el('div',{'data-webui-calendar-weekview-mobile-days':''});days.forEach(function(day){var b=weekDayButton(day,d,selected,iso(view),today,true);if(dayEvents(d,iso(day)).length)b.appendChild(el('span',{'data-webui-calendar-weekview-mobile-marker':'','aria-hidden':'true'}));dayStrip.appendChild(b);});var dayRoot=el('div',{'data-webui-calendar-weekview-mobile-day-root':''});mobile.append(dayStrip,dayRoot);root.appendChild(mobile);renderDayView(dayRoot,d,view,selected,selectedEvent);}else{var headings=el('div',{'data-webui-calendar-weekview-headings':''});headings.appendChild(el('div',{'aria-hidden':'true'}));days.forEach(function(day){headings.appendChild(weekDayButton(day,d,selected,iso(view),today,false));});root.appendChild(headings);var allDay=weekAllDayBox(d,start,end,selectedEvent);if(allDay)root.appendChild(allDay);var timeline=el('div',{'data-webui-calendar-weekview-timeline':''}),labels=el('div',{'data-webui-calendar-weekview-time-labels':''}),startHour=d.startHour===undefined?0:d.startHour,endHour=d.endHour===undefined?24:d.endHour,interval=d.timeInterval||60;for(var minute=startHour*60;minute<endHour*60;minute+=interval){var timeLabel=el('div',{'data-webui-calendar-weekview-time-label':''},clockLabel(minute));timeLabel.style.height=Math.min(interval,endHour*60-minute)+'px';labels.appendChild(timeLabel);}timeline.appendChild(labels);days.forEach(function(day){timeline.appendChild(weekDayTrack(d,day,selectedEvent,startHour,endHour,interval,today));});root.appendChild(timeline);}h.replaceChildren(root);fitCalendarEventCaptions(h);syncNowTimer(h,true);}"
     Bridge$ + "function agendaRange(view,days){var start=days?makeDate(view.getFullYear(),view.getMonth(),view.getDate()):makeDate(view.getFullYear(),view.getMonth(),1),end=days?makeDate(start.getFullYear(),start.getMonth(),start.getDate()+days-1):makeDate(start.getFullYear(),start.getMonth()+1,0);return {start:start,end:end};}"
-    Bridge$ + "function agendaTime(e,day,de){if(e.allDay)return de?'Ganztägig':'All day';var start=e.startDay<day?'00:00':e.startTime.slice(0,5);if(!e.endDay)return start;var end=e.endDay>day?'24:00':e.endTime.slice(0,5);return start+'–'+end;}"
-    Bridge$ + "function renderAgendaView(h,d,view,selected,selectedEvent){var loc=locale(),de=loc&&loc.toLowerCase().startsWith('de'),range=agendaRange(view,d.agendaDays),root=el('div',{'data-webui-calendar-root':'','data-webui-calendar-agenda':''}),header=weekHeader(Object.assign({},d,{weekNumbers:0}),range.start,range.end),title=header.querySelector('[data-webui-calendar-dayview-title]'),today=iso(new Date()),lastWeek='',groups=0,format=new Intl.DateTimeFormat(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(!d.agendaDays){var month=new Intl.DateTimeFormat(loc,{month:'long',year:'numeric'}).format(view);title.setAttribute('aria-label',month);title.title=month;title.querySelectorAll('span').forEach(function(s){s.textContent=month;});}header.querySelector('[data-webui-calendar-nav=prev]').setAttribute('aria-label',de?'Vorheriger Zeitraum':'Previous period');header.querySelector('[data-webui-calendar-nav=next]').setAttribute('aria-label',de?'Nächster Zeitraum':'Next period');root.appendChild(header);"
-    Bridge$ + "for(var current=range.start;current<=range.end;current=makeDate(current.getFullYear(),current.getMonth(),current.getDate()+1)){var ds=iso(current),events=dayEvents(d,ds);events.sort(function(a,b){if(a.e.allDay!==b.e.allDay)return a.e.allDay?-1:1;if(a.e.allDay)return a.i-b.i;return (a.e.startDay+a.e.startTime).localeCompare(b.e.startDay+b.e.startTime)||a.i-b.i;});if(!events.length&&!d.showEmptyDays)continue;groups++;var section=el('section',{'data-webui-calendar-agenda-day':''}),chosen=selectedOn(d,ds,selected),day=el('button',{'type':'button','data-webui-calendar-day':ds,'data-webui-calendar-agenda-heading':'','aria-pressed':chosen?'true':'false','data-today':ds===today&&d.showToday?'1':'0'},format.format(current));day.disabled=!!((d.min&&ds<d.min)||(d.max&&ds>d.max));section.appendChild(day);var info=isoWeekInfo(current),weekKey=info.year+'-'+info.week;if(d.weekNumbers&&weekKey!==lastWeek)section.appendChild(el('span',{'data-webui-calendar-agenda-week':''},(de?'KW ':'Wk ')+info.week+'/'+info.year));lastWeek=weekKey;var list=el('div',{'data-webui-calendar-agenda-events':''});if(!events.length)list.appendChild(el('div',{'data-webui-calendar-agenda-empty':''},de?'Keine Ereignisse':'No events'));events.forEach(function(x){var e=x.e,time=agendaTime(e,ds,de),b=eventButton(x,ds,false,selectedEvent);b.setAttribute('data-webui-calendar-agenda-event','');b.setAttribute('aria-label',time+', '+e.title);b.title=e.title+' · '+(e.allDay?(de?'Ganztägig':'All day')+' '+e.startDay+(e.endDay?' – '+e.endDay:''):e.startDay+' '+e.startTime.slice(0,5)+(e.endDay?' – '+e.endDay+' '+e.endTime.slice(0,5):''));b.style.backgroundColor='';b.style.color='';b.style.setProperty('--webui-agenda-event-color',e.color||'var(--webui-calendar-border)');b.insertBefore(el('span',{'data-webui-calendar-agenda-time':''},time),b.firstChild);list.appendChild(b);});section.appendChild(list);root.appendChild(section);}if(!groups)root.appendChild(el('div',{'data-webui-calendar-agenda-empty':''},de?'Keine Ereignisse in diesem Zeitraum':'No events in this period'));h.replaceChildren(root);stopNowTimer(h);}"
+    Bridge$ + "function agendaTime(e,day,de){if(e.allDay)return de?'Ganzt\u00e4gig':'All day';var start=e.startDay<day?'00:00':e.startTime.slice(0,5);if(!e.endDay)return start;var end=e.endDay>day?'24:00':e.endTime.slice(0,5);return start+'\u2013'+end;}"
+    Bridge$ + "function renderAgendaView(h,d,view,selected,selectedEvent){var loc=locale(),de=loc&&loc.toLowerCase().startsWith('de'),range=agendaRange(view,d.agendaDays),root=el('div',{'data-webui-calendar-root':'','data-webui-calendar-agenda':''}),header=weekHeader(Object.assign({},d,{weekNumbers:0}),range.start,range.end),title=header.querySelector('[data-webui-calendar-dayview-title]'),today=iso(new Date()),lastWeek='',groups=0,format=new Intl.DateTimeFormat(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(!d.agendaDays){var month=new Intl.DateTimeFormat(loc,{month:'long',year:'numeric'}).format(view);title.setAttribute('aria-label',month);title.title=month;title.querySelectorAll('span').forEach(function(s){s.textContent=month;});}header.querySelector('[data-webui-calendar-nav=prev]').setAttribute('aria-label',de?'Vorheriger Zeitraum':'Previous period');header.querySelector('[data-webui-calendar-nav=next]').setAttribute('aria-label',de?'N\u00e4chster Zeitraum':'Next period');root.appendChild(header);"
+    Bridge$ + "for(var current=range.start;current<=range.end;current=makeDate(current.getFullYear(),current.getMonth(),current.getDate()+1)){var ds=iso(current),events=dayEvents(d,ds);events.sort(function(a,b){if(a.e.allDay!==b.e.allDay)return a.e.allDay?-1:1;if(a.e.allDay)return a.i-b.i;return (a.e.startDay+a.e.startTime).localeCompare(b.e.startDay+b.e.startTime)||a.i-b.i;});if(!events.length&&!d.showEmptyDays)continue;groups++;var section=el('section',{'data-webui-calendar-agenda-day':''}),chosen=selectedOn(d,ds,selected),day=el('button',{'type':'button','data-webui-calendar-day':ds,'data-webui-calendar-agenda-heading':'','aria-pressed':chosen?'true':'false','data-today':ds===today&&d.showToday?'1':'0'},format.format(current));day.disabled=!!((d.min&&ds<d.min)||(d.max&&ds>d.max));section.appendChild(day);var info=isoWeekInfo(current),weekKey=info.year+'-'+info.week;if(d.weekNumbers&&weekKey!==lastWeek)section.appendChild(el('span',{'data-webui-calendar-agenda-week':''},(de?'KW ':'Wk ')+info.week+'/'+info.year));lastWeek=weekKey;var list=el('div',{'data-webui-calendar-agenda-events':''});if(!events.length)list.appendChild(el('div',{'data-webui-calendar-agenda-empty':''},de?'Keine Ereignisse':'No events'));events.forEach(function(x){var e=x.e,time=agendaTime(e,ds,de),b=eventButton(x,ds,false,selectedEvent);b.setAttribute('data-webui-calendar-agenda-event','');b.setAttribute('aria-label',time+', '+e.title);b.title=e.title+' \u00b7 '+(e.allDay?(de?'Ganzt\u00e4gig':'All day')+' '+e.startDay+(e.endDay?' \u2013 '+e.endDay:''):e.startDay+' '+e.startTime.slice(0,5)+(e.endDay?' \u2013 '+e.endDay+' '+e.endTime.slice(0,5):''));b.style.backgroundColor='';b.style.color='';b.style.setProperty('--webui-agenda-event-color',e.color||'var(--webui-calendar-border)');b.insertBefore(el('span',{'data-webui-calendar-agenda-time':''},time),b.firstChild);list.appendChild(b);});section.appendChild(list);root.appendChild(section);}if(!groups)root.appendChild(el('div',{'data-webui-calendar-agenda-empty':''},de?'Keine Ereignisse in diesem Zeitraum':'No events in this period'));h.replaceChildren(root);stopNowTimer(h);}"
     Bridge$ + "function contrast(hex){var m=String(hex).match(/^#?([0-9a-f]{6})$/i);if(!m)return 'var(--webui-calendar-text)';var n=parseInt(m[1],16),c=[n>>16,n>>8&255,n&255].map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);}),l=.2126*c[0]+.7152*c[1]+.0722*c[2];return l>.179?'#111':'#fff';}"
     Bridge$ + "function colorParts(value){var s=String(value||''),m=s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);if(m){var x=m[1];if(x.length===3)x=x.replace(/(.)/g,'$1$1');return [parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16),1];}m=s.match(/^rgba?\(([^)]+)\)$/i);if(!m)return null;var v=m[1].match(/[\d.]+%?/g)||[];if(v.length<3)return null;var c=v.slice(0,3).map(function(x){var n=parseFloat(x);return x.indexOf('%')>=0?n*2.55:n;});var a=v.length>3?parseFloat(v[3]):1;if(v.length>3&&v[3].indexOf('%')>=0)a/=100;return [c[0],c[1],c[2],a];}"
     Bridge$ + "function over(f,b){var a=f[3];return [Math.round(f[0]*a+b[0]*(1-a)),Math.round(f[1]*a+b[1]*(1-a)),Math.round(f[2]*a+b[2]*(1-a)),1];}function rgbCss(c){return 'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')';}function luminance(c){var x=c.slice(0,3).map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*x[0]+.7152*x[1]+.0722*x[2];}function mixColor(a,b,t){return [0,1,2].map(function(i){return Math.round(a[i]*(1-t)+b[i]*t);}).concat(1);}"
@@ -2704,11 +2758,11 @@ Module WebUI
     Bridge$ + "function refreshSurfaceColors(h){var style=getComputedStyle(h),parent=parentBack(h),parentParts=colorParts(parent),backParts=colorParts(style.backgroundColor)||colorParts(style.getPropertyValue('--webui-calendar-back')),surface=style.getPropertyValue('--webui-calendar-surface').trim(),day=surface;if(h.getAttribute('data-webui-calendar-auto-surface')==='1'&&backParts){var backLight=luminance(backParts),active=colorParts(style.getPropertyValue('--webui-calendar-active')),text=colorParts(style.getPropertyValue('--webui-calendar-text')),anchor=null;if(parentParts&&luminance(parentParts)>backLight+.015)anchor=parentParts;else if(active&&luminance(active)>backLight+.015)anchor=active;else if(text&&luminance(text)>backLight+.015)anchor=text;day=rgbCss(anchor?mixColor(backParts,anchor,backLight>.5?.45:.16):lightenColor(backParts));}if(day&&h.style.getPropertyValue('--webui-calendar-day-back')!==day)h.style.setProperty('--webui-calendar-day-back',day);return [parent,rgbCss(backParts||[0,0,0,1]),day].join('|');}"
     Bridge$ + "function applyColors(h){var css=h.getAttribute('data-webui-calendar-style')||'',old=h.getAttribute('data-webui-calendar-colors')||'';if(css===old)return;(h.dataset.webuiCalendarColorKeys||'').split(',').forEach(function(k){if(k)h.style.removeProperty(k);});var s=document.createElement('span').style,keys=[];s.cssText=css;for(var i=0;i<s.length;i++){var k=s[i];h.style.setProperty(k,s.getPropertyValue(k));keys.push(k);}h.setAttribute('data-webui-calendar-colors',css);h.dataset.webuiCalendarColorKeys=keys.join(',');}"
     Bridge$ + "function render(h){if(!h.isConnected)return;applyColors(h);var palette=refreshSurfaceColors(h),d;try{d=JSON.parse(h.getAttribute('data-webui-calendar-data')||'{}');}catch(e){return;}var dayView=d.view==='day',weekView=d.view==='week',agendaView=d.view==='agenda',view=date(h.getAttribute('data-webui-calendar-view')),selected=h.getAttribute('data-webui-calendar-selected-date')||'',selectedEvent=Number(h.getAttribute('data-webui-calendar-selected-event')||-1),style=h.getAttribute('data-webui-calendar-style')||'';if(!view)view=new Date();var widthKey=weekView?Math.round(h.getBoundingClientRect().width):0,key=[d.revision,d.view,iso(view),selected,selectedEvent,locale(),style,palette,d.startHour,d.endHour,d.timeInterval,d.agendaDays,widthKey].join('|');if(h.getAttribute('data-webui-calendar-rendered')===key){syncNowTimer(h,dayView||weekView);return;}h.setAttribute('data-webui-calendar-rendered',key);h.setAttribute('role','group');h.setAttribute('aria-label',dayView?new Intl.DateTimeFormat(locale(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(view):weekView?weekRangeText(view):new Intl.DateTimeFormat(locale(),{month:'long',year:'numeric'}).format(view));if(!bound.has(h)){bound.add(h);h.addEventListener('click',function(ev){var nav=ev.target.closest('[data-webui-calendar-nav]');if(nav&&h.contains(nav)){ev.preventDefault();ev.stopPropagation();var v=date(h.getAttribute('data-webui-calendar-view'))||new Date(),a=nav.getAttribute('data-webui-calendar-nav'),d=JSON.parse(h.getAttribute('data-webui-calendar-data')||'{}');if(a==='prev')v=d.view==='agenda'&&d.agendaDays?makeDate(v.getFullYear(),v.getMonth(),v.getDate()-d.agendaDays):d.view==='day'?makeDate(v.getFullYear(),v.getMonth(),v.getDate()-1):d.view==='week'?makeDate(v.getFullYear(),v.getMonth(),v.getDate()-7):makeDate(v.getFullYear(),v.getMonth()-1,1);else if(a==='next')v=d.view==='agenda'&&d.agendaDays?makeDate(v.getFullYear(),v.getMonth(),v.getDate()+d.agendaDays):d.view==='day'?makeDate(v.getFullYear(),v.getMonth(),v.getDate()+1):d.view==='week'?makeDate(v.getFullYear(),v.getMonth(),v.getDate()+7):makeDate(v.getFullYear(),v.getMonth()+1,1);else if(a==='today'){var n=new Date();v=d.view==='day'||d.view==='week'||d.view==='agenda'?makeDate(n.getFullYear(),n.getMonth(),n.getDate()):makeDate(n.getFullYear(),n.getMonth(),1);}h.setAttribute('data-webui-calendar-view',iso(v));return;}var weekDay=ev.target.closest('[data-webui-calendar-week-day]');if(weekDay&&h.contains(weekDay)){h.setAttribute('data-webui-calendar-view',weekDay.getAttribute('data-webui-calendar-week-day'));return;}var evb=ev.target.closest('[data-webui-calendar-event]');if(evb&&h.contains(evb)){var eDay=evb.getAttribute('data-event-day'),idx=Number(evb.getAttribute('data-webui-calendar-event')),d=JSON.parse(h.getAttribute('data-webui-calendar-data')||'{}');h.setAttribute('data-webui-calendar-selected-date',eDay);h.setAttribute('data-webui-calendar-selected-event',String(idx));if(d.view==='day')h.setAttribute('data-webui-calendar-view',eDay);else if(d.view==='month')h.setAttribute('data-webui-calendar-view',eDay.slice(0,7)+'-01');return;}var day=ev.target.closest('[data-webui-calendar-day]');if(day&&h.contains(day)){var ds=day.getAttribute('data-webui-calendar-day'),d=JSON.parse(h.getAttribute('data-webui-calendar-data')||'{}');h.setAttribute('data-webui-calendar-selected-date',ds);h.setAttribute('data-webui-calendar-selected-event','-1');if(d.view!=='agenda')h.setAttribute('data-webui-calendar-view',d.view==='day'?ds:ds.slice(0,7)+'-01');}},true);}if(dayView){renderDayView(h,d,view,selected,selectedEvent);return;}if(weekView){renderWeekView(h,d,view,selected,selectedEvent,h.clientWidth<=768);return;}if(agendaView){renderAgendaView(h,d,view,selected,selectedEvent);return;}"
-    Bridge$ + "var root=el('div',{'data-webui-calendar-root':''}),header=el('div',{'data-webui-calendar-header':''}),prev=el('button',{'type':'button','data-webui-calendar-nav':'prev','aria-label':locale()&&locale().toLowerCase().startsWith('de')?'Vorheriger Monat':'Previous month'}),heading=el('div',{'data-webui-calendar-heading':''},new Intl.DateTimeFormat(locale(),{month:'long',year:'numeric'}).format(view)),next=el('button',{'type':'button','data-webui-calendar-nav':'next','aria-label':locale()&&locale().toLowerCase().startsWith('de')?'Nächster Monat':'Next month'}),today=el('button',{'type':'button','data-webui-calendar-today':'','data-webui-calendar-nav':'today'},locale()&&locale().toLowerCase().startsWith('de')?'Heute':'Today');header.append(prev,heading,next,today);root.appendChild(header);"
+    Bridge$ + "var root=el('div',{'data-webui-calendar-root':''}),header=el('div',{'data-webui-calendar-header':''}),prev=el('button',{'type':'button','data-webui-calendar-nav':'prev','aria-label':locale()&&locale().toLowerCase().startsWith('de')?'Vorheriger Monat':'Previous month'}),heading=el('div',{'data-webui-calendar-heading':''},new Intl.DateTimeFormat(locale(),{month:'long',year:'numeric'}).format(view)),next=el('button',{'type':'button','data-webui-calendar-nav':'next','aria-label':locale()&&locale().toLowerCase().startsWith('de')?'N\u00e4chster Monat':'Next month'}),today=el('button',{'type':'button','data-webui-calendar-today':'','data-webui-calendar-nav':'today'},locale()&&locale().toLowerCase().startsWith('de')?'Heute':'Today');header.append(prev,heading,next,today);root.appendChild(header);"
     Bridge$ + "var weeks=!!d.weekNumbers,weekdays=el('div',{'data-webui-calendar-weekdays':'','data-weeks':weeks?'1':'0'});if(weeks)weekdays.appendChild(el('div',{'data-webui-calendar-weekday':''},locale()&&locale().toLowerCase().startsWith('de')?'KW':'Wk'));for(var i=0;i<7;i++){var wd=new Date(2024,0,1+i);weekdays.appendChild(el('div',{'data-webui-calendar-weekday':''},new Intl.DateTimeFormat(locale(),{weekday:'short'}).format(wd)));}root.appendChild(weekdays);"
     Bridge$ + "var first=makeDate(view.getFullYear(),view.getMonth(),1),offset=(first.getDay()+6)%7,last=makeDate(view.getFullYear(),view.getMonth()+1,0),count=Math.ceil((offset+last.getDate())/7)*7,start=makeDate(first.getFullYear(),first.getMonth(),1-offset),grid=el('div',{'data-webui-calendar-grid':'','data-weeks':weeks?'1':'0'}),now=new Date(),todayISO=iso(now),dtFmt=new Intl.DateTimeFormat(locale(),{day:'numeric',month:'long',year:'numeric'});"
     Bridge$ + "for(var n=0;n<count;n++){var current=makeDate(start.getFullYear(),start.getMonth(),start.getDate()+n),ds=iso(current);if(n%7===0&&weeks)grid.appendChild(el('div',{'data-webui-calendar-week-number':''},String(week(current))));var inRange=d.mode===d.rangeMode&&d.start&&ds>=d.start&&ds<=(d.end||d.start),chosen=d.mode===d.multiMode?(d.selected||[]).includes(ds):d.mode===d.rangeMode?inRange:ds===selected,disabled=(d.min&&ds<d.min)||(d.max&&ds>d.max);var cell=el('div',{'data-webui-calendar-cell':'','data-outside':current.getMonth()===view.getMonth()?'0':'1','data-weekend':(current.getDay()===0||current.getDay()===6)?'1':'0','data-range':inRange&&ds!==d.start&&ds!==d.end?'middle':''}),day=el('button',{'type':'button','data-webui-calendar-day':ds,'aria-label':dtFmt.format(current),'aria-pressed':chosen?'true':'false','data-today':ds===todayISO&&d.showToday?'1':'0'},String(current.getDate()));day.disabled=!!disabled;cell.appendChild(day);var events=dayEvents(d,ds),list=el('div',{'data-webui-calendar-events':''}),dots=el('div',{'data-webui-calendar-cell-dots':''});events.forEach(function(x){list.appendChild(eventButton(x,ds,false,selectedEvent));dots.appendChild(eventButton(x,ds,true,selectedEvent));});if(events.length>3)list.appendChild(el('div',{'data-webui-calendar-more':''},'+'+(events.length-3)));cell.append(list,dots);grid.appendChild(cell);}root.appendChild(grid);"
-    Bridge$ + "var eventList=el('div',{'data-webui-calendar-list':''}),sel=date(selected);eventList.appendChild(el('div',{'data-webui-calendar-list-title':''},sel?dtFmt.format(sel):(locale()&&locale().toLowerCase().startsWith('de')?'Ausgewählter Tag':'Selected day')));var selectedEvents=sel?dayEvents(d,selected):[];if(!selectedEvents.length)eventList.appendChild(el('div',{'data-webui-calendar-list-empty':''},locale()&&locale().toLowerCase().startsWith('de')?'Keine Ereignisse':'No events'));selectedEvents.forEach(function(x){var b=eventButton(x,selected,false,selectedEvent),e=x.e,time=e.allDay?(locale()&&locale().toLowerCase().startsWith('de')?'Ganztägig':'All day'):e.startTime.slice(0,5);b.appendChild(el('span',{'data-webui-calendar-time':''},time));eventList.appendChild(b);});root.appendChild(eventList);h.replaceChildren(root);stopNowTimer(h);}"
+    Bridge$ + "var eventList=el('div',{'data-webui-calendar-list':''}),sel=date(selected);eventList.appendChild(el('div',{'data-webui-calendar-list-title':''},sel?dtFmt.format(sel):(locale()&&locale().toLowerCase().startsWith('de')?'Ausgew\u00e4hlter Tag':'Selected day')));var selectedEvents=sel?dayEvents(d,selected):[];if(!selectedEvents.length)eventList.appendChild(el('div',{'data-webui-calendar-list-empty':''},locale()&&locale().toLowerCase().startsWith('de')?'Keine Ereignisse':'No events'));selectedEvents.forEach(function(x){var b=eventButton(x,selected,false,selectedEvent),e=x.e,time=e.allDay?(locale()&&locale().toLowerCase().startsWith('de')?'Ganzt\u00e4gig':'All day'):e.startTime.slice(0,5);b.appendChild(el('span',{'data-webui-calendar-time':''},time));eventList.appendChild(b);});root.appendChild(eventList);h.replaceChildren(root);stopNowTimer(h);}"
     Bridge$ + "var guarded=new WeakSet();function guard(h){if(guarded.has(h))return;guarded.add(h);h.addEventListener('click',function(e){var day=e.target.closest('[data-webui-calendar-day]');if(!day||!h.contains(day))return;var d=JSON.parse(h.getAttribute('data-webui-calendar-data')||'{}');if(day.disabled||(d.mode!==d.rangeMode&&d.mode!==d.multiMode&&day.getAttribute('data-webui-calendar-day')===h.getAttribute('data-webui-calendar-selected-date')&&h.getAttribute('data-webui-calendar-selected-event')==='-1')){e.preventDefault();e.stopImmediatePropagation();}},true);}"
     Bridge$ + "var popup=null,owner=null,draft='',source='';function closeRange(id){if(!popup||(id!==undefined&&owner.getAttribute('data-webui-date-picker')!==String(id)))return;popup.remove();popup=null;if(owner)owner.setAttribute('aria-expanded','false');owner=null;draft='';source='';}window.webuiCloseRangePicker=closeRange;"
     Bridge$ + "function positionRange(){if(!popup||!owner)return;var r=owner.getBoundingClientRect(),below=innerHeight-r.bottom-8,above=r.top-8,max=Math.max(0,Math.max(below,above))+'px';if(popup.style.maxHeight!==max)popup.style.maxHeight=max;var box=popup.getBoundingClientRect(),top=below<box.height&&above>below?r.top-box.height:r.bottom,left=Math.max(8,Math.min(r.left,innerWidth-box.width-8))+'px',y=Math.max(8,Math.min(top,innerHeight-box.height-8))+'px';if(popup.style.left!==left)popup.style.left=left;if(popup.style.top!==y)popup.style.top=y;}"
@@ -3652,7 +3706,7 @@ Module WebUI
       ApplyPageMenuPosition(Val(MapKey(Pages())))
     Next
     ForEach Cards()
-      SetMobileAttribute(Val(MapKey(Cards())), "style", CardButtonStyle(Val(MapKey(Cards()))))
+      ApplyCardColors(Val(MapKey(Cards())))
     Next
     ForEach Accordions()
       ApplyAccordionStyle(Val(MapKey(Accordions())))
@@ -4482,7 +4536,7 @@ Module WebUI
     SetMobileAttribute(GadgetID, "data-webui-shadow", Str(Shadow))
     SetMobileAttribute(GadgetID, "data-webui-layout-marker", LayoutMarker(GadgetID, #Layout_NativeControl))
     SetMobileAttribute(GadgetID, "data-webui-layout-target", "self")
-    If Kind = #NativeControl_Image Or Kind = #NativeControl_Icon : DefaultWidth = #Auto : EndIf
+    If Kind = #NativeControl_WebImage Or Kind = #NativeControl_Icon : DefaultWidth = #Auto : EndIf
     RegisterLayout(GadgetID, CurrentPage, #Layout_NativeControl, DefaultWidth, 0)
     If Kind = #NativeControl_TrackBar Or Kind = #NativeControl_ProgressBar
       NativeControls()\Back = #Auto
@@ -5597,7 +5651,8 @@ Module WebUI
     MenuButtonID = CreatePageMenuButton("", #PB_Mobile_Left)
     If MenuButtonID
       SetMobileAttribute(MenuButtonID, "data-webui-menu-button", "1")
-      SetMobileAttribute(MenuButtonID, "aria-label", "Menü")
+      ; Build the umlaut explicitly to avoid double-encoding in mobile attributes.
+      SetMobileAttribute(MenuButtonID, "aria-label", "Men" + Chr(252))
     EndIf
     If TitleID = 0 Or LeftLogoID = 0 Or RightLogoID = 0 Or MenuButtonID = 0
       CloseMobileContainer()
@@ -7054,7 +7109,123 @@ Module WebUI
   EndProcedure
 
 
-  ; --- Icons ---
+  ; --- Images ---
+  Procedure EnsureWebImageBridge()
+    ; Create equivalent img or picture content for gadgets and validation.
+    ! window.webuiCreateImageContent=window.webuiCreateImageContent||function(file,fallback,type,alt,lazy){var img=document.createElement('img');img.alt=alt||'';img.loading=lazy?'lazy':'eager';var root=img;if(fallback){root=document.createElement('picture');var source=document.createElement('source');source.type=type;source.srcset=file;root.appendChild(source);root.appendChild(img);}return {root:root,img:img};};
+  EndProcedure
+
+  Procedure.i UseWebImage(Image.i, File$, Fallback$ = "", MimeType$ = "")
+    ; Register browser image addresses without loading them.
+    Protected ImageID.i, Valid.i, Type$
+    ! var urlok=function(s){if(!s || /[\u0000-\u001f\u007f\\]/.test(s) || s.trim()!==s)return false;var m=s.match(/^([a-z][a-z0-9+.-]*):/i);if(m && !/^(https?|blob)$/i.test(m[1]) && !/^data:image\/[a-z0-9!#$&^_.+-]+(?:;[^,]*)?,/i.test(s))return false;try{new URL(s,document.baseURI);return true;}catch(e){return false;}};
+    ! var type=v_mimetype$.trim().toLowerCase(), f=v_file$, fallback=v_fallback$;
+    ! if(urlok(f) && (!fallback || urlok(fallback)) && (!type || /^image\/[a-z0-9!#$&^_.+-]+$/.test(type)) && (!fallback || !/[\s,]/.test(f))) {
+    !   if(fallback && !type){var data=f.match(/^data:(image\/[a-z0-9!#$&^_.+-]+)/i), ext=/^blob:/i.test(f)?null:f.split(/[?#]/,1)[0].match(/\.([a-z0-9]+)$/i), types={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif',svg:'image/svg+xml',gif:'image/gif',apng:'image/apng',bmp:'image/bmp',ico:'image/x-icon'};type=data?data[1].toLowerCase():(ext?types[ext[1].toLowerCase()]||'':'');}
+    !   if(!fallback || type){v_valid=1;v_type$=type;}
+    ! }
+    If Not Valid
+      Debug "WebUI::UseWebImage: invalid image address, MIME type, or fallback candidate."
+      ProcedureReturn #Error
+    EndIf
+    If Image = #PB_Any
+      ImageID = 0
+      While FindMapElement(WebImageResources(), Str(ImageID))
+        ImageID + 1
+      Wend
+    Else
+      If Image < 0 Or FindMapElement(WebImageResources(), Str(Image))
+        Debug "WebUI::UseWebImage: invalid or duplicate image resource ID."
+        ProcedureReturn #Error
+      EndIf
+      ImageID = Image
+    EndIf
+    If Not AddMapElement(WebImageResources(), Str(ImageID))
+      Debug "WebUI::UseWebImage: could not register image resource."
+      ProcedureReturn #Error
+    EndIf
+    WebImageGeneration + 1
+    WebImageResources()\File$ = File$
+    WebImageResources()\Fallback$ = Fallback$
+    WebImageResources()\MimeType$ = Type$
+    WebImageResources()\Generation = WebImageGeneration
+    ! if(window.webuiImageCheckForget)window.webuiImageCheckForget(v_imageid);
+    If Image = #PB_Any : ProcedureReturn ImageID : EndIf
+    ProcedureReturn #True
+  EndProcedure
+
+  Procedure.i IsWebImage(Image.i, Flags.i = 0)
+    ; Check registration or query an optional asynchronous availability check.
+    Protected Result.i = #Error, File$, Fallback$, Type$, Generation.q
+    Protected Allowed.i = #CheckFile | #Refresh, Refresh.i
+    If Image < 0 Or Flags < 0 Or Flags <> (Flags & Allowed) Or
+       (Flags & #Refresh And Not Flags & #CheckFile)
+      Debug "WebUI::IsWebImage: invalid resource ID or flags."
+      ProcedureReturn #Error
+    EndIf
+    If Not FindMapElement(WebImageResources(), Str(Image))
+      ProcedureReturn #False
+    EndIf
+    If Not (Flags & #CheckFile)
+      ProcedureReturn #True
+    EndIf
+    File$ = WebImageResources()\File$
+    Fallback$ = WebImageResources()\Fallback$
+    Type$ = WebImageResources()\MimeType$
+    Generation = WebImageResources()\Generation
+    Refresh = Bool(Flags & #Refresh)
+    EnsureWebImageBridge()
+    ! var id=String(v_image),g=v_generation,checks=window.webuiImageChecks||(window.webuiImageChecks=Object.create(null)),state=checks[id];
+    ! if(!window.webuiImageCheckForget)window.webuiImageCheckForget=function(key){var c=window.webuiImageChecks,s=c&&c[key];if(!s)return;if(s.cancel)s.cancel();delete c[key];};
+    ! if(state&&state.generation!==g){window.webuiImageCheckForget(id);state=null;}
+    ! if(state&&v_refresh&&state.status!==2){window.webuiImageCheckForget(id);state=null;}
+    ! if(!state){state={generation:g,status:2,cancel:null};checks[id]=state;var content=window.webuiCreateImageContent(v_file$,v_fallback$,v_type$,'',false),img=content.img,root=content.root,box=document.createElement('div'),timer=0;box.style.cssText='position:fixed;left:-10000px;top:-10000px;width:1px;height:1px;overflow:hidden;visibility:hidden;pointer-events:none;';box.appendChild(root);if(!document.body){state.status=-2;}else{document.body.appendChild(box);var cleanup=function(){if(timer)clearTimeout(timer);img.removeEventListener('load',loaded);img.removeEventListener('error',failed);if(box.parentNode)box.parentNode.removeChild(box);},finish=function(value){if(checks[id]!==state||state.generation!==g){cleanup();return;}cleanup();state.cancel=null;state.status=value;},loaded=function(){finish(img.complete&&img.naturalWidth>0?1:0);},failed=function(){finish(0);};state.cancel=cleanup;img.addEventListener('load',loaded);img.addEventListener('error',failed);timer=setTimeout(function(){finish(-2);},15000);img.src=v_fallback$||v_file$;if(img.complete)finish(img.naturalWidth>0?1:0);}}
+    ! v_result=state.status;
+    ProcedureReturn Result
+  EndProcedure
+
+  Procedure.i RemoveWebImage(Image.i)
+    ; Remove an unused browser image registration.
+    If Not IsWebImage(Image)
+      Debug "WebUI::RemoveWebImage: unknown image resource ID."
+      ProcedureReturn #False
+    EndIf
+    ForEach NativeControls()
+      If NativeControls()\Kind = #NativeControl_WebImage And NativeControls()\State = Image
+        Debug "WebUI::RemoveWebImage: image resource is still in use."
+        ProcedureReturn #False
+      EndIf
+    Next
+    ! if(window.webuiImageCheckForget)window.webuiImageCheckForget(v_image);
+    DeleteMapElement(WebImageResources(), Str(Image))
+    ProcedureReturn #True
+  EndProcedure
+
+  Procedure.i AssignWebImageResource(Gadget.i, ImageID.i)
+    ; Replace only the image content; keep the outer gadget and its settings.
+    Protected File$, Fallback$, Type$, Valid.i
+    If ImageID <> #None
+      If Not FindMapElement(WebImageResources(), Str(ImageID))
+        Debug "WebUI::SetState: unregistered image resource ID."
+        ProcedureReturn #False
+      EndIf
+      File$ = WebImageResources()\File$
+      Fallback$ = WebImageResources()\Fallback$
+      Type$ = WebImageResources()\MimeType$
+    EndIf
+    EnsureWebImageBridge()
+    ! var d=window.webuiWebImages&&window.webuiWebImages[v_gadget];
+    ! if(d){var old=d.img,content=window.webuiCreateImageContent(v_file$,v_fallback$,v_type$,old.alt,old.loading==='lazy'),img=content.img;d.loaded=false;d.img=img;img.addEventListener('load',function(){if(d.img===img)d.loaded=img.naturalWidth>0;});img.addEventListener('error',function(){if(d.img===img)d.loaded=false;});d.host.replaceChildren(content.root);if(v_file$)img.src=v_fallback$||v_file$;if(img.complete&&img.naturalWidth>0)d.loaded=true;v_valid=1;}
+    If Not Valid
+      Debug "WebUI::SetState: image gadget is unavailable."
+      ProcedureReturn #False
+    EndIf
+    If FindMapElement(NativeControls(), Str(Gadget))
+      NativeControls()\State = ImageID
+    EndIf
+    ProcedureReturn #True
+  EndProcedure
+
   Procedure.i RegisterIconResource(Icon.i, Kind.i, File$, Glyph$, FontFamily$)
     ; Register a resource in the shared icon registry.
     Protected IconID.i
@@ -7490,7 +7661,7 @@ Module WebUI
     EndIf
     If FindMapElement(NativeControls(), Str(Gadget))
       Select NativeControls()\Kind
-        Case #NativeControl_Image, #NativeControl_Icon
+        Case #NativeControl_WebImage, #NativeControl_Icon
           ProcedureReturn NativeControls()\State
         Case #NativeControl_List, #NativeControl_TrackBar, #NativeControl_ProgressBar
           ProcedureReturn GetMobileState(Gadget)
@@ -7604,15 +7775,8 @@ Module WebUI
     EndIf
     If FindMapElement(NativeControls(), Str(Gadget))
       Select NativeControls()\Kind
-        Case #NativeControl_Image
-          ! v_valid = !!(v_state && typeof v_state === "object" && typeof v_state.width === "number" && typeof v_state.height === "number");
-          If Not Valid
-            Debug "WebUI::SetState: invalid image resource ID."
-            ProcedureReturn #False
-          EndIf
-          SetMobileState(Gadget, State)
-          NativeControls()\State = State
-          ProcedureReturn #True
+        Case #NativeControl_WebImage
+          ProcedureReturn AssignWebImageResource(Gadget, State)
         Case #NativeControl_Icon
           If State <> #None And (State < 0 Or Not FindMapElement(Icons(), Str(State)))
             Debug "WebUI::SetState: invalid icon resource ID."
@@ -7984,35 +8148,65 @@ Module WebUI
     ProcedureReturn RegisterNativeControl(Gadget, NativeResult, #NativeControl_ProgressBar, "ProgressBar", Shadow)
   EndProcedure
 
-  Procedure.i Image(Gadget.i, ImageID.i, Flags.i = 0)
-    ; Create a gadget from a native image.
-    Protected NativeResult.i, GadgetID.i, NativeFlags.i, Allowed.i = #Left | #Center | #Right | #Shadow, Slot.i, Shadow.i
+  Procedure.i WebImage(Gadget.i, ImageID.i, Alt$ = "", Width$ = "", Height$ = "", Flags.i = 0)
+    ; Create a browser image gadget.
+    Protected NativeResult.i, GadgetID.i, Allowed.i = #Left | #Center | #Right | #Shadow | #Contain | #Cover | #Fill | #ScaleDown | #OriginalSize | #LazyLoading
+    Protected Slot.i, Fit.i, Valid.i, Lazy.i, Fit$, Align$
     If Not PageIsOpen
-      Debug "WebUI::Image: a page must be open first."
+      Debug "WebUI::WebImage: a page must be open first."
       ProcedureReturn 0
     EndIf
-    If Not NativeControlIDAvailable(Gadget, "Image")
+    If Not NativeControlIDAvailable(Gadget, "WebImage")
       ProcedureReturn 0
     EndIf
-    If ImageID < 0
-      Debug "WebUI::Image: image identifier must be nonnegative."
+    If Not IsWebImage(ImageID)
+      Debug "WebUI::WebImage: unregistered image resource ID."
       ProcedureReturn 0
     EndIf
     If Flags < 0 Or Flags <> (Flags & Allowed)
-      Debug "WebUI::Image: unsupported flags."
+      Debug "WebUI::WebImage: unsupported flags."
       ProcedureReturn 0
     EndIf
-    Shadow = Abs(Bool(Flags & #Shadow))
-    NativeFlags = Flags - (Shadow * #Shadow)
-    Slot = NativeFlags & (#Left | #Center | #Right)
+    Slot = Flags & (#Left | #Center | #Right)
     If Slot And Slot <> #Left And Slot <> #Center And Slot <> #Right
-      Debug "WebUI::Image: only one native position can be selected."
+      Debug "WebUI::WebImage: only one native position can be selected."
       ProcedureReturn 0
     EndIf
-    NativeResult = ImageMobile(Gadget, ImageID, NativeFlags)
-    GadgetID = RegisterNativeControl(Gadget, NativeResult, #NativeControl_Image, "Image", Shadow)
-    If GadgetID And FindMapElement(NativeControls(), Str(GadgetID))
-      NativeControls()\State = ImageID
+    Fit = Flags & (#Contain | #Cover | #Fill | #ScaleDown | #OriginalSize)
+    If Fit And Fit <> #Contain And Fit <> #Cover And Fit <> #Fill And Fit <> #ScaleDown And Fit <> #OriginalSize
+      Debug "WebUI::WebImage: image fit flags are mutually exclusive."
+      ProcedureReturn 0
+    EndIf
+    ! v_valid=(!v_width$ || CSS.supports('width',v_width$)) && (!v_height$ || CSS.supports('height',v_height$));
+    If Not Valid
+      Debug "WebUI::WebImage: invalid CSS dimensions."
+      ProcedureReturn 0
+    EndIf
+    Select Fit
+      Case #Cover : Fit$ = "cover"
+      Case #Fill : Fit$ = "fill"
+      Case #ScaleDown : Fit$ = "scale-down"
+      Case #OriginalSize : Fit$ = "none"
+      Default : Fit = #Contain : Fit$ = "contain"
+    EndSelect
+    Select Slot
+      Case #Center : Align$ = "center"
+      Case #Right : Align$ = "right"
+      Default : Slot = #Left : Align$ = "left"
+    EndSelect
+    Lazy = Abs(Bool(Flags & #LazyLoading))
+    NativeResult = ButtonMobile(Gadget, "", Slot)
+    GadgetID = RegisterNativeControl(Gadget, NativeResult, #NativeControl_WebImage, "WebImage", Abs(Bool(Flags & #Shadow)))
+    If Not FindMapElement(NativeControls(), Str(GadgetID)) Or NativeControls()\Kind <> #NativeControl_WebImage
+      ProcedureReturn 0
+    EndIf
+    NativeControls()\State = #None
+    Valid = #False
+    ! var m=spider.mobile.objects.Get(v_gadgetid),h=m&&m.gadget&&m.gadget[0];if(h){var img=document.createElement('img');img.alt=v_alt$;img.loading=v_lazy?'lazy':'eager';h.setAttribute('data-webui-webimage','');h.setAttribute('data-webimage-align',v_align$);h.removeAttribute('role');h.removeAttribute('tabindex');h.style.setProperty('--webui-webimage-width',v_width$||'auto');h.style.setProperty('--webui-webimage-height',v_height$||'auto');h.style.objectFit=v_fit$;h.replaceChildren(img);(window.webuiWebImages||(window.webuiWebImages=Object.create(null)))[v_gadgetid]={host:h,img:img,fit:v_fit,alignment:v_slot,lazy:v_lazy,loaded:false};v_valid=1;}
+    If Not Valid Or Not AssignWebImageResource(GadgetID, ImageID)
+      FreeElement(GadgetID)
+      Debug "WebUI::WebImage: failed to create image content."
+      ProcedureReturn 0
     EndIf
     ProcedureReturn GadgetID
   EndProcedure
@@ -8333,6 +8527,9 @@ Module WebUI
       If ControlKind = #NativeControl_Calendar
         ! if(window.webuiCalendarForget)window.webuiCalendarForget(v_gadget);
         DeleteMapElement(Calendars(), Str(Gadget))
+      EndIf
+      If ControlKind = #NativeControl_WebImage
+        ! var d=window.webuiWebImages&&window.webuiWebImages[v_gadget];if(d){d.img=null;delete window.webuiWebImages[v_gadget];}
       EndIf
       If ControlKind = #NativeControl_Timetable
         ! if(window.webuiTimetableForget)window.webuiTimetableForget(v_gadget);
@@ -10822,10 +11019,10 @@ Module WebUI
     HtmlMobile("<span hidden data-webui-popup-marker='1' data-webui-popup-id='" + Str(PanelID) + "' data-webui-popup-state='" + Str(Abs(Bool(Not (Flags & #Popup)))) + "'></span>")
 
     SwatchColors(0) = RGB(40, 70, 91) : SwatchNames$(0) = "Dunkelblau"
-    SwatchColors(1) = RGB(53, 90, 48) : SwatchNames$(1) = "Dunkelgrün"
+    SwatchColors(1) = RGB(53, 90, 48) : SwatchNames$(1) = "Dunkelgr" + Chr(252) + "n"
     SwatchColors(2) = RGB(142, 36, 36) : SwatchNames$(2) = "Dunkelrot"
     SwatchColors(3) = RGB(86, 66, 41) : SwatchNames$(3) = "Braun"
-    SwatchColors(4) = RGB(0, 105, 92) : SwatchNames$(4) = "Dunkeltürkis"
+    SwatchColors(4) = RGB(0, 105, 92) : SwatchNames$(4) = "Dunkelt" + Chr(252) + "rkis"
     SwatchColors(5) = RGB(231, 165, 0) : SwatchNames$(5) = "Gelb"
     For Index = 0 To 5
       SwatchColor = SwatchColors(Index)
@@ -10868,7 +11065,7 @@ Module WebUI
         SetMobileAttribute(InputID, "type", "color")
         SetMobileAttribute(InputID, "data-webui-palette-custom", "1")
         SetMobileAttribute(InputID, "aria-label", "Benutzerdefinierte Farbe")
-        SetMobileAttribute(InputID, "title", "Benutzerdefinierte Farbe wählen")
+        SetMobileAttribute(InputID, "title", "Benutzerdefinierte Farbe w" + Chr(228) + "hlen")
         UpdatePaletteInput(PaletteID)
       Else
         FreeMobile(InputID)
@@ -10888,8 +11085,8 @@ Module WebUI
         ProcedureReturn 0
       EndIf
       SetMobileAttribute(ChildID, "data-webui-palette-reset", "1")
-      SetMobileAttribute(ChildID, "aria-label", "Farbe zurücksetzen")
-      SetMobileAttribute(ChildID, "title", "Ursprüngliche Farbe wiederherstellen")
+      SetMobileAttribute(ChildID, "aria-label", "Farbe zur" + Chr(252) + "cksetzen")
+      SetMobileAttribute(ChildID, "title", "Urspr" + Chr(252) + "ngliche Farbe wiederherstellen")
     EndIf
     If Flags & #Palette_Auto
       If AddPaletteChild(PaletteID, "Automatisch", #PaletteAction_Auto, #Auto, ThemeMode) = #ThemeError
@@ -11290,7 +11487,43 @@ Module WebUI
 
   Procedure.i SetAttribute(Gadget.i, Attribute.s, Value.i)
     ; Set a supported functional attribute.
-    Protected Name$ = Trim(LCase(Attribute))
+    Protected Name$ = Trim(LCase(Attribute)), ImageValue$
+    If FindMapElement(NativeControls(), Str(Gadget)) And NativeControls()\Kind = #NativeControl_WebImage
+      Select Name$
+        Case "fit"
+          Select Value
+            Case #Contain : ImageValue$ = "contain"
+            Case #Cover : ImageValue$ = "cover"
+            Case #Fill : ImageValue$ = "fill"
+            Case #ScaleDown : ImageValue$ = "scale-down"
+            Case #OriginalSize : ImageValue$ = "none"
+            Default
+              Debug "WebUI::SetAttribute: invalid image fit."
+              ProcedureReturn #False
+          EndSelect
+          ! var d=window.webuiWebImages[v_gadget];d.fit=v_value;d.host.style.objectFit=v_imagevalue$;
+        Case "alignment"
+          Select Value
+            Case #Left : ImageValue$ = "left"
+            Case #Center : ImageValue$ = "center"
+            Case #Right : ImageValue$ = "right"
+            Default
+              Debug "WebUI::SetAttribute: invalid image alignment."
+              ProcedureReturn #False
+          EndSelect
+          ! var d=window.webuiWebImages[v_gadget];d.alignment=v_value;d.host.setAttribute('data-webimage-align',v_imagevalue$);
+        Case "lazyloading"
+          If Value <> #True And Value <> #False
+            Debug "WebUI::SetAttribute: LazyLoading requires #True or #False."
+            ProcedureReturn #False
+          EndIf
+          ! var d=window.webuiWebImages[v_gadget];d.lazy=v_value;d.img.loading=v_value?'lazy':'eager';
+        Default
+          Debug "WebUI::SetAttribute: unsupported or read-only image attribute " + Attribute + "."
+          ProcedureReturn #False
+      EndSelect
+      ProcedureReturn #True
+    EndIf
     If FindMapElement(Charts(), Str(Gadget)) : ProcedureReturn SetChartAttribute(Gadget, Name$, Value) : EndIf
     If FindMapElement(Timetables(), Str(Gadget)) : ProcedureReturn SetTimetableAttribute(Gadget, Name$, Value) : EndIf
     If FindMapElement(Calendars(), Str(Gadget)) : ProcedureReturn SetCalendarAttribute(Gadget, Name$, Value) : EndIf
@@ -11340,7 +11573,27 @@ Module WebUI
 
   Procedure.i GetAttribute(Gadget.i, Attribute.s)
     ; Get a supported numeric attribute.
-    Protected Name$ = Trim(LCase(Attribute))
+    Protected Name$ = Trim(LCase(Attribute)), ImageResult.i
+    If FindMapElement(NativeControls(), Str(Gadget)) And NativeControls()\Kind = #NativeControl_WebImage
+      Select Name$
+        Case "fit"
+          ! v_imageresult=window.webuiWebImages[v_gadget].fit;
+        Case "alignment"
+          ! v_imageresult=window.webuiWebImages[v_gadget].alignment;
+        Case "lazyloading"
+          ! v_imageresult=window.webuiWebImages[v_gadget].lazy;
+        Case "loaded"
+          ! var d=window.webuiWebImages[v_gadget];v_imageresult=(d.loaded && d.img.complete && d.img.naturalWidth>0)?1:0;
+        Case "naturalwidth"
+          ! var d=window.webuiWebImages[v_gadget];v_imageresult=d.loaded && d.img.complete?d.img.naturalWidth:0;
+        Case "naturalheight"
+          ! var d=window.webuiWebImages[v_gadget];v_imageresult=d.loaded && d.img.complete?d.img.naturalHeight:0;
+        Default
+          Debug "WebUI::GetAttribute: unsupported image attribute " + Attribute + "."
+          ProcedureReturn #Error
+      EndSelect
+      ProcedureReturn ImageResult
+    EndIf
     If FindMapElement(Charts(), Str(Gadget)) : ProcedureReturn GetChartAttribute(Gadget, Name$) : EndIf
     If FindMapElement(Timetables(), Str(Gadget))
       Select Name$
@@ -11434,6 +11687,14 @@ Module WebUI
 
   Procedure.i SetAttributeText(Gadget.i, Attribute.s, Text$)
     ; Set a supported text attribute.
+    If FindMapElement(NativeControls(), Str(Gadget)) And NativeControls()\Kind = #NativeControl_WebImage
+      If LCase(Trim(Attribute)) <> "alt"
+        Debug "WebUI::SetAttributeText: unsupported or read-only image attribute " + Attribute + "."
+        ProcedureReturn #False
+      EndIf
+      ! window.webuiWebImages[v_gadget].img.alt=v_text$;
+      ProcedureReturn #True
+    EndIf
     If FindMapElement(Charts(), Str(Gadget))
       Select Trim(LCase(Attribute))
         Case "title" : Charts()\ChartTitle$ = Text$
@@ -11490,6 +11751,18 @@ Module WebUI
 
   Procedure.s GetAttributeText(Gadget.i, Attribute.s)
     ; Get a supported text attribute.
+    Protected ImageText$
+    If FindMapElement(NativeControls(), Str(Gadget)) And NativeControls()\Kind = #NativeControl_WebImage
+      Select LCase(Trim(Attribute))
+        Case "alt"
+          ! v_imagetext$=window.webuiWebImages[v_gadget].img.alt;
+        Case "currentsource"
+          ! v_imagetext$=window.webuiWebImages[v_gadget].img.currentSrc||'';
+        Default
+          Debug "WebUI::GetAttributeText: unsupported image attribute " + Attribute + "."
+      EndSelect
+      ProcedureReturn ImageText$
+    EndIf
     If FindMapElement(Charts(), Str(Gadget))
       Select Trim(LCase(Attribute))
         Case "title" : ProcedureReturn Charts()\ChartTitle$

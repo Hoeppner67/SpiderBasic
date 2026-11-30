@@ -4,8 +4,8 @@ Copyright © 2026 Thorsten Hoeppner. Contact:
 [Thorsten.Hoeppner@mailbox.org](mailto:Thorsten.Hoeppner@mailbox.org).
 
 The WebUI Free Use License does not replace the third-party terms identified
-below. Copyright and license information for the exact release files was
-reviewed for the 1.0.0 package candidate.
+below. Copyright and license information for the exact release files is reviewed for
+the 1.0.1 package candidate.
 
 ## Tabler Icons
 
@@ -27,13 +27,22 @@ MIT-licensed icons.
 | `layout-dashboard` | `Demo/icons/classes.svg` | Layout and navigation |
 | `adjustments` | `Demo/icons/grades.svg` | Controls and component cards |
 | `palette` | `Demo/icons/attendance.svg` | Themes, colors and design |
+| `menu-2` | `Demo/icons/menu-2.svg` | Showcase title-bar menu |
+| `forms` | `Demo/icons/forms.svg` | Showcase form and navigation |
+| `calendar` | `Demo/icons/calendar.svg` | Showcase calendar and navigation |
+| `chart-bar` | `Demo/icons/chart-bar.svg` | Showcase charts and navigation |
 
-The original SVGs were changed only by replacing `stroke="currentColor"` with
-`stroke="#767676"` to preserve WebUI's original-color appearance. Paths,
-dimensions and other attributes are unchanged. The SVGs are local files and
-introduce no external runtime dependencies.
+The four original catalog SVGs (`home.svg`, `classes.svg`, `grades.svg` and
+`attendance.svg`) were changed only by replacing `stroke="currentColor"` with
+`stroke="#767676"`. The four additional showcase SVGs are unmodified upstream
+files. The showcase uses WebUI's theme-aware icon coloring. The SVGs are local
+files and introduce no external icon runtime dependencies.
 
 ## Other release files
+
+The demo landscape PNG, WebP and AVIF files are programmatically generated
+from the same original geometric scene for this project; they do not contain
+third-party artwork.
 
 Apart from the Tabler Icons identified above, no third-party component or
 third-party license notice was identified among the files in the release
