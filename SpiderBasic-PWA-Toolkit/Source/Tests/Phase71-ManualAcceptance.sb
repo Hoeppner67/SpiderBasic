@@ -1,0 +1,353 @@
+﻿; Phase71-ManualAcceptance.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+XIncludeFile "..\..\PWA.sbi"
+
+Enumeration 8100
+  #StatusText
+  #RefreshStatus
+  #DataInput
+  #DataDirtyStatus
+  #DataSavedStatus
+  #SaveData
+  #LoadData
+  #GuardStatus
+  #EnableGuard
+  #DisableGuard
+  #ReloadPage
+  #InstallStatus
+  #InstallApp
+  #UpdateStatus
+  #CheckUpdate
+  #ApplyUpdate
+  #EventLog
+EndEnumeration
+
+Global DataDirty.i
+Global LoadedData.s
+Global StorageFound.i
+Global StorageError.s
+Global EventLogCount.i
+
+; Append a timestamped public PWA event to the visible log.
+Procedure LogEvent(Message.s)
+  If EventLogCount >= 24
+    RemoveGadgetItem(#EventLog, 0)
+    EventLogCount - 1
+  EndIf
+  AddGadgetItem(#EventLog, -1, FormatDate("%hh:%ii:%ss", Date()) + "  " + Message)
+  EventLogCount + 1
+EndProcedure
+
+; Return the display mode reported by the public module API.
+Procedure.s DisplayModeText()
+  Select PWA::GetDisplayMode()
+    Case PWA::#DisplayMode_Browser
+      ProcedureReturn "Browser"
+    Case PWA::#DisplayMode_Standalone
+      ProcedureReturn "Standalone"
+    Case PWA::#DisplayMode_MinimalUI
+      ProcedureReturn "Minimal UI"
+    Case PWA::#DisplayMode_Fullscreen
+      ProcedureReturn "Fullscreen"
+    Case PWA::#DisplayMode_WindowControlsOverlay
+      ProcedureReturn "Window controls overlay"
+    Default
+      ProcedureReturn "Unknown"
+  EndSelect
+EndProcedure
+
+; Refresh the current PWA status using only public module procedures.
+Procedure RefreshStatus()
+  Protected ErrorText.s
+  Protected UpdateText.s
+  ErrorText = PWA::GetLastErrorText()
+  If PWA::GetLastError() = PWA::#Error_None Or ErrorText = ""
+    ErrorText = "None"
+  Else
+    ErrorText = Str(PWA::GetLastError()) + ": " + ErrorText
+  EndIf
+  If PWA::IsUpdateAvailable()
+    UpdateText = "Yes"
+  Else
+    UpdateText = "No"
+  EndIf
+  SetGadgetText(#StatusText,
+    "Toolkit version: " + PWA::#ModuleVersion$ + #CRLF$ +
+    "Application version: " + PWA::GetVersion() + #CRLF$ +
+    "Builder version: " + PWA::GetBuilderVersion() + #CRLF$ +
+    "Cache version: " + PWA::GetCacheVersion() + #CRLF$ +
+    "PWA supported: " + Str(PWA::IsSupported()) + #CRLF$ +
+    "Online: " + Str(PWA::IsOnline()) + #CRLF$ +
+    "Offline ready: " + Str(PWA::IsOfflineReady()) + #CRLF$ +
+    "Installed: " + Str(PWA::IsInstalled()) + #CRLF$ +
+    "Display mode: " + DisplayModeText() + #CRLF$ +
+    "Update available: " + UpdateText + #CRLF$ +
+    "Last error: " + ErrorText)
+  SetGadgetText(#GuardStatus, "DirtyGuard active: " + Str(PWA::GetDirtyGuard()))
+  If PWA::IsUpdateAvailable()
+    DisableGadget(#ApplyUpdate, #False)
+  Else
+    DisableGadget(#ApplyUpdate, #True)
+  EndIf
+  If PWA::CanInstall()
+    SetGadgetText(#InstallStatus, "A browser installation prompt is available.")
+  Else
+    SetGadgetText(#InstallStatus, "No programmatic prompt; use the Edge app-install menu.")
+  EndIf
+EndProcedure
+
+; Refresh the displayed test-data and unsaved-change state.
+Procedure RefreshDataStatus()
+  If DataDirty
+    SetGadgetText(#DataDirtyStatus, "Unsaved changes: YES")
+  Else
+    SetGadgetText(#DataDirtyStatus, "Unsaved changes: NO")
+  EndIf
+EndProcedure
+
+; Store only synthetic acceptance data in this origin's persistent local storage.
+Procedure.i WriteSyntheticData(Value.s)
+  Protected Result.i
+  !try {
+  !  window.localStorage.setItem('spiderbasic-phase71e-synthetic-data', v_value);
+  !  v_result = 1;
+  !} catch (error) {
+  !  v_storageerror = String(error && error.name ? error.name + ': ' + error.message : error);
+  !  v_result = 0;
+  !}
+  ProcedureReturn Result
+EndProcedure
+
+; Load synthetic acceptance data from this origin's persistent local storage.
+Procedure.i ReadSyntheticData()
+  Protected Result.i
+  Global LoadedData.s, StorageFound.i, StorageError.s
+  !try {
+  !  const storedValue = window.localStorage.getItem('spiderbasic-phase71e-synthetic-data');
+  !  v_storagefound = storedValue === null ? 0 : 1;
+  !  v_loadeddata = storedValue === null ? '' : storedValue;
+  !  v_result = 1;
+  !} catch (error) {
+  !  v_storageerror = String(error && error.name ? error.name + ': ' + error.message : error);
+  !  v_result = 0;
+  !}
+  ProcedureReturn Result
+EndProcedure
+
+; Mark edits without changing the independently controlled DirtyGuard.
+Procedure OnDataChanged()
+  DataDirty = #True
+  RefreshDataStatus()
+EndProcedure
+
+; Refresh after initialization and public browser status events.
+Procedure OnPWAState()
+  LogEvent("PWA state changed")
+  RefreshStatus()
+EndProcedure
+
+; Record completion of asynchronous PWA initialization.
+Procedure OnPWAInitialized()
+  LogEvent("PWA initialized")
+  RefreshStatus()
+EndProcedure
+
+; Record that the browser can offer an installation prompt.
+Procedure OnInstallAvailable()
+  LogEvent("Install prompt available")
+  RefreshStatus()
+EndProcedure
+
+; Record acceptance of the browser installation prompt.
+Procedure OnInstallAccepted()
+  LogEvent("Install prompt accepted")
+  RefreshStatus()
+EndProcedure
+
+; Record dismissal of the browser installation prompt.
+Procedure OnInstallDismissed()
+  LogEvent("Install prompt dismissed")
+  RefreshStatus()
+EndProcedure
+
+; Record browser-confirmed PWA installation.
+Procedure OnInstalled()
+  LogEvent("Browser confirmed installation")
+  RefreshStatus()
+EndProcedure
+
+; Enable update controls after the public API reports a waiting update.
+Procedure OnUpdateAvailable()
+  LogEvent("Update available")
+  SetGadgetText(#UpdateStatus, "A new service worker is waiting to be applied.")
+  RefreshStatus()
+EndProcedure
+
+; Report a completed update check with no waiting update.
+Procedure OnNoUpdate()
+  LogEvent("No update found")
+  SetGadgetText(#UpdateStatus, "No update is currently available.")
+  RefreshStatus()
+EndProcedure
+
+; Record completion after the updated page has loaded.
+Procedure OnUpdateApplied()
+  LogEvent("Update applied; current version " + PWA::GetVersion())
+  SetGadgetText(#UpdateStatus, "Updated application version: " + PWA::GetVersion())
+  RefreshStatus()
+EndProcedure
+
+; Surface asynchronous module errors in both status and event views.
+Procedure OnPWAError()
+  LogEvent("PWA error " + Str(PWA::GetLastError()) + ": " + PWA::GetLastErrorText())
+  SetGadgetText(#UpdateStatus, "PWA error: " + PWA::GetLastErrorText())
+  RefreshStatus()
+EndProcedure
+
+; Handle manual acceptance actions through the public module API.
+Procedure OnGadget()
+  Protected Value.s
+  Select EventGadget()
+    Case #RefreshStatus
+      If Not PWA::Initialize()
+        LogEvent("Initialization request failed: " + PWA::GetLastErrorText())
+      EndIf
+      RefreshStatus()
+    Case #SaveData
+      Value = GetGadgetText(#DataInput)
+      If WriteSyntheticData(Value)
+        DataDirty = #False
+        SetGadgetText(#DataSavedStatus, "Saved synthetic data: " + Value)
+        LogEvent("Synthetic data saved")
+      Else
+        SetGadgetText(#DataSavedStatus, "Storage error: " + StorageError)
+        LogEvent("Synthetic data save failed: " + StorageError)
+      EndIf
+      RefreshDataStatus()
+    Case #LoadData
+      If ReadSyntheticData()
+        If StorageFound
+          SetGadgetText(#DataInput, LoadedData)
+          SetGadgetText(#DataSavedStatus, "Loaded synthetic data: " + LoadedData)
+          LogEvent("Synthetic data loaded")
+        Else
+          SetGadgetText(#DataInput, "")
+          SetGadgetText(#DataSavedStatus, "No synthetic data is saved for this origin.")
+          LogEvent("No synthetic data found")
+        EndIf
+        DataDirty = #False
+      Else
+        SetGadgetText(#DataSavedStatus, "Storage error: " + StorageError)
+        LogEvent("Synthetic data load failed: " + StorageError)
+      EndIf
+      RefreshDataStatus()
+    Case #EnableGuard
+      If PWA::SetDirtyGuard(#True)
+        LogEvent("DirtyGuard enabled by user")
+      Else
+        LogEvent("DirtyGuard enable failed: " + PWA::GetLastErrorText())
+      EndIf
+      RefreshStatus()
+    Case #DisableGuard
+      If PWA::SetDirtyGuard(#False)
+        LogEvent("DirtyGuard disabled by user")
+      Else
+        LogEvent("DirtyGuard disable failed: " + PWA::GetLastErrorText())
+      EndIf
+      RefreshStatus()
+    Case #ReloadPage
+      LogEvent("ReloadPage requested")
+      PWA::ReloadPage()
+    Case #InstallApp
+      If PWA::Install()
+        SetGadgetText(#InstallStatus, "Installation prompt requested; complete or dismiss it in the browser.")
+        LogEvent("PWA::Install requested")
+      Else
+        SetGadgetText(#InstallStatus, PWA::GetLastErrorText() + " Use the Edge app-install menu if available.")
+        LogEvent("PWA::Install unavailable: " + PWA::GetLastErrorText())
+      EndIf
+      RefreshStatus()
+    Case #CheckUpdate
+      SetGadgetText(#UpdateStatus, "Checking for an update...")
+      If PWA::CheckForUpdate()
+        LogEvent("PWA::CheckForUpdate requested")
+      Else
+        SetGadgetText(#UpdateStatus, PWA::GetLastErrorText())
+        LogEvent("Update check failed: " + PWA::GetLastErrorText())
+      EndIf
+      RefreshStatus()
+    Case #ApplyUpdate
+      If PWA::ApplyUpdate()
+        SetGadgetText(#UpdateStatus, "Applying update; the page may reload.")
+        LogEvent("PWA::ApplyUpdate requested")
+      Else
+        SetGadgetText(#UpdateStatus, PWA::GetLastErrorText())
+        LogEvent("Update apply failed: " + PWA::GetLastErrorText())
+      EndIf
+      RefreshStatus()
+  EndSelect
+EndProcedure
+
+OpenWindow(0, 0, 0, 1000, 760, "PWA Browser Acceptance 1.0.0")
+
+FrameGadget(#PB_Any, 10, 40, 480, 210, "PWA status")
+TextGadget(#StatusText, 25, 65, 450, 145, "Initializing...")
+ButtonGadget(#RefreshStatus, 25, 215, 150, 25, "Refresh status")
+
+FrameGadget(#PB_Any, 505, 40, 480, 210, "Synthetic test data")
+StringGadget(#DataInput, 520, 78, 450, 30, "")
+TextGadget(#DataDirtyStatus, 520, 112, 450, 22, "Unsaved changes: NO")
+ButtonGadget(#SaveData, 520, 142, 125, 30, "Save data")
+ButtonGadget(#LoadData, 655, 142, 125, 30, "Load data")
+TextGadget(#DataSavedStatus, 520, 180, 450, 50, "No synthetic data loaded.")
+
+FrameGadget(#PB_Any, 10, 260, 480, 100, "DirtyGuard and reload")
+TextGadget(#GuardStatus, 25, 284, 450, 22, "DirtyGuard active: 0")
+ButtonGadget(#EnableGuard, 25, 315, 135, 32, "Enable guard")
+ButtonGadget(#DisableGuard, 170, 315, 135, 32, "Disable guard")
+ButtonGadget(#ReloadPage, 315, 315, 150, 32, "Reload page")
+
+FrameGadget(#PB_Any, 10, 370, 480, 105, "Installation")
+TextGadget(#InstallStatus, 25, 394, 450, 25, "Checking browser installation support...")
+ButtonGadget(#InstallApp, 25, 428, 210, 32, "Install through PWA API")
+
+FrameGadget(#PB_Any, 10, 485, 480, 220, "Application update")
+TextGadget(#UpdateStatus, 25, 509, 450, 52, "No update check has run.")
+ButtonGadget(#CheckUpdate, 25, 570, 210, 32, "Check for update")
+ButtonGadget(#ApplyUpdate, 250, 570, 215, 32, "Apply available update")
+TextGadget(#PB_Any, 25, 612, 440, 72,
+  "The application and cache versions are shown in PWA status. Keep this origin unchanged while switching versions.")
+
+FrameGadget(#PB_Any, 505, 260, 480, 445, "Public PWA event log")
+ListViewGadget(#EventLog, 520, 284, 450, 405)
+
+BindEvent(#PB_Event_Gadget, @OnGadget())
+BindGadgetEvent(#DataInput, @OnDataChanged(), #PB_EventType_Change)
+BindEvent(PWA::#Event_Initialized, @OnPWAInitialized())
+BindEvent(PWA::#Event_Online, @OnPWAState())
+BindEvent(PWA::#Event_Offline, @OnPWAState())
+BindEvent(PWA::#Event_OfflineReady, @OnPWAState())
+BindEvent(PWA::#Event_OfflineUnavailable, @OnPWAState())
+BindEvent(PWA::#Event_InstallAvailable, @OnInstallAvailable())
+BindEvent(PWA::#Event_InstallAccepted, @OnInstallAccepted())
+BindEvent(PWA::#Event_InstallDismissed, @OnInstallDismissed())
+BindEvent(PWA::#Event_Installed, @OnInstalled())
+BindEvent(PWA::#Event_UpdateAvailable, @OnUpdateAvailable())
+BindEvent(PWA::#Event_NoUpdate, @OnNoUpdate())
+BindEvent(PWA::#Event_UpdateApplied, @OnUpdateApplied())
+BindEvent(PWA::#Event_Error, @OnPWAError())
+
+PWA::SetDirtyGuard(#False)
+RefreshDataStatus()
+LogEvent("Manual acceptance application started")
+If PWA::IsSupported()
+  PWA::Initialize()
+Else
+  LogEvent("PWA bridge unavailable: " + PWA::GetLastErrorText())
+EndIf
+RefreshStatus()

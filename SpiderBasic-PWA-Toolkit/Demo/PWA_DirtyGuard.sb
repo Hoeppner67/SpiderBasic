@@ -1,0 +1,49 @@
+﻿; PWA_DirtyGuard.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+XIncludeFile "..\PWA.sbi"
+
+Enumeration 2300
+  #DirtyText
+  #DirtyInput
+  #DirtyStatus
+  #DirtySave
+  #DirtyReload
+EndEnumeration
+
+Global TextDirty.i
+
+Procedure UpdateDirtyStatus()
+  SetGadgetText(#DirtyStatus, "Guard: " + Str(PWA::GetDirtyGuard()) + " | Eingaende ungespeichert: " + Str(TextDirty))
+EndProcedure
+
+Procedure HandleGadget()
+  Select EventGadget()
+    Case #DirtyInput
+      TextDirty = #True
+      PWA::SetDirtyGuard(#True)
+      UpdateDirtyStatus()
+    Case #DirtySave
+      ; This demo only confirms simulation; no persistent storage is used.
+      TextDirty = #False
+      PWA::SetDirtyGuard(#False)
+      UpdateDirtyStatus()
+    Case #DirtyReload
+      PWA::ReloadPage()
+  EndSelect
+EndProcedure
+
+OpenWindow(0, 0, 0, 560, 230, "PWA DirtyGuard")
+TextGadget(#DirtyText, 15, 15, 530, 25, "Aenderung einer Eingabe aktiviert die Browserwarnung.")
+StringGadget(#DirtyInput, 15, 50, 530, 35, "")
+TextGadget(#DirtyStatus, 15, 100, 530, 25, "")
+ButtonGadget(#DirtySave, 15, 145, 220, 40, "Speicherung simulieren")
+ButtonGadget(#DirtyReload, 250, 145, 220, 40, "Seite neu laden")
+
+BindEvent(#PB_Event_Gadget, @HandleGadget())
+PWA::SetDirtyGuard(#False)
+UpdateDirtyStatus()

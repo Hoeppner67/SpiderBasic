@@ -1,0 +1,23 @@
+﻿; PWA_ReloadPage.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+XIncludeFile "..\PWA.sbi"
+
+Enumeration 2400
+  #ReloadButton
+EndEnumeration
+
+Procedure HandleGadget()
+  If EventGadget() = #ReloadButton
+    PWA::ReloadPage()
+  EndIf
+EndProcedure
+
+OpenWindow(0, 0, 0, 420, 140, "PWA Reload")
+TextGadget(#PB_Any, 15, 15, 390, 25, "Aktuelle Seite mit location.reload() neu laden.")
+ButtonGadget(#ReloadButton, 15, 55, 180, 40, "Seite neu laden")
+BindEvent(#PB_Event_Gadget, @HandleGadget())

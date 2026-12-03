@@ -1,0 +1,138 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update prüfen und übernehmen — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Übersicht"><a href="../index.html">Übersicht</a><a href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a href="../chapters/index.html">Themenkapitel</a><a class="active" href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/examples/update.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p><a href="../index.html">Übersicht</a><a href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a href="../chapters/index.html">Themenkapitel</a><a class="active" href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen und Beschreibungen suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine passenden Einträge.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="index.html">Beispiele</a></nav><header class="page-heading"><h1>Update prüfen und übernehmen</h1></header><p>Die verlinkte .sb-Datei mit SpiderBasic 4.00 öffnen und kompilieren; die relative Projektstruktur beibehalten. Die zugehörige .config.json an den eigenen Export anpassen und die Anwendung über HTTPS oder localhost bereitstellen.</p><p><a href="../../../Demo/Update.sb">Update.sb</a> · <a href="../../../Demo/Update.config.json">Update.config.json</a></p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">; PWA_Update.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+XIncludeFile &quot;..\PWA.sbi&quot;
+
+Enumeration 2200
+  #CheckUpdate
+  #ApplyUpdate
+  #UpdateStatus
+EndEnumeration
+
+Global ApplyArmed.i
+
+; Enable the confirmation flow for a waiting update.
+Procedure OnUpdateAvailable()
+  ApplyArmed = #False
+  SetGadgetText(#ApplyUpdate, &quot;Aktualisierung übernehmen&quot;)
+  DisableGadget(#ApplyUpdate, #False)
+  SetGadgetText(#UpdateStatus, &quot;Eine neue Version ist installiert und wartet auf Übernahme.&quot;)
+EndProcedure
+
+; Report completion of a check without a waiting update.
+Procedure OnNoUpdate()
+  SetGadgetText(#UpdateStatus, &quot;Keine Aktualisierung verfügbar.&quot;)
+EndProcedure
+
+; Report update activation after the page reload.
+Procedure OnUpdateApplied()
+  SetGadgetText(#UpdateStatus, &quot;Aktualisierung aktiviert; die Seite wurde mit dem neuen Stand geladen.&quot;)
+EndProcedure
+
+; Reset confirmation and show the latest PWA error.
+Procedure OnError()
+  ApplyArmed = #False
+  SetGadgetText(#ApplyUpdate, &quot;Aktualisierung übernehmen&quot;)
+  SetGadgetText(#UpdateStatus, &quot;PWA-Fehler: &quot; + PWA::GetLastErrorText())
+EndProcedure
+
+; Require a second user action before activating an update.
+Procedure HandleButton()
+  Select EventGadget()
+    Case #CheckUpdate
+      ApplyArmed = #False
+      SetGadgetText(#ApplyUpdate, &quot;Aktualisierung übernehmen&quot;)
+      If Not PWA::CheckForUpdate()
+        SetGadgetText(#UpdateStatus, PWA::GetLastErrorText())
+      Else
+        SetGadgetText(#UpdateStatus, &quot;Aktualisierung wird geprüft ...&quot;)
+      EndIf
+    Case #ApplyUpdate
+      If Not ApplyArmed
+        ApplyArmed = #True
+        SetGadgetText(#ApplyUpdate, &quot;Jetzt bestätigen&quot;)
+        SetGadgetText(#UpdateStatus, &quot;Vor dem zweiten Klick alle Anwendungsdaten und ungespeicherten Eingaben speichern.&quot;)
+      ElseIf Not PWA::ApplyUpdate()
+        ApplyArmed = #False
+        SetGadgetText(#ApplyUpdate, &quot;Aktualisierung übernehmen&quot;)
+        SetGadgetText(#UpdateStatus, PWA::GetLastErrorText())
+      Else
+        ApplyArmed = #False
+        DisableGadget(#ApplyUpdate, #True)
+        SetGadgetText(#UpdateStatus, &quot;Aktualisierung wird übernommen ...&quot;)
+      EndIf
+  EndSelect
+EndProcedure
+
+OpenWindow(0, 0, 0, 560, 210, &quot;PWA aktualisieren&quot;)
+ButtonGadget(#CheckUpdate, 15, 15, 220, 40, &quot;Aktualisierung prüfen&quot;)
+ButtonGadget(#ApplyUpdate, 250, 15, 220, 40, &quot;Aktualisierung übernehmen&quot;)
+DisableGadget(#ApplyUpdate, #True)
+TextGadget(#UpdateStatus, 15, 75, 530, 110, &quot;Noch keine Prüfung durchgeführt.&quot;)
+
+BindEvent(PWA::#Event_UpdateAvailable, @OnUpdateAvailable())
+BindEvent(PWA::#Event_NoUpdate, @OnNoUpdate())
+BindEvent(PWA::#Event_UpdateApplied, @OnUpdateApplied())
+BindEvent(PWA::#Event_Error, @OnError())
+BindEvent(#PB_Event_Gadget, @HandleButton())
+
+If PWA::IsSupported()
+  PWA::Initialize()
+  If PWA::IsUpdateAvailable()
+    OnUpdateAvailable()
+  EndIf
+Else
+  SetGadgetText(#UpdateStatus, &quot;PWA-Integration nicht verfügbar.&quot;)
+EndIf
+</code></pre></div>
+      <footer class="footer"><p>Installation und Offline-Funktion hängen vom Browser und den verfügbaren Ressourcen ab.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

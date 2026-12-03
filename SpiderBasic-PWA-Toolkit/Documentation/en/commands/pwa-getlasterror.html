@@ -1,0 +1,48 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PWA::GetLastError() — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Overview"><a href="../index.html">Overview</a><a href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a href="../examples/index.html">Examples</a><a href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/commands/pwa-getlasterror.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p><a href="../index.html">Overview</a><a href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a href="../examples/index.html">Examples</a><a href="../license/index.html">License</a><hr>
+      <p class="sidebar-label">Error handling</p><a href="../chapters/errors.html">Command chapters</a><div class="sidebar-command-list"><a class="sidebar-command active" aria-current="page" href="pwa-getlasterror.html">GetLastError()</a><a class="sidebar-command" href="pwa-getlasterrortext.html">GetLastErrorText()</a></div><hr>
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names and descriptions …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Command chapters</a><span aria-hidden="true">/</span><a href="../chapters/errors.html">Error handling</a></nav><header class="page-heading"><p class="eyebrow">Error handling</p><h1>PWA::GetLastError()</h1><p>Returns the last bridge error code. If the bridge is missing, a corresponding error code is returned.</p></header><nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#signature">Declaration</a></li><li><a href="#description">Description</a></li><li><a href="#return">Return value</a></li><li><a href="#events">Events</a></li><li><a href="#constants">Constants</a></li><li><a href="#related">Related information</a></li></ol></nav><section class="command-section" id="signature"><h2>Declaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">PWA::GetLastError()</code></pre></div></section><section class="command-section" id="description"><h2>Description</h2><p>Returns the last bridge error code. If the bridge is missing, a corresponding error code is returned.</p></section><section class="command-section" id="return"><h2>Return value</h2><p>Integer: one of the constants from #Error_None to #Error_MultipleClients.</p></section><section class="command-section" id="events"><h2>Events</h2><ul><li><a href="index.html#const-pwa-event-error"><code>PWA::#Event_Error</code></a></li></ul></section><section class="command-section" id="constants"><h2>Constants</h2><ul><li><a href="index.html#const-pwa-error-none"><code>PWA::#Error_None</code></a></li><li><a href="index.html#const-pwa-error-notinitialized"><code>PWA::#Error_NotInitialized</code></a></li><li><a href="index.html#const-pwa-error-notsupported"><code>PWA::#Error_NotSupported</code></a></li><li><a href="index.html#const-pwa-error-bridgemissing"><code>PWA::#Error_BridgeMissing</code></a></li><li><a href="index.html#const-pwa-error-insecurecontext"><code>PWA::#Error_InsecureContext</code></a></li><li><a href="index.html#const-pwa-error-installunavailable"><code>PWA::#Error_InstallUnavailable</code></a></li><li><a href="index.html#const-pwa-error-useractivationrequired"><code>PWA::#Error_UserActivationRequired</code></a></li><li><a href="index.html#const-pwa-error-updateunavailable"><code>PWA::#Error_UpdateUnavailable</code></a></li><li><a href="index.html#const-pwa-error-serviceworker"><code>PWA::#Error_ServiceWorker</code></a></li><li><a href="index.html#const-pwa-error-timeout"><code>PWA::#Error_Timeout</code></a></li><li><a href="index.html#const-pwa-error-unknown"><code>PWA::#Error_Unknown</code></a></li><li><a href="index.html#const-pwa-error-operationinprogress"><code>PWA::#Error_OperationInProgress</code></a></li><li><a href="index.html#const-pwa-error-multipleclients"><code>PWA::#Error_MultipleClients</code></a></li></ul></section><section class="command-section" id="related"><h2>Related information</h2><ul><li><a href="pwa-getlasterrortext.html">PWA::GetLastErrorText()</a></li></ul></section><nav class="page-navigation" aria-label="Commands and constants"><a rel="prev" href="pwa-getdisplaymode.html">← Previous command: GetDisplayMode()</a><a rel="next" href="pwa-getlasterrortext.html">Next command: GetLastErrorText() →</a></nav>
+      <footer class="footer"><p>Installation and offline functionality depend on the browser and available resources.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

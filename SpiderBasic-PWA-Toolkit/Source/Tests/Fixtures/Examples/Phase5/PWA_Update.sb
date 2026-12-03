@@ -1,0 +1,90 @@
+﻿; PWA_Update.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+XIncludeFile "..\..\..\..\..\PWA.sbi"
+
+Enumeration 2200
+  #CheckUpdate
+  #ApplyUpdate
+  #UpdateStatus
+EndEnumeration
+
+Global ApplyArmed.i
+
+; Enable the confirmation flow for a waiting update.
+Procedure OnUpdateAvailable()
+  ApplyArmed = #False
+  SetGadgetText(#ApplyUpdate, "Aktualisierung übernehmen")
+  DisableGadget(#ApplyUpdate, #False)
+  SetGadgetText(#UpdateStatus, "Eine neue Version ist installiert und wartet auf Übernahme.")
+EndProcedure
+
+; Report completion of a check without a waiting update.
+Procedure OnNoUpdate()
+  SetGadgetText(#UpdateStatus, "Keine Aktualisierung verfügbar.")
+EndProcedure
+
+; Report update activation after the page reload.
+Procedure OnUpdateApplied()
+  SetGadgetText(#UpdateStatus, "Aktualisierung aktiviert; die Seite wurde mit dem neuen Stand geladen.")
+EndProcedure
+
+; Reset confirmation and show the latest PWA error.
+Procedure OnError()
+  ApplyArmed = #False
+  SetGadgetText(#ApplyUpdate, "Aktualisierung übernehmen")
+  SetGadgetText(#UpdateStatus, "PWA-Fehler: " + PWA::GetLastErrorText())
+EndProcedure
+
+; Require a second user action before activating an update.
+Procedure HandleButton()
+  Select EventGadget()
+    Case #CheckUpdate
+      ApplyArmed = #False
+      SetGadgetText(#ApplyUpdate, "Aktualisierung übernehmen")
+      If Not PWA::CheckForUpdate()
+        SetGadgetText(#UpdateStatus, PWA::GetLastErrorText())
+      Else
+        SetGadgetText(#UpdateStatus, "Aktualisierung wird geprüft ...")
+      EndIf
+    Case #ApplyUpdate
+      If Not ApplyArmed
+        ApplyArmed = #True
+        SetGadgetText(#ApplyUpdate, "Jetzt bestätigen")
+        SetGadgetText(#UpdateStatus, "Vor dem zweiten Klick alle Anwendungsdaten und ungespeicherten Eingaben speichern.")
+      ElseIf Not PWA::ApplyUpdate()
+        ApplyArmed = #False
+        SetGadgetText(#ApplyUpdate, "Aktualisierung übernehmen")
+        SetGadgetText(#UpdateStatus, PWA::GetLastErrorText())
+      Else
+        ApplyArmed = #False
+        DisableGadget(#ApplyUpdate, #True)
+        SetGadgetText(#UpdateStatus, "Aktualisierung wird übernommen ...")
+      EndIf
+  EndSelect
+EndProcedure
+
+OpenWindow(0, 0, 0, 560, 210, "PWA aktualisieren")
+ButtonGadget(#CheckUpdate, 15, 15, 220, 40, "Aktualisierung prüfen")
+ButtonGadget(#ApplyUpdate, 250, 15, 220, 40, "Aktualisierung übernehmen")
+DisableGadget(#ApplyUpdate, #True)
+TextGadget(#UpdateStatus, 15, 75, 530, 110, "Noch keine Prüfung durchgeführt.")
+
+BindEvent(PWA::#Event_UpdateAvailable, @OnUpdateAvailable())
+BindEvent(PWA::#Event_NoUpdate, @OnNoUpdate())
+BindEvent(PWA::#Event_UpdateApplied, @OnUpdateApplied())
+BindEvent(PWA::#Event_Error, @OnError())
+BindEvent(#PB_Event_Gadget, @HandleButton())
+
+If PWA::IsSupported()
+  PWA::Initialize()
+  If PWA::IsUpdateAvailable()
+    OnUpdateAvailable()
+  EndIf
+Else
+  SetGadgetText(#UpdateStatus, "PWA-Integration nicht verfügbar.")
+EndIf

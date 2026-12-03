@@ -1,0 +1,19 @@
+**/__pycache__/
+**/*.py[cod]
+Temp/
+**/Temp/
+**/.pwa-stage-*/
+**/.pwa-backup-*/
+**/.pwa-config-*.tmp
+**/spiderbasic.html
+/Dist/
+/Source/Dist/
+/PWA-Builder.exe
+/PWA-Manager.exe
+/SHA256SUMS.txt
+/Builder/PWA-Builder.exe
+/Builder/PWA-Manager.exe
+/Builder/PWA-Manager-UI.pb
+/Source/Tests/Phase72 Manager-IDE-Acceptance*/
+/Source/Tests/Phase72-DemoCompile-*/
+/Source/Tests/Phase73/

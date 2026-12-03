@@ -1,0 +1,48 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ServiceWorker — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Übersicht"><a href="../index.html">Übersicht</a><a href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Themenkapitel</a><a href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/chapters/internal-serviceworker.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p><a href="../index.html">Übersicht</a><a href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Themenkapitel</a><a href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen und Beschreibungen suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine passenden Einträge.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="index.html">Themenkapitel</a></nav><header class="page-heading"><p class="eyebrow">PureBasic-Module</p><h1>ServiceWorker</h1></header><p>Internes Modul der mitgelieferten PureBasic-Programme; von der öffentlichen SpiderBasic-Schnittstelle PWA.sbi getrennt.</p><p><code>ServiceWorker</code> rendert die in <code>Builder/PWA-Core.pbi</code> eingebetteten JavaScript-Vorlagen. Zum Kompilieren oder Ausführen werden keine externen Vorlagendateien benötigt. Runtime- und Versionswerte stammen aus dem geladenen <code>Configuration</code>-Zustand.</p><p><a href="../license/index.html">SBML 1.0</a></p><table><tbody><tr><td><a href="../commands/serviceworker-bootstrap.html">ServiceWorker::Bootstrap()</a></td><td>ServiceWorker::Bootstrap() ersetzt in der Registrierungsvorlage den Platzhalter für die Anwendungsversion und liefert das JavaScript als String.</td></tr><tr><td><a href="../commands/serviceworker-template.html">ServiceWorker::Template()</a></td><td>ServiceWorker::Template() liefert die eingebettete Service-Worker-Vorlage als UTF-8-String mit ihren ursprünglichen Platzhaltern.</td></tr><tr><td><a href="../commands/serviceworker-worker.html">ServiceWorker::Worker()</a></td><td>ServiceWorker::Worker(Version.s, Files.s) ersetzt die Vorlagenplatzhalter und liefert den Worker als String.</td></tr></tbody></table>
+      <footer class="footer"><p>Installation und Offline-Funktion hängen vom Browser und den verfügbaren Ressourcen ab.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

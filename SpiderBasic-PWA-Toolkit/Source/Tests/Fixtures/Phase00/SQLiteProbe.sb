@@ -1,0 +1,20 @@
+﻿; SQLiteProbe.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+Define Result.i = OpenDatabase(0)
+If Result
+  If DatabaseUpdate(0, "CREATE TABLE probe (value INTEGER)") And DatabaseUpdate(0, "INSERT INTO probe VALUES (42)") And DatabaseQuery(0, "SELECT value FROM probe") And NextDatabaseRow(0)
+    Define Value.i = GetDatabaseLong(0, 0)
+    !document.documentElement.dataset.phase00Sqlite = String(v_value);
+    FinishDatabaseQuery(0)
+  Else
+    !document.documentElement.dataset.phase00Sqlite = "query failed";
+  EndIf
+  CloseDatabase(0)
+Else
+  !document.documentElement.dataset.phase00Sqlite = "open failed";
+EndIf

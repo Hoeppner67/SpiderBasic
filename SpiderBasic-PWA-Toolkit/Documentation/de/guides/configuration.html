@@ -1,0 +1,80 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projektkonfiguration — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Übersicht"><a href="../index.html">Übersicht</a><a class="active" href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a href="../chapters/index.html">Themenkapitel</a><a href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/guides/configuration.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p><a href="../index.html">Übersicht</a><a class="active" href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a href="../chapters/index.html">Themenkapitel</a><a href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen und Beschreibungen suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine passenden Einträge.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="index.html">Anleitungen</a></nav><header class="page-heading"><h1>Projektkonfiguration</h1></header><nav class="command-toc" aria-label="Auf dieser Seite"><strong>Auf dieser Seite</strong><ol><li><a href="#description">Beschreibung</a></li><li><a href="#example">Beispiel</a></li></ol></nav><section class="command-section" id="description"><h2>Beschreibung</h2><p>schemaVersion ist die Pflichtzahl 1. projectDirectory ist optional; relative Angaben beziehen sich auf das Konfigurationsverzeichnis, ein absoluter Laufwerkspfad ist ebenfalls möglich. app.name und app.shortName sind nicht leere Pflichtstrings; description und version sind optional. themeColor und backgroundColor verwenden #RRGGBB; themeColor ist standardmäßig #ffffff, backgroundColor standardmäßig die Theme-Farbe. display und orientation sind optionale Manifestwerte.</p><p>build.outputDirectory ist außer bei --output Pflicht und muss den bestehenden Export bezeichnen; relative Pfade beziehen sich auf das Konfigurationsverzeichnis. build.htmlFile ist optional und muss direkt im Export liegen; ohne Angabe muss genau eine HTML-Datei dort vorhanden sein. build.startUrl und build.scope sind optionale relative Manifestwerte. CLI-Overrides haben Vorrang und ändern die gespeicherte Datei nicht.</p><p>icons.icon192 und icons.icon512 sind erforderliche relative PNG-Ziele im Export, sofern sie nicht im Build erzeugt werden. icons.maskable512, appleTouchIcon, favicon32 und favicon16 sind optional. iconGeneration.source ist ein PNG-Pfad; relative Angaben beziehen sich auf das Konfigurationsverzeichnis. generate wählt Varianten, marginPercent liegt zwischen 0 und 40 und ist standardmäßig 22. backgroundMode ist transparent, theme, background oder custom; backgroundColor liefert die custom-Farbe. overwrite erlaubt ausdrücklich das Ersetzen von Icon-Zielen.</p><p>resources enthält freigegebene relative Exportdateien; exclude enthält relative Datei- oder Verzeichnisausschlüsse, wobei ein abschließender Schrägstrich ein Verzeichnis markiert. resourceDiscovery.enabled und staticAnalysis sind standardmäßig true; directories enthält vorhandene Verzeichnisse im Export. navigationFallback ist standardmäßig false. Die Erkennung ist auf 10000 Dateien begrenzt und überspringt Reparse-Points beziehungsweise symbolische Links.</p><p>runtimeCache.enabled ist standardmäßig false. Eine aktivierte allowlist muss ausdrücklich vorhandene Dateien oder Verzeichnisse benennen. maxEntries liegt zwischen 1 und 1000 und ist standardmäßig 100; maxBytes zwischen 1 und 268435456 und standardmäßig 16777216. managedResources enthält source, target, offline und overwrite; relative Quellen beziehen sich auf die Konfiguration, Ziele auf den Export.</p><p>Absolute oder unsichere Ressourcenpfade, .. und ungültige Pfadkomponenten werden abgelehnt. Die Konfiguration darf keine Ausgabedatei sein. Der Manager erhält unbekannte JSON-Felder nach Möglichkeit; die CLI schreibt die Konfiguration nicht um. Die vollständige Beispielkonfiguration liegt unter Demo\Update.config.json.</p></section><section class="command-section" id="example"><h2>Beispiel</h2><p><a href="../../../Demo/Update.config.json">Update.config.json</a></p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-json">{
+  &quot;schemaVersion&quot;: 1,
+  &quot;projectDirectory&quot;: &quot;.&quot;,
+  &quot;app&quot;: {
+    &quot;name&quot;: &quot;PWA Aktualisierungsbeispiel&quot;,
+    &quot;shortName&quot;: &quot;PWA Update&quot;,
+    &quot;description&quot;: &quot;Demonstriert kontrollierte PWA-Aktualisierungen.&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;themeColor&quot;: &quot;#184880&quot;,
+    &quot;backgroundColor&quot;: &quot;#ffffff&quot;,
+    &quot;display&quot;: &quot;standalone&quot;,
+    &quot;orientation&quot;: &quot;any&quot;
+  },
+  &quot;build&quot;: {
+    &quot;outputDirectory&quot;: &quot;./PWA_Update_Export&quot;,
+    &quot;htmlFile&quot;: &quot;index.html&quot;,
+    &quot;startUrl&quot;: &quot;&quot;,
+    &quot;scope&quot;: &quot;./&quot;
+  },
+  &quot;icons&quot;: {
+    &quot;icon192&quot;: &quot;icons/icon-192.png&quot;,
+    &quot;icon512&quot;: &quot;icons/icon-512.png&quot;
+  },
+  &quot;resources&quot;: [],
+  &quot;exclude&quot;: [],
+  &quot;resourceDiscovery&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;staticAnalysis&quot;: true,
+    &quot;directories&quot;: [&quot;spiderbasic&quot;],
+    &quot;navigationFallback&quot;: true
+  }
+}
+</code></pre></div></section>
+      <footer class="footer"><p>Installation und Offline-Funktion hängen vom Browser und den verfügbaren Ressourcen ab.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

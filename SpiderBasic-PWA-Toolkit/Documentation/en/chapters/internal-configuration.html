@@ -1,0 +1,48 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Overview"><a href="../index.html">Overview</a><a href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a href="../examples/index.html">Examples</a><a href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/chapters/internal-configuration.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p><a href="../index.html">Overview</a><a href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a href="../examples/index.html">Examples</a><a href="../license/index.html">License</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names and descriptions …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="index.html">Command chapters</a></nav><header class="page-heading"><p class="eyebrow">PureBasic modules</p><h1>Configuration</h1></header><p>Internal module used by the supplied PureBasic programs; separate from the public SpiderBasic interface PWA.sbi.</p><p>Configuration holds project configuration and resource lists for the builder and manager in shared, mutable module state. Builder/PWA-Core.pbi is the shared include and embeds the JavaScript templates. PureBasic 6.41 x64 is required to compile the supplied Windows programs. Load() must succeed before a build. NewProject() can instead initialize a new manager draft. This internal interface is not isolated for concurrent use.</p><p>Public fields include export path Root, HTML file Entry, application and icon metadata, cache settings, lists of resources, exclusions, directories, allowed runtime paths, generated icons and diagnostics, as well as ConfigData, ConfigPath and ProjectDirectory. ManagedResource contains Source, Target, Offline, Overwrite and ExtraJSON. These states belong together and should not be changed independently during a build. The module defines no public constants or events of its own.</p><p><a href="../license/index.html">SBML 1.0</a></p><table><tbody><tr><td><a href="../commands/configuration-addexcluded.html">Configuration::AddExcluded()</a></td><td>Registers a relative exclusion Path; a trailing slash denotes a directory.</td></tr><tr><td><a href="../commands/configuration-addresource.html">Configuration::AddResource()</a></td><td>Registers the relative export path Path with origin &#x27;manual&#x27;.</td></tr><tr><td><a href="../commands/configuration-addresourcefrom.html">Configuration::AddResourceFrom()</a></td><td>Registers Path with the origin text Source.</td></tr><tr><td><a href="../commands/configuration-cachesettingsjson.html">Configuration::CacheSettingsJSON()</a></td><td>Returns a JSON object string containing runtime activation, limits, allowlist and navigation fallback.</td></tr><tr><td><a href="../commands/configuration-copyjsonvalue.html">Configuration::CopyJSONValue()</a></td><td>Recursively copies an existing PureBasic JSON value Source to an existing Destination value.</td></tr><tr><td><a href="../commands/configuration-excludedjson.html">Configuration::ExcludedJSON()</a></td><td>Returns a JSON array string of excluded relative URLs, including managed resources that are not offline-enabled.</td></tr><tr><td><a href="../commands/configuration-findmanaged.html">Configuration::FindManaged()</a></td><td>Searches Managed() case-insensitively for target Path.</td></tr><tr><td><a href="../commands/configuration-isexcluded.html">Configuration::IsExcluded()</a></td><td>Checks the relative Path against file and directory exclusions and managed resources with Offline = #False.</td></tr><tr><td><a href="../commands/configuration-isgeneratedicon.html">Configuration::IsGeneratedIcon()</a></td><td>Checks Key case-insensitively against GeneratedIcons().</td></tr><tr><td><a href="../commands/configuration-ishexcolor.html">Configuration::IsHexColor()</a></td><td>Checks whether Value is an RGB color in exactly the form #RRGGBB.</td></tr><tr><td><a href="../commands/configuration-isprojectfile.html">Configuration::IsProjectFile()</a></td><td>Checks whether Path contains a supported new or legacy PWA project configuration.</td></tr><tr><td><a href="../commands/configuration-load.html">Configuration::Load()</a></td><td>Loads and validates the JSON file at Path and local resources, replacing module state.</td></tr><tr><td><a href="../commands/configuration-managedsize.html">Configuration::ManagedSize()</a></td><td>Returns the FileSize() of the source for managed target Path, or of the export file when no source is set.</td></tr><tr><td><a href="../commands/configuration-managedsource.html">Configuration::ManagedSource()</a></td><td>Returns the source path for managed target Path, or an empty string when no matching source is stored.</td></tr><tr><td><a href="../commands/configuration-newproject.html">Configuration::NewProject()</a></td><td>Initializes a new project in memory with defaults and the intended configuration path Path.</td></tr><tr><td><a href="../commands/configuration-runtimeallowlistjson.html">Configuration::RuntimeAllowlistJSON()</a></td><td>Returns the current runtime allowlist as a JSON array string of relative URLs.</td></tr><tr><td><a href="../commands/configuration-save.html">Configuration::Save()</a></td><td>Serializes the current state to Path and publishes it through a temporary file.</td></tr></tbody></table>
+      <footer class="footer"><p>Installation and offline functionality depend on the browser and available resources.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

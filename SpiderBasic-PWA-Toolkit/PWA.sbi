@@ -1,0 +1,486 @@
+﻿; PWA.sbi
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+; PWA - Progressive Web App integration for SpiderBasic.
+; ===== Command Reference =====
+;
+; --- Initialization and Status ---
+; PWA::Initialize()                       - Start asynchronous initialization.
+; PWA::IsSupported()                      - Check browser and bridge support.
+; PWA::IsInstalled()                      - Check the current standalone context.
+; PWA::IsOnline()                         - Get the browser network status.
+; PWA::IsOfflineReady()                   - Check required precache availability.
+; PWA::GetDisplayMode()                   - Get the current display mode.
+;
+; --- Installation and Updates ---
+; PWA::CanInstall()                       - Check for an available installation prompt.
+; PWA::Install()                          - Request the browser installation prompt.
+; PWA::CheckForUpdate()                   - Start an asynchronous update check.
+; PWA::IsUpdateAvailable()                - Check for a waiting update.
+; PWA::ApplyUpdate()                      - Request a waiting update.
+;
+; --- Browser Functions ---
+; PWA::SetDirtyGuard(State.i)             - Enable or disable the browser leave warning.
+; PWA::GetDirtyGuard()                    - Query the managed dirty guard state.
+; PWA::ReloadPage()                       - Reload the current browser page.
+;
+; --- Versions and Errors ---
+; PWA::GetVersion()                       - Get the configured application version.
+; PWA::GetBuilderVersion()                - Get the builder version.
+; PWA::GetCacheVersion()                  - Get the active cache version.
+; PWA::GetLastError()                     - Get the last error code.
+; PWA::GetLastErrorText()                 - Get the last error message.
+;
+; ===== Public Constants =====
+; PWA::#ModuleVersion$                    - Module version.
+; PWA::#BuilderVersion$                   - Expected builder version.
+;
+; --- Events ---
+; PWA::#Event_Initialized                 - Initialization completed.
+; PWA::#Event_Online                      - Browser reports online.
+; PWA::#Event_Offline                     - Browser reports offline.
+; PWA::#Event_OfflineReady                - Required precache is ready.
+; PWA::#Event_OfflineUnavailable          - Required precache is unavailable.
+; PWA::#Event_InstallAvailable            - Installation prompt is available.
+; PWA::#Event_InstallAccepted             - Installation prompt was accepted.
+; PWA::#Event_InstallDismissed            - Installation prompt was dismissed.
+; PWA::#Event_Installed                   - Browser reports installation.
+; PWA::#Event_UpdateAvailable             - An update is waiting.
+; PWA::#Event_NoUpdate                    - No update was found.
+; PWA::#Event_UpdateApplied               - Update completed after reload.
+; PWA::#Event_Error                       - An operation reported an error.
+;
+; --- Display Modes ---
+; PWA::#DisplayMode_Unknown               - Unknown display mode.
+; PWA::#DisplayMode_Browser               - Browser tab.
+; PWA::#DisplayMode_Standalone            - Standalone application.
+; PWA::#DisplayMode_MinimalUI             - Minimal browser controls.
+; PWA::#DisplayMode_Fullscreen            - Fullscreen display.
+; PWA::#DisplayMode_WindowControlsOverlay - Overlay window controls.
+;
+; --- Error Codes ---
+; PWA::#Error_None                        - No error.
+; PWA::#Error_NotInitialized              - Module is not initialized.
+; PWA::#Error_NotSupported                - Browser APIs are unsupported.
+; PWA::#Error_BridgeMissing               - Builder bridge is missing.
+; PWA::#Error_InsecureContext             - Context is not secure.
+; PWA::#Error_InstallUnavailable          - Installation prompt is unavailable.
+; PWA::#Error_UserActivationRequired      - User activation is required.
+; PWA::#Error_UpdateUnavailable           - No update is waiting.
+; PWA::#Error_ServiceWorker               - Service worker operation failed.
+; PWA::#Error_Timeout                     - An operation timed out.
+; PWA::#Error_Unknown                     - An unclassified error occurred.
+; PWA::#Error_OperationInProgress         - Another operation is in progress.
+; PWA::#Error_MultipleClients             - Other app windows are open.
+;
+DeclareModule PWA
+  #ModuleVersion$ = "1.0.0"
+  #BuilderVersion$ = "1.0.0"
+
+  ; Use a custom event range for asynchronous bridge notifications.
+  Enumeration #PB_Event_FirstCustomValue + 700
+    #Event_Initialized
+    #Event_Online
+    #Event_Offline
+    #Event_OfflineReady
+    #Event_OfflineUnavailable
+    #Event_InstallAvailable
+    #Event_InstallAccepted
+    #Event_InstallDismissed
+    #Event_Installed
+    #Event_UpdateAvailable
+    #Event_NoUpdate
+    #Event_UpdateApplied
+    #Event_Error
+  EndEnumeration
+
+  ; Map browser display modes to stable module constants.
+  Enumeration 0
+    #DisplayMode_Unknown
+    #DisplayMode_Browser
+    #DisplayMode_Standalone
+    #DisplayMode_MinimalUI
+    #DisplayMode_Fullscreen
+    #DisplayMode_WindowControlsOverlay
+  EndEnumeration
+
+  ; Map bridge error codes to stable module constants.
+  Enumeration 0
+    #Error_None
+    #Error_NotInitialized
+    #Error_NotSupported
+    #Error_BridgeMissing
+    #Error_InsecureContext
+    #Error_InstallUnavailable
+    #Error_UserActivationRequired
+    #Error_UpdateUnavailable
+    #Error_ServiceWorker
+    #Error_Timeout
+    #Error_Unknown
+    #Error_OperationInProgress
+    #Error_MultipleClients
+  EndEnumeration
+
+  Declare.i Initialize()
+  Declare.i IsSupported()
+  Declare.i IsInstalled()
+  Declare.i IsOnline()
+  Declare.i IsOfflineReady()
+  Declare.i CanInstall()
+  Declare.i Install()
+  Declare.i CheckForUpdate()
+  Declare.i IsUpdateAvailable()
+  Declare.i ApplyUpdate()
+  Declare.i SetDirtyGuard(State.i)
+  Declare.i GetDirtyGuard()
+  Declare ReloadPage()
+  Declare.s GetVersion()
+  Declare.s GetBuilderVersion()
+  Declare.s GetCacheVersion()
+  Declare.i GetDisplayMode()
+  Declare.i GetLastError()
+  Declare.s GetLastErrorText()
+EndDeclareModule
+
+; Bridge SpiderBasic calls and events to the browser PWA integration.
+Module PWA
+  ; ===== Public Procedures =====
+
+  ; Register event mappings and start asynchronous initialization.
+  Procedure.i Initialize()
+    Protected EventInitialized.i = #Event_Initialized
+    Protected EventOnline.i = #Event_Online
+    Protected EventOffline.i = #Event_Offline
+    Protected EventOfflineReady.i = #Event_OfflineReady
+    Protected EventOfflineUnavailable.i = #Event_OfflineUnavailable
+    Protected EventInstallAvailable.i = #Event_InstallAvailable
+    Protected EventInstallAccepted.i = #Event_InstallAccepted
+    Protected EventInstallDismissed.i = #Event_InstallDismissed
+    Protected EventInstalled.i = #Event_Installed
+    Protected EventUpdateAvailable.i = #Event_UpdateAvailable
+    Protected EventNoUpdate.i = #Event_NoUpdate
+    Protected EventUpdateApplied.i = #Event_UpdateApplied
+    Protected EventError.i = #Event_Error
+    Protected ErrorNone.i = #Error_None
+    Protected ErrorNotInitialized.i = #Error_NotInitialized
+    Protected ErrorNotSupported.i = #Error_NotSupported
+    Protected ErrorBridgeMissing.i = #Error_BridgeMissing
+    Protected ErrorInsecureContext.i = #Error_InsecureContext
+    Protected ErrorInstallUnavailable.i = #Error_InstallUnavailable
+    Protected ErrorUserActivationRequired.i = #Error_UserActivationRequired
+    Protected ErrorUpdateUnavailable.i = #Error_UpdateUnavailable
+    Protected ErrorServiceWorker.i = #Error_ServiceWorker
+    Protected ErrorTimeout.i = #Error_Timeout
+    Protected ErrorUnknown.i = #Error_Unknown
+    Protected ErrorOperationInProgress.i = #Error_OperationInProgress
+    Protected ErrorMultipleClients.i = #Error_MultipleClients
+    Protected Result.i
+    If Not IsSupported()
+      ProcedureReturn #False
+    EndIf
+    ; The bridge posts asynchronous results through SpiderBasic's event queue.
+    !const bridge = window.SpiderBasicPWABridge;
+    !if (!bridge) {
+    !  v_result = 0;
+    !} else {
+    !  bridge.setDispatcher({
+    !    initialized: v_eventinitialized,
+    !    online: v_eventonline,
+    !    offline: v_eventoffline,
+    !    offlineReady: v_eventofflineready,
+    !    offlineUnavailable: v_eventofflineunavailable,
+    !    installAvailable: v_eventinstallavailable,
+    !    installAccepted: v_eventinstallaccepted,
+    !    installDismissed: v_eventinstalldismissed,
+    !    installed: v_eventinstalled,
+    !    updateAvailable: v_eventupdateavailable,
+    !    noUpdate: v_eventnoupdate,
+    !    updateApplied: v_eventupdateapplied,
+    !    error: v_eventerror
+    !  }, {
+    !    NONE: v_errornone,
+    !    NOT_INITIALIZED: v_errornotinitialized,
+    !    NOT_SUPPORTED: v_errornotsupported,
+    !    BRIDGE_MISSING: v_errorbridgemissing,
+    !    INSECURE_CONTEXT: v_errorinsecurecontext,
+    !    INSTALL_UNAVAILABLE: v_errorinstallunavailable,
+    !    USER_ACTIVATION_REQUIRED: v_erroruseractivationrequired,
+    !    UPDATE_UNAVAILABLE: v_errorupdateunavailable,
+    !    SERVICE_WORKER: v_errorserviceworker,
+    !    TIMEOUT: v_errortimeout,
+    !    UNKNOWN: v_errorunknown,
+    !    OPERATION_IN_PROGRESS: v_erroroperationinprogress,
+    !    MULTIPLE_CLIENTS: v_errormultipleclients
+    !  }, (eventId, data, text) => {
+    !    if (typeof window.spider_PostEvent === 'function')
+    !      window.spider_PostEvent(eventId, -2, -2, -1, data, text);
+    !  });
+    !  v_result = bridge.initialize() ? 1 : 0;
+    !}
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Check whether the required browser APIs and bridge are available.
+  Procedure.i IsSupported()
+    Protected Result.i
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge && typeof bridge.supported === 'function' && bridge.supported() ? 1 : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Report whether the current context is running standalone.
+  Procedure.i IsInstalled()
+    Protected Result.i
+    !v_result = navigator.standalone === true || Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ? 1 : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Return the browser's current network indicator.
+  Procedure.i IsOnline()
+    Protected Result.i
+    !v_result = navigator.onLine ? 1 : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Report whether the active worker confirmed the required precache.
+  Procedure.i IsOfflineReady()
+    Protected Result.i
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge && bridge.offlineStatus() ? 1 : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Check whether the browser has offered an installation prompt.
+  Procedure.i CanInstall()
+    Protected Result.i
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge && bridge.canInstall() ? 1 : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Request installation from a user-initiated handler.
+  Procedure.i Install()
+    Protected Result.i
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge && bridge.install() ? 1 : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Start the asynchronous service worker update check.
+  Procedure.i CheckForUpdate()
+    Protected Result.i
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge && bridge.checkForUpdate() ? 1 : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Check whether a service worker update is waiting.
+  Procedure.i IsUpdateAvailable()
+    Protected Result.i
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge && bridge.hasUpdate() ? 1 : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Request activation of a waiting service worker.
+  Procedure.i ApplyUpdate()
+    Protected Result.i
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge && bridge.applyUpdate() ? 1 : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Enable or disable the managed beforeunload browser warning.
+  Procedure.i SetDirtyGuard(State.i)
+    Protected Result.i
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge && typeof bridge.setDirtyGuard === 'function'
+    !  ? (bridge.setDirtyGuard(v_state === 1) ? 1 : 0)
+    !  : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Report the dirty guard state managed by the PWA bridge.
+  Procedure.i GetDirtyGuard()
+    Protected Result.i
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge && typeof bridge.getDirtyGuard === 'function'
+    !  && bridge.getDirtyGuard() ? 1 : 0;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Reload the current page without changing URL or navigation parameters.
+  Procedure ReloadPage()
+    !const bridge = window.SpiderBasicPWABridge;
+    !if (bridge && typeof bridge.reloadPage === 'function') {
+    !  bridge.reloadPage();
+    !} else if (window.location && typeof window.location.reload === 'function') {
+    !  window.location.reload();
+    !}
+  EndProcedure
+
+  ; Return the configured application version.
+  Procedure.s GetVersion()
+    Protected Result.s
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge ? bridge.version() : '';
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Return the version of the builder bridge.
+  Procedure.s GetBuilderVersion()
+    Protected Result.s
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge ? bridge.builderVersion() : '';
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Return the active precache version.
+  Procedure.s GetCacheVersion()
+    Protected Result.s
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge ? bridge.cacheVersion() : '';
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Map the browser display mode to a public constant.
+  Procedure.i GetDisplayMode()
+    Protected Result.i
+    Protected DisplayBrowser.i = #DisplayMode_Browser
+    Protected DisplayStandalone.i = #DisplayMode_Standalone
+    Protected DisplayMinimalUI.i = #DisplayMode_MinimalUI
+    Protected DisplayFullscreen.i = #DisplayMode_Fullscreen
+    Protected DisplayWindowControlsOverlay.i = #DisplayMode_WindowControlsOverlay
+    Protected DisplayUnknown.i = #DisplayMode_Unknown
+    !const bridge = window.SpiderBasicPWABridge;
+    !const mode = bridge ? bridge.displayMode() :
+    !  (navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) ? 'standalone' :
+    !  (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) ? 'fullscreen' :
+    !  (window.matchMedia && window.matchMedia('(display-mode: minimal-ui)').matches) ? 'minimal-ui' :
+    !  (window.matchMedia && window.matchMedia('(display-mode: window-controls-overlay)').matches) ? 'window-controls-overlay' :
+    !  (window.matchMedia && window.matchMedia('(display-mode: browser)').matches) ? 'browser' : 'unknown';
+    !v_result = mode === 'browser' ? v_displaybrowser :
+    !  mode === 'standalone' ? v_displaystandalone :
+    !  mode === 'minimal-ui' ? v_displayminimalui :
+    !  mode === 'fullscreen' ? v_displayfullscreen :
+    !  mode === 'window-controls-overlay' ? v_displaywindowcontrolsoverlay :
+    !  v_displayunknown;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Map the latest bridge error to a public constant.
+  Procedure.i GetLastError()
+    Protected Result.i
+    Protected ErrorNone.i = #Error_None
+    Protected ErrorNotInitialized.i = #Error_NotInitialized
+    Protected ErrorNotSupported.i = #Error_NotSupported
+    Protected ErrorBridgeMissing.i = #Error_BridgeMissing
+    Protected ErrorInsecureContext.i = #Error_InsecureContext
+    Protected ErrorInstallUnavailable.i = #Error_InstallUnavailable
+    Protected ErrorUserActivationRequired.i = #Error_UserActivationRequired
+    Protected ErrorUpdateUnavailable.i = #Error_UpdateUnavailable
+    Protected ErrorServiceWorker.i = #Error_ServiceWorker
+    Protected ErrorTimeout.i = #Error_Timeout
+    Protected ErrorUnknown.i = #Error_Unknown
+    Protected ErrorOperationInProgress.i = #Error_OperationInProgress
+    Protected ErrorMultipleClients.i = #Error_MultipleClients
+    !const bridge = window.SpiderBasicPWABridge;
+    !const code = bridge ? bridge.errorCode() : (!window.isSecureContext ? 'INSECURE_CONTEXT' : 'BRIDGE_MISSING');
+    !v_result = code === 'NONE' ? v_errornone :
+    !  code === 'NOT_INITIALIZED' ? v_errornotinitialized :
+    !  code === 'NOT_SUPPORTED' ? v_errornotsupported :
+    !  code === 'BRIDGE_MISSING' ? v_errorbridgemissing :
+    !  code === 'INSECURE_CONTEXT' ? v_errorinsecurecontext :
+    !  code === 'INSTALL_UNAVAILABLE' ? v_errorinstallunavailable :
+    !  code === 'USER_ACTIVATION_REQUIRED' ? v_erroruseractivationrequired :
+    !  code === 'UPDATE_UNAVAILABLE' ? v_errorupdateunavailable :
+    !  code === 'SERVICE_WORKER' ? v_errorserviceworker :
+    !  code === 'TIMEOUT' ? v_errortimeout :
+    !  code === 'OPERATION_IN_PROGRESS' ? v_erroroperationinprogress :
+    !  code === 'MULTIPLE_CLIENTS' ? v_errormultipleclients :
+    !  v_errorunknown;
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Return a user-facing explanation of the latest error.
+  Procedure.s GetLastErrorText()
+    Protected Result.s
+    !const bridge = window.SpiderBasicPWABridge;
+    !v_result = bridge ? bridge.errorText() : (!window.isSecureContext
+    !  ? 'PWA-Funktionen benötigen einen sicheren Browser-Kontext.'
+    !  : 'Die PWA-Builder-Bridge fehlt; erstelle den Export mit dem PWA-Builder.');
+    ProcedureReturn Result
+  EndProcedure
+
+EndModule
+
+CompilerIf #PB_Compiler_IsMainFile
+
+  Enumeration 9100
+    #PWA_DemoStatus
+    #PWA_DemoInitialize
+    #PWA_DemoInstall
+    #PWA_DemoUpdate
+  EndEnumeration
+
+  ; Refresh the asynchronous PWA state shown by the embedded demo.
+  Procedure PWA_DemoRefresh()
+    Protected Mode.s = "Browser"
+    If PWA::GetDisplayMode() = PWA::#DisplayMode_Standalone
+      Mode = "Standalone"
+    EndIf
+    SetGadgetText(#PWA_DemoStatus,
+      "Supported: " + Str(PWA::IsSupported()) + #CRLF$ +
+      "Online: " + Str(PWA::IsOnline()) + " | Display: " + Mode + #CRLF$ +
+      "Offline ready: " + Str(PWA::IsOfflineReady()) + #CRLF$ +
+      "Version: " + PWA::GetVersion() + " | Cache: " + PWA::GetCacheVersion())
+  EndProcedure
+
+  ; Refresh after initialization and state transitions.
+  Procedure PWA_DemoOnState()
+    PWA_DemoRefresh()
+  EndProcedure
+
+  ; Show errors reported by asynchronous module operations.
+  Procedure PWA_DemoOnError()
+    SetGadgetText(#PWA_DemoStatus, "PWA error: " + PWA::GetLastErrorText())
+  EndProcedure
+
+  ; Handle user-initiated installation and update actions.
+  Procedure PWA_DemoOnGadget()
+    Select EventGadget()
+      Case #PWA_DemoInitialize
+        PWA::Initialize()
+      Case #PWA_DemoInstall
+        PWA::Install()
+      Case #PWA_DemoUpdate
+        PWA::CheckForUpdate()
+    EndSelect
+    PWA_DemoRefresh()
+  EndProcedure
+
+  OpenWindow(9100, 0, 0, 500, 250, "PWA module demo")
+  TextGadget(#PWA_DemoStatus, 16, 16, 468, 125, "Initializing PWA support...")
+  ButtonGadget(#PWA_DemoInitialize, 16, 160, 145, 34, "Refresh status")
+  ButtonGadget(#PWA_DemoInstall, 169, 160, 145, 34, "Install")
+  ButtonGadget(#PWA_DemoUpdate, 322, 160, 162, 34, "Check for update")
+  BindEvent(#PB_Event_Gadget, @PWA_DemoOnGadget())
+  BindEvent(PWA::#Event_Initialized, @PWA_DemoOnState())
+  BindEvent(PWA::#Event_Online, @PWA_DemoOnState())
+  BindEvent(PWA::#Event_Offline, @PWA_DemoOnState())
+  BindEvent(PWA::#Event_OfflineReady, @PWA_DemoOnState())
+  BindEvent(PWA::#Event_OfflineUnavailable, @PWA_DemoOnState())
+  BindEvent(PWA::#Event_Installed, @PWA_DemoOnState())
+  BindEvent(PWA::#Event_UpdateAvailable, @PWA_DemoOnState())
+  BindEvent(PWA::#Event_Error, @PWA_DemoOnError())
+  If PWA::IsSupported()
+    PWA::Initialize()
+  Else
+    SetGadgetText(#PWA_DemoStatus, PWA::GetLastErrorText())
+  EndIf
+
+CompilerEndIf

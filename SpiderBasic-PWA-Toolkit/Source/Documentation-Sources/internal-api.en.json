@@ -1,0 +1,79 @@
+{
+  "Diagnostics": {
+    "Error": "Stores Message in Diagnostics::LastMessage and attempts to write the UTF-8 message prefixed with 'Fehler: ' to standard error. No usable return value is documented. If allocating the buffer fails, LastMessage is still set but the text cannot be printed.",
+    "Info": "Writes Message with PrintN() as an informational message. No usable return value is documented. LastMessage is not changed."
+  },
+  "FileSystem": {
+    "Absolute": "Resolves Path to an absolute native path. Windows uses GetFullPathName; POSIX builds normalize the path lexically. Returns the resolved path, or an empty string if resolution fails. The result does not establish that the path exists or is safe.",
+    "SafePath": "Checks that the resolved path and existing components are accessible and not reparse points or symbolic links. Returns #True on success and #False otherwise. Windows UNC paths are rejected. The check is not an atomic guarantee against later filesystem changes.",
+    "SafeTarget": "Checks an existing target file using SafePath(), or the nearest existing parent directory if the file is absent. An existing directory as the target is rejected. Returns #True on success, otherwise #False. A later write can still fail.",
+    "Relative": "Normalizes Path to forward slashes and validates it as a relative resource path. Absolute paths, dot components, empty components, special characters such as colon, question mark, hash and percent are rejected; Windows builds also reject reserved device names. Returns the normalized path or an empty string for invalid input; the file need not exist.",
+    "ReplaceFile": "Publishes Source atomically as Target. With ReplaceExisting = #False, a target created after the initial check is not replaced. Windows uses MoveFileEx_() according to the mode; POSIX uses hard-link publication for new targets and rename() for existing targets. Returns #True on success, otherwise #False. Source and Target should be on the same filesystem; this operation does not validate either path.",
+    "ReadUTF8": "Reads an existing file of at most 16 MiB. Path must pass SafePath(); *Text must point to a valid PureBasic String structure that receives the result in its s field. A UTF-8 BOM is removed; invalid UTF-8 and null bytes are rejected. Returns #True on success, otherwise #False. A new output value is not guaranteed on failure.",
+    "WriteUTF8": "Creates or overwrites Path with Text encoded as UTF-8. WriteBOM defaults to #False; #True writes a UTF-8 BOM. Returns #True if writing and the final size check succeed, otherwise #False. This function does not call SafeTarget() or roll back; the caller must handle validation and recovery. Failure can leave an incomplete file.",
+    "WriteExclusiveUTF8": "Exclusively creates Path and writes Text encoded as UTF-8. Existing targets are not replaced. Windows uses CREATE_NEW and excludes reparse points; POSIX uses O_EXCL and O_NOFOLLOW. Returns #True only after write completion and size verification, otherwise #False and the created file is removed on failure."
+  },
+  "Configuration": {
+    "Load": "Loads and validates the JSON file at Path and local resources, replacing module state. Nonempty OutputOverride and HtmlOverride override the export directory and HTML filename; an empty string uses the stored value. Returns #True on success and #False with a diagnostic otherwise. Do not treat state as fully loaded after failure.",
+    "IsProjectFile": "Checks whether Path contains a supported new or legacy PWA project configuration. Returns #True for a recognized project file, otherwise #False. The extension alone is not trusted. This read-only check does not modify the file.",
+    "IsHexColor": "Checks whether Value is an RGB color in exactly the form #RRGGBB. Returns #True or #False; hexadecimal digits are case-insensitive.",
+    "Save": "Serializes the current state to Path and publishes it through a temporary file. New projects receive format = spiderbasic-pwa-project and formatVersion = 1. Existing recognized legacy files remain supported; foreign, malformed or ambiguous targets are rejected before replacement. Unknown JSON fields are preserved where possible. Returns #True on success, otherwise #False with a Diagnostics message. Load() must still validate the configuration before a PWA build.",
+    "NewProject": "Initializes a new project in memory with defaults and the intended configuration path Path. Returns #True on success, otherwise #False. It does not save the file or provide a valid export yet.",
+    "CopyJSONValue": "Recursively copies an existing PureBasic JSON value Source to an existing Destination value. Both arguments are JSON-value handles, not filenames or document IDs. Returns #True for a supported value, otherwise #False; the target may already be partly modified after failure.",
+    "AddResource": "Registers the relative export path Path with origin 'manual'. The file must exist and be safe, or be a planned output. Returns #True when registered or already present; otherwise #False with a diagnostic.",
+    "AddResourceFrom": "Registers Path with the origin text Source. If MissingAllowed is #True, a missing file is recorded in MissingResources(); that does not prove offline completeness. Static and directory discoveries respect exclusions. Returns #True on successful handling, otherwise #False with a diagnostic.",
+    "AddExcluded": "Registers a relative exclusion Path; a trailing slash denotes a directory. Returns #True if registered or already present, otherwise #False.",
+    "IsGeneratedIcon": "Checks Key case-insensitively against GeneratedIcons(). Returns #True or #False; no icon is generated.",
+    "FindManaged": "Searches Managed() case-insensitively for target Path. Returns its list index or -1 if absent. The list cursor can change.",
+    "ManagedSource": "Returns the source path for managed target Path, or an empty string when no matching source is stored. An empty value can also indicate a resource already present in the export.",
+    "ManagedSize": "Returns the FileSize() of the source for managed target Path, or of the export file when no source is set. Negative FileSize() results are not valid byte counts.",
+    "IsExcluded": "Checks the relative Path against file and directory exclusions and managed resources with Offline = #False. Returns #True or #False.",
+    "ExcludedJSON": "Returns a JSON array string of excluded relative URLs, including managed resources that are not offline-enabled. The result is a string, not a JSON handle.",
+    "RuntimeAllowlistJSON": "Returns the current runtime allowlist as a JSON array string of relative URLs.",
+    "CacheSettingsJSON": "Returns a JSON object string containing runtime activation, limits, allowlist and navigation fallback. The allowlist is included as a serialized string."
+  },
+  "HTMLIntegration": {
+    "Prepare": "Reads the configured entry file into the valid String structure at *Text, checks SpiderBasic markers and creates or replaces the marked toolkit block in its s field. It does not write the original file. Returns #True on successful preparation, otherwise #False with a diagnostic; do not use the output as a valid result on failure. Exactly one head element is required; base elements and damaged or duplicate toolkit markers are rejected."
+  },
+  "ResourceDiscovery": {
+    "Collect": "Depending on configuration, inspects the HTML string, resources and configured directories. Diagnostic and missing-resource lists are cleared first; the resource list can be extended. Returns #True when collection finishes or discovery is disabled, otherwise #False with a diagnostic. Even #True does not prove all resources exist; check HasMissing() afterwards.",
+    "ReportJSON": "Returns the current formatted JSON report with a final newline, including resources, sizes, origins, missing paths, external hosts and warnings. It does not perform a new search.",
+    "HasMissing": "Checks whether a reported missing resource is not covered by the asset plan. Returns #True if at least one such resource is missing, otherwise #False."
+  },
+  "Manifest": {
+    "Create": "Creates a formatted JSON string with a final newline from the loaded configuration. It includes names, scope, start URL, colors and configured PNG icons; maskable512 is included only when its path is set. It neither writes a file nor registers a service worker."
+  },
+  "ResourceHash": {
+    "Calculate": "Calculates a lowercase SHA-256 string from HTML, Manifest, Bootstrap and WorkerTemplate contents, resource contents, lists and cache settings. The four arguments are contents, not filenames. Planned assets are hashed from their prepared sources. Returns the hash or an empty string if a resource cannot be hashed; details are reported through Diagnostics. No files are written.",
+    "FileListJSON": "Returns a JSON array string with relative URLs for the entry point, manifest, registration script and non-excluded resources. The list alone does not establish readability or offline capability."
+  },
+  "ServiceWorker": {
+    "Bootstrap": "Replaces the application-version placeholder in the embedded registration template and returns the JavaScript string. It does not write a file or start a browser.",
+    "Worker": "Replaces the template placeholders and returns the worker string. Version is the builder's cache hash; Files must be a valid JSON array of precache files, normally from ResourceHash::FileListJSON(). Inputs are not validated as arbitrary JavaScript; use trusted builder results. Exclusions, runtime limits, allowlist and navigation fallback come from Configuration.",
+    "Template": "Returns the embedded service worker template as a UTF-8 string with its original placeholders."
+  },
+  "Assets": {
+    "Plan": "Creates the temporary resource plan and generates icons if required. Returns #True on success, otherwise #False with a diagnostic. It clears an earlier plan and does not publish files.",
+    "Apply": "Publishes planned outputs to the export and temporarily backs up existing targets. Returns #True on success, otherwise #False after an attempted restoration; Diagnostics reports errors. This covers managed assets, not all PWA outputs.",
+    "Rollback": "Attempts to restore previously published assets from backups or remove newly created files. Returns #True on successful restoration, otherwise #False with a diagnostic. Recovery errors must be handled explicitly.",
+    "Commit": "Finalizes a successful asset operation and removes temporary files via Cleanup(). Returns the cleanup result; #False means at least one temporary file or directory could not be removed.",
+    "IsPlanned": "Checks whether the relative target Path is in the current plan. Returns #True or #False; a planned entry need not be published yet.",
+    "SourceFor": "Returns the temporary source path for planned target Path or its stored managed source path. Returns an empty string if no source is found.",
+    "SizeFor": "Returns as a .q value the FileSize() of the planned source or existing export file for Path. Negative values are not valid byte counts.",
+    "Cleanup": "Removes prepared temporary files and clears the plan. Returns #True if cleanup succeeds, otherwise #False. Do not use it as a substitute for Rollback() after publication."
+  },
+  "IconGenerator": {
+    "Generate": "Loads PNG Source, scales it proportionally and writes a square PNG to Destination. Size must be between 16 and 512. For Maskable icons, MarginPercent specifies the safety margin, with a minimum of 22 percent; non-maskable icons use zero margin. BackgroundMode accepts theme, background, custom or transparent. Custom uses BackgroundColor as #RRGGBB; theme and background use Configuration colors. Transparent maskable icons instead use the configured background color. Returns #True if the PNG is saved and nonempty, otherwise #False. The caller must validate the target and overwrite permission.",
+    "HasTransparency": "Inspects PNG headers or tRNS in Path up to the first IDAT chunk. Returns #True for an alpha channel or transparency chunk, otherwise #False, including for unreadable, too small, too large or non-PNG files. It does not prove that any pixel is actually partially transparent."
+  },
+  "BuildLock": {
+    "Acquire": "Attempts to open the lock for the configured export path exclusively. Returns #True on success or if this module already holds the handle, otherwise #False with a diagnostic. The lock filename contains a SHA-256 hash of the lowercased root path.",
+    "Release": "Closes a held handle and resets module state. Currently returns #True; it does not separately check the CloseHandle result. Callers should release the lock after failures too."
+  },
+  "CLI": {
+    "Run": "Reads process arguments, runs help, version, diagnostics, validation or build and returns the process exit code. Codes 0, 2, 3 and 4 are explained in the command-line guide. Output goes to the console or diagnostics; the call is synchronous."
+  },
+  "PWA_Manager": {
+    "Run": "Opens the manager interface and processes its event loop until it closes. Returns 0 afterwards; individual UI errors appear in the interface or diagnostics and are not collected into the Run() return value."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "projectDirectory": ".",
+  "app": {
+    "name": "PWA Installation Beispiel",
+    "shortName": "PWA Install",
+    "description": "Demonstriert Installationsverfügbarkeit und Ereignisse.",
+    "version": "1.0.0",
+    "themeColor": "#184880",
+    "backgroundColor": "#ffffff",
+    "display": "standalone",
+    "orientation": "any"
+  },
+  "build": {
+    "outputDirectory": "./PWA_Install_Export",
+    "htmlFile": "index.html",
+    "startUrl": "",
+    "scope": "./"
+  },
+  "icons": {
+    "icon192": "icons/icon-192.png",
+    "icon512": "icons/icon-512.png"
+  },
+  "resources": [],
+  "exclude": [],
+  "resourceDiscovery": {
+    "enabled": true,
+    "staticAnalysis": true,
+    "directories": ["spiderbasic"],
+    "navigationFallback": true
+  }
+}

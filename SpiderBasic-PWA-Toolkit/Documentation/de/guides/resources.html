@@ -1,0 +1,48 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ressourcenverwaltung — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Übersicht"><a href="../index.html">Übersicht</a><a class="active" href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a href="../chapters/index.html">Themenkapitel</a><a href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/guides/resources.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p><a href="../index.html">Übersicht</a><a class="active" href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a href="../chapters/index.html">Themenkapitel</a><a href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen und Beschreibungen suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine passenden Einträge.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="index.html">Anleitungen</a></nav><header class="page-heading"><h1>Ressourcenverwaltung</h1></header><nav class="command-toc" aria-label="Auf dieser Seite"><strong>Auf dieser Seite</strong><ol><li><a href="#description">Beschreibung</a></li></ol></nav><section class="command-section" id="description"><h2>Beschreibung</h2><p>Der Ressourcenplan kombiniert HTML, Manifest, Registrierung und Icons mit expliziten resources, statischen lokalen HTML-/CSS-/JavaScript-Referenzen und ausdrücklich konfigurierten Verzeichnissen. Einträge werden normalisiert, dedupliziert und gegen Ausschlüsse geprüft. Query-Strings lokaler Referenzen bleiben im versionierten Precache erhalten; jede Query-Variante wird separat geführt. Fragmente werden nicht übertragen und daher nicht separat gecacht. Gültige UTF-8-percent-kodierte Pfade werden lokalen Dateien zugeordnet. Externe Hosts werden diagnostisch erfasst, externe Ressourcen aber nicht unkontrolliert gecacht.</p><p>managedResources erlaubt projektbezogene Quelldateien mit relativen Exportzielen und steuerbarer Offline-Aufnahme. Vorhandene abweichende Ziele werden nur mit overwrite: true ersetzt. Statische Analyse führt keinen JavaScript-Code aus; dynamische Dojo-, Sprach-, SQLite- und WASM-Abhängigkeiten müssen anhand der tatsächlichen Anwendung geprüft und gegebenenfalls explizit ergänzt werden.</p><p>Keine Zugangsdaten, Datenbanken, Sicherungen, privaten Dokumente oder API-Antworten pauschal in Offline-Listen aufnehmen. Ausschlüsse haben Vorrang. Ein erfolgreicher Diagnosebericht beweist keine vollständige Offline-Funktion.</p></section>
+      <footer class="footer"><p>Installation und Offline-Funktion hängen vom Browser und den verfügbaren Ressourcen ab.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

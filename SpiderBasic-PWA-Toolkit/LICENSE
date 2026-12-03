@@ -1,0 +1,123 @@
+SpiderBasic Module License (SBML), Version 1.0
+SPDX-License-Identifier: LicenseRef-SBML-1.0
+Copyright (c) 2026 Thorsten Hoeppner
+Contact: Thorsten.Hoeppner@mailbox.org
+
+1. Scope and ownership
+
+This license covers the original project-owned SpiderBasic modules, associated
+development tools and their source code and executable forms, and project-owned
+demo code, resources, documentation and code examples (collectively, the
+"Licensed Materials"), to the extent the copyright holder has the rights to
+license them. It does not replace separate third-party terms or grant rights in
+SpiderBasic, PureBasic, their native commands, compilers, generated runtime
+files or other third-party components. See THIRD-PARTY-NOTICES.md for identified
+dependencies and third-party notices. Third-party components are subject to
+their own license terms.
+
+The original copyright in the Licensed Materials remains with its copyright
+holder. This license does not transfer copyright. Contributors may add their
+own copyright notices for their contributions without removing the original
+notices.
+
+2. Permission to use and modify
+
+Subject to this license, the copyright holder grants permission without license
+fees to use and copy the Licensed Materials for private, educational,
+organizational and commercial purposes, including within businesses. There is
+no limit on the number of applications, devices, developers or installations.
+You may modify the source, adapt it to your needs and create derived versions.
+You may use and adapt project-owned demo and documentation code examples in
+applications under these permissions.
+
+3. Independent applications and services
+
+You may use the Licensed Materials in your own, paid, proprietary or, where its
+license is compatible with SBML, open-source applications. You may sell and
+distribute independent applications incorporating the Licensed Materials,
+offer paid web applications or subscriptions, develop applications for
+customers and license your own applications under terms of your choice. No
+additional permission is required for such commercial application use. The
+Licensed Materials remain subject to SBML and the notice requirements in
+section 5.
+
+Use of the Licensed Materials does not require disclosure or publication of
+application source code, including proprietary, internal, customer and
+commercial software, or of your modifications to the Licensed Materials. There
+is no general copyleft obligation for independent applications. When you
+distribute modified Licensed Materials, section 5 still applies.
+
+You may charge for genuine services, including custom application development,
+module or tool customization for a customer, consulting, training,
+installation, technical support, troubleshooting and maintenance. A nominal
+service charge must not be used merely to circumvent the restriction in
+section 4.
+
+4. Standalone distribution
+
+Standalone distribution means supplying a Licensed Material, unchanged or
+modified, as a reusable developer component or development tool for use in
+other software or development workflows, whether offered separately or bundled
+with other developer components or tools. An independent application that
+incorporates a Licensed Material to provide its own application functionality
+is not standalone distribution merely because it uses or includes it.
+
+You may redistribute the original or modified Licensed Materials for free
+under section 5. Without prior express permission from the copyright holder,
+you may not sell, charge for downloads of, or commercially license a Licensed
+Material as a standalone module, reusable developer component or development
+tool, including in a paid developer package. Minor changes, renaming, bundling
+or an apparent service charge do not bypass this restriction. This is not a
+general prohibition on commercial activity.
+
+5. Distribution and notices
+
+When distributing Licensed Materials or modified versions, retain the original
+copyright notice and license terms, supply a copy of this license, identify
+changes in a traceable manner, and do not present a modified version
+misleadingly as the unchanged original. The standalone commercial distribution
+restriction remains in effect. You may add copyright notices for your own
+contributions, but may not remove or circumvent the original terms or purport
+to relicense the original Licensed Materials under incompatible terms.
+
+When distributing an application containing Licensed Materials, retain the
+applicable copyright and license information and provide a copy of this license
+with the distribution, for example in a third-party licenses file or an
+application license section. SpiderBasic can compile applications to JavaScript
+and may not preserve source comments; include the notices separately when
+necessary. No visible logo, "Powered by" notice, website link in the user
+interface or notice in each application component is required.
+
+6. Rights reserved by the copyright holder
+
+For components the copyright holder is entitled to license, this license does
+not restrict the holder's own rights to provide the Licensed Materials free of
+charge, sell them, offer commercial or individual licenses, authorize exceptions
+to section 4, or release future versions under different terms. Later license
+changes do not retroactively revoke rights already lawfully granted for
+existing versions.
+
+7. Warranty and liability
+
+The Licensed Materials are provided without guaranteed characteristics,
+including without a guarantee of error-free operation or fitness for a
+particular purpose. No updates or technical support are promised. Liability is
+limited only to the extent permitted by applicable law. Mandatory liability,
+including liability that cannot lawfully be excluded or limited under German
+law, remains unaffected; this includes liability for intent, gross negligence,
+injury to life, body or health, and other mandatory statutory liability.
+
+8. Violations
+
+Use outside the rights granted here, unauthorized standalone commercial
+distribution, removal of required notices or unauthorized relicensing of
+original Licensed Materials is not permitted. The copyright holder may assert
+remedies available under applicable law; mandatory statutory rights remain
+unaffected.
+
+9. Language versions
+
+The English version of the SpiderBasic Module License is the authoritative
+version. Translations are provided for convenience. In the event of any
+discrepancy, the English version shall prevail to the extent permitted by
+applicable law.

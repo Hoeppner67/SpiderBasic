@@ -1,0 +1,68 @@
+﻿; BridgeProbe.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+; BridgeProbe - Exercise synchronous and asynchronous JavaScript calls.
+; ===== Command Reference =====
+;
+; --- Public Commands ---
+; BridgeProbe::Number()     - Call the bridge with a numeric value.
+; BridgeProbe::Text()       - Call the bridge with a string value.
+; BridgeProbe::StartAsync() - Start the asynchronous bridge operation.
+; BridgeProbe::NextEvent()  - Consume the next queued bridge event.
+;
+DeclareModule BridgeProbe
+  Declare.i Number(Value.i)
+  Declare.s Text(Value.s)
+  Declare StartAsync()
+  Declare.i NextEvent()
+EndDeclareModule
+
+Module BridgeProbe
+  ; ===== Public Procedures =====
+
+  ; Round-trip a numeric argument through the bridge.
+  Procedure.i Number(Value.i)
+    Protected Result.i
+    !v_result = window.Phase00Bridge.number(v_value);
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Round-trip a string argument through the bridge.
+  Procedure.s Text(Value.s)
+    Protected Result.s
+    !v_result = window.Phase00Bridge.text(v_value);
+    ProcedureReturn Result
+  EndProcedure
+
+  ; Start the JavaScript asynchronous test operation.
+  Procedure StartAsync()
+    !window.Phase00Bridge.startAsync();
+  EndProcedure
+
+  ; Consume the next event from the JavaScript queue.
+  Procedure.i NextEvent()
+    Protected Result.i
+    !v_result = window.Phase00Bridge.next();
+    ProcedureReturn Result
+  EndProcedure
+EndModule
+
+; Record each event delivered by the asynchronous bridge.
+Procedure Tick()
+  Protected Event.i = BridgeProbe::NextEvent()
+  If Event
+    !window.Phase00Bridge.recordEvent(v_event);
+  EndIf
+EndProcedure
+
+Define NumberResult.i = BridgeProbe::Number(21)
+Define TextResult.s = BridgeProbe::Text("Gr" + Chr(252) + Chr(223) + "e")
+!window.Phase00Bridge.recordSync(v_numberresult, v_textresult);
+OpenWindow(0, 0, 0, 300, 100, "Phase 0 bridge")
+BindEvent(#PB_Event_Timer, @Tick())
+AddWindowTimer(0, 0, 100)
+BridgeProbe::StartAsync()

@@ -1,0 +1,48 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guides — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Overview"><a href="../index.html">Overview</a><a class="active" href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a href="../chapters/index.html">Command chapters</a><a href="../examples/index.html">Examples</a><a href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/guides/index.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p><a href="../index.html">Overview</a><a class="active" href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a href="../chapters/index.html">Command chapters</a><a href="../examples/index.html">Examples</a><a href="../license/index.html">License</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names and descriptions …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a></nav><header class="page-heading"><h1>Guides</h1></header><table><tbody><tr><td><a href="introduction.html">Introduction</a></td><td>The toolkit adds a manifest, registration script, JavaScript bridge and service worker to an existing SpiderBasic 4.00 web-app export. The PureBasic builder validates configuration and resources; the manager provides graphical project management. PWA.sbi is optional and uses the generated bridge without registering another worker.</td></tr><tr><td><a href="installation.html">Installation</a></td><td>Extract the user package into a dedicated directory and check SHA256SUMS.txt. The supplied executables are built for Windows x64. Keep PWA-Manager.exe and PWA-Builder.exe in the same directory. To recompile, keep the files in Builder/ together; JavaScript templates are embedded in the core.</td></tr><tr><td><a href="quickstart.html">Quick start</a></td><td>1. Export the SpiderBasic application as a web app and note the export directory and HTML entry file. 2. Start the manager, create a project configuration outside the export, and enter names, colors, export and HTML. 3. Select or generate icons and check required local resources. 4. Save, validate, run diagnostics and a dry run, then create the PWA.</td></tr><tr><td><a href="manager.html">PWA Manager</a></td><td>The supplied PWA-Manager.exe starts the German-language Windows interface and requires PWA-Builder.exe in the same directory. The descriptions below translate its labels. Optionally pass the project configuration path as the first argument. New (Neu), Open (Öffnen), Save (Speichern), Save As (Speichern unter) and the recent-project list manage project files; a new configuration is initially a draft. Native builds for other operating systems have not been verified.</td></tr><tr><td><a href="builder.html">PWA Builder</a></td><td>The supplied PWA-Builder.exe is a standalone Windows x64 command-line program. JavaScript templates are embedded in the core; Python and Node.js are not needed to run it. The manager starts the builder from the same directory. Native builds for other operating systems have not been verified.</td></tr><tr><td><a href="cli.html">Command-line reference</a></td><td>--help and --version each stand alone. --build, --validate and --diagnose expect the JSON configuration as the second argument. --output overrides the stored export directory and --html the HTML filename for this invocation only. --html accepts only a filename directly in the export. Unknown or duplicate switches are invalid.</td></tr><tr><td><a href="configuration.html">Project configuration</a></td><td>schemaVersion is the required number 1. projectDirectory is optional; relative values are based on the configuration directory, and an absolute drive path is also possible. app.name and app.shortName are required nonempty strings; description and version are optional. themeColor and backgroundColor use #RRGGBB; themeColor defaults to #ffffff and backgroundColor to the theme color. display and orientation are optional manifest values.</td></tr><tr><td><a href="ide.html">SpiderBasic IDE integration</a></td><td>After a SpiderBasic web-app export, start the PWA Manager with the saved project configuration. The manager expects its path as the first program argument; PWA-Builder must be in the same directory as the manager. SpiderBasic 4.00 supports external tools through Tools / Config tools.</td></tr><tr><td><a href="resources.html">Resource management</a></td><td>The resource plan combines HTML, manifest, registration script and icons with explicit resources, static local HTML/CSS/JavaScript references and explicitly configured directories. Entries are normalized, deduplicated and checked against exclusions. Query strings on local references are retained in the versioned precache; each query variant is tracked separately. Fragments are not sent in requests and are therefore not cached separately. Valid UTF-8 percent-encoded paths are mapped to local files. External hosts are reported diagnostically, but external resources are not cached indiscriminately.</td></tr><tr><td><a href="icons.html">Icon management</a></td><td>The required 192- and 512-pixel PNGs can already exist in the export or be generated from a PNG source. Optional variants are maskable 512, Apple Touch 180 and 32- and 16-pixel favicons. Targets are relative to the export; relative source paths are based on the configuration.</td></tr><tr><td><a href="offline.html">Offline functionality</a></td><td>Service workers and Cache Storage require HTTPS or a trustworthy localhost context. The versioned precache contains only discovered or explicitly selected local resources. If worker installation fails, the incomplete new cache is removed and not activated. Exclusions take precedence over resource lists and the runtime allowlist.</td></tr><tr><td><a href="pwa-install-update.html">PWA installation and updates</a></td><td>PWA::CanInstall() reports an available browser offer. Call PWA::Install() from a direct user-action handler; #True confirms only the start. Acceptance, dismissal and actual browser installation are reported through separate events. Some browsers support only manual installation through their menu.</td></tr><tr><td><a href="browser.html">Browser compatibility</a></td><td>Available APIs, installation dialogs and display modes depend on the browser and its settings. A missing installation offer does not prove that manual browser installation is impossible. Installability and behavior under storage pressure depend on the browser and device and are not generally confirmed.</td></tr><tr><td><a href="troubleshooting.html">Troubleshooting</a></td><td>If configuration or export is missing, check paths relative to the configuration directory and --output and --html. For missing HTML, icons or resources, inspect the actual export and diagnostic report and add dynamic files. Do not select an arbitrary HTML file automatically.</td></tr><tr><td><a href="compilation.html">PureBasic compilation</a></td><td>Use PureBasic 6.41 x64. Keep the three source files in Builder/ together; no external template files are required. On Windows, compile both programs with /XP and /DPIAWARE; the builder also requires --console. Put the resulting programs in the same directory. Linux and macOS builds have not been verified.</td></tr><tr><td><a href="history.html">Version history</a></td><td>0.7.0 includes the manager, builder, SpiderBasic PWA module and a browser bridge with dirty guard and reload. The project&#x27;s own components use SBML 1.0; third-party components have separate terms.</td></tr></tbody></table>
+      <footer class="footer"><p>Installation and offline functionality depend on the browser and available resources.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

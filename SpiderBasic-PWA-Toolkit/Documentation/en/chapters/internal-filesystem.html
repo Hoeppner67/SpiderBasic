@@ -1,0 +1,48 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FileSystem — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Overview"><a href="../index.html">Overview</a><a href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a href="../examples/index.html">Examples</a><a href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/chapters/internal-filesystem.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p><a href="../index.html">Overview</a><a href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a href="../examples/index.html">Examples</a><a href="../license/index.html">License</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names and descriptions …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="index.html">Command chapters</a></nav><header class="page-heading"><p class="eyebrow">PureBasic modules</p><h1>FileSystem</h1></header><p>Internal module used by the supplied PureBasic programs; separate from the public SpiderBasic interface PWA.sbi.</p><p>FileSystem is an internal builder and manager component in Builder/PWA-Core.pbi. It uses platform-specific path, file, and atomic-rename operations. The include brings in other toolkit modules; it is not an independent file library. The published executable release is verified for Windows x64 only; POSIX implementations are not independently verified. No separate initialization is provided.</p><p><a href="../license/index.html">SBML 1.0</a></p><table><tbody><tr><td><a href="../commands/filesystem-absolute.html">FileSystem::Absolute()</a></td><td>Resolves Path to an absolute native path.</td></tr><tr><td><a href="../commands/filesystem-readutf8.html">FileSystem::ReadUTF8()</a></td><td>Reads an existing file of at most 16 MiB.</td></tr><tr><td><a href="../commands/filesystem-relative.html">FileSystem::Relative()</a></td><td>Normalizes Path to forward slashes and validates it as a relative resource path.</td></tr><tr><td><a href="../commands/filesystem-replacefile.html">FileSystem::ReplaceFile()</a></td><td>Publishes Source atomically as Target.</td></tr><tr><td><a href="../commands/filesystem-safepath.html">FileSystem::SafePath()</a></td><td>Checks that the resolved path and existing components are accessible and not reparse points or symbolic links.</td></tr><tr><td><a href="../commands/filesystem-safetarget.html">FileSystem::SafeTarget()</a></td><td>Checks an existing target file using SafePath(), or the nearest existing parent directory if the file is absent.</td></tr><tr><td><a href="../commands/filesystem-writeexclusiveutf8.html">FileSystem::WriteExclusiveUTF8()</a></td><td>Exclusively creates Path and writes Text encoded as UTF-8.</td></tr><tr><td><a href="../commands/filesystem-writeutf8.html">FileSystem::WriteUTF8()</a></td><td>Creates or overwrites Path with Text encoded as UTF-8.</td></tr></tbody></table>
+      <footer class="footer"><p>Installation and offline functionality depend on the browser and available resources.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

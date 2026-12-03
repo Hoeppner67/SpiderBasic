@@ -1,0 +1,135 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status und Offline-Bereitschaft — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Übersicht"><a href="../index.html">Übersicht</a><a href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a href="../chapters/index.html">Themenkapitel</a><a class="active" href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/examples/status.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p><a href="../index.html">Übersicht</a><a href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a href="../chapters/index.html">Themenkapitel</a><a class="active" href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen und Beschreibungen suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine passenden Einträge.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="index.html">Beispiele</a></nav><header class="page-heading"><h1>Status und Offline-Bereitschaft</h1></header><p>Die verlinkte .sb-Datei mit SpiderBasic 4.00 öffnen und kompilieren; die relative Projektstruktur beibehalten. Die zugehörige .config.json an den eigenen Export anpassen und die Anwendung über HTTPS oder localhost bereitstellen.</p><p><a href="../../../Demo/Status.sb">Status.sb</a> · <a href="../../../Demo/Status.config.json">Status.config.json</a></p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">; PWA_Status.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+XIncludeFile &quot;..\PWA.sbi&quot;
+
+Enumeration 2000
+  #StatusText
+  #RefreshStatus
+EndEnumeration
+
+; Refresh the displayed bridge, network, and cache status.
+Procedure UpdateStatus()
+  Protected Installed.s, Version.s, CacheVersion.s
+  If PWA::IsInstalled()
+    Installed = &quot;Standalone&quot;
+  Else
+    Installed = &quot;Browsermodus (Installation auf dem Gerät unbekannt)&quot;
+  EndIf
+  Version = PWA::GetVersion()
+  If Version = &quot;&quot; : Version = &quot;nicht gesetzt&quot; : EndIf
+  CacheVersion = PWA::GetCacheVersion()
+  If CacheVersion = &quot;&quot; : CacheVersion = &quot;wird ermittelt&quot; : EndIf
+  SetGadgetText(#StatusText, &quot;Unterstützt: &quot; + Str(PWA::IsSupported()) + #CRLF$ +
+    &quot;Initialisierung/Offline bereit: &quot; + Str(PWA::IsOfflineReady()) + #CRLF$ +
+    &quot;Online: &quot; + Str(PWA::IsOnline()) + &quot; | Modus: &quot; + Installed + #CRLF$ +
+    &quot;Anwendung: &quot; + Version + &quot; | Cache: &quot; + CacheVersion)
+EndProcedure
+
+; Refresh after asynchronous initialization.
+Procedure OnInitialized()
+  UpdateStatus()
+EndProcedure
+
+; Refresh after the browser reports an online transition.
+Procedure OnOnline()
+  UpdateStatus()
+EndProcedure
+
+; Refresh after the browser reports an offline transition.
+Procedure OnOffline()
+  UpdateStatus()
+EndProcedure
+
+; Refresh after the required precache becomes available.
+Procedure OnOfflineReady()
+  UpdateStatus()
+EndProcedure
+
+; Refresh when the required precache is unavailable.
+Procedure OnOfflineUnavailable()
+  UpdateStatus()
+EndProcedure
+
+; Display the last asynchronous PWA error.
+Procedure OnError()
+  SetGadgetText(#StatusText, &quot;PWA-Fehler: &quot; + PWA::GetLastErrorText())
+EndProcedure
+
+; Request a fresh status after the user&#x27;s button action.
+Procedure HandleButton()
+  If EventGadget() = #RefreshStatus
+    PWA::Initialize()
+    UpdateStatus()
+  EndIf
+EndProcedure
+
+OpenWindow(0, 0, 0, 560, 250, &quot;PWA-Status&quot;)
+TextGadget(#StatusText, 15, 15, 530, 170, &quot;PWA wird initialisiert ...&quot;)
+ButtonGadget(#RefreshStatus, 15, 195, 160, 35, &quot;Status aktualisieren&quot;)
+
+BindEvent(PWA::#Event_Initialized, @OnInitialized())
+BindEvent(PWA::#Event_Online, @OnOnline())
+BindEvent(PWA::#Event_Offline, @OnOffline())
+BindEvent(PWA::#Event_OfflineReady, @OnOfflineReady())
+BindEvent(PWA::#Event_OfflineUnavailable, @OnOfflineUnavailable())
+BindEvent(PWA::#Event_Error, @OnError())
+BindEvent(#PB_Event_Gadget, @HandleButton())
+
+If PWA::IsSupported()
+  PWA::Initialize()
+Else
+  SetGadgetText(#StatusText, &quot;PWA-Builder-Integration, sicherer Kontext oder Browser-API fehlt.&quot;)
+EndIf
+</code></pre></div>
+      <footer class="footer"><p>Installation und Offline-Funktion hängen vom Browser und den verfügbaren Ressourcen ab.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

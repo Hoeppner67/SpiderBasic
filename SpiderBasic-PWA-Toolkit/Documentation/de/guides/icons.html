@@ -1,0 +1,48 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icon-Verwaltung — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Übersicht"><a href="../index.html">Übersicht</a><a class="active" href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a href="../chapters/index.html">Themenkapitel</a><a href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/guides/icons.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p><a href="../index.html">Übersicht</a><a class="active" href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a href="../chapters/index.html">Themenkapitel</a><a href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen und Beschreibungen suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine passenden Einträge.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="index.html">Anleitungen</a></nav><header class="page-heading"><h1>Icon-Verwaltung</h1></header><nav class="command-toc" aria-label="Auf dieser Seite"><strong>Auf dieser Seite</strong><ol><li><a href="#description">Beschreibung</a></li></ol></nav><section class="command-section" id="description"><h2>Beschreibung</h2><p>Die erforderlichen 192- und 512-Pixel-PNGs können im Export vorhanden sein oder aus einer PNG-Quelle erzeugt werden. Optionale Varianten sind Maskable 512, Apple Touch 180 sowie Favicons mit 32 und 16 Pixeln. Ziele sind relativ zum Export; relative Quelldateipfade beziehen sich auf die Konfiguration.</p><p>Der Manager zeigt Vorschau und Informationen zur Quelle. Maskable-Icons verwenden mindestens 22 Prozent Sicherheitsrand. Hintergrundmodi sind transparent, Theme-Farbe, Hintergrundfarbe oder custom; bei maskierbaren Icons ersetzt die konfigurierte Hintergrundfarbe den transparenten Modus. Vorhandene abweichende Icon-Ziele werden ohne ausdrückliche Überschreibungsfreigabe nicht ersetzt.</p></section>
+      <footer class="footer"><p>Installation und Offline-Funktion hängen vom Browser und den verfügbaren Ressourcen ab.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

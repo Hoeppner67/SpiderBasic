@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "projectDirectory": ".",
+  "app": {
+    "name": "Meine SpiderBasic-App",
+    "shortName": "MeineApp",
+    "description": "Projektbezogene Offline-Web-App",
+    "themeColor": "#407e01",
+    "backgroundColor": "#ffffff",
+    "display": "standalone",
+    "orientation": "any"
+  },
+  "build": {
+    "outputDirectory": "./Export",
+    "htmlFile": "index.html",
+    "startUrl": "",
+    "scope": "./"
+  },
+  "icons": {
+    "icon192": "icons/icon-192.png",
+    "icon512": "icons/icon-512.png",
+    "maskable512": "icons/icon-maskable-512.png",
+    "appleTouchIcon": "icons/apple-touch-icon.png",
+    "favicon32": "icons/favicon-32.png",
+    "favicon16": "icons/favicon-16.png"
+  },
+  "resources": [],
+  "exclude": [],
+  "resourceDiscovery": {
+    "enabled": true,
+    "staticAnalysis": true,
+    "directories": [
+      "spiderbasic"
+    ],
+    "navigationFallback": true
+  },
+  "runtimeCache": {
+    "enabled": false,
+    "maxEntries": 100,
+    "maxBytes": 16777216,
+    "allowlist": []
+  },
+  "iconGeneration": {
+    "source": "assets/app-icon-source.png",
+    "marginPercent": 22,
+    "backgroundMode": "theme",
+    "backgroundColor": "#ffffff",
+    "overwrite": false,
+    "generate": [
+      "icon192",
+      "icon512",
+      "maskable512",
+      "appleTouchIcon",
+      "favicon32",
+      "favicon16"
+    ]
+  },
+  "managedResources": [
+    {
+      "source": "assets/runtime-config.js",
+      "target": "assets/runtime-config.js",
+      "offline": true,
+      "overwrite": false
+    }
+  ]
+}

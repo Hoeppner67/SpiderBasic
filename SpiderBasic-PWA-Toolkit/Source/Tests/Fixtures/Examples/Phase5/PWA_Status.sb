@@ -1,0 +1,87 @@
+﻿; PWA_Status.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+XIncludeFile "..\..\..\..\..\PWA.sbi"
+
+Enumeration 2000
+  #StatusText
+  #RefreshStatus
+EndEnumeration
+
+; Refresh the displayed bridge, network, and cache status.
+Procedure UpdateStatus()
+  Protected Installed.s, Version.s, CacheVersion.s
+  If PWA::IsInstalled()
+    Installed = "Standalone"
+  Else
+    Installed = "Browsermodus (Installation auf dem Gerät unbekannt)"
+  EndIf
+  Version = PWA::GetVersion()
+  If Version = "" : Version = "nicht gesetzt" : EndIf
+  CacheVersion = PWA::GetCacheVersion()
+  If CacheVersion = "" : CacheVersion = "wird ermittelt" : EndIf
+  SetGadgetText(#StatusText, "Unterstützt: " + Str(PWA::IsSupported()) + #CRLF$ +
+    "Initialisierung/Offline bereit: " + Str(PWA::IsOfflineReady()) + #CRLF$ +
+    "Online: " + Str(PWA::IsOnline()) + " | Modus: " + Installed + #CRLF$ +
+    "Anwendung: " + Version + " | Cache: " + CacheVersion)
+EndProcedure
+
+; Refresh after asynchronous initialization.
+Procedure OnInitialized()
+  UpdateStatus()
+EndProcedure
+
+; Refresh after the browser reports an online transition.
+Procedure OnOnline()
+  UpdateStatus()
+EndProcedure
+
+; Refresh after the browser reports an offline transition.
+Procedure OnOffline()
+  UpdateStatus()
+EndProcedure
+
+; Refresh after the required precache becomes available.
+Procedure OnOfflineReady()
+  UpdateStatus()
+EndProcedure
+
+; Refresh when the required precache is unavailable.
+Procedure OnOfflineUnavailable()
+  UpdateStatus()
+EndProcedure
+
+; Display the last asynchronous PWA error.
+Procedure OnError()
+  SetGadgetText(#StatusText, "PWA-Fehler: " + PWA::GetLastErrorText())
+EndProcedure
+
+; Request a fresh status after the user's button action.
+Procedure HandleButton()
+  If EventGadget() = #RefreshStatus
+    PWA::Initialize()
+    UpdateStatus()
+  EndIf
+EndProcedure
+
+OpenWindow(0, 0, 0, 560, 250, "PWA-Status")
+TextGadget(#StatusText, 15, 15, 530, 170, "PWA wird initialisiert ...")
+ButtonGadget(#RefreshStatus, 15, 195, 160, 35, "Status aktualisieren")
+
+BindEvent(PWA::#Event_Initialized, @OnInitialized())
+BindEvent(PWA::#Event_Online, @OnOnline())
+BindEvent(PWA::#Event_Offline, @OnOffline())
+BindEvent(PWA::#Event_OfflineReady, @OnOfflineReady())
+BindEvent(PWA::#Event_OfflineUnavailable, @OnOfflineUnavailable())
+BindEvent(PWA::#Event_Error, @OnError())
+BindEvent(#PB_Event_Gadget, @HandleButton())
+
+If PWA::IsSupported()
+  PWA::Initialize()
+Else
+  SetGadgetText(#StatusText, "PWA-Builder-Integration, sicherer Kontext oder Browser-API fehlt.")
+EndIf

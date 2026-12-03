@@ -1,0 +1,178 @@
+{
+  "Initialize": {
+    "group": "initialization",
+    "de": "Richtet die Ereignisweiterleitung ein und startet die Initialisierung der Builder-Bridge. Die Registrierung und Statusabfragen erfolgen asynchron.",
+    "en": "Sets up event dispatch and starts initialization of the builder bridge. Registration and status queries run asynchronously.",
+    "return_de": "Integer: #True, wenn der Start angenommen wurde; #False, wenn nicht. Die Annahme bedeutet nicht, dass die App bereits offline bereit ist.",
+    "return_en": "Integer: #True if the start was accepted; #False otherwise. Acceptance does not mean that the application is already offline ready.",
+    "events": ["Initialized", "Error", "OfflineReady", "OfflineUnavailable"],
+    "related": ["IsSupported", "IsOfflineReady"],
+    "example": "Status.sb"
+  },
+  "IsSupported": {
+    "group": "initialization",
+    "de": "Prüft, ob die Builder-Bridge und die benötigten Browserfunktionen laut Bridge verfügbar sind.",
+    "en": "Checks whether the builder bridge and the browser features required by the bridge are available.",
+    "return_de": "Integer: #True bei Unterstützung, sonst #False.",
+    "return_en": "Integer: #True if supported, otherwise #False.",
+    "related": ["Initialize"]
+  },
+  "IsInstalled": {
+    "group": "status",
+    "de": "Prüft, ob der aktuelle Anwendungskontext im Standalone-Modus läuft. #False beweist nicht, dass die Anwendung auf dem Gerät nicht installiert ist.",
+    "en": "Checks whether the current application context is running in standalone mode. #False does not prove that the application is not installed on the device.",
+    "return_de": "Integer: #True im Standalone-Modus, sonst #False.",
+    "return_en": "Integer: #True in standalone mode, otherwise #False.",
+    "related": ["GetDisplayMode"]
+  },
+  "IsOnline": {
+    "group": "status",
+    "de": "Liefert den Netzwerkindikator navigator.onLine des Browsers. Dieser Indikator garantiert nicht, dass ein bestimmter Host erreichbar ist.",
+    "en": "Returns the browser's navigator.onLine network indicator. This indicator does not guarantee that a particular host is reachable.",
+    "return_de": "Integer: #True, wenn der Browser online meldet, sonst #False.",
+    "return_en": "Integer: #True when the browser reports online, otherwise #False.",
+    "events": ["Online", "Offline"],
+    "related": ["IsOfflineReady"]
+  },
+  "IsOfflineReady": {
+    "group": "status",
+    "de": "Fragt den von der Bridge gemeldeten Zustand des verpflichtenden Precaches ab. Dynamische Anwendungsfunktionen müssen zusätzlich offline geprüft werden.",
+    "en": "Queries the bridge's reported state of the required precache. Dynamic application functionality must also be tested offline.",
+    "return_de": "Integer: #True, wenn der verpflichtende Precache als bereit gemeldet wird, sonst #False.",
+    "return_en": "Integer: #True if the required precache is reported ready, otherwise #False.",
+    "events": ["OfflineReady", "OfflineUnavailable"],
+    "related": ["Initialize", "IsOnline"]
+  },
+  "CanInstall": {
+    "group": "installation",
+    "de": "Prüft, ob ein Browser-Installationsprompt vorliegt. Einige Browser unterstützen stattdessen nur die manuelle Installation über ihr Menü.",
+    "en": "Checks whether a browser installation prompt is available. Some browsers instead support only manual installation through their menu.",
+    "return_de": "Integer: #True, solange ein Prompt verfügbar ist, sonst #False.",
+    "return_en": "Integer: #True while a prompt is available, otherwise #False.",
+    "events": ["InstallAvailable"],
+    "related": ["Install", "IsInstalled"]
+  },
+  "Install": {
+    "group": "installation",
+    "de": "Fordert den Browser-Installationsprompt direkt aus einem Nutzeraktionshandler an. Das Ergebnis des Dialogs und die tatsächliche Installation werden asynchron gemeldet.",
+    "en": "Requests the browser installation prompt directly from a user-action handler. The dialog outcome and actual installation are reported asynchronously.",
+    "return_de": "Integer: #True, wenn der Start angenommen wurde; #False bei Ablehnung. Dies bestätigt keine abgeschlossene Installation.",
+    "return_en": "Integer: #True if the start was accepted; #False if rejected. This does not confirm a completed installation.",
+    "events": ["InstallAccepted", "InstallDismissed", "Installed", "Error"],
+    "related": ["CanInstall", "IsInstalled"],
+    "example": "Install.sb"
+  },
+  "CheckForUpdate": {
+    "group": "updates",
+    "de": "Startet eine asynchrone Prüfung auf einen aktualisierten Service Worker.",
+    "en": "Starts an asynchronous check for an updated service worker.",
+    "return_de": "Integer: #True bei angenommenem Start, sonst #False. Das Prüfungsergebnis folgt über ein Ereignis.",
+    "return_en": "Integer: #True if the start was accepted, otherwise #False. The check result follows through an event.",
+    "events": ["UpdateAvailable", "NoUpdate", "Error"],
+    "related": ["IsUpdateAvailable", "ApplyUpdate"],
+    "example": "Update.sb"
+  },
+  "IsUpdateAvailable": {
+    "group": "updates",
+    "de": "Prüft, ob laut Bridge ein Service Worker auf Übernahme wartet.",
+    "en": "Checks whether the bridge reports a service worker waiting to be applied.",
+    "return_de": "Integer: #True bei wartendem Update, sonst #False.",
+    "return_en": "Integer: #True if an update is waiting, otherwise #False.",
+    "events": ["UpdateAvailable"],
+    "related": ["CheckForUpdate", "ApplyUpdate"]
+  },
+  "ApplyUpdate": {
+    "group": "updates",
+    "de": "Fordert die Aktivierung eines wartenden Service Workers an. Eigene Daten vor dem Reload speichern. Bei mehreren offenen App-Tabs kann die Übernahme abgelehnt werden; dies ersetzt keine allgemeine Mehrfensterkoordination.",
+    "en": "Requests activation of a waiting service worker. Save application data before the reload. Activation can be rejected when multiple application tabs are open; this is not general multi-window coordination.",
+    "return_de": "Integer: #True bei angenommenem Start, sonst #False. Der abgeschlossene Reload wird dadurch nicht bestätigt.",
+    "return_en": "Integer: #True if the start was accepted, otherwise #False. This does not confirm that the reload has completed.",
+    "events": ["UpdateApplied", "Error"],
+    "constants": ["Error_MultipleClients"],
+    "related": ["CheckForUpdate", "IsUpdateAvailable"],
+    "example": "Update.sb"
+  },
+  "SetDirtyGuard": {
+    "group": "browser",
+    "de": "Aktiviert oder deaktiviert die vom PWA-Modul verwaltete Warnung beim Verlassen der Seite über das beforeunload-Ereignis.",
+    "en": "Enables or disables the PWA module's managed warning when leaving the page through the beforeunload event.",
+    "return_de": "Integer: #True, wenn der gewünschte Zustand eingerichtet wurde, sonst #False.",
+    "return_en": "Integer: #True if the requested state was established, otherwise #False.",
+    "parameters": [
+      {"name":"State","type":"i","de":"#True aktiviert die Warnung; #False deaktiviert sie.","en":"#True enables the warning; #False disables it."}
+    ],
+    "constants": [],
+    "related": ["GetDirtyGuard", "ReloadPage"],
+    "example": "PWA_DirtyGuard.sb"
+  },
+  "GetDirtyGuard": {
+    "group": "browser",
+    "de": "Liefert ausschließlich den vom PWA-Modul verwalteten Aktivierungszustand der Warnfunktion.",
+    "en": "Returns only the activation state of the warning managed by the PWA module.",
+    "return_de": "Integer: #True bei aktivierter Warnfunktion, sonst #False.",
+    "return_en": "Integer: #True when the warning is enabled, otherwise #False.",
+    "related": ["SetDirtyGuard", "ReloadPage"]
+  },
+  "ReloadPage": {
+    "group": "navigation",
+    "de": "Fordert einen regulären Browser-Neuladen der aktuellen URL mit ihren Parametern und Fragmenten an.",
+    "en": "Requests a regular browser reload of the current URL with its parameters and fragment.",
+    "return_de": "Kein Rückgabewert. Der Reload erfolgt asynchron; der Abschluss wird nicht gemeldet.",
+    "return_en": "No return value. The reload is asynchronous and completion is not reported.",
+    "related": ["SetDirtyGuard", "ApplyUpdate"],
+    "example": "PWA_ReloadPage.sb"
+  },
+  "GetVersion": {
+    "group": "versions",
+    "de": "Liefert die optionale Anwendungsversion aus app.version. Sie ist unabhängig von Modul-, Builder- und Cache-Version.",
+    "en": "Returns the optional application version from app.version. It is independent of the module, builder and cache versions.",
+    "return_de": "String: die Anwendungsversion oder ein leerer String, wenn keine Bridge oder Version vorliegt.",
+    "return_en": "String: the application version, or an empty string if the bridge or version is unavailable.",
+    "related": ["GetBuilderVersion", "GetCacheVersion"]
+  },
+  "GetBuilderVersion": {
+    "group": "versions",
+    "de": "Liefert die Version der erzeugenden Builder-Bridge.",
+    "en": "Returns the version of the builder that produced the bridge.",
+    "return_de": "String: die Builder-Version oder ein leerer String bei fehlender Bridge.",
+    "return_en": "String: the builder version, or an empty string if the bridge is missing.",
+    "constants": ["BuilderVersion$"],
+    "related": ["GetVersion", "GetCacheVersion"]
+  },
+  "GetCacheVersion": {
+    "group": "versions",
+    "de": "Liefert den Hash des aktiven App-Caches, sobald er bekannt ist.",
+    "en": "Returns the active application cache hash once it is known.",
+    "return_de": "String: der Cache-Hash oder ein leerer String, solange er nicht bekannt ist.",
+    "return_en": "String: the cache hash, or an empty string while it is unknown.",
+    "related": ["GetVersion", "GetBuilderVersion"]
+  },
+  "GetDisplayMode": {
+    "group": "status",
+    "de": "Ermittelt den aktuellen Browser-Darstellungsmodus; auch ohne Bridge wird der Modus nach Möglichkeit abgefragt.",
+    "en": "Determines the current browser display mode; it is queried where possible even without the bridge.",
+    "return_de": "Integer: eine der Konstanten #DisplayMode_Unknown bis #DisplayMode_WindowControlsOverlay.",
+    "return_en": "Integer: one of the constants from #DisplayMode_Unknown to #DisplayMode_WindowControlsOverlay.",
+    "constants": ["DisplayMode_Unknown", "DisplayMode_Browser", "DisplayMode_Standalone", "DisplayMode_MinimalUI", "DisplayMode_Fullscreen", "DisplayMode_WindowControlsOverlay"],
+    "related": ["IsInstalled"]
+  },
+  "GetLastError": {
+    "group": "errors",
+    "de": "Liefert den letzten Fehlercode der Bridge. Bei fehlender Bridge wird ein entsprechender Fehlercode geliefert.",
+    "en": "Returns the last bridge error code. If the bridge is missing, a corresponding error code is returned.",
+    "return_de": "Integer: eine der Konstanten #Error_None bis #Error_MultipleClients.",
+    "return_en": "Integer: one of the constants from #Error_None to #Error_MultipleClients.",
+    "events": ["Error"],
+    "constants": ["Error_None", "Error_NotInitialized", "Error_NotSupported", "Error_BridgeMissing", "Error_InsecureContext", "Error_InstallUnavailable", "Error_UserActivationRequired", "Error_UpdateUnavailable", "Error_ServiceWorker", "Error_Timeout", "Error_Unknown", "Error_OperationInProgress", "Error_MultipleClients"],
+    "related": ["GetLastErrorText"]
+  },
+  "GetLastErrorText": {
+    "group": "errors",
+    "de": "Liefert den Text des letzten Fehlers beziehungsweise zur fehlenden Bridge oder zum unsicheren Kontext.",
+    "en": "Returns the last error message, or the message for a missing bridge or insecure context.",
+    "return_de": "String: ein deutschsprachiger Fehlertext oder ein leerer String.",
+    "return_en": "String: a German-language error message or an empty string.",
+    "events": ["Error"],
+    "related": ["GetLastError"]
+  }
+}

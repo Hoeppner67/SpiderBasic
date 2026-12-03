@@ -1,0 +1,118 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation offer — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Overview"><a href="../index.html">Overview</a><a href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a href="../chapters/index.html">Command chapters</a><a class="active" href="../examples/index.html">Examples</a><a href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/examples/install.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p><a href="../index.html">Overview</a><a href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a href="../chapters/index.html">Command chapters</a><a class="active" href="../examples/index.html">Examples</a><a href="../license/index.html">License</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names and descriptions …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="index.html">Examples</a></nav><header class="page-heading"><h1>Installation offer</h1></header><p>Open and compile the linked .sb file with SpiderBasic 4.00, preserving the relative project layout. Adapt its .config.json to your export and serve the application over HTTPS or localhost.</p><p><a href="../../../Demo/Install.sb">Install.sb</a> · <a href="../../../Demo/Install.config.json">Install.config.json</a></p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">; PWA_Install.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+XIncludeFile &quot;..\PWA.sbi&quot;
+
+Enumeration 2100
+  #InstallButton
+  #InstallStatus
+EndEnumeration
+
+; Enable installation when the browser supplies a prompt.
+Procedure OnInstallAvailable()
+  DisableGadget(#InstallButton, #False)
+  SetGadgetText(#InstallStatus, &quot;Installation verfügbar. Klicke auf Installieren.&quot;)
+EndProcedure
+
+; Report acceptance without assuming installation is complete.
+Procedure OnInstallAccepted()
+  SetGadgetText(#InstallStatus, &quot;Installationsdialog angenommen; Browser bestätigt die Installation gegebenenfalls später.&quot;)
+EndProcedure
+
+; Report dismissal of the browser prompt.
+Procedure OnInstallDismissed()
+  SetGadgetText(#InstallStatus, &quot;Installation im Browserdialog abgelehnt.&quot;)
+EndProcedure
+
+; Record browser-confirmed installation and disable the button.
+Procedure OnInstalled()
+  SetGadgetText(#InstallStatus, &quot;Der Browser hat die Installation bestätigt.&quot;)
+  DisableGadget(#InstallButton, #True)
+EndProcedure
+
+; Display the latest installation or initialization error.
+Procedure OnError()
+  SetGadgetText(#InstallStatus, PWA::GetLastErrorText())
+EndProcedure
+
+; Invoke the browser prompt directly from the user action.
+Procedure HandleButton()
+  If EventGadget() = #InstallButton
+    If Not PWA::Install()
+      SetGadgetText(#InstallStatus, PWA::GetLastErrorText())
+    EndIf
+  EndIf
+EndProcedure
+
+OpenWindow(0, 0, 0, 520, 190, &quot;PWA installieren&quot;)
+ButtonGadget(#InstallButton, 15, 15, 200, 40, &quot;Installieren&quot;)
+DisableGadget(#InstallButton, #True)
+TextGadget(#InstallStatus, 15, 75, 490, 95, &quot;Dieser Browser unterstützt eventuell nur die manuelle Installation über sein Menü.&quot;)
+
+BindEvent(PWA::#Event_InstallAvailable, @OnInstallAvailable())
+BindEvent(PWA::#Event_InstallAccepted, @OnInstallAccepted())
+BindEvent(PWA::#Event_InstallDismissed, @OnInstallDismissed())
+BindEvent(PWA::#Event_Installed, @OnInstalled())
+BindEvent(PWA::#Event_Error, @OnError())
+BindEvent(#PB_Event_Gadget, @HandleButton())
+
+If PWA::IsSupported()
+  PWA::Initialize()
+  If PWA::CanInstall()
+    OnInstallAvailable()
+  EndIf
+Else
+  SetGadgetText(#InstallStatus, &quot;PWA-Integration nicht verfügbar. Verwende gegebenenfalls die Browserfunktion „Zum Home-Bildschirm“.&quot;)
+EndIf
+</code></pre></div>
+      <footer class="footer"><p>Installation and offline functionality depend on the browser and available resources.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

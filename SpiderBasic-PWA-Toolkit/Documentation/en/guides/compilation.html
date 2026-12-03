@@ -1,0 +1,51 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PureBasic compilation — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Overview"><a href="../index.html">Overview</a><a class="active" href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a href="../chapters/index.html">Command chapters</a><a href="../examples/index.html">Examples</a><a href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/guides/compilation.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p><a href="../index.html">Overview</a><a class="active" href="../guides/index.html">Guides</a><a href="../commands/index.html">Commands and constants</a><a href="../chapters/index.html">Command chapters</a><a href="../examples/index.html">Examples</a><a href="../license/index.html">License</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names and descriptions …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav><header class="page-heading"><h1>PureBasic compilation</h1></header><nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#description">Description</a></li><li><a href="#example">Example</a></li></ol></nav><section class="command-section" id="description"><h2>Description</h2><p>Use PureBasic 6.41 x64. Keep the three source files in Builder/ together; no external template files are required. On Windows, compile both programs with /XP and /DPIAWARE; the builder also requires --console. Put the resulting programs in the same directory. Linux and macOS builds have not been verified.</p><p>In the PureBasic IDE open Builder\PWA-Builder.pb or Builder\PWA-Manager.pb. The main files include PWA-Core.pbi relatively and contain EnableXP, DPIAware and Optimizer IDE options. The command-line invocations below set /XP and /DPIAWARE.</p></section><section class="command-section" id="example"><h2>Example</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-powershell">$compiler = &#x27;C:\Path\To\PureBasic\Compilers\pbcompiler.exe&#x27;
+New-Item -ItemType Directory -Path &#x27;Rebuild&#x27;
+&amp; $compiler &#x27;Builder\PWA-Builder.pb&#x27; /XP /DPIAWARE --console --output &#x27;Rebuild\PWA-Builder.exe&#x27;
+&amp; $compiler &#x27;Builder\PWA-Manager.pb&#x27; /XP /DPIAWARE --output &#x27;Rebuild\PWA-Manager.exe&#x27;</code></pre></div></section>
+      <footer class="footer"><p>Installation and offline functionality depend on the browser and available resources.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

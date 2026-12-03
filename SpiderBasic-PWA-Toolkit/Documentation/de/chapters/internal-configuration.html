@@ -1,0 +1,48 @@
+<!-- SpiderBasic PWA Toolkit documentation. -->
+<!--
+  Copyright (c) 2026 Thorsten Hoeppner
+  SpiderBasic Module License (SBML) 1.0
+  SPDX-License-Identifier: LicenseRef-SBML-1.0
+  Commercial and non-commercial use permitted; standalone resale prohibited.
+  See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+-->
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration — PWA Toolkit 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PWA Toolkit <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Übersicht"><a href="../index.html">Übersicht</a><a href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Themenkapitel</a><a href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/chapters/internal-configuration.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p><a href="../index.html">Übersicht</a><a href="../guides/index.html">Anleitungen</a><a href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Themenkapitel</a><a href="../examples/index.html">Beispiele</a><a href="../license/index.html">Lizenz</a><hr>
+      
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen und Beschreibungen suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine passenden Einträge.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>PWA Toolkit 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="index.html">Themenkapitel</a></nav><header class="page-heading"><p class="eyebrow">PureBasic-Module</p><h1>Configuration</h1></header><p>Internes Modul der mitgelieferten PureBasic-Programme; von der öffentlichen SpiderBasic-Schnittstelle PWA.sbi getrennt.</p><p><code>Configuration</code> hält die Projektkonfiguration und Ressourcenlisten des Builders und Managers in gemeinsamem, veränderlichem Modulzustand. <code>Builder/PWA-Core.pbi</code> ist das gemeinsame Include; JavaScript-Vorlagen sind darin eingebettet. Für einen Build zuerst <code>Load()</code> erfolgreich ausführen. Für einen neuen Manager-Entwurf kann stattdessen <code>NewProject()</code> verwendet werden. Die Schnittstelle ist intern und nicht nebenläufig isoliert.</p><p>Die öffentlichen Felder enthalten unter anderem Exportpfad <code>Root</code>, HTML-Datei <code>Entry</code>, App- und Icon-Metadaten, Cache-Einstellungen, Listen für Ressourcen, Ausschlüsse, Verzeichnisse, erlaubte Runtime-Pfade, erzeugte Icons und Diagnose sowie <code>ConfigData</code>, <code>ConfigPath</code> und <code>ProjectDirectory</code>. Die Struktur <code>ManagedResource</code> enthält <code>Source</code>, <code>Target</code>, <code>Offline</code>, <code>Overwrite</code> und <code>ExtraJSON</code>. Diese Zustände gehören zusammen; sie nicht während eines Builds unabhängig verändern. Das Modul definiert keine eigenen öffentlichen Konstanten oder Ereignisse.</p><p><a href="../license/index.html">SBML 1.0</a></p><table><tbody><tr><td><a href="../commands/configuration-addexcluded.html">Configuration::AddExcluded()</a></td><td>Configuration::AddExcluded(Path.s) registriert einen relativen Ausschluss; ein abschließender Schrägstrich kennzeichnet ein Verzeichnis.</td></tr><tr><td><a href="../commands/configuration-addresource.html">Configuration::AddResource()</a></td><td>Configuration::AddResource(Path.s) registriert den relativen Exportpfad Path mit Ursprung manual.</td></tr><tr><td><a href="../commands/configuration-addresourcefrom.html">Configuration::AddResourceFrom()</a></td><td>Configuration::AddResourceFrom(Path.s, Source.s, MissingAllowed.i) registriert Path mit dem Herkunftstext Source.</td></tr><tr><td><a href="../commands/configuration-cachesettingsjson.html">Configuration::CacheSettingsJSON()</a></td><td>Configuration::CacheSettingsJSON() liefert Runtime-Aktivierung, Grenzen, Allowlist und Navigationsfallback als JSON-Objektstring.</td></tr><tr><td><a href="../commands/configuration-copyjsonvalue.html">Configuration::CopyJSONValue()</a></td><td>Configuration::CopyJSONValue(Source.i, Destination.i) kopiert rekursiv einen vorhandenen PureBasic-JSON-Wert in einen vorhandenen Zielwert.</td></tr><tr><td><a href="../commands/configuration-excludedjson.html">Configuration::ExcludedJSON()</a></td><td>Configuration::ExcludedJSON() liefert ein JSON-Array ausgeschlossener relativer URLs einschließlich nicht offline verwalteter Ressourcen.</td></tr><tr><td><a href="../commands/configuration-findmanaged.html">Configuration::FindManaged()</a></td><td>Configuration::FindManaged(Path.s) sucht den Zielpfad Path unabhängig von der Großschreibung in Managed().</td></tr><tr><td><a href="../commands/configuration-isexcluded.html">Configuration::IsExcluded()</a></td><td>Configuration::IsExcluded(Path.s) prüft den relativen Pfad gegen Datei- und Verzeichnisausschlüsse sowie verwaltete Ressourcen mit Offline = #False.</td></tr><tr><td><a href="../commands/configuration-isgeneratedicon.html">Configuration::IsGeneratedIcon()</a></td><td>Configuration::IsGeneratedIcon(Key.s) prüft den Variantenschlüssel Key gegen GeneratedIcons(), unabhängig von der Großschreibung.</td></tr><tr><td><a href="../commands/configuration-ishexcolor.html">Configuration::IsHexColor()</a></td><td>Configuration::IsHexColor(Value.s) prüft, ob Value genau einer RGB-Farbe in der Form #RRGGBB entspricht.</td></tr><tr><td><a href="../commands/configuration-isprojectfile.html">Configuration::IsProjectFile()</a></td><td>Configuration::IsProjectFile(Path.s) prüft, ob Path eine unterstützte neue oder Legacy-PWA-Projektdatei enthält.</td></tr><tr><td><a href="../commands/configuration-load.html">Configuration::Load()</a></td><td>Configuration::Load(Path.s, OutputOverride.s, HtmlOverride.s) lädt die JSON-Datei unter Path, prüft Felder und lokale Ressourcen und ersetzt den Modulzustand.</td></tr><tr><td><a href="../commands/configuration-managedsize.html">Configuration::ManagedSize()</a></td><td>Configuration::ManagedSize(Path.s) liefert die FileSize()-Größe der zu Path gehörenden Quelldatei oder, ohne Quelle, der Exportdatei.</td></tr><tr><td><a href="../commands/configuration-managedsource.html">Configuration::ManagedSource()</a></td><td>Configuration::ManagedSource(Path.s) liefert den Quellpfad zum verwalteten Ziel Path oder &quot;&quot;, wenn kein passender Quellpfad gespeichert ist.</td></tr><tr><td><a href="../commands/configuration-newproject.html">Configuration::NewProject()</a></td><td>Configuration::NewProject(Path.s) initialisiert ein neues Projekt im Speicher mit Standardwerten und dem vorgesehenen Konfigurationspfad Path.</td></tr><tr><td><a href="../commands/configuration-runtimeallowlistjson.html">Configuration::RuntimeAllowlistJSON()</a></td><td>Configuration::RuntimeAllowlistJSON() liefert die aktuelle Runtime-Allowlist als JSON-Array relativer URLs.</td></tr><tr><td><a href="../commands/configuration-save.html">Configuration::Save()</a></td><td>Configuration::Save(Path.s) serialisiert den aktuellen Zustand nach Path und veröffentlicht ihn über eine temporäre Datei atomar.</td></tr></tbody></table>
+      <footer class="footer"><p>Installation und Offline-Funktion hängen vom Browser und den verfügbaren Ressourcen ab.</p><p>PWA Toolkit 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

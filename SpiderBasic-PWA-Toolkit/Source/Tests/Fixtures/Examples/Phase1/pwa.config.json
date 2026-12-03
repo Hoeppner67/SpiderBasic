@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "app": {
+    "name": "SpiderBasic Beispiel",
+    "shortName": "Beispiel",
+    "description": "Projektbezogene Offline-Web-App",
+    "themeColor": "#407e01",
+    "backgroundColor": "#ffffff"
+  },
+  "build": {
+    "outputDirectory": "./dist",
+    "htmlFile": "index.html"
+  },
+  "icons": {
+    "icon192": "icons/icon-192.png",
+    "icon512": "icons/icon-512.png"
+  },
+  "resources": [
+    "app.js",
+    "spiderbasic/platform.js",
+    "spiderbasic/init.js",
+    "spiderbasic/dojo/dojo.js",
+    "spiderbasic/main.js"
+  ],
+  "exclude": [
+    "spiderbasic/runtime-only.json"
+  ]
+}

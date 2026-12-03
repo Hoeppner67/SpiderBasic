@@ -1,0 +1,70 @@
+﻿; PWA_Install.sb
+; Copyright (c) 2026 Thorsten Hoeppner
+; SpiderBasic Module License (SBML) 1.0
+; SPDX-License-Identifier: LicenseRef-SBML-1.0
+; Commercial and non-commercial use permitted; standalone resale prohibited.
+; See LICENSE for full terms. Contact: Thorsten.Hoeppner@mailbox.org
+
+XIncludeFile "..\PWA.sbi"
+
+Enumeration 2100
+  #InstallButton
+  #InstallStatus
+EndEnumeration
+
+; Enable installation when the browser supplies a prompt.
+Procedure OnInstallAvailable()
+  DisableGadget(#InstallButton, #False)
+  SetGadgetText(#InstallStatus, "Installation verfügbar. Klicke auf Installieren.")
+EndProcedure
+
+; Report acceptance without assuming installation is complete.
+Procedure OnInstallAccepted()
+  SetGadgetText(#InstallStatus, "Installationsdialog angenommen; Browser bestätigt die Installation gegebenenfalls später.")
+EndProcedure
+
+; Report dismissal of the browser prompt.
+Procedure OnInstallDismissed()
+  SetGadgetText(#InstallStatus, "Installation im Browserdialog abgelehnt.")
+EndProcedure
+
+; Record browser-confirmed installation and disable the button.
+Procedure OnInstalled()
+  SetGadgetText(#InstallStatus, "Der Browser hat die Installation bestätigt.")
+  DisableGadget(#InstallButton, #True)
+EndProcedure
+
+; Display the latest installation or initialization error.
+Procedure OnError()
+  SetGadgetText(#InstallStatus, PWA::GetLastErrorText())
+EndProcedure
+
+; Invoke the browser prompt directly from the user action.
+Procedure HandleButton()
+  If EventGadget() = #InstallButton
+    If Not PWA::Install()
+      SetGadgetText(#InstallStatus, PWA::GetLastErrorText())
+    EndIf
+  EndIf
+EndProcedure
+
+OpenWindow(0, 0, 0, 520, 190, "PWA installieren")
+ButtonGadget(#InstallButton, 15, 15, 200, 40, "Installieren")
+DisableGadget(#InstallButton, #True)
+TextGadget(#InstallStatus, 15, 75, 490, 95, "Dieser Browser unterstützt eventuell nur die manuelle Installation über sein Menü.")
+
+BindEvent(PWA::#Event_InstallAvailable, @OnInstallAvailable())
+BindEvent(PWA::#Event_InstallAccepted, @OnInstallAccepted())
+BindEvent(PWA::#Event_InstallDismissed, @OnInstallDismissed())
+BindEvent(PWA::#Event_Installed, @OnInstalled())
+BindEvent(PWA::#Event_Error, @OnError())
+BindEvent(#PB_Event_Gadget, @HandleButton())
+
+If PWA::IsSupported()
+  PWA::Initialize()
+  If PWA::CanInstall()
+    OnInstallAvailable()
+  EndIf
+Else
+  SetGadgetText(#InstallStatus, "PWA-Integration nicht verfügbar. Verwende gegebenenfalls die Browserfunktion „Zum Home-Bildschirm“.")
+EndIf
