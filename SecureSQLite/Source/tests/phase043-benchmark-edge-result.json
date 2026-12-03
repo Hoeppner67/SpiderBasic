@@ -1,0 +1,13 @@
+{
+  "browser": "Edg/158.0.4370.33",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "generatedAt": "2026-11-25T19:10:36.514Z",
+  "externalRequests": [],
+  "results": [
+    {
+      "name": "SQLite_Benchmark",
+      "state": "PASSED",
+      "report": "Native SQL.js | Öffnen | 10 ms\nNative SQL.js | Zweite Datenbank parallel öffnen | 1 ms\nNative SQL.js | Zwei Datenbanken schließen | 3 ms\nNative SQL.js | 100 INSERT Autocommit | 65 ms\nNative SQL.js | 100 INSERT in Transaktion | 21 ms\nNative SQL.js | 1000 INSERT Autocommit | 256 ms\nNative SQL.js | 1000 INSERT in Transaktion | 17 ms\nNative SQL.js | 10000 INSERT Autocommit | 1621 ms\nNative SQL.js | 10000 INSERT in Transaktion | 112 ms\nNative SQL.js | 1.000 parametrisierte Abfragen inkl. Zeile | 80 ms\nNative SQL.js | Abfrage 10.000 Zeilen vorbereiten/materialisieren | 1 ms\nNative SQL.js | Navigation und drei Getter für 10.000 Zeilen | 51 ms\nSQLCipher über SQLite | Öffnen | 51 ms\nSQLCipher über SQLite | Zweite Datenbank parallel öffnen | 2 ms\nSQLCipher über SQLite | Zwei Datenbanken schließen | 1 ms\nSQLCipher über SQLite | 100 INSERT Autocommit | 39 ms\nSQLCipher über SQLite | 100 INSERT in Transaktion | 1 ms\nSQLCipher über SQLite | 1000 INSERT Autocommit | 248 ms\nSQLCipher über SQLite | 1000 INSERT in Transaktion | 5 ms\nSQLCipher über SQLite | 10000 INSERT Autocommit | 2073 ms\nSQLCipher über SQLite | 10000 INSERT in Transaktion | 29 ms\nSQLCipher über SQLite | 1.000 parametrisierte Abfragen inkl. Zeile | 26 ms\nSQLCipher über SQLite | Abfrage 10.000 Zeilen vorbereiten/materialisieren | 12 ms\nSQLCipher über SQLite | Navigation und drei Getter für 10.000 Zeilen | 4 ms\nErgebnis: 0 Fehler; Gesamtlaufzeit 5355 ms\n"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Phase 0.4.4.3.3 - Kontrollierter Datei-Import</title>
+  <style>
+    body { font-family: sans-serif; max-width: 960px; margin: 24px auto; }
+    button { margin: 4px 8px 4px 0; }
+    pre { background: #f4f4f4; padding: 12px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Phase 0.4.4.3.3 - Kontrollierter verschlüsselter Datei-Import</h1>
+  <p>Synthetische Daten; kein reales Benutzer-/Klassenmaterial.</p>
+  <button id="initialize">Datenbank initialisieren</button>
+  <button id="prepare-export" disabled>Snapshot exportieren</button>
+  <button id="download" disabled>Snapshot herunterladen</button>
+  <input id="import-file" type="file" accept=".sbsnap,application/vnd.securitylibrary.sbsnapshot" disabled>
+  <button id="copy-report">Bericht kopieren</button>
+  <pre id="status">Nicht initialisiert.</pre>
+  <pre id="report"></pre>
+  <script type="module" src="./Phase0443_3_FileImportTest.js"></script>
+</body>
+</html>

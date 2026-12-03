@@ -1,0 +1,22 @@
+{
+  "name": "sqlcipher-wasm-evaluation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "benchmark": "node benchmarks/run.mjs",
+    "benchmark-export": "node benchmarks/phase0443_2-file-export.mjs",
+    "benchmark-import": "node benchmarks/phase0443_3-file-import.mjs",
+    "benchmark-memory": "node benchmarks/phase044m-memory-baseline.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@7mind.io/sqlcipher-wasm": "1.4.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

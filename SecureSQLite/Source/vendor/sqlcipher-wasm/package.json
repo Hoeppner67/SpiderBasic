@@ -1,0 +1,71 @@
+{
+  "name": "@7mind.io/sqlcipher-wasm",
+  "version": "1.4.0",
+  "description": "A production-ready WebAssembly build of SQLCipher with real OpenSSL-based encryption, a high-level isomorphic API, and comprehensive test coverage.",
+  "type": "module",
+  "main": "./lib/sqlite-api.cjs",
+  "module": "./lib/sqlite-api.mjs",
+  "types": "./lib/sqlite-api.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/sqlite-api.d.ts",
+        "default": "./lib/sqlite-api.mjs"
+      },
+      "require": {
+        "types": "./lib/sqlite-api.d.cts",
+        "default": "./lib/sqlite-api.cjs"
+      }
+    },
+    "./dist/sqlcipher.mjs": "./dist/sqlcipher.mjs",
+    "./dist/sqlcipher.cjs": "./dist/sqlcipher.cjs"
+  },
+  "files": [
+    "dist/sqlcipher.mjs",
+    "dist/sqlcipher.cjs",
+    "dist/sqlcipher.wasm",
+    "lib/sqlite-api.mjs",
+    "lib/sqlite-api.cjs",
+    "lib/sqlite-api.d.ts",
+    "lib/sqlite-api.d.cts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "scripts": {
+    "prepublishOnly": "npm run build",
+    "build": "./build-wasm.sh",
+    "test": "node test/run-all-tests.cjs",
+    "test:watch": "nodemon --watch test --watch lib --watch dist test/run-all-tests.cjs",
+    "bench": "node bench/benchmark.cjs"
+  },
+  "keywords": [
+    "sqlcipher",
+    "sqlite",
+    "wasm",
+    "webassembly",
+    "database",
+    "sql",
+    "browser",
+    "node",
+    "isomorphic",
+    "offline",
+    "cross-platform",
+    "emscripten"
+  ],
+  "author": "7Mind",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/7mind/sqlcipher-wasm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/7mind/sqlcipher-wasm/issues"
+  },
+  "homepage": "https://github.com/7mind/sqlcipher-wasm#readme",
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

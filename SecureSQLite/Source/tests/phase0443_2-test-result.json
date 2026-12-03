@@ -1,0 +1,30 @@
+{
+  "phase": "0.4.4.3.2",
+  "syntheticDataOnly": true,
+  "candidate": {
+    "module": "dist/phase0442a5/sqlcipher.mjs",
+    "sha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3",
+    "embeddedWasmSha256": "2c3bd8d4b532a335a71005dbff9d3ac35da906d8a4033ec337bda4332b6f8655"
+  },
+  "runs": {
+    "node": {"passed":65,"failed":0,"skipped":0,"includesExportTests":5},
+    "focusedExport": {"passed":5,"failed":0,"skipped":0},
+    "cFaultInjection": {"passed":4,"failed":0,"skipped":0},
+    "edgeDownload": {"status":"BLOCKED","downloadTriggered":false,"downloadedFileVerified":false}
+  },
+  "sourceSha256": {
+    "src/phase0442a4/snapshot-format.mjs": "ef92646e8cc1c901f53f390be387e61d9eb4c4c967e3e00809c4e0c8109a43ff",
+    "src/phase0442a5/sqlcipher-adapter.mjs": "8ec0c3fc800fc9a42121e9522c66e39160f797fdaa5823f301e4d371048bd288",
+    "src/phase0443_2/snapshot-file-exporter.mjs": "cdbd9bb6702582810c8db6acd46352fbb284d2f2bbd107adda770aeb6518ca3d",
+    "src/phase0443_2/file-job-manager.mjs": "a412ab1a4de092121fe4cfddf37532d292bfa3fd587aec94789f704622ecbdd2",
+    "src/phase0443_2/browser-download-adapter.mjs": "3651433b306d515c7f085a17ef95628d0b62d6794cd780b66f9ee19f09144b6b",
+    "src/phase0443_2/export-lifecycle.mjs": "7a35925c5d4751e4637d00c18f882dbc6c0c8e7c3fa92252e3631813bd201c16",
+    "examples/browser/Phase0443_2_FileExportTest.js": "d78673071f06ccd8e5a4c455fb6f16d92c57cf5333fe7eb2796077e1157a27b2",
+    "tests/phase0443_2-file-export.test.mjs": "3c01bdf56e6c2d2d0d4f545cd7a6e13e6491943505048ce6d573da08bbdfa95c"
+  },
+  "publicSpiderBasicModulesChanged": false,
+  "fileImportImplemented": false,
+  "historicalRestoreImplemented": false,
+  "browserEvidence": "phase0443_2-edge-download-result.json",
+  "performanceEvidence": "phase0443_2-performance-result.json"
+}

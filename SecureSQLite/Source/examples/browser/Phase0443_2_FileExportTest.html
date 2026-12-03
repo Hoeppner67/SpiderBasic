@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Phase 0.4.4.3.2 - Verschlüsselter Datei-Export</title>
+  <style>
+    body { font-family: sans-serif; max-width: 960px; margin: 24px auto; }
+    button { margin: 4px 8px 4px 0; }
+    pre { background: #f4f4f4; padding: 12px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Phase 0.4.4.3.2 - Verschlüsselter Snapshot-Datei-Export</h1>
+  <p>Synthetische Daten; kein reales Benutzer-/Klassenmaterial.</p>
+  <dl>
+    <dt>Testlauf-ID</dt><dd id="test-run-id">noch nicht erzeugt</dd>
+    <dt>Browser</dt><dd id="browser-info"></dd>
+    <dt>Snapshot-Profil</dt><dd id="snapshot-profile">-</dd>
+    <dt>Datenbankrevision</dt><dd id="revision-info">-</dd>
+    <dt>Kandidaten-Generation</dt><dd id="generation-info">-</dd>
+    <dt>Erwarteter Dateiname</dt><dd id="filename-info">-</dd>
+    <dt>Erwartete Dateigröße</dt><dd id="size-info">-</dd>
+    <dt>Snapshot-SHA-256</dt><dd id="snapshot-sha">-</dd>
+    <dt>Blob-SHA-256</dt><dd id="blob-sha">-</dd>
+  </dl>
+  <button id="initialize">Kandidat initialisieren</button>
+  <button id="prepare" disabled>Snapshot vorbereiten</button>
+  <button id="download" disabled>Download auslösen</button>
+  <button id="cancel" disabled>Abbruch</button>
+  <button id="copy-report">Bericht kopieren</button>
+  <pre id="status">Nicht initialisiert.</pre>
+  <pre id="report"></pre>
+  <script type="module" src="./Phase0443_2_FileExportTest.js"></script>
+</body>
+</html>

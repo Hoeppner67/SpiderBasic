@@ -1,0 +1,15 @@
+﻿XIncludeFile "SecureSQLite.pbi"
+
+Global Session.i, Job.i, Database.s, Buffer.i
+Procedure DatabaseEvent()
+  Select SQLite::AsyncType()
+    Case SQLite::#Async_Initialized : Database = "secure-sqlite-doc-lock-" + Str(ElapsedMilliseconds()) + "-" + Str(Random(999999)) : SQLite::Create(Database, "synthetic-documentation-password")
+    Case SQLite::#Async_Created : Session = SQLite::JobSession(SQLite::AsyncJob()) : SQLite::FinishJob(SQLite::AsyncJob()) : SQLite::Commit(Session, "documentation-lock-" + Str(ElapsedMilliseconds()))
+    Case SQLite::#Async_Committed : SQLite::FinishJob(SQLite::AsyncJob()) : SQLite::Lock(Session)
+    Case SQLite::#Async_Locked : Debug "Database locked." : SQLite::FinishJob(SQLite::AsyncJob())
+    Case SQLite::#Async_Error : Job = SQLite::AsyncJob()
+      Debug SQLite::AsyncResult()
+      If Buffer : FreeMemory(Buffer) : Buffer = 0 : EndIf
+      If Job : SQLite::FinishJob(Job) : EndIf
+  EndSelect : EndProcedure
+SQLite::BindASync(@DatabaseEvent()) : SQLite::Initialize()

@@ -1,0 +1,161 @@
+{
+  "phase": "0.4.4.2a.4",
+  "runner": "Integrated VS Code Chromium (Electron 43.8.10)",
+  "capturedAt": "2026-11-26T13:09:49.168Z",
+  "browser": {
+    "brand": "150",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36"
+  },
+  "candidateSha256": "c6b2e6ca03dd2ac48afa04f14a6a8ec552502c848f1980a39b13629da0fbea6f",
+  "report": {
+    "phase": "0.4.4.2a.4",
+    "generatedAt": "2026-11-26T13:09:22.664Z",
+    "completedAt": "2026-11-26T13:09:49.168Z",
+    "browser": {
+      "brand": "150",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36"
+    },
+    "candidate": {
+      "moduleUrl": "http://127.0.0.1:41731/dist/phase0442a3/sqlcipher.mjs",
+      "moduleSha256": "c6b2e6ca03dd2ac48afa04f14a6a8ec552502c848f1980a39b13629da0fbea6f",
+      "expectedModuleSha256": "c6b2e6ca03dd2ac48afa04f14a6a8ec552502c848f1980a39b13629da0fbea6f",
+      "opensslBuildVersion": "3.5.9",
+      "opensslRuntimeProbe": "No OpenSSL version export is included in the stabilized bridge."
+    },
+    "runtimeVersions": {
+      "sqlite": "3.54.1",
+      "sqlcipher": "4.20.0 community",
+      "opensslBuild": "3.5.9",
+      "opensslRuntimeProbe": "No OpenSSL version export is included in the stabilized bridge."
+    },
+    "summary": {
+      "passed": 10,
+      "failed": 0,
+      "executed": 10
+    },
+    "tests": [
+    { "id": "A01", "status": "PASSED", "detail": { "snapshotBytes": 8280, "restoredRows": 1, "hmacVerifiedBeforeImport": true } },
+    { "id": "B01", "status": "PASSED", "detail": { "sizes": 6, "warmupSamples": 1, "measuredSamplesPerOperation": 5 } },
+    { "id": "F01", "status": "PASSED", "detail": { "legacyFallback": false, "malformedInputsRejected": true } },
+    { "id": "L01", "status": "PASSED", "detail": { "wrongKeyRejected": true, "tamperRejected": true, "legacyRejected": true, "noTargetOnFailure": true, "sourceRemainedUsable": true } },
+    { "id": "N01", "status": "PASSED", "detail": { "externalRequests": [] } },
+    { "id": "NAR", "status": "PASSED", "detail": { "olderSnapshotAccepted": true, "antiRollbackProtection": false } },
+    { "id": "R01", "status": "PASSED", "detail": { "candidateModuleSha256": "c6b2e6ca03dd2ac48afa04f14a6a8ec552502c848f1980a39b13629da0fbea6f", "sqlite": "3.54.1", "sqlcipher": "4.20.0 community", "opensslBuild": "3.5.9" } },
+    { "id": "T01", "status": "PASSED", "detail": { "mutationsRejected": 11 } },
+    { "id": "T02", "status": "PASSED", "detail": { "componentSwapsRejected": 3 } },
+    { "id": "V01", "status": "PASSED", "detail": { "rfc5869": "passed", "rfc4231": "passed", "snapshotSha256Tag": true } }
+    ],
+    "benchmarks": [
+    {
+      "targetPayloadBytes": 65536,
+      "encryptedDatabaseBytes": 73728,
+      "snapshotBytes": 73816,
+      "snapshotCreationMedianMs": 2.0,
+      "headerEncodingMedianMs": 0.1,
+      "createKeyDerivationMedianMs": 0.1,
+      "hmacGenerationMedianMs": 0.0,
+      "authenticatedCreationMedianMs": 0.2,
+      "formatVerificationMedianMs": 0.1,
+      "verifyKeyDerivationMedianMs": 0.0,
+      "hmacVerificationMedianMs": 0.1,
+      "verificationMedianMs": 0.2,
+      "observedHeapBeforeBytes": 21507713,
+      "observedHeapAfterBytes": 21507713,
+      "observedHeapDeltaBytes": 0,
+      "peakMemoryMeasured": false
+    },
+    {
+      "targetPayloadBytes": 1048576,
+      "encryptedDatabaseBytes": 1077248,
+      "snapshotBytes": 1077336,
+      "snapshotCreationMedianMs": 10.4,
+      "headerEncodingMedianMs": 0.5,
+      "createKeyDerivationMedianMs": 0.1,
+      "hmacGenerationMedianMs": 1.4,
+      "authenticatedCreationMedianMs": 2.3,
+      "formatVerificationMedianMs": 0.4,
+      "verifyKeyDerivationMedianMs": 0.1,
+      "hmacVerificationMedianMs": 1.2,
+      "verificationMedianMs": 2.0,
+      "observedHeapBeforeBytes": 42300471,
+      "observedHeapAfterBytes": 42300471,
+      "observedHeapDeltaBytes": 0,
+      "peakMemoryMeasured": false
+    },
+    {
+      "targetPayloadBytes": 8388608,
+      "encryptedDatabaseBytes": 8568832,
+      "snapshotBytes": 8568920,
+      "snapshotCreationMedianMs": 144.6,
+      "headerEncodingMedianMs": 2.3,
+      "createKeyDerivationMedianMs": 0.2,
+      "hmacGenerationMedianMs": 8.9,
+      "authenticatedCreationMedianMs": 14.8,
+      "formatVerificationMedianMs": 2.4,
+      "verifyKeyDerivationMedianMs": 0.1,
+      "hmacVerificationMedianMs": 9.2,
+      "verificationMedianMs": 15.3,
+      "observedHeapBeforeBytes": 141479517,
+      "observedHeapAfterBytes": 243645463,
+      "observedHeapDeltaBytes": 102165946,
+      "peakMemoryMeasured": false
+    },
+    {
+      "targetPayloadBytes": 16777216,
+      "encryptedDatabaseBytes": 17133568,
+      "snapshotBytes": 17133656,
+      "snapshotCreationMedianMs": 285.8,
+      "headerEncodingMedianMs": 5.2,
+      "createKeyDerivationMedianMs": 0.2,
+      "hmacGenerationMedianMs": 18.3,
+      "authenticatedCreationMedianMs": 29.8,
+      "formatVerificationMedianMs": 4.6,
+      "verifyKeyDerivationMedianMs": 0.1,
+      "hmacVerificationMedianMs": 18.0,
+      "verificationMedianMs": 28.7,
+      "observedHeapBeforeBytes": 225363252,
+      "observedHeapAfterBytes": 464605619,
+      "observedHeapDeltaBytes": 239242367,
+      "peakMemoryMeasured": false
+    },
+    {
+      "targetPayloadBytes": 33554432,
+      "encryptedDatabaseBytes": 34263040,
+      "snapshotBytes": 34263128,
+      "snapshotCreationMedianMs": 569.0,
+      "headerEncodingMedianMs": 10.1,
+      "createKeyDerivationMedianMs": 0.2,
+      "hmacGenerationMedianMs": 37.9,
+      "authenticatedCreationMedianMs": 60.8,
+      "formatVerificationMedianMs": 9.7,
+      "verifyKeyDerivationMedianMs": 0.2,
+      "hmacVerificationMedianMs": 36.7,
+      "verificationMedianMs": 59.3,
+      "observedHeapBeforeBytes": 431746156,
+      "observedHeapAfterBytes": 791149503,
+      "observedHeapDeltaBytes": 359403347,
+      "peakMemoryMeasured": false
+    },
+    {
+      "targetPayloadBytes": 67108864,
+      "encryptedDatabaseBytes": 68521984,
+      "snapshotBytes": 68522072,
+      "snapshotCreationMedianMs": 1155.8,
+      "headerEncodingMedianMs": 20.1,
+      "createKeyDerivationMedianMs": 0.2,
+      "hmacGenerationMedianMs": 71.6,
+      "authenticatedCreationMedianMs": 117.9,
+      "formatVerificationMedianMs": 22.9,
+      "verifyKeyDerivationMedianMs": 0.1,
+      "hmacVerificationMedianMs": 75.7,
+      "verificationMedianMs": 126.3,
+      "observedHeapBeforeBytes": 845982592,
+      "observedHeapAfterBytes": 1701606105,
+      "observedHeapDeltaBytes": 855623513,
+      "peakMemoryMeasured": false
+    }
+    ],
+    "externalRequests": []
+  },
+  "externalRequests": []
+}

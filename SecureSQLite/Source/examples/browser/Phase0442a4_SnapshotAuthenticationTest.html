@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecurityLibrary Phase 0.4.4.2a.4 – Snapshot-Authentifizierung</title>
+  <style>
+    body { font: 14px/1.45 system-ui, sans-serif; margin: 2rem auto; max-width: 76rem; padding: 0 1rem; }
+    button { margin: 0.25rem; padding: 0.45rem 0.7rem; }
+    pre { background: #f3f4f6; overflow: auto; padding: 1rem; white-space: pre-wrap; }
+    [data-phase0442a4-state="FAILED"] { color: #a00; }
+    [data-phase0442a4-state="PASSED"] { color: #075; }
+  </style>
+</head>
+<body>
+  <h1>Phase 0.4.4.2a.4 – Snapshot-Authentifizierung</h1>
+  <p>Ausschließlich synthetische Daten. Schlüsselwerte werden nicht angezeigt.</p>
+  <p id="status">Bereit. Einzelne Prüfungen oder den vollständigen Lauf starten.</p>
+  <div>
+    <button id="run-all" type="button">Alle Prüfungen einschließlich Benchmarks</button>
+    <button id="run-benchmarks" type="button">Benchmarks ausführen</button>
+    <button id="copy-report" type="button">Bericht kopieren</button>
+  </div>
+  <div id="individual-tests" aria-label="Einzelprüfungen"></div>
+  <pre id="report" aria-live="polite"></pre>
+  <script type="module" src="../../tests/phase0442a4-browser.mjs"></script>
+</body>
+</html>

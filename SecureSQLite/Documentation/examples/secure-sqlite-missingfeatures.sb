@@ -1,0 +1,12 @@
+﻿XIncludeFile "SecureSQLite.pbi"
+Global Supported.i, State.i, StateAfter.i, Missing.s
+State = SQLite::InitializeStatus()
+Supported = SQLite::IsSupported()
+Missing = SQLite::MissingFeatures()
+Debug "Supported: " + Str(Supported)
+Debug "Missing features: " + Missing
+StateAfter = SQLite::InitializeStatus()
+Debug "Initialization unchanged: " + Str(State = StateAfter)
+If Supported = #False
+  Debug "Do not initialize SecureSQLite until the missing features are available."
+EndIf

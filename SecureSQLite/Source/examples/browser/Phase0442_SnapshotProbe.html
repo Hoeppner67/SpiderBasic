@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLCipher Phase 0.4.4.2 – Snapshot-Probe</title>
+  <style>
+    body { font: 14px/1.45 system-ui, sans-serif; margin: 2rem auto; max-width: 70rem; padding: 0 1rem; }
+    pre { background: #f3f4f6; overflow: auto; padding: 1rem; white-space: pre-wrap; }
+    [data-phase0442-state="FAILED"] { color: #a00; }
+    [data-phase0442-state="PASSED"] { color: #075; }
+  </style>
+</head>
+<body>
+  <h1>Phase 0.4.4.2 – isolierte Snapshot-Probe</h1>
+  <p id="status">Prüfung läuft …</p>
+  <pre id="report" aria-live="polite"></pre>
+  <script type="module" src="../../tests/phase0442-browser.mjs"></script>
+</body>
+</html>

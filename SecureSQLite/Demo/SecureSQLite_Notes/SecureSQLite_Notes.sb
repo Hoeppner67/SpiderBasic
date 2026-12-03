@@ -1,0 +1,1895 @@
+﻿; SecureSQLite Notes - reference application (SpiderBasic 4.00)
+; Uses SpiderBasic, SQL and the public SecureSQLite API. Two general browser operations
+; (beforeunload warning and page reload) remain as one-line JavaScript statements.
+; Save this source as UTF-8 with BOM so that German umlauts compile correctly.
+; Use synthetic test data only. Not approved for production.
+
+; ---------------------------------------------------------------- Module
+
+EnableExplicit
+
+IncludeFile "..\..\SecureSQLite.pbi"
+
+; ---------------------------------------------------------------- Constants
+
+#AppTitle$ = "SecureSQLite Notizen"
+#DefaultDatabase$ = "SecureSQLite_Notes"
+#TimerId = 61
+#PollMilliseconds = 30
+#IdleCheckMilliseconds = 400
+#DefaultIdleSeconds = 900
+#MaxIdleMinutes = 60
+#MaxListRows = 500
+#MaxTitleLength = 200
+#MaxContentLength = 200000
+#MinPasswordLength = 10
+#MaxPasswordLength = 1024
+
+#SqlCreateTable$ = "CREATE TABLE notes (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL CHECK (length(title) BETWEEN 1 AND 200), content TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)"
+#SqlCreateIndex$ = "CREATE INDEX notes_updated_at ON notes (updated_at DESC, id DESC)"
+#SqlSchema$ = "SELECT (SELECT count(*) FROM sqlite_master) AS total, (SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'notes') AS has_notes"
+#SqlInsert$ = "INSERT INTO notes (title, content, created_at, updated_at) VALUES (?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))"
+#SqlUpdate$ = "UPDATE notes SET title = ?, content = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE id = ?"
+#SqlDelete$ = "DELETE FROM notes WHERE id = ?"
+; SQLite converts the stored UTC timestamps to the local time zone for display.
+#SqlList$ = "SELECT id, title, strftime('%d.%m.%Y %H:%M:%S', updated_at, 'localtime') FROM notes ORDER BY updated_at DESC, id DESC LIMIT 501"
+#SqlSearch$ = "SELECT id, title, strftime('%d.%m.%Y %H:%M:%S', updated_at, 'localtime') FROM notes WHERE title LIKE ? ESCAPE '\' OR content LIKE ? ESCAPE '\' ORDER BY updated_at DESC, id DESC LIMIT 501"
+#SqlLoad$ = "SELECT title, content, strftime('%d.%m.%Y %H:%M:%S', created_at, 'localtime'), strftime('%d.%m.%Y %H:%M:%S', updated_at, 'localtime') FROM notes WHERE id = ?"
+
+Enumeration Windows
+  #MainWindow
+EndEnumeration
+
+Enumeration Gadgets
+  #CntNotice
+  #NoticeText
+  #BtnNoticeA
+  #BtnNoticeB
+  #CntAccess
+  #AccessTitle
+  #AccessInfo
+  #LblDbName
+  #DbName
+  #BtnCheck
+  #LblPw1
+  #Pw1
+  #LblPw2
+  #Pw2
+  #PwHint
+  #BtnPrimary
+  #BtnToImport
+  #CntImport
+  #ImportTitle
+  #ImportInfo
+  #BtnPick
+  #ImportFile
+  #LblImpDb
+  #ImpDb
+  #LblImpPw
+  #ImpPw
+  #BtnImport
+  #BtnImportBack
+  #CntMain
+  #Search
+  #List
+  #CountText
+  #LblTitle
+  #Title
+  #LblContent
+  #Editor
+  #MetaText
+  #BtnNew
+  #BtnSave
+  #BtnDelete
+  #CntConfirm
+  #ConfirmText
+  #BtnConfirmDelete
+  #BtnConfirmCancel
+  #BtnSaveNow
+  #BtnResolve
+  #BtnReload
+  #BtnTools
+  #BtnLock
+  #CntTools
+  #ToolsTitle
+  #LblPwCur
+  #PwCur
+  #LblPwNew
+  #PwNew
+  #LblPwRep
+  #PwRep
+  #BtnChangePw
+  #LblExportPw
+  #ExportPw
+  #BtnExport
+  #BackupInfo
+  #LblIdle
+  #IdleMinutes
+  #BtnIdle
+  #IdleInfo
+  #BtnToolsBack
+  #SaveStateText
+  #BusyText
+  #MessageText
+EndEnumeration
+
+Enumeration Views
+  #V_Notice
+  #V_Access
+  #V_Import
+  #V_Main
+  #V_Tools
+EndEnumeration
+
+Enumeration SaveStates
+  #SS_Saved
+  #SS_Saving
+  #SS_Unsaved
+  #SS_Failed
+  #SS_Unclear
+  #SS_Locked
+EndEnumeration
+
+Enumeration Steps 1
+  #St_Probe
+  #St_Open
+  #St_Create
+  #St_Schema
+  #St_InitTable
+  #St_InitIndex
+  #St_List
+  #St_Load
+  #St_Write
+  #St_Commit
+  #St_CommitState
+  #St_Resolve
+  #St_LockState
+  #St_LockResolve
+  #St_LockDo
+  #St_LockVerify
+  #St_ChangePw
+  #St_Export
+  #St_ImpValidate
+  #St_ImpImport
+EndEnumeration
+
+Enumeration AfterCommit
+  #After_None
+  #After_List
+  #After_Lock
+EndEnumeration
+
+Enumeration WriteKinds
+  #W_Insert
+  #W_Update
+  #W_Delete
+EndEnumeration
+
+Enumeration LockReasons
+  #Reason_Manual
+  #Reason_Idle
+  #Reason_Foreign
+EndEnumeration
+
+Enumeration NoticeActions
+  #NA_None
+  #NA_Probe
+  #NA_RetryLock
+  #NA_Back
+  #NA_Reload
+EndEnumeration
+
+Enumeration Contexts
+  #Ctx_General
+  #Ctx_Save
+  #Ctx_Import
+  #Ctx_Export
+  #Ctx_Password
+EndEnumeration
+
+; ---------------------------------------------------------------- Global variables
+
+Global Session.i, CurrentJob.i, CurrentStep.i, ChainActive.i, BootStage.i
+Global Database.s, AccessMode.i, CurrentView.i
+Global SaveState.i = #SS_Locked, PendingOpId.s, DeadSession.i, AfterCommit.i, CommitError.s, OperationCounter.i
+Global SelectedId.i, NoteCount.i, WriteKind.i, ReloadAfterList.i, SelectFirstAfterList.i, DeleteConfirm.i
+Global SearchDirty.i, SearchChangedAt.i, LoadedTitle.s, LoadedContent.s, LoadedIndex.i = -1
+Global LockRequested.i, LockReason.i, LockResolveTried.i, LockLoops.i, LockMessage.s
+Global IdleLimit.i = #DefaultIdleSeconds, IdleMilliseconds.i, LastIdleCheck.i
+Global ImportPassword.s, ImportTarget.s, BackupMemory.i
+Global NoticeActionA.i, NoticeActionB.i, ReloadArmed.i
+Global ListMuted.i, ListMuteUntil.i, PendingSelect.i = -1
+Global Dim NoteIds.i(#MaxListRows + 1)
+
+; ---------------------------------------------------------------- Forward declarations
+
+Declare StepDone(StepId.i, Ok.i, Err.s, Job.i)
+Declare BeginList()
+Declare BeginLoad(Id.i)
+Declare LockCheck()
+Declare ShowMain()
+Declare ShowNotice(Text.s, ActionA.i, CaptionA.s, ActionB.i, CaptionB.s)
+Declare LockFailed(Code.s)
+Declare RequestLock(Reason.i)
+Declare LockForeign(Message.s)
+Declare ImportCleanup()
+
+; ---------------------------------------------------------------- Helper procedures
+
+; Returns the value of a URL parameter such as ?db=Name, or an empty string.
+Procedure.s UrlParameter(Name.s)
+  Protected Index.i, Pair.s
+  For Index = 0 To CountProgramParameters() - 1
+    Pair = ProgramParameter(Index)
+    If StringField(Pair, 1, "=") = Name
+      ProcedureReturn StringField(Pair, 2, "=")
+    EndIf
+  Next
+  ProcedureReturn ""
+EndProcedure
+
+; JAVASCRIPT REQUIRED: SpiderBasic has no command for the browser's beforeunload event.
+; Warns before the page is closed or reloaded while changes are not confirmed as saved.
+Procedure SetDirtyGuard(Dirty.i)
+  !window.onbeforeunload = v_dirty ? (event => { event.preventDefault(); event.returnValue = ''; }) : null;
+EndProcedure
+
+; ---------------------------------------------------------------- Inactivity monitoring
+
+; Restarts the inactivity period.
+Procedure TouchActivity()
+  IdleMilliseconds = 0
+EndProcedure
+
+; Any gadget event caused by the user (click, selection, typing) counts as activity.
+; The text gadgets report every keystroke; program code does not trigger their events.
+Procedure OnAnyGadgetEvent()
+  If EventGadget() = #List And ListMuted
+    ProcedureReturn
+  EndIf
+  TouchActivity()
+EndProcedure
+
+; Builds the backup file name from the current local date and time.
+Procedure.s BackupFileName()
+  ProcedureReturn "SecureSQLite_Notes_Backup_" + FormatDate("%yyyy-%mm-%dd_%hh%ii%ss", Date()) + ".ssbackup"
+EndProcedure
+
+; Offers an encrypted backup buffer as a browser download.
+Procedure.i SaveBackupFile(Buffer.i, FileName.s)
+  Protected File.i = CreateFile(#PB_Any, FileName)
+  Protected Saved.i
+  If File
+    WriteData(File, Buffer, 0, MemorySize(Buffer))
+    Saved = ExportFile(File, "application/octet-stream", FileName)
+    CloseFile(File)
+  EndIf
+  ProcedureReturn Saved
+EndProcedure
+
+; JAVASCRIPT REQUIRED: SpiderBasic has no command to reload the page. A reload is the only way
+; to discard a session that could not be saved or locked.
+Procedure ReloadPage()
+  !globalThis.location.reload();
+EndProcedure
+
+; ---------------------------------------------------------------- Messages and validation
+
+Procedure.s Describe(Code.s, Context.i)
+  Select Code
+    Case "ERR_ENVELOPE_AUTH"
+      Select Context
+        Case #Ctx_Import
+          ProcedureReturn "Das Backup konnte nicht entsperrt werden. Das Passwort gehört nicht zu diesem Backup oder die Datei wurde verändert. Nach einem Passwortwechsel kann für ältere Backups das frühere Passwort nötig sein."
+        Case #Ctx_Password
+          ProcedureReturn "Das bisherige Passwort ist falsch. Es wurde nichts verändert."
+        Case #Ctx_Export
+          ProcedureReturn "Das Passwort ist falsch. Es wurde kein Backup erstellt."
+        Default
+          ProcedureReturn "Das Passwort ist falsch oder die gespeicherten Schlüsseldaten konnten nicht bestätigt werden. Es wurde nichts verändert und keine neue Datenbank angelegt."
+      EndSelect
+    Case "ERR_ENVELOPE_PASSWORD"
+      ProcedureReturn "Das Passwort muss mindestens 10 und höchstens 1024 Zeichen lang sein."
+    Case "ERR_BACKUP_AUTH", "ERR_BACKUP_KEY_MISMATCH", "ERR_COMMIT_AUTH", "ERR_SNAPSHOT_AUTH", "ERR_SNAPSHOT_HMAC"
+      ProcedureReturn "Die Echtheitsprüfung ist fehlgeschlagen. Das Passwort passt nicht oder die Daten wurden verändert. Die Daten wurden abgewiesen."
+    Case "ERR_BACKUP_FORMAT", "ERR_BACKUP_VERSION", "ERR_BACKUP_STATE", "ERR_BACKUP_IMPORT_STATE", "ERR_BRIDGE_BUFFER"
+      ProcedureReturn "Die Backup-Datei ist fehlerhaft, beschädigt oder hat ein nicht unterstütztes Format. Es wurde nichts importiert."
+    Case "STORAGE_BUSY"
+      ProcedureReturn "Die Datenbank ist bereits in einem anderen Fenster oder Tab geöffnet. Sperren oder schließen Sie sie dort und versuchen Sie es erneut."
+    Case "STORAGE_CONFLICT"
+      Select Context
+        Case #Ctx_Import
+          ProcedureReturn "Der Ziel-Speicherbereich ist bereits belegt. Es wurde nichts überschrieben. Wählen Sie einen anderen, leeren Datenbanknamen."
+        Case #Ctx_Save
+          ProcedureReturn "Der gespeicherte Stand wurde zwischenzeitlich anderweitig verändert. Es wurde nichts überschrieben."
+        Default
+          ProcedureReturn "Unter diesem Namen existiert bereits ein Datenbestand (eventuell beschädigt). Er wurde nicht verändert und nicht ersetzt."
+      EndSelect
+    Case "STORAGE_COMMIT_UNKNOWN"
+      ProcedureReturn "Es ist unklar, ob die Änderung dauerhaft gespeichert wurde. Es wird nicht automatisch erneut gespeichert."
+    Case "STORAGE_QUOTA_EXCEEDED"
+      ProcedureReturn "Der Browser-Speicherplatz reicht nicht aus. Die Änderung wurde nicht dauerhaft gespeichert."
+    Case "STORAGE_TRANSACTION_ABORTED"
+      ProcedureReturn "Der Browser hat den Speichervorgang abgebrochen. Die Änderung wurde nicht dauerhaft gespeichert."
+    Case "STORAGE_MEMORY_BUDGET_EXCEEDED", "ERR_SNAPSHOT_TOO_LARGE", "ERR_BRIDGE_LIMIT"
+      ProcedureReturn "Die Datenmenge überschreitet die unterstützte Größe. Die Aktion wurde nicht ausgeführt."
+    Case "STORAGE_UNAVAILABLE", "STORAGE_BLOCKED", "STORAGE_VERSION_UNSUPPORTED", "ERR_STORAGE_LOCK_UNAVAILABLE", "ERR_CRYPTO_UNAVAILABLE", "ERR_INITIALIZATION", "ERR_BRIDGE_MISSING"
+      ProcedureReturn "Ihr Browser unterstützt die erforderlichen Funktionen (Web Crypto, IndexedDB, Web Locks) nicht oder blockiert sie. Es wird kein unsicherer Ersatz verwendet."
+    Case "STORAGE_DATASET_INCOMPLETE", "STORAGE_SNAPSHOT_MISSING", "STORAGE_SNAPSHOT_INVALID", "STORAGE_SCHEMA_INVALID", "ERR_ENVELOPE_FORMAT", "ERR_SNAPSHOT_FORMAT", "ERR_DATABASE_INTEGRITY"
+      ProcedureReturn "Der vorhandene Datenbestand ist unvollständig oder beschädigt. Er wird niemals automatisch ersetzt oder überschrieben."
+    Case "ERR_COMMIT_PENDING"
+      ProcedureReturn "Ein früherer Speichervorgang ist noch nicht geklärt. Bitte zuerst den Speicherzustand klären."
+    Case "ERR_UNCOMMITTED_CHANGES", "ERR_SNAPSHOT_BUSY"
+      ProcedureReturn "Es gibt noch nicht dauerhaft gespeicherte Änderungen. Bitte zuerst speichern."
+    Case "ERR_SESSION_STATE", "ERR_SESSION_CLOSED", "ERR_DATABASE_STATE", "ERR_BRIDGE_HANDLE", "ERR_BRIDGE_JOB_STATE", "ERR_WASM_POISONED"
+      ProcedureReturn "Die Sitzung befindet sich in einem unzulässigen Zustand. Laden Sie die Seite neu und entsperren Sie die Datenbank erneut."
+    Case "ERR_NOT_INITIALIZED"
+      ProcedureReturn "Die Verschlüsselungskomponente ist noch nicht bereit."
+  EndSelect
+  ProcedureReturn "Die Aktion ist fehlgeschlagen und wurde nicht bestätigt."
+EndProcedure
+
+; Appends the public error code to the user-facing message.
+Procedure.s Problem(Code.s, Context.i)
+  If Code = ""
+    Code = "ERR_UNKNOWN"
+  EndIf
+  ProcedureReturn Describe(Code, Context) + " (Fehlercode: " + Code + ")."
+EndProcedure
+
+; Reads a boolean member from the JSON text returned by JobInfo().
+Procedure.i JsonFlag(Json.s, Name.s)
+  ProcedureReturn Bool(FindString(Json, #DQUOTE$ + Name + #DQUOTE$ + ":true") > 0)
+EndProcedure
+
+; Accepts 1 to 64 characters from A-Z, a-z, 0-9, dot, underscore and hyphen.
+Procedure.i ValidDatabaseName(Name.s)
+  Protected Index.i, Code.i
+  If Len(Name) < 1 Or Len(Name) > 64
+    ProcedureReturn #False
+  EndIf
+  For Index = 1 To Len(Name)
+    Code = Asc(Mid(Name, Index, 1))
+    If Not ((Code >= 48 And Code <= 57) Or (Code >= 65 And Code <= 90) Or (Code >= 97 And Code <= 122) Or Code = 46 Or Code = 95 Or Code = 45)
+      ProcedureReturn #False
+    EndIf
+  Next
+  ProcedureReturn #True
+EndProcedure
+
+; Escapes the LIKE wildcards so that a search text is matched literally.
+Procedure.s EscapeLike(Text.s)
+  Text = ReplaceString(Text, "\", "\\")
+  Text = ReplaceString(Text, "%", "\%")
+  Text = ReplaceString(Text, "_", "\_")
+  ProcedureReturn Text
+EndProcedure
+
+; Creates a unique operation ID for a commit.
+Procedure.s NewOperationId()
+  OperationCounter + 1
+  ProcedureReturn "notes-" + Str(Date()) + "-" + Str(Random(999999)) + "-" + Str(OperationCounter)
+EndProcedure
+
+; ---------------------------------------------------------------- User interface state
+
+; Returns true while a job or a job chain is running.
+Procedure.i Busy()
+  ProcedureReturn Bool(CurrentJob <> 0 Or ChainActive <> 0)
+EndProcedure
+
+; Shows a message in the status line.
+Procedure Say(Text.s)
+  SetGadgetText(#MessageText, Text)
+EndProcedure
+
+; Enables, disables and hides the gadgets according to the current state.
+Procedure RefreshUi()
+  Protected Locked.i = Bool(Busy() Or LockRequested <> 0 Or DeleteConfirm <> 0)
+  Protected Editable.i = Bool(Locked = #False And SaveState = #SS_Saved And Session <> 0)
+  Protected Idle.i = Bool(Busy() = #False And LockRequested = #False)
+  If Busy() Or LockRequested <> 0 Or ListMuted <> 0
+    SetGadgetText(#BusyText, "⏳ Bitte warten …")
+  Else
+    SetGadgetText(#BusyText, "")
+  EndIf
+  DisableGadget(#BtnCheck, Bool(Idle = #False))
+  DisableGadget(#BtnPrimary, Bool(Idle = #False))
+  DisableGadget(#BtnToImport, Bool(Idle = #False))
+  DisableGadget(#DbName, Bool(Idle = #False))
+  DisableGadget(#BtnPick, Bool(Idle = #False))
+  DisableGadget(#BtnImport, Bool(Idle = #False))
+  DisableGadget(#BtnImportBack, Bool(Idle = #False))
+  DisableGadget(#ImpDb, Bool(Idle = #False))
+  DisableGadget(#BtnNoticeA, Bool(Idle = #False))
+  DisableGadget(#BtnNoticeB, Bool(Idle = #False))
+  DisableGadget(#Search, Bool(Editable = #False))
+  DisableGadget(#List, Bool(Editable = #False))
+  DisableGadget(#BtnNew, Bool(Editable = #False))
+  DisableGadget(#BtnSave, Bool(Editable = #False))
+  DisableGadget(#BtnDelete, Bool(Editable = #False))
+  DisableGadget(#BtnTools, Bool(Idle = #False Or Session = 0))
+  DisableGadget(#BtnLock, Bool(LockRequested <> 0 Or Session = 0))
+  DisableGadget(#BtnSaveNow, Bool(Busy() Or LockRequested <> 0 Or DeleteConfirm <> 0))
+  DisableGadget(#BtnResolve, Bool(Busy() Or LockRequested <> 0 Or DeleteConfirm <> 0))
+  DisableGadget(#BtnReload, Bool(LockRequested <> 0))
+  DisableGadget(#BtnChangePw, Bool(Idle = #False))
+  DisableGadget(#BtnExport, Bool(Idle = #False))
+  DisableGadget(#BtnIdle, Bool(Idle = #False))
+  DisableGadget(#BtnToolsBack, Bool(Idle = #False))
+  DisableGadget(#BtnConfirmDelete, Bool(Busy() Or LockRequested <> 0))
+  DisableGadget(#BtnConfirmCancel, Bool(Busy()))
+  HideGadget(#BtnSaveNow, Bool(Session = 0 Or DeadSession <> 0 Or (SaveState <> #SS_Unsaved And SaveState <> #SS_Failed)))
+  HideGadget(#BtnResolve, Bool(Session = 0 Or DeadSession <> 0 Or SaveState <> #SS_Unclear))
+  HideGadget(#BtnReload, Bool(Session = 0 Or (SaveState <> #SS_Failed And SaveState <> #SS_Unclear And DeadSession = 0)))
+EndProcedure
+
+; Shows the save state and warns before the page is closed while changes are unconfirmed.
+Procedure SetSaveState(State.i)
+  Protected Text.s
+  SaveState = State
+  Select State
+    Case #SS_Saved
+      Text = "✔ Gespeichert"
+      SetGadgetColor(#SaveStateText, #PB_Gadget_FrontColor, RGB(30, 110, 40))
+    Case #SS_Saving
+      Text = "… Speicherung läuft"
+      SetGadgetColor(#SaveStateText, #PB_Gadget_FrontColor, RGB(20, 80, 170))
+    Case #SS_Unsaved
+      Text = "● Ungespeicherte Änderungen"
+      SetGadgetColor(#SaveStateText, #PB_Gadget_FrontColor, RGB(190, 100, 0))
+    Case #SS_Failed
+      Text = "✖ Speicherung fehlgeschlagen"
+      SetGadgetColor(#SaveStateText, #PB_Gadget_FrontColor, RGB(190, 0, 0))
+    Case #SS_Unclear
+      Text = "? Speicherzustand unklar"
+      SetGadgetColor(#SaveStateText, #PB_Gadget_FrontColor, RGB(170, 0, 100))
+    Default
+      Text = "🔒 Datenbank gesperrt"
+      SetGadgetColor(#SaveStateText, #PB_Gadget_FrontColor, RGB(90, 90, 90))
+  EndSelect
+  SetGadgetText(#SaveStateText, Text)
+  SetDirtyGuard(Bool(State = #SS_Saving Or State = #SS_Unsaved Or State = #SS_Failed Or State = #SS_Unclear))
+  RefreshUi()
+EndProcedure
+
+; Shows exactly one of the five views.
+Procedure ShowView(View.i)
+  CurrentView = View
+  HideGadget(#CntNotice, Bool(View <> #V_Notice))
+  HideGadget(#CntAccess, Bool(View <> #V_Access))
+  HideGadget(#CntImport, Bool(View <> #V_Import))
+  HideGadget(#CntMain, Bool(View <> #V_Main))
+  HideGadget(#CntTools, Bool(View <> #V_Tools))
+EndProcedure
+
+; Clears the note editor and forgets the selected note.
+Procedure ClearEditor()
+  SelectedId = 0
+  LoadedTitle = ""
+  LoadedContent = ""
+  LoadedIndex = -1
+  SetGadgetText(#Title, "")
+  SetGadgetText(#Editor, "")
+  SetGadgetText(#MetaText, "")
+EndProcedure
+
+; Clears every password input.
+Procedure ClearPasswordFields()
+  SetGadgetText(#Pw1, "")
+  SetGadgetText(#Pw2, "")
+  SetGadgetText(#ImpPw, "")
+  SetGadgetText(#PwCur, "")
+  SetGadgetText(#PwNew, "")
+  SetGadgetText(#PwRep, "")
+  SetGadgetText(#ExportPw, "")
+EndProcedure
+
+; Hides and clears all sensitive content of the interface.
+Procedure HideSensitive()
+  PendingSelect = -1
+  ClearGadgetItems(#List)
+  NoteCount = 0
+  SetGadgetText(#Search, "")
+  SetGadgetText(#CountText, "")
+  ClearEditor()
+  ClearPasswordFields()
+  DeleteConfirm = #False
+  SearchDirty = #False
+  ImportCleanup()
+  HideGadget(#CntConfirm, #True)
+  HideGadget(#CntMain, #True)
+  HideGadget(#CntTools, #True)
+  HideGadget(#CntImport, #True)
+  HideGadget(#CntAccess, #True)
+EndProcedure
+
+; Shows a message with up to two action buttons.
+Procedure ShowNotice(Text.s, ActionA.i, CaptionA.s, ActionB.i, CaptionB.s)
+  NoticeActionA = ActionA
+  NoticeActionB = ActionB
+  ReloadArmed = #False
+  SetGadgetText(#NoticeText, Text)
+  SetGadgetText(#BtnNoticeA, CaptionA)
+  SetGadgetText(#BtnNoticeB, CaptionB)
+  HideGadget(#BtnNoticeA, Bool(ActionA = #NA_None))
+  HideGadget(#BtnNoticeB, Bool(ActionB = #NA_None))
+  ShowView(#V_Notice)
+  RefreshUi()
+EndProcedure
+
+; Shows the password page. Mode 1 unlocks an existing database, mode 2 creates a new one.
+Procedure ShowAccess(Mode.i, Message.s)
+  AccessMode = Mode
+  ClearPasswordFields()
+  SetGadgetText(#DbName, Database)
+  If Mode = 2
+    SetGadgetText(#AccessTitle, "Neue Datenbank erstellen")
+    SetGadgetText(#AccessInfo, "Unter dem Namen „" + Database + "“ ist noch kein Datenbestand vorhanden. Legen Sie eine neue, verschlüsselte Datenbank mit einem Passwort an. Vergessene Passwörter können nicht wiederhergestellt werden.")
+    SetGadgetText(#BtnPrimary, "Datenbank erstellen")
+    HideGadget(#LblPw2, #False)
+    HideGadget(#Pw2, #False)
+  Else
+    SetGadgetText(#AccessTitle, "Datenbank entsperren")
+    SetGadgetText(#AccessInfo, "Für „" + Database + "“ ist ein verschlüsselter Datenbestand vorhanden. Geben Sie das Passwort ein, um Ihre Notizen zu öffnen.")
+    SetGadgetText(#BtnPrimary, "Entsperren")
+    HideGadget(#LblPw2, #True)
+    HideGadget(#Pw2, #True)
+  EndIf
+  ShowView(#V_Access)
+  Say(Message)
+  RefreshUi()
+EndProcedure
+
+; Shows the note view unless a lock is in progress.
+Procedure ShowMain()
+  If LockRequested
+    ProcedureReturn
+  EndIf
+  If CurrentView <> #V_Main
+    Say("")
+  EndIf
+  ShowView(#V_Main)
+  RefreshUi()
+EndProcedure
+
+; Marks the start of a job chain; the user interface stays disabled until EndChain().
+Procedure StartChain()
+  ChainActive = #True
+  RefreshUi()
+EndProcedure
+
+Procedure EndChain()
+  ChainActive = #False
+  If ListMuted
+    ; The list selection event can arrive late after the list was changed by program code.
+    ListMuteUntil = ElapsedMilliseconds() + 250
+  EndIf
+  RefreshUi()
+EndProcedure
+
+; Releases the selected backup file and resets its label.
+Procedure ClearSelectedBackup()
+  BackupMemory = 0
+  SetGadgetText(#ImportFile, "Keine Datei ausgewählt.")
+EndProcedure
+
+; Forgets all data of a backup import.
+Procedure ImportCleanup()
+  ImportPassword = ""
+  ImportTarget = ""
+  ClearSelectedBackup()
+EndProcedure
+
+; ---------------------------------------------------------------- Job control
+
+Procedure OnSQLiteAsync()
+  Protected Job.i = SQLite::AsyncJob()
+  If Job = 0 Or Job <> CurrentJob
+    ProcedureReturn
+  EndIf
+  Protected StepId.i = CurrentStep
+  Protected Status.i = SQLite::JobStatus(Job)
+  Protected Err.s
+  CurrentJob = 0
+  CurrentStep = 0
+  If Status = SQLite::#Job_Succeeded
+    StepDone(StepId, #True, "", Job)
+  Else
+    Err = SQLite::JobErrorName(Job)
+    If Err = "" : Err = "ERR_BRIDGE_HANDLE" : EndIf
+    StepDone(StepId, #False, Err, Job)
+  EndIf
+  SQLite::FinishJob(Job)
+EndProcedure
+
+; Remembers a started job and its step; a job that could not start is reported at once.
+Procedure Launch(NewJob.i, StepId.i)
+  If NewJob = 0
+    StepDone(StepId, #False, SQLite::ErrorName(), 0)
+  Else
+    CurrentJob = NewJob
+    CurrentStep = StepId
+    RefreshUi()
+  EndIf
+EndProcedure
+
+
+; Starts the persistent commit of the current changes.
+Procedure CommitJob(After.i)
+  If PendingOpId = ""
+    PendingOpId = NewOperationId()
+  EndIf
+  AfterCommit = After
+  SetSaveState(#SS_Saving)
+  Launch(SQLite::Commit(Session, PendingOpId), #St_Commit)
+EndProcedure
+
+; Returns true if the user may start a new database action.
+Procedure.i CanStartAction()
+  If Busy() Or LockRequested Or Session = 0 Or DeleteConfirm
+    ProcedureReturn #False
+  EndIf
+  ProcedureReturn #True
+EndProcedure
+
+; ---------------------------------------------------------------- Database operations: start and unlock
+
+; Checks the stored data for the entered database name without a password.
+Procedure BeginProbe()
+  Protected Name.s = Trim(GetGadgetText(#DbName))
+  If Busy() Or LockRequested
+    ProcedureReturn
+  EndIf
+  If Not ValidDatabaseName(Name)
+    Say("Der Datenbankname darf 1 bis 64 Zeichen aus A-Z, a-z, 0-9, Punkt, Unterstrich und Bindestrich enthalten.")
+    ProcedureReturn
+  EndIf
+  Database = Name
+  StartChain()
+  Say("Datenbestand wird geprüft …")
+  Launch(SQLite::Inspect(Database), #St_Probe)
+EndProcedure
+
+; Result of Inspect(): offers database creation, unlocking or an error notice.
+Procedure OnProbe(Ok.i, Err.s, Job.i)
+  Protected Info.s
+  If Ok
+    Info = SQLite::JobInfo(Job)
+    EndChain()
+    If FindString(Info, Chr(34) + "state" + Chr(34) + ":" + Chr(34) + "EMPTY" + Chr(34))
+      ShowAccess(2, "")
+    ElseIf FindString(Info, Chr(34) + "state" + Chr(34) + ":" + Chr(34) + "PRESENT" + Chr(34))
+      ShowAccess(1, "")
+    ElseIf FindString(Info, Chr(34) + "state" + Chr(34) + ":" + Chr(34) + "INCOMPLETE" + Chr(34))
+      ShowNotice("Der vorhandene Datenbestand ist unvollständig oder strukturell widersprüchlich. Er wird nicht überschrieben. Prüfen Sie den Speicher oder wählen Sie einen anderen Datenbanknamen.", #NA_Probe, "Erneut versuchen", #NA_None, "")
+    Else
+      ShowNotice("Die Speicherprüfung lieferte keinen bekannten Zustand. Der Datenbestand wird nicht verändert. (Fehlercode: ERR_INSPECT_RESULT)", #NA_Probe, "Erneut versuchen", #NA_None, "")
+    EndIf
+    ProcedureReturn
+  EndIf
+  EndChain()
+  ShowNotice(Problem(Err, #Ctx_General), #NA_Probe, "Erneut versuchen", #NA_None, "")
+EndProcedure
+
+; Validates the password inputs and starts creating or opening the database.
+Procedure OnUnlockClick()
+  Protected Password.s = GetGadgetText(#Pw1)
+  Protected Name.s = Trim(GetGadgetText(#DbName))
+  If Busy() Or LockRequested
+    ProcedureReturn
+  EndIf
+  If Not ValidDatabaseName(Name)
+    Say("Der Datenbankname darf 1 bis 64 Zeichen aus A-Z, a-z, 0-9, Punkt, Unterstrich und Bindestrich enthalten.")
+    ProcedureReturn
+  EndIf
+  If Name <> Database
+    Say("Der Datenbankname wurde geändert. Bitte zuerst „Prüfen“ wählen.")
+    ProcedureReturn
+  EndIf
+  If Len(Password) < #MinPasswordLength Or Len(Password) > #MaxPasswordLength
+    Say("Das Passwort muss mindestens 10 und höchstens 1024 Zeichen lang sein.")
+    ProcedureReturn
+  EndIf
+  If AccessMode = 2 And Password <> GetGadgetText(#Pw2)
+    Say("Die beiden Passwörter stimmen nicht überein.")
+    ProcedureReturn
+  EndIf
+  StartChain()
+  If AccessMode = 2
+    Say("Datenbank wird erstellt … (die Schlüsselableitung kann einige Sekunden dauern)")
+    Launch(SQLite::Create(Database, Password), #St_Create)
+  Else
+    Say("Datenbank wird entsperrt … (die Schlüsselableitung kann einige Sekunden dauern)")
+    Launch(SQLite::Open(Database, Password), #St_Open)
+  EndIf
+  Password = ""
+  SetGadgetText(#Pw1, "")
+  SetGadgetText(#Pw2, "")
+EndProcedure
+
+; Result of Open(): continues with the schema check.
+Procedure OnOpen(Ok.i, Err.s, Job.i)
+  If Not Ok
+    ImportPassword = ""
+    EndChain()
+    Select Err
+      Case "STORAGE_BUSY"
+        ShowNotice(Problem(Err, #Ctx_General), #NA_Probe, "Erneut versuchen", #NA_None, "")
+      Default
+        ShowAccess(AccessMode, Problem(Err, #Ctx_General))
+    EndSelect
+    ProcedureReturn
+  EndIf
+  ImportPassword = ""
+  Session = SQLite::JobSession(Job)
+  TouchActivity()
+  Launch(SQLite::Query(Session, #SqlSchema$), #St_Schema)
+EndProcedure
+
+; Result of Create(): continues with creating the table.
+Procedure OnCreate(Ok.i, Err.s, Job.i)
+  If Not Ok
+    EndChain()
+    If Err = "STORAGE_CONFLICT"
+      Database = Trim(GetGadgetText(#DbName))
+      ShowAccess(1, Problem(Err, #Ctx_General))
+    Else
+      ShowAccess(2, Problem(Err, #Ctx_General))
+    EndIf
+    ProcedureReturn
+  EndIf
+  Session = SQLite::JobSession(Job)
+  TouchActivity()
+  Launch(SQLite::Update(Session, #SqlCreateTable$), #St_InitTable)
+EndProcedure
+
+; Result of the schema query: accepts only an empty database or one that contains the notes table.
+Procedure OnSchema(Ok.i, Err.s, Job.i)
+  Protected Total.i, HasNotes.i
+  If Not Ok
+    LockForeign(Problem(Err, #Ctx_General))
+    ProcedureReturn
+  EndIf
+  Total = SQLite::GetLong(Job, 0, 0)
+  HasNotes = SQLite::GetLong(Job, 0, 1)
+  If Total = 0
+    Launch(SQLite::Update(Session, #SqlCreateTable$), #St_InitTable)
+  ElseIf HasNotes = 1
+    SetSaveState(#SS_Saved)
+    Say("")
+    ReloadAfterList = #False
+    BeginList()
+  Else
+    LockForeign("Dieser Datenbestand stammt nicht aus dieser Anwendung (Tabelle „notes“ fehlt). Er wurde nicht verändert.")
+  EndIf
+EndProcedure
+
+; Result of creating the notes table: continues with the index.
+Procedure OnInitTable(Ok.i, Err.s, Job.i)
+  If Not Ok
+    LockForeign("Die Datenbankstruktur konnte nicht angelegt werden. " + Problem(Err, #Ctx_General))
+    ProcedureReturn
+  EndIf
+  Launch(SQLite::Update(Session, #SqlCreateIndex$), #St_InitIndex)
+EndProcedure
+
+; Result of creating the index: commits the new database structure.
+Procedure OnInitIndex(Ok.i, Err.s, Job.i)
+  If Not Ok
+    LockForeign("Die Datenbankstruktur konnte nicht angelegt werden. " + Problem(Err, #Ctx_General))
+    ProcedureReturn
+  EndIf
+  SetSaveState(#SS_Unsaved)
+  ReloadAfterList = #False
+  CommitJob(#After_List)
+EndProcedure
+
+; ---------------------------------------------------------------- Database operations: notes
+
+; Starts the query for the note list; a search text is bound as an escaped LIKE pattern.
+Procedure BeginList()
+  Protected Bound.i, Pattern.s
+  If LockRequested
+    EndChain()
+    ProcedureReturn
+  EndIf
+  Pattern = Trim(GetGadgetText(#Search))
+  If Pattern = ""
+    Launch(SQLite::Query(Session, #SqlList$), #St_List)
+  Else
+    Pattern = "%" + EscapeLike(Pattern) + "%"
+    Bound = Bool(SQLite::BindString(Session, 1, Pattern) And SQLite::BindString(Session, 2, Pattern))
+    If Bound
+      Launch(SQLite::Query(Session, #SqlSearch$), #St_List)
+    Else
+      Launch(0, #St_List)
+    EndIf
+  EndIf
+EndProcedure
+
+; Starts loading one note by its ID.
+Procedure BeginLoad(Id.i)
+  If SQLite::BindLong(Session, 1, Id)
+    Launch(SQLite::Query(Session, #SqlLoad$), #St_Load)
+  Else
+    Launch(0, #St_Load)
+  EndIf
+EndProcedure
+
+; Result of the list query: fills the list and optionally loads the selected note.
+Procedure OnList(Ok.i, Err.s, Job.i)
+  Protected Rows.i, Index.i, Found.i = -1, Shown.i
+  If LockRequested
+    EndChain()
+    ProcedureReturn
+  EndIf
+  If Not Ok
+    Say("Die Notizen konnten nicht gelesen werden. " + Problem(Err, #Ctx_General))
+    EndChain()
+    ProcedureReturn
+  EndIf
+  Rows = SQLite::Rows(Job)
+  Shown = Rows
+  If Shown > #MaxListRows
+    Shown = #MaxListRows
+  EndIf
+  SetGadgetState(#List, -1)
+  ClearGadgetItems(#List)
+  NoteCount = Shown
+  For Index = 0 To Shown - 1
+    NoteIds(Index) = Val(SQLite::GetString(Job, Index, 0))
+    AddGadgetItem(#List, -1, Left(SQLite::GetString(Job, Index, 1), 80) + "   ·   " + SQLite::GetString(Job, Index, 2))
+    If NoteIds(Index) = SelectedId
+      Found = Index
+    EndIf
+  Next
+  If Rows > #MaxListRows
+    SetGadgetText(#CountText, "Die neuesten " + Str(#MaxListRows) + " Notizen werden angezeigt. Bitte Suche verwenden.")
+  Else
+    SetGadgetText(#CountText, Str(Shown) + " Notiz(en)")
+  EndIf
+  LoadedIndex = Found
+  ListMuted = #True
+  ListMuteUntil = 0
+  PendingSelect = Found
+  ShowMain()
+  If SelectFirstAfterList And Shown > 0
+    SelectFirstAfterList = #False
+    SelectedId = NoteIds(0)
+    ReloadAfterList = #False
+    BeginLoad(SelectedId)
+  ElseIf ReloadAfterList And SelectedId <> 0 And Found >= 0
+    ReloadAfterList = #False
+    BeginLoad(SelectedId)
+  Else
+    ReloadAfterList = #False
+    SelectFirstAfterList = #False
+    EndChain()
+  EndIf
+EndProcedure
+
+; Result of loading a note: shows it in the editor.
+Procedure OnLoad(Ok.i, Err.s, Job.i)
+  If LockRequested
+    EndChain()
+    ProcedureReturn
+  EndIf
+  If Not Ok
+    Say("Die Notiz konnte nicht gelesen werden. " + Problem(Err, #Ctx_General))
+    EndChain()
+    ProcedureReturn
+  EndIf
+  If SQLite::Rows(Job) = 0
+    Say("Die Notiz existiert nicht mehr.")
+    ClearEditor()
+    EndChain()
+    ProcedureReturn
+  EndIf
+  LoadedTitle = SQLite::GetString(Job, 0, 0)
+  LoadedContent = SQLite::GetString(Job, 0, 1)
+  SetGadgetText(#Title, LoadedTitle)
+  SetGadgetText(#Editor, LoadedContent)
+  SetGadgetText(#MetaText, "Erstellt: " + SQLite::GetString(Job, 0, 2) + "   ·   Geändert: " + SQLite::GetString(Job, 0, 3))
+  EndChain()
+EndProcedure
+
+; Returns true if the editor contains input that is not stored in the database.
+Procedure.i EditorHasDraft()
+  If SelectedId = 0
+    ProcedureReturn Bool(Trim(GetGadgetText(#Title)) <> "" Or GetGadgetText(#Editor) <> "")
+  EndIf
+  ProcedureReturn Bool(GetGadgetText(#Title) <> LoadedTitle Or GetGadgetText(#Editor) <> LoadedContent)
+EndProcedure
+
+; List selection: loads the selected note unless the editor holds an unsaved draft.
+Procedure OnListSelect()
+  Protected Index.i = GetGadgetState(#List)
+  If ListMuted Or Index < 0 Or Index >= NoteCount Or Not CanStartAction()
+    ProcedureReturn
+  EndIf
+  If NoteIds(Index) = SelectedId And Not EditorHasDraft()
+    ProcedureReturn
+  EndIf
+  If EditorHasDraft()
+    Say("Im Eingabebereich gibt es nicht gespeicherte Eingaben. Speichern Sie zuerst oder wählen Sie „Neue Notiz“, um sie zu verwerfen.")
+    If LoadedIndex >= 0
+      SetGadgetState(#List, LoadedIndex)
+    Else
+      SetGadgetState(#List, -1)
+    EndIf
+    ProcedureReturn
+  EndIf
+  SelectedId = NoteIds(Index)
+  LoadedIndex = Index
+  Say("")
+  StartChain()
+  BeginLoad(SelectedId)
+EndProcedure
+
+; Prepares the editor for a new note.
+Procedure OnNewNote()
+  If Not CanStartAction()
+    ProcedureReturn
+  EndIf
+  If EditorHasDraft()
+    Say("Nicht gespeicherte Eingaben wurden verworfen. Sie können eine neue Notiz erfassen.")
+  Else
+    Say("")
+  EndIf
+  ClearEditor()
+  SetGadgetState(#List, -1)
+EndProcedure
+
+; Remembers that the search text changed; the search runs after a short pause in Tick().
+Procedure OnSearchChange()
+  SearchDirty = #True
+  SearchChangedAt = ElapsedMilliseconds()
+EndProcedure
+
+; Reloads the note list with the current search text.
+Procedure RunSearch()
+  SearchDirty = #False
+  If Not CanStartAction()
+    ProcedureReturn
+  EndIf
+  Say("")
+  ReloadAfterList = #False
+  StartChain()
+  BeginList()
+EndProcedure
+
+; Validates the editor input and starts inserting or updating the note.
+Procedure OnSaveNote()
+  Protected Title.s = Trim(GetGadgetText(#Title))
+  Protected Content.s = GetGadgetText(#Editor)
+  Protected Bound.i
+  If Not CanStartAction()
+    ProcedureReturn
+  EndIf
+  If Title = ""
+    Say("Bitte geben Sie einen Titel ein.")
+    ProcedureReturn
+  EndIf
+  If Len(Title) > #MaxTitleLength
+    Say("Der Titel darf höchstens 200 Zeichen lang sein.")
+    ProcedureReturn
+  EndIf
+  If Len(Content) > #MaxContentLength
+    Say("Der Inhalt darf höchstens 200.000 Zeichen lang sein.")
+    ProcedureReturn
+  EndIf
+  Say("")
+  StartChain()
+  Bound = Bool(SQLite::BindString(Session, 1, Title) And SQLite::BindString(Session, 2, Content))
+  If SelectedId = 0
+    WriteKind = #W_Insert
+    If Bound
+      Launch(SQLite::Update(Session, #SqlInsert$), #St_Write)
+    Else
+      Launch(0, #St_Write)
+    EndIf
+  Else
+    WriteKind = #W_Update
+    If Bound And SQLite::BindLong(Session, 3, SelectedId)
+      Launch(SQLite::Update(Session, #SqlUpdate$), #St_Write)
+    Else
+      Launch(0, #St_Write)
+    EndIf
+  EndIf
+EndProcedure
+
+; Asks for confirmation before a note is deleted.
+Procedure OnDeleteClick()
+  If Not CanStartAction()
+    ProcedureReturn
+  EndIf
+  If SelectedId = 0
+    Say("Bitte wählen Sie zuerst eine Notiz aus der Liste aus.")
+    ProcedureReturn
+  EndIf
+  DeleteConfirm = #True
+  SetGadgetText(#ConfirmText, "Die Notiz „" + Left(LoadedTitle, 80) + "“ endgültig löschen? Dies kann nicht rückgängig gemacht werden.")
+  HideGadget(#CntConfirm, #False)
+  RefreshUi()
+EndProcedure
+
+Procedure OnDeleteCancel()
+  If Busy()
+    ProcedureReturn
+  EndIf
+  DeleteConfirm = #False
+  HideGadget(#CntConfirm, #True)
+  Say("Löschen abgebrochen.")
+  RefreshUi()
+EndProcedure
+
+; Starts deleting the selected note after the user confirmed it.
+Procedure OnDeleteConfirm()
+  If Busy() Or LockRequested Or Session = 0 Or Not DeleteConfirm Or SelectedId = 0
+    ProcedureReturn
+  EndIf
+  DeleteConfirm = #False
+  HideGadget(#CntConfirm, #True)
+  Say("")
+  StartChain()
+  WriteKind = #W_Delete
+  If SQLite::BindLong(Session, 1, SelectedId)
+    Launch(SQLite::Update(Session, #SqlDelete$), #St_Write)
+  Else
+    Launch(0, #St_Write)
+  EndIf
+EndProcedure
+
+; Result of an insert, update or delete: commits the change at once.
+Procedure OnWrite(Ok.i, Err.s, Job.i)
+  If Not Ok
+    Say("Die Änderung konnte nicht ausgeführt werden. " + Problem(Err, #Ctx_Save))
+    EndChain()
+    ProcedureReturn
+  EndIf
+  SetSaveState(#SS_Unsaved)
+  ReloadAfterList = #True
+  Select WriteKind
+    Case #W_Insert
+      SelectFirstAfterList = #True
+      SetGadgetText(#Search, "")
+      SelectedId = 0
+    Case #W_Delete
+      ClearEditor()
+  EndSelect
+  CommitJob(#After_List)
+EndProcedure
+
+; Result of a commit: confirms the save state or checks the session state after a failure.
+Procedure OnCommit(Ok.i, Err.s, Job.i)
+  If Ok
+    PendingOpId = ""
+    SetSaveState(#SS_Saved)
+    Select AfterCommit
+      Case #After_List
+        BeginList()
+      Case #After_Lock
+        LockCheck()
+      Default
+        EndChain()
+    EndSelect
+    ProcedureReturn
+  EndIf
+  CommitError = Err
+  Launch(SQLite::State(Session), #St_CommitState)
+EndProcedure
+
+; Classifies a failed commit by the actual session state.
+Procedure OnCommitState(Ok.i, Err.s, Job.i)
+  Protected Dead.i, Pending.i, Info.s
+  If Ok
+    Info = SQLite::JobInfo(Job)
+    Dead = JsonFlag(Info, "failed")
+    Pending = JsonFlag(Info, "pendingCommit")
+  Else
+    Dead = #True
+    Pending = #True
+  EndIf
+  DeadSession = Dead
+  If Not Pending
+    PendingOpId = ""
+  EndIf
+  If Dead
+    SetSaveState(#SS_Failed)
+  ElseIf CommitError = "STORAGE_COMMIT_UNKNOWN"
+    SetSaveState(#SS_Unclear)
+  ElseIf Pending And CommitError <> "STORAGE_TRANSACTION_ABORTED" And CommitError <> "STORAGE_QUOTA_EXCEEDED"
+    SetSaveState(#SS_Unclear)
+  Else
+    SetSaveState(#SS_Failed)
+  EndIf
+  If CurrentView <> #V_Main And CurrentView <> #V_Tools And Not LockRequested
+    ShowMain()
+  EndIf
+  If SaveState = #SS_Failed
+    Say("Die Änderung wurde NICHT dauerhaft gespeichert. " + Problem(CommitError, #Ctx_Save))
+  Else
+    Say("Speicherzustand unklar. " + Problem(CommitError, #Ctx_Save) + " Wählen Sie „Speicherzustand prüfen“.")
+  EndIf
+  If AfterCommit = #After_Lock
+    LockFailed(CommitError)
+  Else
+    EndChain()
+  EndIf
+EndProcedure
+
+; Explicit retry of a commit that clearly failed.
+Procedure OnSaveNowClick()
+  If Busy() Or LockRequested Or Session = 0 Or DeadSession Or (SaveState <> #SS_Unsaved And SaveState <> #SS_Failed)
+    ProcedureReturn
+  EndIf
+  Say("")
+  StartChain()
+  ReloadAfterList = #True
+  CommitJob(#After_List)
+EndProcedure
+
+; Resolves an unknown commit outcome exactly once; the commit itself is never repeated.
+Procedure OnResolveClick()
+  If Busy() Or LockRequested Or Session = 0 Or DeadSession Or SaveState <> #SS_Unclear
+    ProcedureReturn
+  EndIf
+  Say("Speicherzustand wird einmalig geprüft …")
+  StartChain()
+  Launch(SQLite::ResolveCommit(Session), #St_Resolve)
+EndProcedure
+
+; Result of ResolveCommit: confirms the save state or keeps it unclear.
+Procedure OnResolve(Ok.i, Err.s, Job.i)
+  If Ok And FindString(SQLite::JobInfo(Job), "Commit_Confirmed") > 0
+    PendingOpId = ""
+    SetSaveState(#SS_Saved)
+    Say("Die Änderung ist dauerhaft gespeichert (bestätigt).")
+    ReloadAfterList = #True
+    BeginList()
+  ElseIf Ok
+    SetSaveState(#SS_Unclear)
+    Say("Es konnte keine gespeicherte Änderung bestätigt werden. Der Zustand bleibt unklar; es wird nicht automatisch erneut gespeichert.")
+    EndChain()
+  Else
+    SetSaveState(#SS_Unclear)
+    Say("Der Speicherzustand konnte nicht geklärt werden. " + Problem(Err, #Ctx_Save))
+    EndChain()
+  EndIf
+EndProcedure
+
+; Reloads the page after a second click that confirms the loss of unsaved changes.
+Procedure OnReloadClick()
+  If Not ReloadArmed
+    ReloadArmed = #True
+    SetGadgetText(#BtnReload, "Wirklich neu laden? Ungespeichertes geht verloren")
+    ProcedureReturn
+  EndIf
+  ReloadPage()
+EndProcedure
+
+; ---------------------------------------------------------------- Database operations: locking
+
+; Hides all sensitive content at once and starts the controlled lock sequence.
+Procedure RequestLock(Reason.i)
+  If LockRequested
+    ProcedureReturn
+  EndIf
+  LockRequested = #True
+  LockReason = Reason
+  LockResolveTried = #False
+  LockLoops = 0
+  HideSensitive()
+  ShowNotice("Die Datenbank wird gesperrt …", #NA_None, "", #NA_None, "")
+EndProcedure
+
+; Manual lock button.
+Procedure OnLockClick()
+  If Session = 0 Or LockRequested
+    ProcedureReturn
+  EndIf
+  RequestLock(#Reason_Manual)
+EndProcedure
+
+; Locks the session after the database turned out not to belong to this application.
+Procedure LockForeign(Message.s)
+  EndChain()
+  LockMessage = Message
+  RequestLock(#Reason_Foreign)
+EndProcedure
+
+; Starts the lock sequence with a read of the session state.
+Procedure LockChain()
+  StartChain()
+  Launch(SQLite::State(Session), #St_LockState)
+EndProcedure
+
+; Reads the session state again during the lock sequence.
+Procedure LockCheck()
+  Launch(SQLite::State(Session), #St_LockState)
+EndProcedure
+
+; The lock is complete: the session is gone and the password page is shown.
+Procedure LockCompleted()
+  Session = 0
+  PendingOpId = ""
+  DeadSession = #False
+  LockRequested = #False
+  SetSaveState(#SS_Locked)
+  EndChain()
+  ShowAccess(1, LockMessage)
+  LockMessage = ""
+EndProcedure
+
+; The lock failed: the content stays hidden and the user is told that the database is NOT locked.
+Procedure LockFailed(Code.s)
+  Protected Text.s
+  LockRequested = #False
+  Text = "Die Datenbank konnte nicht gesperrt werden: " + Problem(Code, #Ctx_General) + " Sie ist NICHT kryptografisch gesperrt. Die Inhalte bleiben verborgen."
+  If LockMessage <> ""
+    Text = LockMessage + " " + Text
+    LockMessage = ""
+  EndIf
+  EndChain()
+  If LockReason = #Reason_Manual And SaveState = #SS_Saved And Not DeadSession
+    ShowNotice(Text, #NA_RetryLock, "Erneut sperren", #NA_Back, "Zurück zu den Notizen")
+  Else
+    ShowNotice(Text, #NA_RetryLock, "Erneut sperren", #NA_Reload, "Seite neu laden (verwirft Ungespeichertes)")
+  EndIf
+EndProcedure
+
+; Result of the session state read: commits or resolves pending changes first, then locks.
+Procedure OnLockState(Ok.i, Err.s, Job.i)
+  Protected Info.s
+  If Not Ok
+    DeadSession = #True
+    LockFailed(Err)
+    ProcedureReturn
+  EndIf
+  Info = SQLite::JobInfo(Job)
+  LockLoops + 1
+  If JsonFlag(Info, "failed")
+    DeadSession = #True
+    LockFailed("ERR_SESSION_STATE")
+  ElseIf JsonFlag(Info, "transactionOpen")
+    LockFailed("ERR_UNCOMMITTED_CHANGES")
+  ElseIf LockLoops > 4
+    LockFailed("ERR_UNCOMMITTED_CHANGES")
+  ElseIf JsonFlag(Info, "pendingCommit")
+    If SaveState = #SS_Failed
+      CommitJob(#After_Lock)
+    ElseIf LockResolveTried
+      LockFailed("STORAGE_COMMIT_UNKNOWN")
+    Else
+      LockResolveTried = #True
+      Launch(SQLite::ResolveCommit(Session), #St_LockResolve)
+    EndIf
+  ElseIf JsonFlag(Info, "hasUncommittedChanges")
+    SetSaveState(#SS_Unsaved)
+    CommitJob(#After_Lock)
+  Else
+    Launch(SQLite::Lock(Session), #St_LockDo)
+  EndIf
+EndProcedure
+
+; Result of ResolveCommit during the lock sequence.
+Procedure OnLockResolve(Ok.i, Err.s, Job.i)
+  If Ok And FindString(SQLite::JobInfo(Job), "Commit_Confirmed") > 0
+    PendingOpId = ""
+    SetSaveState(#SS_Saved)
+    LockCheck()
+  ElseIf Ok
+    SetSaveState(#SS_Unclear)
+    LockFailed("STORAGE_COMMIT_UNKNOWN")
+  Else
+    SetSaveState(#SS_Unclear)
+    LockFailed(Err)
+  EndIf
+EndProcedure
+
+; The lock counts as complete only after the session no longer exists.
+Procedure OnLockDo(Ok.i, Err.s, Job.i)
+  Protected Check.i
+  If Not Ok
+    LockFailed(Err)
+    ProcedureReturn
+  EndIf
+  Check = SQLite::State(Session)
+  If Check = 0
+    If SQLite::ErrorName() = "ERR_BRIDGE_HANDLE"
+      LockCompleted()
+    Else
+      LockFailed(SQLite::ErrorName())
+    EndIf
+  Else
+    Launch(Check, #St_LockVerify)
+  EndIf
+EndProcedure
+
+; Result of the final session check: the lock succeeded only if the session handle is gone.
+Procedure OnLockVerify(Ok.i, Err.s, Job.i)
+  If Not Ok And Err = "ERR_BRIDGE_HANDLE"
+    LockCompleted()
+  ElseIf Ok
+    LockFailed("ERR_SESSION_STATE")
+  Else
+    LockFailed(Err)
+  EndIf
+EndProcedure
+
+; ---------------------------------------------------------------- Database operations: password, backup, inactivity
+
+; Shows the security and backup page.
+Procedure ShowTools()
+  Say("")
+  ClearPasswordFields()
+  If IdleLimit < 60
+    SetGadgetText(#IdleInfo, "Aktuell: " + Str(IdleLimit) + " Sekunden (Testwert).")
+  Else
+    SetGadgetText(#IdleInfo, "Aktuell: " + Str(IdleLimit / 60) + " Minute(n).")
+  EndIf
+  ShowView(#V_Tools)
+  RefreshUi()
+EndProcedure
+
+; Returns from the security page to the notes.
+Procedure OnToolsBack()
+  If Busy()
+    ProcedureReturn
+  EndIf
+  ClearPasswordFields()
+  Say("")
+  ShowView(#V_Main)
+  RefreshUi()
+EndProcedure
+
+; Validates the password inputs and starts changing the password.
+Procedure OnChangePasswordClick()
+  Protected Current.s = GetGadgetText(#PwCur)
+  Protected NewPw.s = GetGadgetText(#PwNew)
+  Protected Again.s = GetGadgetText(#PwRep)
+  If Busy() Or LockRequested Or Session = 0
+    ProcedureReturn
+  EndIf
+  If Current = "" Or Len(NewPw) < #MinPasswordLength Or Len(NewPw) > #MaxPasswordLength
+    Say("Bitte das bisherige Passwort und ein neues Passwort mit 10 bis 1024 Zeichen eingeben.")
+    ProcedureReturn
+  EndIf
+  If NewPw <> Again
+    Say("Das neue Passwort und die Wiederholung stimmen nicht überein.")
+    ProcedureReturn
+  EndIf
+  If NewPw = Current
+    Say("Das neue Passwort muss sich vom bisherigen unterscheiden.")
+    ProcedureReturn
+  EndIf
+  Say("Passwort wird geändert … (die Schlüsselableitung kann einige Sekunden dauern)")
+  StartChain()
+  Launch(SQLite::ChangePassword(Session, Current, NewPw), #St_ChangePw)
+  Current = ""
+  NewPw = ""
+  Again = ""
+  ClearPasswordFields()
+EndProcedure
+
+; Result of ChangePassword().
+Procedure OnChangePassword(Ok.i, Err.s, Job.i)
+  If Ok
+    Say("Das Passwort wurde geändert. Beim nächsten Entsperren gilt das neue Passwort. Ältere Backups benötigen weiterhin das Passwort, das beim Erstellen des Backups galt.")
+  Else
+    Say("Das Passwort wurde nicht geändert. " + Problem(Err, #Ctx_Password))
+  EndIf
+  EndChain()
+EndProcedure
+
+; Starts exporting an encrypted backup of the confirmed database state.
+Procedure OnExportClick()
+  Protected Password.s = GetGadgetText(#ExportPw)
+  If Busy() Or LockRequested Or Session = 0
+    ProcedureReturn
+  EndIf
+  If Password = ""
+    Say("Bitte das aktuelle Datenbank-Passwort eingeben. Es wird auch zum Wiederherstellen des Backups benötigt.")
+    ProcedureReturn
+  EndIf
+  If SaveState <> #SS_Saved
+    Say("Ein Backup ist nur vom dauerhaft gespeicherten Stand möglich. Bitte zuerst den Speicherzustand klären.")
+    ProcedureReturn
+  EndIf
+  Say("Backup wird erstellt … (die Schlüsselableitung kann einige Sekunden dauern)")
+  StartChain()
+  Launch(SQLite::ExportBackup(Session, Password), #St_Export)
+  Password = ""
+  SetGadgetText(#ExportPw, "")
+EndProcedure
+
+; Result of ExportBackup(): offers the encrypted backup as a download.
+Procedure OnExport(Ok.i, Err.s, Job.i)
+  Protected Buffer.i, Name.s
+  If Not Ok
+    Say("Es wurde kein Backup erstellt. " + Problem(Err, #Ctx_Export))
+    EndChain()
+    ProcedureReturn
+  EndIf
+  Buffer = SQLite::TakeBuffer(Job)
+  If Buffer = 0
+    Say("Es wurde kein Backup erstellt. " + Problem(SQLite::ErrorName(), #Ctx_Export))
+    EndChain()
+    ProcedureReturn
+  EndIf
+  Name = BackupFileName()
+  If SaveBackupFile(Buffer, Name)
+    Say("Verschlüsseltes Backup erstellt: " + Name + ". Bewahren Sie die Datei und das zugehörige Passwort sicher auf.")
+  Else
+    Say("Es wurde kein Backup erstellt. Die Datei konnte nicht zum Herunterladen bereitgestellt werden.")
+  EndIf
+  FreeMemory(Buffer)
+  EndChain()
+EndProcedure
+
+; Applies the inactivity limit entered by the user (valid until the page is reloaded).
+Procedure OnApplyIdle()
+  Protected Minutes.i = Val(Trim(GetGadgetText(#IdleMinutes)))
+  If Minutes < 1 Or Minutes > #MaxIdleMinutes
+    Say("Bitte eine Zeit von 1 bis 60 Minuten eingeben.")
+    ProcedureReturn
+  EndIf
+  IdleLimit = Minutes * 60
+  SetGadgetText(#IdleInfo, "Aktuell: " + Str(Minutes) + " Minute(n).")
+  Say("Die Inaktivitätssperre wurde auf " + Str(Minutes) + " Minute(n) eingestellt (gilt bis zum Neuladen der Seite).")
+EndProcedure
+
+; Shows the backup import page.
+Procedure OnToImport()
+  If Busy() Or LockRequested
+    ProcedureReturn
+  EndIf
+  ImportCleanup()
+  SetGadgetText(#ImpDb, Database + "_Wiederherstellung")
+  Say("")
+  ShowView(#V_Import)
+  RefreshUi()
+EndProcedure
+
+; Returns from the backup import page to the password page.
+Procedure OnImportBack()
+  If Busy()
+    ProcedureReturn
+  EndIf
+  ImportCleanup()
+  ClearPasswordFields()
+  ShowAccess(AccessMode, "")
+EndProcedure
+
+; Lets the user choose a backup file and reads it into memory.
+Procedure OnPickBackup()
+  Protected Name.s, File.i, Size.i, Memory.i
+  If Busy() Or LockRequested
+    ProcedureReturn
+  EndIf
+  Name = OpenFileRequester(".ssbackup,application/octet-stream")
+  If Name = ""
+    ProcedureReturn
+  EndIf
+  File = ReadFile(#PB_Any, Name, 0, #PB_LocalFile)
+  ; The page may have been locked while the file was loading.
+  If LockRequested Or CurrentView <> #V_Import
+    If File
+      CloseFile(File)
+    EndIf
+    ProcedureReturn
+  EndIf
+  If File = 0
+    ClearSelectedBackup()
+    Say("Die Backup-Datei konnte nicht gelesen werden.")
+    ProcedureReturn
+  EndIf
+  Size = Lof(File)
+  If Size > 0
+    Memory = AllocateMemory(Size)
+    ReadData(File, Memory, 0, Size)
+  EndIf
+  CloseFile(File)
+  If Memory = 0
+    ClearSelectedBackup()
+    Say("Die Backup-Datei ist leer und kann nicht verwendet werden.")
+    ProcedureReturn
+  EndIf
+  BackupMemory = Memory
+  SetGadgetText(#ImportFile, GetFilePart(Name))
+  Say("")
+EndProcedure
+
+; Validates the import inputs and starts the authentication of the backup.
+Procedure OnImportClick()
+  Protected Target.s = Trim(GetGadgetText(#ImpDb))
+  Protected Password.s = GetGadgetText(#ImpPw)
+  If Busy() Or LockRequested
+    ProcedureReturn
+  EndIf
+  If BackupMemory = 0
+    Say("Bitte zuerst eine Backup-Datei (.ssbackup) auswählen.")
+    ProcedureReturn
+  EndIf
+  If Not ValidDatabaseName(Target)
+    Say("Der Ziel-Datenbankname darf 1 bis 64 Zeichen aus A-Z, a-z, 0-9, Punkt, Unterstrich und Bindestrich enthalten.")
+    ProcedureReturn
+  EndIf
+  If Password = ""
+    Say("Bitte das zum Backup gehörende Passwort eingeben.")
+    ProcedureReturn
+  EndIf
+  ImportTarget = Target
+  ImportPassword = Password
+  Say("Backup wird geprüft … (die Schlüsselableitung kann einige Sekunden dauern)")
+  StartChain()
+  Launch(SQLite::ValidateBackup(BackupMemory, ImportPassword), #St_ImpValidate)
+  Password = ""
+  SetGadgetText(#ImpPw, "")
+EndProcedure
+
+; Reports a failed validation or import; nothing was restored.
+Procedure OnImportFailure(Err.s)
+  Say("Es wurde nichts wiederhergestellt. " + Problem(Err, #Ctx_Import))
+  ImportPassword = ""
+  ImportTarget = ""
+  EndChain()
+EndProcedure
+
+; Result of ValidateBackup(): continues with the import only for an authentic backup.
+Procedure OnImpValidate(Ok.i, Err.s, Job.i)
+  If Not Ok
+    OnImportFailure(Err)
+    ProcedureReturn
+  EndIf
+  If Not JsonFlag(SQLite::JobInfo(Job), "valid")
+    OnImportFailure("ERR_BACKUP_FORMAT")
+    ProcedureReturn
+  EndIf
+  Say("Backup ist gültig. Wiederherstellung in den leeren Bereich „" + ImportTarget + "“ …")
+  Launch(SQLite::ImportBackup(ImportTarget, BackupMemory, ImportPassword), #St_ImpImport)
+EndProcedure
+
+; Result of ImportBackup(): opens the restored database.
+Procedure OnImpImport(Ok.i, Err.s, Job.i)
+  If Not Ok
+    OnImportFailure(Err)
+    ProcedureReturn
+  EndIf
+  Database = ImportTarget
+  ImportTarget = ""
+  ClearSelectedBackup()
+  AccessMode = 1
+  SetGadgetText(#DbName, Database)
+  Say("Backup wiederhergestellt. Der Datenbestand wird geöffnet …")
+  Launch(SQLite::Open(Database, ImportPassword), #St_Open)
+EndProcedure
+
+; ---------------------------------------------------------------- Step dispatch
+
+Procedure StepDone(StepId.i, Ok.i, Err.s, Job.i)
+  Select StepId
+    Case #St_Probe
+      OnProbe(Ok, Err, Job)
+    Case #St_Open
+      OnOpen(Ok, Err, Job)
+    Case #St_Create
+      OnCreate(Ok, Err, Job)
+    Case #St_Schema
+      OnSchema(Ok, Err, Job)
+    Case #St_InitTable
+      OnInitTable(Ok, Err, Job)
+    Case #St_InitIndex
+      OnInitIndex(Ok, Err, Job)
+    Case #St_List
+      OnList(Ok, Err, Job)
+    Case #St_Load
+      OnLoad(Ok, Err, Job)
+    Case #St_Write
+      OnWrite(Ok, Err, Job)
+    Case #St_Commit
+      OnCommit(Ok, Err, Job)
+    Case #St_CommitState
+      OnCommitState(Ok, Err, Job)
+    Case #St_Resolve
+      OnResolve(Ok, Err, Job)
+    Case #St_LockState
+      OnLockState(Ok, Err, Job)
+    Case #St_LockResolve
+      OnLockResolve(Ok, Err, Job)
+    Case #St_LockDo
+      OnLockDo(Ok, Err, Job)
+    Case #St_LockVerify
+      OnLockVerify(Ok, Err, Job)
+    Case #St_ChangePw
+      OnChangePassword(Ok, Err, Job)
+    Case #St_Export
+      OnExport(Ok, Err, Job)
+    Case #St_ImpValidate
+      OnImpValidate(Ok, Err, Job)
+    Case #St_ImpImport
+      OnImpImport(Ok, Err, Job)
+  EndSelect
+EndProcedure
+
+; ---------------------------------------------------------------- Event handlers and timer
+
+; Buttons of the notice page: retry, back, or reload (after a second click).
+Procedure OnNoticeButton()
+  Protected Action.i
+  If Busy()
+    ProcedureReturn
+  EndIf
+  If EventGadget() = #BtnNoticeA
+    Action = NoticeActionA
+  Else
+    Action = NoticeActionB
+  EndIf
+  Select Action
+    Case #NA_Probe
+      BeginProbe()
+    Case #NA_RetryLock
+      If Session <> 0
+        RequestLock(LockReason)
+      EndIf
+    Case #NA_Back
+      If Session <> 0 And SaveState = #SS_Saved
+        ReloadAfterList = #False
+        StartChain()
+        BeginList()
+      EndIf
+    Case #NA_Reload
+      If Not ReloadArmed
+        ReloadArmed = #True
+        SetGadgetText(#BtnNoticeB, "Wirklich neu laden? Ungespeichertes geht verloren")
+      Else
+        ReloadPage()
+      EndIf
+  EndSelect
+EndProcedure
+
+; ---------------------------------------------------------------- Zeitgeber
+
+; Adds the elapsed time to the idle time and locks the database when the limit is reached.
+; The idle time is accumulated from timer steps: a backwards clock change is ignored,
+; a forward jump (for example after the computer slept) counts as idle time.
+Procedure CheckIdle()
+  Protected Now.i = ElapsedMilliseconds()
+  Protected Elapsed.i = Now - LastIdleCheck
+  If Elapsed >= 0 And Elapsed < #IdleCheckMilliseconds
+    ProcedureReturn
+  EndIf
+  LastIdleCheck = Now
+  If Elapsed > 0
+    IdleMilliseconds + Elapsed
+  EndIf
+  If IdleMilliseconds < IdleLimit * 1000
+    ProcedureReturn
+  EndIf
+  If Session <> 0 And Not LockRequested
+    RequestLock(#Reason_Idle)
+  ElseIf Session = 0 And (CurrentView = #V_Access Or CurrentView = #V_Import)
+    ClearPasswordFields()
+  EndIf
+EndProcedure
+
+; Starts the module and waits until its runtime is ready.
+Procedure BootTick()
+  Select BootStage
+    Case 0
+      If SQLite::IsSupported() = #False
+        BootStage = 9
+        ShowNotice("Fehlende Browser-Voraussetzungen: " + SQLite::MissingFeatures(),
+                   #NA_None, "", #NA_None, "")
+        ProcedureReturn
+      EndIf
+      If SQLite::Initialize() = 0
+        BootStage = 9
+        ShowNotice(Problem(SQLite::ErrorName(), #Ctx_General), #NA_None, "", #NA_None, "")
+      Else
+        BootStage = 1
+      EndIf
+    Case 1
+      Select SQLite::InitializeStatus()
+        Case SQLite::#Init_Ready
+          BootStage = 3
+          BeginProbe()
+        Case SQLite::#Init_Failed
+          BootStage = 9
+          ShowNotice(Problem(SQLite::ErrorName(), #Ctx_General), #NA_None, "", #NA_None, "")
+      EndSelect
+  EndSelect
+EndProcedure
+
+; Timer: checks inactivity, polls the running job and drives the start, lock and search sequences.
+Procedure Tick()
+  If EventTimer() <> #TimerId
+    ProcedureReturn
+  EndIf
+  CheckIdle()
+  If ChainActive
+    ProcedureReturn
+  EndIf
+  If ListMuted And ListMuteUntil <> 0 And ElapsedMilliseconds() >= ListMuteUntil
+    If PendingSelect >= 0
+      ; The selection is set only after the list has been displayed completely.
+      SetGadgetState(#List, PendingSelect)
+      PendingSelect = -1
+      ListMuteUntil = ElapsedMilliseconds() + 250
+    Else
+      ListMuted = #False
+      ListMuteUntil = 0
+      RefreshUi()
+    EndIf
+  EndIf
+  If BootStage < 3
+    BootTick()
+    ProcedureReturn
+  EndIf
+  If LockRequested
+    If Session <> 0
+      LockChain()
+    Else
+      LockRequested = #False
+      If LockMessage <> ""
+        ShowAccess(1, LockMessage)
+        LockMessage = ""
+      EndIf
+    EndIf
+    ProcedureReturn
+  EndIf
+  If SearchDirty And ElapsedMilliseconds() - SearchChangedAt > 400
+    RunSearch()
+  EndIf
+EndProcedure
+
+; Opens the security and backup page.
+Procedure OnToolsClick()
+  If Not (Session <> 0 And Not Busy() And Not LockRequested And Not DeleteConfirm)
+    ProcedureReturn
+  EndIf
+  ShowTools()
+EndProcedure
+
+; ---------------------------------------------------------------- User interface
+
+; Creates the window and all gadgets and binds their events.
+Procedure BuildInterface()
+  OpenWindow(#MainWindow, 0, 0, 980, 700, #AppTitle$, #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+
+  ContainerGadget(#CntNotice, 16, 16, 948, 580)
+    TextGadget(#NoticeText, 20, 20, 880, 150, "Die Anwendung wird gestartet …")
+    ButtonGadget(#BtnNoticeA, 20, 190, 300, 32, "")
+    ButtonGadget(#BtnNoticeB, 340, 190, 380, 32, "")
+  CloseGadgetList()
+
+  ContainerGadget(#CntAccess, 16, 16, 948, 580)
+    TextGadget(#AccessTitle, 20, 10, 600, 26, "Datenbank")
+    TextGadget(#AccessInfo, 20, 44, 880, 70, "")
+    TextGadget(#LblDbName, 20, 130, 150, 22, "Datenbankname:")
+    StringGadget(#DbName, 200, 126, 320, 28, #DefaultDatabase$)
+    ButtonGadget(#BtnCheck, 540, 126, 140, 28, "Prüfen")
+    TextGadget(#LblPw1, 20, 176, 150, 22, "Passwort:")
+    StringGadget(#Pw1, 200, 172, 320, 28, "", #PB_String_Password)
+    TextGadget(#LblPw2, 20, 222, 170, 22, "Passwort wiederholen:")
+    StringGadget(#Pw2, 200, 218, 320, 28, "", #PB_String_Password)
+    TextGadget(#PwHint, 200, 256, 700, 50, "Mindestens 10 Zeichen. Das Passwort wird nirgends gespeichert; ein vergessenes Passwort kann nicht wiederhergestellt werden.")
+    ButtonGadget(#BtnPrimary, 200, 320, 220, 34, "Entsperren")
+    ButtonGadget(#BtnToImport, 440, 320, 240, 34, "Backup einspielen …")
+  CloseGadgetList()
+
+  ContainerGadget(#CntImport, 16, 16, 948, 580)
+    TextGadget(#ImportTitle, 20, 10, 700, 26, "Backup einspielen")
+    TextGadget(#ImportInfo, 20, 44, 880, 90, "Backups sind verschlüsselt. Zur Wiederherstellung wird das zum Backup gehörende Passwort benötigt (nach einem Passwortwechsel kann für ältere Backups das frühere Passwort nötig sein). Die Wiederherstellung erfolgt ausschließlich in einen leeren, separaten Datenbankbereich; vorhandene Daten werden nie überschrieben oder gelöscht.")
+    ButtonGadget(#BtnPick, 20, 150, 260, 32, "Backup-Datei auswählen …")
+    TextGadget(#ImportFile, 300, 156, 600, 22, "Keine Datei ausgewählt.")
+    TextGadget(#LblImpDb, 20, 210, 260, 22, "Ziel-Datenbankname (leer):")
+    StringGadget(#ImpDb, 300, 206, 320, 28, "")
+    TextGadget(#LblImpPw, 20, 256, 260, 22, "Backup-Passwort:")
+    StringGadget(#ImpPw, 300, 252, 320, 28, "", #PB_String_Password)
+    ButtonGadget(#BtnImport, 300, 310, 260, 34, "Prüfen und wiederherstellen")
+    ButtonGadget(#BtnImportBack, 580, 310, 140, 34, "Zurück")
+  CloseGadgetList()
+
+  ContainerGadget(#CntMain, 16, 16, 948, 580)
+    StringGadget(#Search, 0, 0, 320, 28, "")
+    ListViewGadget(#List, 0, 38, 320, 440)
+    TextGadget(#CountText, 0, 486, 320, 22, "")
+    TextGadget(#LblTitle, 340, 4, 100, 22, "Titel:")
+    StringGadget(#Title, 340, 28, 600, 28, "")
+    TextGadget(#LblContent, 340, 64, 100, 22, "Inhalt:")
+    EditorGadget(#Editor, 340, 88, 600, 300)
+    TextGadget(#MetaText, 340, 394, 600, 22, "")
+    ButtonGadget(#BtnNew, 340, 424, 130, 32, "Neue Notiz")
+    ButtonGadget(#BtnSave, 480, 424, 130, 32, "Speichern")
+    ButtonGadget(#BtnDelete, 620, 424, 130, 32, "Löschen")
+    ContainerGadget(#CntConfirm, 340, 462, 600, 70)
+      TextGadget(#ConfirmText, 0, 0, 600, 34, "")
+      ButtonGadget(#BtnConfirmDelete, 0, 38, 180, 30, "Endgültig löschen")
+      ButtonGadget(#BtnConfirmCancel, 190, 38, 120, 30, "Abbrechen")
+    CloseGadgetList()
+    HideGadget(#CntConfirm, #True)
+    ButtonGadget(#BtnSaveNow, 0, 520, 160, 30, "Jetzt speichern")
+    ButtonGadget(#BtnResolve, 170, 520, 200, 30, "Speicherzustand prüfen")
+    ButtonGadget(#BtnReload, 380, 520, 360, 30, "Seite neu laden (verwirft Ungespeichertes)")
+    ButtonGadget(#BtnTools, 760, 490, 180, 30, "Sicherheit und Backup")
+    ButtonGadget(#BtnLock, 760, 530, 180, 30, "Datenbank sperren")
+  CloseGadgetList()
+
+  ContainerGadget(#CntTools, 16, 16, 948, 580)
+    TextGadget(#ToolsTitle, 20, 4, 700, 24, "Sicherheit und Backup")
+    TextGadget(#LblPwCur, 20, 40, 200, 22, "Bisheriges Passwort:")
+    StringGadget(#PwCur, 230, 36, 260, 28, "", #PB_String_Password)
+    TextGadget(#LblPwNew, 20, 76, 200, 22, "Neues Passwort:")
+    StringGadget(#PwNew, 230, 72, 260, 28, "", #PB_String_Password)
+    TextGadget(#LblPwRep, 20, 112, 200, 22, "Neues Passwort wiederholen:")
+    StringGadget(#PwRep, 230, 108, 260, 28, "", #PB_String_Password)
+    ButtonGadget(#BtnChangePw, 230, 148, 260, 32, "Passwort ändern")
+    TextGadget(#LblExportPw, 520, 40, 400, 22, "Backup exportieren – aktuelles Passwort:")
+    StringGadget(#ExportPw, 520, 66, 300, 28, "", #PB_String_Password)
+    ButtonGadget(#BtnExport, 520, 106, 300, 32, "Verschlüsseltes Backup exportieren")
+    TextGadget(#BackupInfo, 20, 200, 900, 150, "Hinweise zu Backups: Backups sind verschlüsselt und enthalten nur den dauerhaft gespeicherten Stand. Zur Wiederherstellung wird das Passwort benötigt, das beim Erstellen des Backups galt. Ältere Backups können nach einem Passwortwechsel weiterhin das frühere Passwort benötigen. Vergessene Passwörter können nicht wiederhergestellt werden. Backups werden nur in einen leeren Datenbankbereich eingespielt (auf der Anmeldeseite: „Backup einspielen“); vorhandene Daten werden nie überschrieben.")
+    TextGadget(#LblIdle, 20, 372, 330, 22, "Inaktivitätssperre nach (Minuten):")
+    StringGadget(#IdleMinutes, 360, 368, 80, 28, "15")
+    ButtonGadget(#BtnIdle, 460, 368, 160, 28, "Übernehmen")
+    TextGadget(#IdleInfo, 640, 372, 300, 22, "")
+    ButtonGadget(#BtnToolsBack, 20, 430, 260, 32, "Zurück zu den Notizen")
+  CloseGadgetList()
+
+  TextGadget(#SaveStateText, 16, 612, 330, 24, "")
+  TextGadget(#BusyText, 360, 612, 300, 24, "")
+  TextGadget(#MessageText, 16, 640, 948, 52, "")
+
+  BindGadgetEvent(#BtnNoticeA, @OnNoticeButton())
+  BindGadgetEvent(#BtnNoticeB, @OnNoticeButton())
+  BindGadgetEvent(#BtnCheck, @BeginProbe())
+  BindGadgetEvent(#BtnPrimary, @OnUnlockClick())
+  BindGadgetEvent(#BtnToImport, @OnToImport())
+  BindGadgetEvent(#BtnPick, @OnPickBackup())
+  BindGadgetEvent(#BtnImport, @OnImportClick())
+  BindGadgetEvent(#BtnImportBack, @OnImportBack())
+  BindGadgetEvent(#Search, @OnSearchChange(), #PB_EventType_Change)
+  BindGadgetEvent(#List, @OnListSelect())
+  BindGadgetEvent(#BtnNew, @OnNewNote())
+  BindGadgetEvent(#BtnSave, @OnSaveNote())
+  BindGadgetEvent(#BtnDelete, @OnDeleteClick())
+  BindGadgetEvent(#BtnConfirmDelete, @OnDeleteConfirm())
+  BindGadgetEvent(#BtnConfirmCancel, @OnDeleteCancel())
+  BindGadgetEvent(#BtnSaveNow, @OnSaveNowClick())
+  BindGadgetEvent(#BtnResolve, @OnResolveClick())
+  BindGadgetEvent(#BtnReload, @OnReloadClick())
+  BindGadgetEvent(#BtnTools, @OnToolsClick())
+  BindGadgetEvent(#BtnLock, @OnLockClick())
+  BindGadgetEvent(#BtnChangePw, @OnChangePasswordClick())
+  BindGadgetEvent(#BtnExport, @OnExportClick())
+  BindGadgetEvent(#BtnIdle, @OnApplyIdle())
+  BindGadgetEvent(#BtnToolsBack, @OnToolsBack())
+  BindEvent(#PB_Event_Gadget, @OnAnyGadgetEvent())
+EndProcedure
+
+; Reads the optional URL parameters ?db=Name and ?idleSeconds=N (the latter can only shorten the limit).
+Procedure ApplyUrlOptions()
+  Protected Name.s = UrlParameter("db")
+  Protected Seconds.i = Val(UrlParameter("idleSeconds"))
+  Database = #DefaultDatabase$
+  If ValidDatabaseName(Name)
+    Database = Name
+  EndIf
+  If Seconds >= 3 And Seconds < #DefaultIdleSeconds
+    IdleLimit = Seconds
+  EndIf
+EndProcedure
+
+; ---------------------------------------------------------------- Initialization
+
+BuildInterface()
+ApplyUrlOptions()
+SetGadgetText(#DbName, Database)
+SetSaveState(#SS_Locked)
+ShowNotice("Die Anwendung wird gestartet. Browser-Unterstützung und Datenbestand werden geprüft …", #NA_None, "", #NA_None, "")
+LastIdleCheck = ElapsedMilliseconds()
+TouchActivity()
+BindEvent(#PB_Event_Timer, @Tick())
+AddWindowTimer(#MainWindow, #TimerId, #PollMilliseconds)
+SQLite::BindASync(@OnSQLiteAsync())

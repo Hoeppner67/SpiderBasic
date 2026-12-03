@@ -1,0 +1,35 @@
+diff --git a/build-openssl.sh b/build-openssl.sh
+--- a/build-openssl.sh
++++ b/build-openssl.sh
+@@ -48,11 +48,11 @@
+     CC="emcc" \
+     AR="emar" \
+     RANLIB="emranlib" \
+     CFLAGS="-O3 -flto" \
+-    2>&1 | tail -20
++    2>&1
+ 
+ # Build only libraries (skip CLI apps which fail to link under wasm-ld)
+ echo "Building OpenSSL..."
+-emmake make -j$(nproc) build_libs 2>&1 | tail -20
++emmake make -j$(nproc) build_libs 2>&1
+ 
+ # Install headers and libraries
+ echo "Installing OpenSSL to $INSTALL_DIR..."
+diff --git a/build-wasm.sh b/build-wasm.sh
+--- a/build-wasm.sh
++++ b/build-wasm.sh
+@@ -83,11 +83,11 @@ EMCC_FLAGS_ESM=(
+ )
+ 
+ echo -e "${YELLOW}Configuring SQLCipher...${NC}"
+-./configure 2>&1 | tail -5
++./configure 2>&1
+ 
+ echo -e "${YELLOW}Creating amalgamation...${NC}"
+ rm -f sqlite3.c sqlite3.h
+-make sqlite3.c 2>&1 | tail -10
++make sqlite3.c 2>&1
+ 
+ if [ ! -f sqlite3.c ]; then
+     echo -e "${RED}Failed to create sqlite3.c amalgamation${NC}"

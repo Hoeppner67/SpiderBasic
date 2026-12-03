@@ -1,0 +1,142 @@
+diff --git a/lib/sqlite-api.mjs b/lib/sqlite-api.mjs
+--- a/lib/sqlite-api.mjs
++++ b/lib/sqlite-api.mjs
+@@ -13,5 +13,6 @@
+ const SQLITE_TRANSIENT = -1;
+ const MIN_SAFE_INTEGER = BigInt(Number.MIN_SAFE_INTEGER);
+ const MAX_SAFE_INTEGER = BigInt(Number.MAX_SAFE_INTEGER);
++const failedInitializationModules = new WeakSet();
+ 
+ export class SQLiteDatabase {
+@@ -225,23 +226,56 @@ export class SQLiteAPI {
+     open(filename = ':memory:', key = null) {
++        if (failedInitializationModules.has(this.module)) {
++            throw new Error('Cannot open database: this module must be reinitialized after a failed open');
++        }
++
+         const filenamePtr = this.module.allocateUTF8(filename);
+         const dbPtrPtr = this.module._malloc(4);
+ 
+         try {
+-            const result = this.module._sqlite3_open(filenamePtr, dbPtrPtr);
++            let result;
++            try {
++                result = this.module._sqlite3_open(filenamePtr, dbPtrPtr);
++            } catch (error) {
++                failedInitializationModules.add(this.module);
++                const partialDbPtr = this.module.getValue(dbPtrPtr, 'i32');
++                if (partialDbPtr) {
++                    const closeResult = this.module._sqlite3_close(partialDbPtr);
++                    if (closeResult !== SQLITE_OK) {
++                        throw new Error(`Database open threw ${error.message}; failed to close partial database: ${closeResult}`);
++                    }
++                }
++                throw error;
++            }
++
++            const dbPtr = this.module.getValue(dbPtrPtr, 'i32');
+ 
+             if (result !== SQLITE_OK) {
++                if (dbPtr) {
++                    const closeResult = this.module._sqlite3_close(dbPtr);
++                    if (closeResult !== SQLITE_OK) {
++                        failedInitializationModules.add(this.module);
++                        throw new Error(`Failed to open database: ${result}; failed to close partial database: ${closeResult}`);
++                    }
++                } else {
++                    failedInitializationModules.add(this.module);
++                }
+                 throw new Error(`Failed to open database: ${result}`);
+             }
+ 
+-            const dbPtr = this.module.getValue(dbPtrPtr, 'i32');
+             if (!dbPtr) {
++                failedInitializationModules.add(this.module);
+                 throw new Error('Failed to open database: null pointer');
+             }
+ 
+             const db = new SQLiteDatabase(this.module, dbPtr);
+ 
+-            if (key) {
+-                db.setKey(key);
++            if (key) {
++                try {
++                    db.setKey(key);
++                } catch (error) {
++                    db.close();
++                    throw error;
++                }
+             }
+ 
+             return db;
+diff --git a/lib/sqlite-api.cjs b/lib/sqlite-api.cjs
+--- a/lib/sqlite-api.cjs
++++ b/lib/sqlite-api.cjs
+@@ -12,5 +12,6 @@
+ const SQLITE_TRANSIENT = -1;
+ const MIN_SAFE_INTEGER = BigInt(Number.MIN_SAFE_INTEGER);
+ const MAX_SAFE_INTEGER = BigInt(Number.MAX_SAFE_INTEGER);
++const failedInitializationModules = new WeakSet();
+ 
+ class SQLiteDatabase {
+@@ -262,24 +263,57 @@ class SQLiteAPI {
+     open(filename = ':memory:', key = null) {
++        if (failedInitializationModules.has(this.module)) {
++            throw new Error('Cannot open database: this module must be reinitialized after a failed open');
++        }
++
+         const filenamePtr = this.module.allocateUTF8(filename);
+         const dbPtrPtr = this.module._malloc(4);
+ 
+         try {
+-            const result = this.module._sqlite3_open(filenamePtr, dbPtrPtr);
++            let result;
++            try {
++                result = this.module._sqlite3_open(filenamePtr, dbPtrPtr);
++            } catch (error) {
++                failedInitializationModules.add(this.module);
++                const partialDbPtr = this.module.getValue(dbPtrPtr, 'i32');
++                if (partialDbPtr) {
++                    const closeResult = this.module._sqlite3_close(partialDbPtr);
++                    if (closeResult !== SQLITE_OK) {
++                        throw new Error(`Database open threw ${error.message}; failed to close partial database: ${closeResult}`);
++                    }
++                }
++                throw error;
++            }
++
++            const dbPtr = this.module.getValue(dbPtrPtr, 'i32');
+ 
+             if (result !== SQLITE_OK) {
++                if (dbPtr) {
++                    const closeResult = this.module._sqlite3_close(dbPtr);
++                    if (closeResult !== SQLITE_OK) {
++                        failedInitializationModules.add(this.module);
++                        throw new Error(`Failed to open database: ${result}; failed to close partial database: ${closeResult}`);
++                    }
++                } else {
++                    failedInitializationModules.add(this.module);
++                }
+                 throw new Error(`Failed to open database: ${result}`);
+             }
+ 
+-            const dbPtr = this.module.getValue(dbPtrPtr, 'i32');
+             if (!dbPtr) {
++                failedInitializationModules.add(this.module);
+                 throw new Error('Failed to open database: null pointer');
+             }
+ 
+             const db = new SQLiteDatabase(this.module, dbPtr);
+ 
+             // Set encryption key if provided
+             if (key) {
+-                db.setKey(key);
++                try {
++                    db.setKey(key);
++                } catch (error) {
++                    db.close();
++                    throw error;
++                }
+             }
+ 
+             return db;

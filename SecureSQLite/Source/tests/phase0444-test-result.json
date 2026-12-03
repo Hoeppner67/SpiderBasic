@@ -1,0 +1,18 @@
+{
+  "phase":"0.4.4.4",
+  "candidate":{
+    "jsSha256":"57522152f9c1a0094346599f4301a4a16197b82551068f59a3949fc658b5013f",
+    "wasmSha256":"29f23a15901be98f9a42731ea42d9d903a89da9ffe8858c5a27f4311e9801a44",
+    "wasmBytes":3216436,
+    "faultSha256":"05956973defb6f615dcd209f93544fde240965b7e16b2dd20eac35821ab85104"
+  },
+  "node":{"passed":86,"failed":0,"skipped":0},
+  "backupFault":{"passed":8,"failed":0,"skipped":0},
+  "existingCFault":{"passed":4,"failed":0,"skipped":0},
+  "crossCandidate":{"passed":4,"failed":0,"skipped":0},
+  "edgeA1A2B1":{"passed":12,"failed":0,"skipped":0,"externalRequests":0},
+  "independentFileVerification":{"passed":45,"failed":0,"skipped":0},
+  "securityReview":{"confirmedVulnerabilities":0},
+  "deferred":["64-MiB browser memory matrix","historical SpiderBasic suites"],
+  "productionRelease":false
+}

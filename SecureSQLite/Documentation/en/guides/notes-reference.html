@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline API reference and developer guide for SecureSQLite and SpiderBasic 4.00.">
+  <title>SecureSQLite_Notes demo — SecureSQLite 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">S</span><span>SecureSQLite <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../guides/index.html">Guides</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/guides/notes-reference.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../guides/index.html">Guides</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Constants and errors</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, and topics …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>SecureSQLite 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      
+<nav class="breadcrumbs"><a href="../index.html">Overview</a><span>/</span><a href="index.html">Guides</a></nav>
+<header class="page-heading"><p class="eyebrow">GUIDE</p><h1>SecureSQLite_Notes demo</h1><p>Explore the public API in the integrated SpiderBasic demo.</p></header>
+<section class="content-section"><h2>Overview</h2><p>The demo is delivered as SpiderBasic source code and must be compiled with SpiderBasic 4.00 before use; it contains no precompiled website. It is in <code>Demo/SecureSQLite_Notes</code> with <code>SecureSQLite_Notes.sb</code>, its README, and an unchanged copy of the root <code>Libraries/</code> runtime. Open <code>SecureSQLite_Notes.sb</code> in the SpiderBasic IDE, compile and start it, and use the application in the browser. When you export it as a web application, copy <code>Libraries/</code> next to the generated HTML file (the compiler does not copy it); running through the IDE web server (F5) has not been verified. The source includes the current root <code>SecureSQLite.pbi</code> by relative path. Node.js and <code>Source</code> are not needed. It demonstrates structural startup inspection, password unlock, parameterized CRUD, commit resolution, locking, inactivity policy, and backup import/export. The source consists of regular SpiderBasic code, SQL, and public API calls; only three one-line browser helpers (unload warning, page reload, browser-feature check) remain as JavaScript. Browser data is stored in IndexedDB and is not included in the archive. Use synthetic data only.</p><p><a href="../../../Demo/SecureSQLite_Notes/README.md">Demo manual (Markdown)</a></p></section>
+
+<section class="content-section"><h2>Security note</h2><p>Use synthetic data only. No production approval is granted.</p></section>
+<section class="content-section"><h2>Supported platforms</h2><p>SpiderBasic 4.00; Browser APIs vary by supported runtime. Microsoft Edge is the reference browser.</p></section>
+<section class="content-section"><h2>See also</h2><ul></ul></section>
+
+      <footer class="footer"><p>This documentation uses only local relative resources and works offline. No external connection is required.</p><p>SecureSQLite 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

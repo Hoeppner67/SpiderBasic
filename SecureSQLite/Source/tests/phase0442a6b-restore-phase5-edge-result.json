@@ -1,0 +1,115 @@
+{
+  "phase": "0.4.4.2a.5",
+  "runner": "Chromium DevTools Protocol",
+  "capturedAt": "2026-11-26T17:18:03.213Z",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.45",
+    "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.4"
+  },
+  "candidateModule": "dist/phase0442a5/sqlcipher.mjs",
+  "candidateSha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3",
+  "report": {
+    "phase": "0.4.4.2a.5",
+    "generatedAt": "2026-11-26T17:18:03.019Z",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "environment": {
+      "storage": "Emscripten MEMFS",
+      "worker": true,
+      "indexedDbAvailable": true
+    },
+    "tests": [
+      {
+        "id": "B01",
+        "description": "WASM initialization, pinned SQLCipher/SQLite runtime and compile options",
+        "status": "PASSED",
+        "ms": 15.400000005960464,
+        "detail": {
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "preupdateHook": true
+        }
+      },
+      {
+        "id": "B02",
+        "description": "Encrypted database opens, writes, persists identity and closes/reopens",
+        "status": "PASSED",
+        "ms": 7.5999999940395355,
+        "detail": {
+          "reopened": true,
+          "identityStable": true,
+          "dataRevision": 3
+        }
+      },
+      {
+        "id": "B03",
+        "description": "Nested savepoints, ROLLBACK TO, RELEASE and one revision per outer commit",
+        "status": "PASSED",
+        "ms": 3,
+        "detail": {
+          "visibleRows": 3,
+          "rolledBackRowAbsent": true,
+          "revision": 4
+        }
+      },
+      {
+        "id": "B04",
+        "description": "Failed statements and rollback discard partial data and revision changes",
+        "status": "PASSED",
+        "ms": 9.600000008940697,
+        "detail": {
+          "partialConflictChangesRolledBack": true,
+          "revisionUnchanged": true
+        }
+      },
+      {
+        "id": "B05",
+        "description": "Protected metadata rejects direct and view-mediated reads and writes",
+        "status": "PASSED",
+        "ms": 2,
+        "detail": {
+          "directReadDenied": true,
+          "directWriteDenied": true,
+          "indirectReadDenied": true
+        }
+      },
+      {
+        "id": "B06",
+        "description": "Phase .5 snapshot restore preserves database binding and Phase .4 profile is rejected",
+        "status": "PASSED",
+        "ms": 9.600000008940697,
+        "detail": {
+          "phase5Restored": true,
+          "phase4ProfileRejected": true,
+          "olderRevisionRejected": true,
+          "identityAndRevisionPreserved": true
+        }
+      },
+      {
+        "id": "B07",
+        "description": "Snapshot does not change data revision; no external resources are loaded",
+        "status": "PASSED",
+        "ms": 3.9000000059604645,
+        "detail": {
+          "revisionUnchangedBySnapshot": true,
+          "externalRequests": []
+        }
+      }
+    ],
+    "reloadProbe": {
+      "pageReloaded": true,
+      "storageArchitecture": "Emscripten MEMFS (in-memory, not durable across page reload)",
+      "databasesAfterReload": 0,
+      "expectedDurablePersistence": false
+    },
+    "completedAt": "2026-11-26T17:18:03.095Z",
+    "summary": {
+      "passed": 7,
+      "failed": 0,
+      "executed": 7
+    }
+  },
+  "externalRequests": []
+}

@@ -1,0 +1,26 @@
+{
+  "phase":"0.4.4.3.4",
+  "node":{"passed":72,"failed":0,"skipped":0},
+  "historicalNode":{"passed":2,"failed":0,"skipped":0},
+  "cFaultInjection":{"passed":4,"failed":0,"skipped":0},
+  "edgeHistorical":{
+    "browser":"Microsoft Edge 158.0.4370.45",
+    "status":"PASSED",
+    "checks":5,
+    "fileSize":24664,
+    "sha256":"9b97a7f005bfa8b03187f534063b2fa4b1bea74d657183956899243e0d26e964",
+    "externalRequests":0
+  },
+  "candidateSha256":"ab0e6ed9898912a4c8fa8a2a9c35c01da988c0b6d9c3538a6bb696a26f18e279",
+  "sourceSha256":{
+    "custom-build/phase0442a5-bridge.c":"1e910b9e8d90d1860e6fe2b244b5b4c3ba4828d1e2c17276eb5bc2f0dcbec075",
+    "custom-build/build-phase0442a5.sh":"bf06006ef63c9e72f463823cb51058e95998bf103156c8ef8e3b07537d67192c",
+    "src/phase0442a5/key-manager.mjs":"725023736b4aa43158fd007c63f4ed77a7b5bfeec1e78982ece099a3e3e6406e",
+    "src/phase0442a5/sqlcipher-adapter.mjs":"0c8789b1f4f198334bfb61bf8a79ee51505b82ccad503b6467a367d99b335729",
+    "src/phase0443_4/historical-restore.mjs":"a8bb7d6addf681f25dbd3fe6688417e35b3337a3889674c527cc1c6ffac4811e",
+    "examples/browser/Phase0443_4_HistoricalRestoreTest.js":"5dad0655f24f9aeea0649e4e09ac80d9070b78d3325a8608750d1dad520fd633",
+    "tests/phase0443_4-historical-restore.test.mjs":"2625a92d4e634ea4411345c5c7b819568bf69c8c1435a598efca0f758313932b",
+    "tests/phase0443_4-edge-historical.mjs":"41006c2916889c543bf2d09ff1bc38535f3b5786f6422f3eb8d8d35095a32afa"
+  },
+  "publicSpiderBasicModulesChanged":false
+}

@@ -1,0 +1,246 @@
+﻿XIncludeFile "../../../spiderbasic/SQLite.pbi"
+
+Enumeration
+  #Report
+  #Run
+  #Copy
+EndEnumeration
+Global Report.s, Failed.i, Started.i, LoadStarted.i
+
+Procedure.s BackendName(Backend.i)
+  If Backend = 0 : ProcedureReturn "Native SQL.js" : EndIf
+  ProcedureReturn "SQLCipher über SQLite"
+EndProcedure
+
+Procedure.i OpenBench(Backend.i)
+  If Backend = 0 : ProcedureReturn OpenDatabase(#PB_Any) : EndIf
+  ProcedureReturn SQLite::Open(#PB_Any)
+EndProcedure
+
+Procedure.i UpdateBench(Backend.i, Id.i, SQL.s)
+  If Backend = 0 : ProcedureReturn DatabaseUpdate(Id, SQL) : EndIf
+  ProcedureReturn SQLite::Update(Id, SQL)
+EndProcedure
+
+Procedure.i SetBench(Backend.i, Id.i, Index.i, Value.i)
+  If Backend = 0 : SetDatabaseLong(Id, Index, Value) : ProcedureReturn 1 : EndIf
+  ProcedureReturn SQLite::SetLong(Id, Index, Value)
+EndProcedure
+
+Procedure.i QueryBench(Backend.i, Id.i, SQL.s)
+  If Backend = 0 : ProcedureReturn DatabaseQuery(Id, SQL) : EndIf
+  ProcedureReturn SQLite::Query(Id, SQL)
+EndProcedure
+
+Procedure.i NextBench(Backend.i, Id.i)
+  If Backend = 0 : ProcedureReturn NextDatabaseRow(Id) : EndIf
+  ProcedureReturn SQLite::NextRow(Id)
+EndProcedure
+
+Procedure.i LongBench(Backend.i, Id.i, Column.i)
+  If Backend = 0 : ProcedureReturn GetDatabaseLong(Id, Column) : EndIf
+  ProcedureReturn SQLite::GetLong(Id, Column)
+EndProcedure
+
+Procedure.d DoubleBench(Backend.i, Id.i, Column.i)
+  If Backend = 0 : ProcedureReturn GetDatabaseDouble(Id, Column) : EndIf
+  ProcedureReturn SQLite::GetDouble(Id, Column)
+EndProcedure
+
+Procedure.s StringBench(Backend.i, Id.i, Column.i)
+  If Backend = 0 : ProcedureReturn GetDatabaseString(Id, Column) : EndIf
+  ProcedureReturn SQLite::GetString(Id, Column)
+EndProcedure
+
+Procedure.i FinishBench(Backend.i, Id.i)
+  If Backend = 0 : FinishDatabaseQuery(Id) : ProcedureReturn 1 : EndIf
+  ProcedureReturn SQLite::FinishQuery(Id)
+EndProcedure
+
+Procedure.i CloseBench(Backend.i, Id.i)
+  If Backend = 0 : CloseDatabase(Id) : ProcedureReturn 1 : EndIf
+  ProcedureReturn SQLite::Close(Id)
+EndProcedure
+
+Procedure.s ErrorBench(Backend.i)
+  If Backend = 0 : ProcedureReturn DatabaseError() : EndIf
+  ProcedureReturn SQLite::Error()
+EndProcedure
+
+Procedure Failure(Backend.i, Stage.s)
+  Failed + 1
+  Report + "FEHLGESCHLAGEN | " + BackendName(Backend) + " | " + Stage + " | " + ErrorBench(Backend) + #CRLF$
+EndProcedure
+
+Procedure Metric(Backend.i, Stage.s, Duration.i)
+  Report + BackendName(Backend) + " | " + Stage + " | " + Str(Duration) + " ms" + #CRLF$
+EndProcedure
+
+Procedure InsertBench(Backend.i, Count.i, Transaction.i)
+  Protected Id.i, I.i, Start.i, Duration.i, Ok.i = #True, Label.s
+  Id = OpenBench(Backend)
+  If Id <= 0 : Failure(Backend, "Öffnen") : ProcedureReturn : EndIf
+  If Not UpdateBench(Backend, Id, "CREATE TABLE t(n INTEGER)")
+    Failure(Backend, "CREATE") : CloseBench(Backend, Id) : ProcedureReturn
+  EndIf
+  Start = ElapsedMilliseconds()
+  If Transaction And Not UpdateBench(Backend, Id, "BEGIN") : Ok = #False : EndIf
+  For I = 1 To Count
+    If Not Ok Or Not SetBench(Backend, Id, 0, I) Or Not UpdateBench(Backend, Id, "INSERT INTO t VALUES (?)")
+      Ok = #False : Break
+    EndIf
+  Next
+  If Ok And Transaction And Not UpdateBench(Backend, Id, "COMMIT") : Ok = #False : EndIf
+  Duration = ElapsedMilliseconds() - Start
+  If Ok And QueryBench(Backend, Id, "SELECT count(*) FROM t")
+    If Not NextBench(Backend, Id) Or LongBench(Backend, Id, 0) <> Count : Ok = #False : EndIf
+    If Not FinishBench(Backend, Id) : Ok = #False : EndIf
+  Else
+    Ok = #False
+  EndIf
+  Label = Str(Count) + " INSERT"
+  If Transaction : Label + " in Transaktion" : Else : Label + " Autocommit" : EndIf
+  If Ok : Metric(Backend, Label, Duration) : Else : Failure(Backend, Label) : EndIf
+  If Not CloseBench(Backend, Id) : Failure(Backend, "Schließen") : EndIf
+EndProcedure
+
+Procedure ReadBench(Backend.i)
+  Protected Id.i, I.i, Seen.i, Start.i, Duration.i, Ok.i = #True, Number.d, Text.s
+  Id = OpenBench(Backend)
+  If Id <= 0 : Failure(Backend, "Öffnen für Leseprobe") : ProcedureReturn : EndIf
+  If Not UpdateBench(Backend, Id, "CREATE TABLE t(n INTEGER PRIMARY KEY)") Or Not UpdateBench(Backend, Id, "BEGIN")
+    Failure(Backend, "Vorbereitung Leseprobe") : CloseBench(Backend, Id) : ProcedureReturn
+  EndIf
+  For I = 1 To 10000
+    If Not SetBench(Backend, Id, 0, I) Or Not UpdateBench(Backend, Id, "INSERT INTO t VALUES (?)") : Ok = #False : Break : EndIf
+  Next
+  If Ok And Not UpdateBench(Backend, Id, "COMMIT") : Ok = #False : EndIf
+  If Not Ok : Failure(Backend, "Vorbereitung Leseprobe") : CloseBench(Backend, Id) : ProcedureReturn : EndIf
+  Start = ElapsedMilliseconds()
+  For I = 1 To 1000
+    If Not SetBench(Backend, Id, 0, I) Or Not QueryBench(Backend, Id, "SELECT n FROM t WHERE n = ?")
+      Ok = #False : Break
+    EndIf
+    If Not NextBench(Backend, Id) Or LongBench(Backend, Id, 0) <> I Or Not FinishBench(Backend, Id)
+      Ok = #False : Break
+    EndIf
+  Next
+  Duration = ElapsedMilliseconds() - Start
+  If Ok : Metric(Backend, "1.000 parametrisierte Abfragen inkl. Zeile", Duration) : Else : Failure(Backend, "Parametrisierte Abfragen") : EndIf
+  Start = ElapsedMilliseconds()
+  If Not QueryBench(Backend, Id, "SELECT n, CAST(n AS REAL), 'ä😀' FROM t ORDER BY n")
+    Failure(Backend, "Abfrage 10.000 Zeilen") : CloseBench(Backend, Id) : ProcedureReturn
+  EndIf
+  Metric(Backend, "Abfrage 10.000 Zeilen vorbereiten/materialisieren", ElapsedMilliseconds() - Start)
+  Start = ElapsedMilliseconds() : Seen = 0
+  While NextBench(Backend, Id)
+    Seen + 1
+    Number = DoubleBench(Backend, Id, 1)
+    Text = StringBench(Backend, Id, 2)
+    If LongBench(Backend, Id, 0) <> Seen Or Number <> Seen Or Text <> "ä😀" : Ok = #False : Break : EndIf
+  Wend
+  Duration = ElapsedMilliseconds() - Start
+  If Seen <> 10000 : Ok = #False : EndIf
+  If Not FinishBench(Backend, Id) : Ok = #False : EndIf
+  If Ok : Metric(Backend, "Navigation und drei Getter für 10.000 Zeilen", Duration) : Else : Failure(Backend, "Navigation/Getter") : EndIf
+  If Not CloseBench(Backend, Id) : Failure(Backend, "Schließen") : EndIf
+EndProcedure
+
+Procedure OpenCloseBench(Backend.i)
+  Protected Id.i, Id2.i, Start.i, Duration.i
+  Start = ElapsedMilliseconds() : Id = OpenBench(Backend)
+  Duration = ElapsedMilliseconds() - Start
+  If Id <= 0 : Failure(Backend, "Öffnen") : ProcedureReturn : EndIf
+  Metric(Backend, "Öffnen", Duration)
+  Start = ElapsedMilliseconds() : Id2 = OpenBench(Backend)
+  Duration = ElapsedMilliseconds() - Start
+  If Id2 <= 0 : Failure(Backend, "Zweite Datenbank öffnen") : CloseBench(Backend, Id) : ProcedureReturn : EndIf
+  Metric(Backend, "Zweite Datenbank parallel öffnen", Duration)
+  Start = ElapsedMilliseconds()
+  If Not CloseBench(Backend, Id2) Or Not CloseBench(Backend, Id) : Failure(Backend, "Schließen") : ProcedureReturn : EndIf
+  Metric(Backend, "Zwei Datenbanken schließen", ElapsedMilliseconds() - Start)
+EndProcedure
+
+Procedure RunBenchmarks()
+  Protected Backend.i, Count.i
+  For Backend = 0 To 1
+    OpenCloseBench(Backend)
+    For Count = 1 To 3
+      Select Count
+        Case 1 : InsertBench(Backend, 100, #False) : InsertBench(Backend, 100, #True)
+        Case 2 : InsertBench(Backend, 1000, #False) : InsertBench(Backend, 1000, #True)
+        Case 3 : InsertBench(Backend, 10000, #False) : InsertBench(Backend, 10000, #True)
+      EndSelect
+    Next
+    ReadBench(Backend)
+  Next
+  Report + "Ergebnis: " + Str(Failed) + " Fehler; Gesamtlaufzeit " + Str(ElapsedMilliseconds() - Started) + " ms" + #CRLF$
+  SetGadgetText(#Report, Report)
+  !document.body.setAttribute('data-phase043-benchmark-state', g_failed === 0 ? 'PASSED' : 'FAILED');
+  DisableGadget(#Run, #False)
+EndProcedure
+
+Procedure StartBenchmark()
+  Report = "" : Failed = 0 : Started = ElapsedMilliseconds()
+  !document.body.removeAttribute('data-phase043-benchmark-state');
+  DisableGadget(#Run, #True)
+  If SQLite::IsReady() : RunBenchmarks() : ProcedureReturn : EndIf
+  If SQLite::InitializeStatus() <> SQLite::#Init_NotStarted Or Not SQLite::Initialize()
+    Failure(1, "Initialisierung")
+    SetGadgetText(#Report, Report)
+    !document.body.setAttribute('data-phase043-benchmark-state', 'FAILED');
+    DisableGadget(#Run, #False)
+    ProcedureReturn
+  EndIf
+  AddWindowTimer(0, 61, 50)
+EndProcedure
+
+Procedure TimerEvent()
+  Protected Status.i, Message.s
+  If EventTimer() = 61
+    If SQLite::InitializeStatus() = SQLite::#Init_Initializing And ElapsedMilliseconds() - Started < 15000 : ProcedureReturn : EndIf
+    RemoveWindowTimer(0, 61)
+    If SQLite::IsReady() : RunBenchmarks()
+    Else
+      Failure(1, "Initialisierung")
+      SetGadgetText(#Report, Report)
+      !document.body.setAttribute('data-phase043-benchmark-state', 'FAILED');
+      DisableGadget(#Run, #False)
+    EndIf
+  ElseIf EventTimer() = 62
+    !v_status = globalThis.SQLCipherPhase043BenchLoad.status; v_message = globalThis.SQLCipherPhase043BenchLoad.error;
+    If Status = 1 And ElapsedMilliseconds() - LoadStarted < 10000 : ProcedureReturn : EndIf
+    RemoveWindowTimer(0, 62)
+    If Status = 2 : DisableGadget(#Run, #False) : SetGadgetText(#Report, "Bereit.")
+    Else
+      If Message = "" : Message = "Zeitüberschreitung beim Laden der Bridge." : EndIf
+      Report = "FEHLGESCHLAGEN | Bridge: " + Message : SetGadgetText(#Report, Report)
+      !document.body.setAttribute('data-phase043-benchmark-state', 'FAILED');
+    EndIf
+  EndIf
+EndProcedure
+
+Procedure ButtonEvent()
+  Select EventGadget()
+    Case #Run : StartBenchmark()
+    Case #Copy
+      !try { if (!navigator.clipboard) throw new Error('Zwischenablage nicht verfügbar'); navigator.clipboard.writeText(g_report).catch(e => alert('Kopieren fehlgeschlagen: ' + e.message)); } catch(e) { alert('Kopieren fehlgeschlagen: ' + e.message); }
+  EndSelect
+EndProcedure
+
+OpenWindow(0, 0, 0, 950, 690, "Phase 0.4.3 - Vergleichsbenchmark", #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+EditorGadget(#Report, 15, 15, 920, 590, #PB_Editor_ReadOnly)
+ButtonGadget(#Run, 15, 620, 250, 35, "Benchmark ausführen")
+ButtonGadget(#Copy, 280, 620, 250, 35, "Bericht kopieren")
+BindEvent(#PB_Event_Gadget, @ButtonEvent())
+BindEvent(#PB_Event_Timer, @TimerEvent())
+If SQLite::InitializeStatus() <> SQLite::#Init_Failed
+  SetGadgetText(#Report, "Bereit. Der Benchmark blockiert während der Messung die Oberfläche.")
+Else
+  DisableGadget(#Run, #True)
+  SetGadgetText(#Report, "Lokale SQLCipher-Bridge wird geladen ...")
+  LoadStarted = ElapsedMilliseconds()
+  !globalThis.SQLCipherPhase043BenchLoad = { status: 1, error: '' };
+  !try { const script = document.createElement('script'); script.src = 'phase042-assets/src/spiderbasic-bridge.js'; script.onload = () => { const load = globalThis.SQLCipherPhase043BenchLoad; if (globalThis.SQLCipherPhase042) load.status = 2; else { load.status = 3; load.error = 'Bridge-Namensraum fehlt.'; } }; script.onerror = () => { const load = globalThis.SQLCipherPhase043BenchLoad; load.status = 3; load.error = 'Bridge nicht verfügbar. Build-Phase042.ps1 ausführen.'; }; document.head.appendChild(script); } catch(e) { globalThis.SQLCipherPhase043BenchLoad.status = 3; globalThis.SQLCipherPhase043BenchLoad.error = String(e.message); }
+  AddWindowTimer(0, 62, 50)
+EndIf

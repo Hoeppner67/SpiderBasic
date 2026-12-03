@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline API reference and developer guide for SecureSQLite and SpiderBasic 4.00.">
+  <title>SecureSQLite reference — SecureSQLite 1.0.0</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/search-index.js"></script>
+  <script defer src="../assets/documentation.js"></script>
+</head>
+<body data-language-root="">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span>SecureSQLite <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="active" href="index.html">Overview</a><a class="" href="commands/index.html">Commands and constants</a><a class="" href="guides/index.html">Guides</a><a class="" href="examples/index.html">Examples</a><a class="" href="license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../de/index.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="active" href="index.html">Overview</a><a class="" href="commands/index.html">Commands and constants</a><a class="" href="guides/index.html">Guides</a><a class="" href="examples/index.html">Examples</a><a class="" href="license/index.html">License</a>
+      <hr>
+      
+      <a href="commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="commands/index.html#all-constants">Constants and errors</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, and topics …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>SecureSQLite 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      
+<section class="hero"><p class="eyebrow">DEVELOPER DOCUMENTATION</p><h1>SecureSQLite reference</h1><p class="hero-lead">Offline developer guide and complete API reference for SecureSQLite and SpiderBasic 4.00.</p><div class="hero-actions"><a class="button primary" href="commands/index.html">Commands and constants</a><a class="button secondary" href="guides/index.html">Guides</a></div></section>
+<section class="content-section intro-copy"><h2>About this reference</h2><p>This standalone documentation follows the WebUI documentation structure, design, navigation, and technical implementation. All reference pages, search, syntax highlighting, and copy controls are available locally.</p><p>The examples in this documentation are intended to be run in the SpiderBasic IDE with the debugger enabled. Results are displayed in the debug window.</p><p>Use synthetic test data only. This release is not intended for unrestricted production approval.</p></section>
+<section class="content-section"><h2>API topics</h2><div class="chapter-grid"><article class="chapter-card"><h2><a href="commands/index.html#initialization">Initialization</a></h2><p>Initialization and runtime status. · 6 procedures</p></article><article class="chapter-card"><h2><a href="commands/index.html#browser-compatibility">Browser Compatibility</a></h2><p>Check browser prerequisites before initializing the runtime. · 2 procedures</p></article><article class="chapter-card"><h2><a href="commands/index.html#database-management">Database Management</a></h2><p>Create and open protected databases. · 2 procedures</p></article><article class="chapter-card"><h2><a href="commands/index.html#database-inspection">Database Inspection</a></h2><p>Inspect storage structure without a password. · 1 procedure</p></article><article class="chapter-card"><h2><a href="commands/index.html#session-management">Session Management</a></h2><p>Read session state and close sessions safely. · 3 procedures</p></article><article class="chapter-card"><h2><a href="commands/index.html#job-management">Job Management</a></h2><p>Observe, read, and release asynchronous jobs. · 12 procedures</p></article><article class="chapter-card"><h2><a href="commands/index.html#sql-statements">SQL Statements</a></h2><p>Execute one SQL statement or query per job. · 2 procedures</p></article><article class="chapter-card"><h2><a href="commands/index.html#parameter-binding">Parameter Binding</a></h2><p>Bind copied, typed SQL values. · 5 procedures</p></article><article class="chapter-card"><h2><a href="commands/index.html#query-results">Query Results</a></h2><p>Read typed results owned by a completed query job. · 8 procedures</p></article><article class="chapter-card"><h2><a href="commands/index.html#persistent-storage">Persistent Storage</a></h2><p>Authenticate and persist database snapshots. · 1 procedure</p></article><article class="chapter-card"><h2><a href="commands/index.html#commit-resolution">Commit Resolution</a></h2><p>Resolve an ambiguous persistence outcome. · 1 procedure</p></article><article class="chapter-card"><h2><a href="commands/index.html#password-management">Password Management</a></h2><p>Re-authenticate and re-wrap the database key. · 1 procedure</p></article><article class="chapter-card"><h2><a href="commands/index.html#backup-and-restore">Backup and Restore</a></h2><p>Export, validate, and import authenticated backups. · 4 procedures</p></article></div></section>
+<section class="content-section"><h2>Quick start</h2><p>Call <code>IsSupported()</code> before initialization when an early compatibility decision is needed. Register <code>BindASync(@DatabaseEvent())</code>, implement <code>AsyncType()</code> in the procedure, then call <code>Initialize()</code> once. Follow <code>#Async_Initialized</code> before starting database operations. Read event results before starting dependent operations. Low-level <code>JobStatus()</code> and <code>FinishJob()</code> remain explicit exceptions.</p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">If SQLite::IsSupported() = #False
+  Debug SQLite::MissingFeatures()
+Else
+  Started = SQLite::Initialize()
+  ; Poll InitializeStatus() until #Init_Ready or #Init_Failed.
+EndIf</code></pre></div></section>
+<section class="content-section"><h2>Documentation coverage</h2><p>48 public procedures · 29 public constants · 19 guides</p><p>Every command page includes syntax, description, parameters, return value, notes, error codes, example, cross-references, and platform information.</p></section>
+
+      <footer class="footer"><p>This documentation uses only local relative resources and works offline. No external connection is required.</p><p>SecureSQLite 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

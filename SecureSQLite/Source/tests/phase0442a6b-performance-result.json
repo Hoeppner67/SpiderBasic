@@ -1,0 +1,1752 @@
+{
+  "phase": "0.4.4.2a.6b",
+  "capturedAt": "2026-11-26T16:27:57.296Z",
+  "candidate": "C:\\Users\\Thors\\Documents\\Entwicklung\\SpiderBasic\\evaluation\\sqlcipher-wasm\\dist\\phase0442a5\\sqlcipher.mjs",
+  "candidateSha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3",
+  "runtime": {
+    "platform": "win32",
+    "architecture": "x64",
+    "node": "v24.18.0",
+    "sqlite": "3.54.1",
+    "sqlcipher": "4.20.0 community",
+    "repeats": 5,
+    "warmups": 1,
+    "writeCount": 100,
+    "memoryNote": "RSS/heap/WASM heap are sampled before and after each operation; they are not operation peak-memory measurements."
+  },
+  "writeOperations": [
+    {
+      "name": "100 autocommit writes",
+      "samples": 5,
+      "milliseconds": {
+        "minMs": 37.687,
+        "medianMs": 39.718,
+        "maxMs": 64.213
+      },
+      "details": [
+        {
+          "elapsedMs": 59.709,
+          "writes": 100,
+          "transactional": false
+        },
+        {
+          "elapsedMs": 64.20080000000002,
+          "writes": 100,
+          "transactional": false
+        },
+        {
+          "elapsedMs": 37.678200000000004,
+          "writes": 100,
+          "transactional": false
+        },
+        {
+          "elapsedMs": 38.1662,
+          "writes": 100,
+          "transactional": false
+        },
+        {
+          "elapsedMs": 39.70779999999991,
+          "writes": 100,
+          "transactional": false
+        }
+      ],
+      "memory": [
+        {
+          "before": {
+            "rssBytes": 111665152,
+            "heapUsedBytes": 11372216,
+            "externalBytes": 34480717,
+            "arrayBuffersBytes": 8811184,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          },
+          "after": {
+            "rssBytes": 92839936,
+            "heapUsedBytes": 11189816,
+            "externalBytes": 35300065,
+            "arrayBuffersBytes": 9630492,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          }
+        },
+        {
+          "before": {
+            "rssBytes": 93769728,
+            "heapUsedBytes": 11348736,
+            "externalBytes": 35360041,
+            "arrayBuffersBytes": 9690468,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          },
+          "after": {
+            "rssBytes": 87244800,
+            "heapUsedBytes": 11278304,
+            "externalBytes": 35350301,
+            "arrayBuffersBytes": 9680728,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          }
+        },
+        {
+          "before": {
+            "rssBytes": 87265280,
+            "heapUsedBytes": 11397544,
+            "externalBytes": 35410277,
+            "arrayBuffersBytes": 9740704,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          },
+          "after": {
+            "rssBytes": 86691840,
+            "heapUsedBytes": 11315816,
+            "externalBytes": 35350301,
+            "arrayBuffersBytes": 9680728,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          }
+        },
+        {
+          "before": {
+            "rssBytes": 86704128,
+            "heapUsedBytes": 11432904,
+            "externalBytes": 35410277,
+            "arrayBuffersBytes": 9740704,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          },
+          "after": {
+            "rssBytes": 90542080,
+            "heapUsedBytes": 11384608,
+            "externalBytes": 35344153,
+            "arrayBuffersBytes": 9674580,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          }
+        },
+        {
+          "before": {
+            "rssBytes": 90157056,
+            "heapUsedBytes": 11499008,
+            "externalBytes": 35404129,
+            "arrayBuffersBytes": 9734556,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          },
+          "after": {
+            "rssBytes": 87527424,
+            "heapUsedBytes": 11340032,
+            "externalBytes": 35282661,
+            "arrayBuffersBytes": 9613088,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          }
+        }
+      ]
+    },
+    {
+      "name": "100 writes in one transaction",
+      "samples": 5,
+      "milliseconds": {
+        "minMs": 1.265,
+        "medianMs": 1.626,
+        "maxMs": 2.005
+      },
+      "details": [
+        {
+          "elapsedMs": 1.258100000000013,
+          "writes": 100,
+          "transactional": true
+        },
+        {
+          "elapsedMs": 1.3242999999999938,
+          "writes": 100,
+          "transactional": true
+        },
+        {
+          "elapsedMs": 1.9829999999999472,
+          "writes": 100,
+          "transactional": true
+        },
+        {
+          "elapsedMs": 1.7923000000000684,
+          "writes": 100,
+          "transactional": true
+        },
+        {
+          "elapsedMs": 1.6176000000000386,
+          "writes": 100,
+          "transactional": true
+        }
+      ],
+      "memory": [
+        {
+          "before": {
+            "rssBytes": 87990272,
+            "heapUsedBytes": 11917584,
+            "externalBytes": 35436433,
+            "arrayBuffersBytes": 9766860,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          },
+          "after": {
+            "rssBytes": 89346048,
+            "heapUsedBytes": 12182112,
+            "externalBytes": 35470253,
+            "arrayBuffersBytes": 9800680,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          }
+        },
+        {
+          "before": {
+            "rssBytes": 86290432,
+            "heapUsedBytes": 10289120,
+            "externalBytes": 35530229,
+            "arrayBuffersBytes": 7438368,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          },
+          "after": {
+            "rssBytes": 86183936,
+            "heapUsedBytes": 10557792,
+            "externalBytes": 33141761,
+            "arrayBuffersBytes": 7472188,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          }
+        },
+        {
+          "before": {
+            "rssBytes": 85680128,
+            "heapUsedBytes": 10675072,
+            "externalBytes": 33201737,
+            "arrayBuffersBytes": 7532164,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          },
+          "after": {
+            "rssBytes": 85782528,
+            "heapUsedBytes": 10940640,
+            "externalBytes": 33235557,
+            "arrayBuffersBytes": 7565984,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          }
+        },
+        {
+          "before": {
+            "rssBytes": 85839872,
+            "heapUsedBytes": 11057336,
+            "externalBytes": 33295533,
+            "arrayBuffersBytes": 7625960,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          },
+          "after": {
+            "rssBytes": 86216704,
+            "heapUsedBytes": 11320480,
+            "externalBytes": 33329353,
+            "arrayBuffersBytes": 7659780,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          }
+        },
+        {
+          "before": {
+            "rssBytes": 87212032,
+            "heapUsedBytes": 11437776,
+            "externalBytes": 33389329,
+            "arrayBuffersBytes": 7719756,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          },
+          "after": {
+            "rssBytes": 88961024,
+            "heapUsedBytes": 11700952,
+            "externalBytes": 33423149,
+            "arrayBuffersBytes": 7753576,
+            "wasmMemoryBytes": 16777216,
+            "processMaxRssPlatformUnits": 116856
+          }
+        }
+      ]
+    }
+  ],
+  "sizes": [
+    {
+      "payloadBytes": 65536,
+      "snapshotCreation": {
+        "name": "snapshot creation for 65536 payload bytes",
+        "samples": 5,
+        "milliseconds": {
+          "minMs": 1.795,
+          "medianMs": 2.113,
+          "maxMs": 2.406
+        },
+        "details": [
+          {
+            "snapshotBytes": 77912
+          },
+          {
+            "snapshotBytes": 77912
+          },
+          {
+            "snapshotBytes": 77912
+          },
+          {
+            "snapshotBytes": 77912
+          },
+          {
+            "snapshotBytes": 77912
+          }
+        ],
+        "memory": [
+          {
+            "before": {
+              "rssBytes": 92827648,
+              "heapUsedBytes": 10528816,
+              "externalBytes": 33765528,
+              "arrayBuffersBytes": 8086366,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 93585408,
+              "heapUsedBytes": 10612168,
+              "externalBytes": 33999452,
+              "arrayBuffersBytes": 8320226,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 94715904,
+              "heapUsedBytes": 10750888,
+              "externalBytes": 34322624,
+              "arrayBuffersBytes": 8643398,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 95444992,
+              "heapUsedBytes": 10849896,
+              "externalBytes": 34556548,
+              "arrayBuffersBytes": 8877258,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 95875072,
+              "heapUsedBytes": 11015968,
+              "externalBytes": 34879720,
+              "arrayBuffersBytes": 9200430,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 96272384,
+              "heapUsedBytes": 11098776,
+              "externalBytes": 35113644,
+              "arrayBuffersBytes": 9434290,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 88969216,
+              "heapUsedBytes": 11238392,
+              "externalBytes": 35436816,
+              "arrayBuffersBytes": 9757462,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 89280512,
+              "heapUsedBytes": 11335064,
+              "externalBytes": 35670740,
+              "arrayBuffersBytes": 9991322,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 89772032,
+              "heapUsedBytes": 11473672,
+              "externalBytes": 35993912,
+              "arrayBuffersBytes": 10314494,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 90071040,
+              "heapUsedBytes": 11566408,
+              "externalBytes": 36227836,
+              "arrayBuffersBytes": 10548354,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          }
+        ]
+      },
+      "hmac": {
+        "name": "standalone HMAC create/verify for 65536 encrypted bytes",
+        "samples": 5,
+        "createTotalMs": {
+          "minMs": 0.427,
+          "medianMs": 0.626,
+          "maxMs": 0.88
+        },
+        "createHmacMs": {
+          "minMs": 0.1,
+          "medianMs": 0.118,
+          "maxMs": 0.367
+        },
+        "verifyTotalMs": {
+          "minMs": 0.432,
+          "medianMs": 0.518,
+          "maxMs": 1.039
+        },
+        "verifyHmacMs": {
+          "minMs": 0.103,
+          "medianMs": 0.142,
+          "maxMs": 0.18
+        },
+        "details": [
+          {
+            "createTotalMs": 0.6589000000000169,
+            "createHmacMs": 0.20259999999996126,
+            "verifyTotalMs": 0.6064000000000078,
+            "verifyHmacMs": 0.17980000000000018
+          },
+          {
+            "createTotalMs": 0.8799000000000206,
+            "createHmacMs": 0.3673999999999751,
+            "verifyTotalMs": 1.0394000000000005,
+            "verifyHmacMs": 0.15650000000005093
+          },
+          {
+            "createTotalMs": 0.6262000000000398,
+            "createHmacMs": 0.09990000000004784,
+            "verifyTotalMs": 0.5176999999999907,
+            "verifyHmacMs": 0.14229999999997744
+          },
+          {
+            "createTotalMs": 0.5207000000000335,
+            "createHmacMs": 0.09990000000004784,
+            "verifyTotalMs": 0.43230000000005475,
+            "verifyHmacMs": 0.10310000000004038
+          },
+          {
+            "createTotalMs": 0.4270000000000209,
+            "createHmacMs": 0.11750000000006366,
+            "verifyTotalMs": 0.48099999999999454,
+            "verifyHmacMs": 0.11599999999998545
+          }
+        ]
+      },
+      "restore": {
+        "name": "authenticated restore for 65536 payload bytes",
+        "samples": 5,
+        "milliseconds": {
+          "minMs": 3.03,
+          "medianMs": 3.32,
+          "maxMs": 5.658
+        },
+        "details": [
+          {
+            "restoredPayloadBytes": 65536
+          },
+          {
+            "restoredPayloadBytes": 65536
+          },
+          {
+            "restoredPayloadBytes": 65536
+          },
+          {
+            "restoredPayloadBytes": 65536
+          },
+          {
+            "restoredPayloadBytes": 65536
+          }
+        ],
+        "memory": [
+          {
+            "before": {
+              "rssBytes": 87695360,
+              "heapUsedBytes": 10562496,
+              "externalBytes": 37653704,
+              "arrayBuffersBytes": 8345648,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 88059904,
+              "heapUsedBytes": 10699216,
+              "externalBytes": 33832632,
+              "arrayBuffersBytes": 8153438,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 88653824,
+              "heapUsedBytes": 10971384,
+              "externalBytes": 34389728,
+              "arrayBuffersBytes": 8710470,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 88969216,
+              "heapUsedBytes": 11106080,
+              "externalBytes": 34701404,
+              "arrayBuffersBytes": 9022114,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 89477120,
+              "heapUsedBytes": 11560248,
+              "externalBytes": 35258500,
+              "arrayBuffersBytes": 9579146,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 89804800,
+              "heapUsedBytes": 11491720,
+              "externalBytes": 35570176,
+              "arrayBuffersBytes": 9890790,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 89804800,
+              "heapUsedBytes": 11731024,
+              "externalBytes": 36127272,
+              "arrayBuffersBytes": 10447822,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 90456064,
+              "heapUsedBytes": 11881864,
+              "externalBytes": 36438948,
+              "arrayBuffersBytes": 10759466,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 91480064,
+              "heapUsedBytes": 12121296,
+              "externalBytes": 36996044,
+              "arrayBuffersBytes": 11316498,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 91803648,
+              "heapUsedBytes": 12254088,
+              "externalBytes": 37307720,
+              "arrayBuffersBytes": 11628142,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          }
+        ]
+      }
+    },
+    {
+      "payloadBytes": 1048576,
+      "snapshotCreation": {
+        "name": "snapshot creation for 1048576 payload bytes",
+        "samples": 5,
+        "milliseconds": {
+          "minMs": 10.354,
+          "medianMs": 12.04,
+          "maxMs": 14.726
+        },
+        "details": [
+          {
+            "snapshotBytes": 1081432
+          },
+          {
+            "snapshotBytes": 1081432
+          },
+          {
+            "snapshotBytes": 1081432
+          },
+          {
+            "snapshotBytes": 1081432
+          },
+          {
+            "snapshotBytes": 1081432
+          }
+        ],
+        "memory": [
+          {
+            "before": {
+              "rssBytes": 101634048,
+              "heapUsedBytes": 11590096,
+              "externalBytes": 44642360,
+              "arrayBuffersBytes": 18962622,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 104898560,
+              "heapUsedBytes": 11705112,
+              "externalBytes": 47886844,
+              "arrayBuffersBytes": 22207042,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 108056576,
+              "heapUsedBytes": 11883928,
+              "externalBytes": 51224672,
+              "arrayBuffersBytes": 25544870,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 109588480,
+              "heapUsedBytes": 10417392,
+              "externalBytes": 54469156,
+              "arrayBuffersBytes": 27408872,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 97042432,
+              "heapUsedBytes": 10598672,
+              "externalBytes": 40484790,
+              "arrayBuffersBytes": 14805628,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 100298752,
+              "heapUsedBytes": 10713512,
+              "externalBytes": 43729274,
+              "arrayBuffersBytes": 18050048,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 103096320,
+              "heapUsedBytes": 10892560,
+              "externalBytes": 47067102,
+              "arrayBuffersBytes": 21387876,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 104370176,
+              "heapUsedBytes": 10414528,
+              "externalBytes": 50311586,
+              "arrayBuffersBytes": 21294468,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 96387072,
+              "heapUsedBytes": 10595552,
+              "externalBytes": 40484790,
+              "arrayBuffersBytes": 14805628,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 99643392,
+              "heapUsedBytes": 10710360,
+              "externalBytes": 43729274,
+              "arrayBuffersBytes": 18050048,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          }
+        ]
+      },
+      "hmac": {
+        "name": "standalone HMAC create/verify for 1048576 encrypted bytes",
+        "samples": 5,
+        "createTotalMs": {
+          "minMs": 2.511,
+          "medianMs": 2.812,
+          "maxMs": 2.919
+        },
+        "createHmacMs": {
+          "minMs": 1.232,
+          "medianMs": 1.396,
+          "maxMs": 1.461
+        },
+        "verifyTotalMs": {
+          "minMs": 2.513,
+          "medianMs": 3.029,
+          "maxMs": 3.339
+        },
+        "verifyHmacMs": {
+          "minMs": 1.278,
+          "medianMs": 1.524,
+          "maxMs": 1.704
+        },
+        "details": [
+          {
+            "createTotalMs": 2.8119000000001506,
+            "createHmacMs": 1.4019000000000688,
+            "verifyTotalMs": 2.5126999999999953,
+            "verifyHmacMs": 1.2781999999999698
+          },
+          {
+            "createTotalMs": 2.5108000000000175,
+            "createHmacMs": 1.232300000000123,
+            "verifyTotalMs": 3.2491999999999734,
+            "verifyHmacMs": 1.590599999999995
+          },
+          {
+            "createTotalMs": 2.883399999999938,
+            "createHmacMs": 1.3958999999999833,
+            "verifyTotalMs": 3.0286000000000968,
+            "verifyHmacMs": 1.5236999999999625
+          },
+          {
+            "createTotalMs": 2.9192999999997937,
+            "createHmacMs": 1.4609000000000378,
+            "verifyTotalMs": 2.858400000000074,
+            "verifyHmacMs": 1.4458999999999378
+          },
+          {
+            "createTotalMs": 2.6368999999999687,
+            "createHmacMs": 1.3266999999998461,
+            "verifyTotalMs": 3.3392999999998665,
+            "verifyHmacMs": 1.7039999999999509
+          }
+        ]
+      },
+      "restore": {
+        "name": "authenticated restore for 1048576 payload bytes",
+        "samples": 5,
+        "milliseconds": {
+          "minMs": 22.165,
+          "medianMs": 23.731,
+          "maxMs": 37.755
+        },
+        "details": [
+          {
+            "restoredPayloadBytes": 1048576
+          },
+          {
+            "restoredPayloadBytes": 1048576
+          },
+          {
+            "restoredPayloadBytes": 1048576
+          },
+          {
+            "restoredPayloadBytes": 1048576
+          },
+          {
+            "restoredPayloadBytes": 1048576
+          }
+        ],
+        "memory": [
+          {
+            "before": {
+              "rssBytes": 98426880,
+              "heapUsedBytes": 10535512,
+              "externalBytes": 42647622,
+              "arrayBuffersBytes": 16968460,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 102830080,
+              "heapUsedBytes": 10733384,
+              "externalBytes": 46973378,
+              "arrayBuffersBytes": 21294184,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 109281280,
+              "heapUsedBytes": 11047288,
+              "externalBytes": 53555690,
+              "arrayBuffersBytes": 27876432,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 96669696,
+              "heapUsedBytes": 10600072,
+              "externalBytes": 57881446,
+              "arrayBuffersBytes": 14712024,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 103399424,
+              "heapUsedBytes": 10918472,
+              "externalBytes": 46973466,
+              "arrayBuffersBytes": 21294272,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 107745280,
+              "heapUsedBytes": 11119896,
+              "externalBytes": 51299222,
+              "arrayBuffersBytes": 25619996,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 96964608,
+              "heapUsedBytes": 6432280,
+              "externalBytes": 43729054,
+              "arrayBuffersBytes": 18049892,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 101367808,
+              "heapUsedBytes": 6631744,
+              "externalBytes": 48054810,
+              "arrayBuffersBytes": 22375616,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 107368448,
+              "heapUsedBytes": 6941960,
+              "externalBytes": 54637122,
+              "arrayBuffersBytes": 28957864,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            },
+            "after": {
+              "rssBytes": 111726592,
+              "heapUsedBytes": 7137096,
+              "externalBytes": 58962878,
+              "arrayBuffersBytes": 33283588,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 116856
+            }
+          }
+        ]
+      }
+    },
+    {
+      "payloadBytes": 8388608,
+      "snapshotCreation": {
+        "name": "snapshot creation for 8388608 payload bytes",
+        "samples": 5,
+        "milliseconds": {
+          "minMs": 154.773,
+          "medianMs": 167.006,
+          "maxMs": 204.182
+        },
+        "details": [
+          {
+            "snapshotBytes": 8573016
+          },
+          {
+            "snapshotBytes": 8573016
+          },
+          {
+            "snapshotBytes": 8573016
+          },
+          {
+            "snapshotBytes": 8573016
+          },
+          {
+            "snapshotBytes": 8573016
+          }
+        ],
+        "memory": [
+          {
+            "before": {
+              "rssBytes": 129748992,
+              "heapUsedBytes": 6361712,
+              "externalBytes": 67743818,
+              "arrayBuffersBytes": 42067318,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            },
+            "after": {
+              "rssBytes": 155021312,
+              "heapUsedBytes": 7001128,
+              "externalBytes": 93463054,
+              "arrayBuffersBytes": 67786490,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 148701184,
+              "heapUsedBytes": 6470192,
+              "externalBytes": 87164042,
+              "arrayBuffersBytes": 61487542,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            },
+            "after": {
+              "rssBytes": 128958464,
+              "heapUsedBytes": 6276832,
+              "externalBytes": 67176114,
+              "arrayBuffersBytes": 41499550,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 200450048,
+              "heapUsedBytes": 6771280,
+              "externalBytes": 138526971,
+              "arrayBuffersBytes": 112850407,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            },
+            "after": {
+              "rssBytes": 128532480,
+              "heapUsedBytes": 6792328,
+              "externalBytes": 67194618,
+              "arrayBuffersBytes": 41518054,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 129073152,
+              "heapUsedBytes": 6381296,
+              "externalBytes": 67743818,
+              "arrayBuffersBytes": 42067318,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            },
+            "after": {
+              "rssBytes": 154931200,
+              "heapUsedBytes": 7001792,
+              "externalBytes": 93463054,
+              "arrayBuffersBytes": 67786490,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 148561920,
+              "heapUsedBytes": 6477928,
+              "externalBytes": 87164042,
+              "arrayBuffersBytes": 61487542,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            },
+            "after": {
+              "rssBytes": 128667648,
+              "heapUsedBytes": 6284568,
+              "externalBytes": 67176114,
+              "arrayBuffersBytes": 41499550,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            }
+          }
+        ]
+      },
+      "hmac": {
+        "name": "standalone HMAC create/verify for 8388608 encrypted bytes",
+        "samples": 5,
+        "createTotalMs": {
+          "minMs": 15.488,
+          "medianMs": 18.278,
+          "maxMs": 24.433
+        },
+        "createHmacMs": {
+          "minMs": 9.15,
+          "medianMs": 11.218,
+          "maxMs": 15.867
+        },
+        "verifyTotalMs": {
+          "minMs": 18.447,
+          "medianMs": 20.619,
+          "maxMs": 23.101
+        },
+        "verifyHmacMs": {
+          "minMs": 9.447,
+          "medianMs": 11.081,
+          "maxMs": 14.164
+        },
+        "details": [
+          {
+            "createTotalMs": 18.27769999999964,
+            "createHmacMs": 11.21769999999924,
+            "verifyTotalMs": 19.03740000000016,
+            "verifyHmacMs": 10.92280000000028
+          },
+          {
+            "createTotalMs": 16.047599999999875,
+            "createHmacMs": 9.757900000000518,
+            "verifyTotalMs": 23.100899999999456,
+            "verifyHmacMs": 11.081100000000333
+          },
+          {
+            "createTotalMs": 24.432700000000295,
+            "createHmacMs": 15.866500000000087,
+            "verifyTotalMs": 20.618800000000192,
+            "verifyHmacMs": 12.160799999999654
+          },
+          {
+            "createTotalMs": 15.487600000000384,
+            "createHmacMs": 9.149699999999939,
+            "verifyTotalMs": 18.447400000000016,
+            "verifyHmacMs": 9.447199999999611
+          },
+          {
+            "createTotalMs": 18.80450000000019,
+            "createHmacMs": 11.761200000000827,
+            "verifyTotalMs": 22.955299999999625,
+            "verifyHmacMs": 14.164400000000569
+          }
+        ]
+      },
+      "restore": {
+        "name": "authenticated restore for 8388608 payload bytes",
+        "samples": 5,
+        "milliseconds": {
+          "minMs": 152.89,
+          "medianMs": 157.792,
+          "maxMs": 167.302
+        },
+        "details": [
+          {
+            "restoredPayloadBytes": 8388608
+          },
+          {
+            "restoredPayloadBytes": 8388608
+          },
+          {
+            "restoredPayloadBytes": 8388608
+          },
+          {
+            "restoredPayloadBytes": 8388608
+          },
+          {
+            "restoredPayloadBytes": 8388608
+          }
+        ],
+        "memory": [
+          {
+            "before": {
+              "rssBytes": 137191424,
+              "heapUsedBytes": 6309856,
+              "externalBytes": 75749154,
+              "arrayBuffersBytes": 50072622,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            },
+            "after": {
+              "rssBytes": 171565056,
+              "heapUsedBytes": 6976776,
+              "externalBytes": 110041246,
+              "arrayBuffersBytes": 84364682,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 176812032,
+              "heapUsedBytes": 7036256,
+              "externalBytes": 115457274,
+              "arrayBuffersBytes": 89780742,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            },
+            "after": {
+              "rssBytes": 154337280,
+              "heapUsedBytes": 6914024,
+              "externalBytes": 92895058,
+              "arrayBuffersBytes": 67218526,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 160358400,
+              "heapUsedBytes": 6960864,
+              "externalBytes": 99018780,
+              "arrayBuffersBytes": 73342248,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            },
+            "after": {
+              "rssBytes": 145788928,
+              "heapUsedBytes": 6770856,
+              "externalBytes": 133310872,
+              "arrayBuffersBytes": 58645338,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 204800
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 145539072,
+              "heapUsedBytes": 6809584,
+              "externalBytes": 84340618,
+              "arrayBuffersBytes": 58664086,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 211980
+            },
+            "after": {
+              "rssBytes": 179978240,
+              "heapUsedBytes": 7475144,
+              "externalBytes": 118632710,
+              "arrayBuffersBytes": 92956146,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 211980
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 145739776,
+              "heapUsedBytes": 6314064,
+              "externalBytes": 84322114,
+              "arrayBuffersBytes": 58645582,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 211980
+            },
+            "after": {
+              "rssBytes": 180113408,
+              "heapUsedBytes": 6982256,
+              "externalBytes": 118614206,
+              "arrayBuffersBytes": 92937642,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 211980
+            }
+          }
+        ]
+      }
+    },
+    {
+      "payloadBytes": 33554432,
+      "snapshotCreation": {
+        "name": "snapshot creation for 33554432 payload bytes",
+        "samples": 5,
+        "milliseconds": {
+          "minMs": 615.352,
+          "medianMs": 629.376,
+          "maxMs": 785.626
+        },
+        "details": [
+          {
+            "snapshotBytes": 34267224
+          },
+          {
+            "snapshotBytes": 34267224
+          },
+          {
+            "snapshotBytes": 34267224
+          },
+          {
+            "snapshotBytes": 34267224
+          },
+          {
+            "snapshotBytes": 34267224
+          }
+        ],
+        "memory": [
+          {
+            "before": {
+              "rssBytes": 154034176,
+              "heapUsedBytes": 6346160,
+              "externalBytes": 154160703,
+              "arrayBuffersBytes": 42978108,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 320836
+            },
+            "after": {
+              "rssBytes": 256987136,
+              "heapUsedBytes": 6313384,
+              "externalBytes": 171428740,
+              "arrayBuffersBytes": 145752176,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 320836
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 155234304,
+              "heapUsedBytes": 6350352,
+              "externalBytes": 154160703,
+              "arrayBuffersBytes": 42978108,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 320836
+            },
+            "after": {
+              "rssBytes": 258052096,
+              "heapUsedBytes": 6315728,
+              "externalBytes": 171428740,
+              "arrayBuffersBytes": 145752176,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 320836
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 155557888,
+              "heapUsedBytes": 6350728,
+              "externalBytes": 128942315,
+              "arrayBuffersBytes": 42978108,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 320956
+            },
+            "after": {
+              "rssBytes": 258371584,
+              "heapUsedBytes": 6317368,
+              "externalBytes": 171428740,
+              "arrayBuffersBytes": 145752176,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 320956
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 155574272,
+              "heapUsedBytes": 6352120,
+              "externalBytes": 128942315,
+              "arrayBuffersBytes": 42978108,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 320956
+            },
+            "after": {
+              "rssBytes": 258387968,
+              "heapUsedBytes": 6317440,
+              "externalBytes": 171428740,
+              "arrayBuffersBytes": 145752176,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 320956
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 154263552,
+              "heapUsedBytes": 6353520,
+              "externalBytes": 154160703,
+              "arrayBuffersBytes": 42978108,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 320972
+            },
+            "after": {
+              "rssBytes": 257134592,
+              "heapUsedBytes": 6319144,
+              "externalBytes": 171428740,
+              "arrayBuffersBytes": 145752176,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 320972
+            }
+          }
+        ]
+      },
+      "hmac": {
+        "name": "standalone HMAC create/verify for 33554432 encrypted bytes",
+        "samples": 5,
+        "createTotalMs": {
+          "minMs": 66.592,
+          "medianMs": 68.189,
+          "maxMs": 72.492
+        },
+        "createHmacMs": {
+          "minMs": 38.143,
+          "medianMs": 38.474,
+          "maxMs": 38.874
+        },
+        "verifyTotalMs": {
+          "minMs": 64.943,
+          "medianMs": 67.469,
+          "maxMs": 76.707
+        },
+        "verifyHmacMs": {
+          "minMs": 35.83,
+          "medianMs": 40.059,
+          "maxMs": 41.017
+        },
+        "details": [
+          {
+            "createTotalMs": 66.77030000000013,
+            "createHmacMs": 38.25079999999798,
+            "verifyTotalMs": 76.70670000000246,
+            "verifyHmacMs": 40.998999999999796
+          },
+          {
+            "createTotalMs": 69.23419999999896,
+            "createHmacMs": 38.817299999998795,
+            "verifyTotalMs": 67.46860000000015,
+            "verifyHmacMs": 38.88999999999942
+          },
+          {
+            "createTotalMs": 66.59170000000086,
+            "createHmacMs": 38.47439999999915,
+            "verifyTotalMs": 64.94340000000011,
+            "verifyHmacMs": 35.83039999999892
+          },
+          {
+            "createTotalMs": 68.18870000000243,
+            "createHmacMs": 38.142799999997806,
+            "verifyTotalMs": 66.27670000000217,
+            "verifyHmacMs": 40.059000000001106
+          },
+          {
+            "createTotalMs": 72.49210000000312,
+            "createHmacMs": 38.87410000000091,
+            "verifyTotalMs": 73.85679999999775,
+            "verifyHmacMs": 41.01670000000013
+          }
+        ]
+      },
+      "restore": {
+        "name": "authenticated restore for 33554432 payload bytes",
+        "samples": 5,
+        "milliseconds": {
+          "minMs": 591.394,
+          "medianMs": 643.874,
+          "maxMs": 684.984
+        },
+        "details": [
+          {
+            "restoredPayloadBytes": 33554432
+          },
+          {
+            "restoredPayloadBytes": 33554432
+          },
+          {
+            "restoredPayloadBytes": 33554432
+          },
+          {
+            "restoredPayloadBytes": 33554432
+          },
+          {
+            "restoredPayloadBytes": 33554432
+          }
+        ],
+        "memory": [
+          {
+            "before": {
+              "rssBytes": 292392960,
+              "heapUsedBytes": 6327416,
+              "externalBytes": 205695932,
+              "arrayBuffersBytes": 180019400,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 354136
+            },
+            "after": {
+              "rssBytes": 326664192,
+              "heapUsedBytes": 8401888,
+              "externalBytes": 274230308,
+              "arrayBuffersBytes": 214286380,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 354136
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 325636096,
+              "heapUsedBytes": 6330856,
+              "externalBytes": 239963156,
+              "arrayBuffersBytes": 214286624,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 387804
+            },
+            "after": {
+              "rssBytes": 325742592,
+              "heapUsedBytes": 8404968,
+              "externalBytes": 274230308,
+              "arrayBuffersBytes": 214286380,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 387804
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 327196672,
+              "heapUsedBytes": 6333656,
+              "externalBytes": 239963156,
+              "arrayBuffersBytes": 214286624,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 388172
+            },
+            "after": {
+              "rssBytes": 327225344,
+              "heapUsedBytes": 8404936,
+              "externalBytes": 274230308,
+              "arrayBuffersBytes": 214286380,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 388172
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 327905280,
+              "heapUsedBytes": 6334032,
+              "externalBytes": 239963156,
+              "arrayBuffersBytes": 214286624,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 388664
+            },
+            "after": {
+              "rssBytes": 327917568,
+              "heapUsedBytes": 8405312,
+              "externalBytes": 274230308,
+              "arrayBuffersBytes": 214286380,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 388664
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 326758400,
+              "heapUsedBytes": 6334408,
+              "externalBytes": 239963156,
+              "arrayBuffersBytes": 214286624,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 388872
+            },
+            "after": {
+              "rssBytes": 326766592,
+              "heapUsedBytes": 8406784,
+              "externalBytes": 274230308,
+              "arrayBuffersBytes": 214286380,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 388872
+            }
+          }
+        ]
+      }
+    },
+    {
+      "payloadBytes": 67108864,
+      "snapshotCreation": {
+        "name": "snapshot creation for 67108864 payload bytes",
+        "samples": 5,
+        "milliseconds": {
+          "minMs": 1235.555,
+          "medianMs": 1380.846,
+          "maxMs": 1627.469
+        },
+        "details": [
+          {
+            "snapshotBytes": 68526168
+          },
+          {
+            "snapshotBytes": 68526168
+          },
+          {
+            "snapshotBytes": 68526168
+          },
+          {
+            "snapshotBytes": 68526168
+          },
+          {
+            "snapshotBytes": 68526168
+          }
+        ],
+        "memory": [
+          {
+            "before": {
+              "rssBytes": 224927744,
+              "heapUsedBytes": 6375824,
+              "externalBytes": 105541020,
+              "arrayBuffersBytes": 79864520,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 489064
+            },
+            "after": {
+              "rssBytes": 430657536,
+              "heapUsedBytes": 6331376,
+              "externalBytes": 311091984,
+              "arrayBuffersBytes": 285415420,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 489064
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 223862784,
+              "heapUsedBytes": 6378120,
+              "externalBytes": 227761468,
+              "arrayBuffersBytes": 79864520,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 489976
+            },
+            "after": {
+              "rssBytes": 429490176,
+              "heapUsedBytes": 6331904,
+              "externalBytes": 311091984,
+              "arrayBuffersBytes": 285415420,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 489976
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 224927744,
+              "heapUsedBytes": 6378496,
+              "externalBytes": 227761468,
+              "arrayBuffersBytes": 79864520,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 489976
+            },
+            "after": {
+              "rssBytes": 430518272,
+              "heapUsedBytes": 6332280,
+              "externalBytes": 311091984,
+              "arrayBuffersBytes": 285415420,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 489976
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 224964608,
+              "heapUsedBytes": 6378872,
+              "externalBytes": 227761468,
+              "arrayBuffersBytes": 79864520,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 489976
+            },
+            "after": {
+              "rssBytes": 430555136,
+              "heapUsedBytes": 6332712,
+              "externalBytes": 311091984,
+              "arrayBuffersBytes": 285415420,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 489976
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 224960512,
+              "heapUsedBytes": 6379248,
+              "externalBytes": 227761468,
+              "arrayBuffersBytes": 79864520,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 489976
+            },
+            "after": {
+              "rssBytes": 430551040,
+              "heapUsedBytes": 6333032,
+              "externalBytes": 311091984,
+              "arrayBuffersBytes": 285415420,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 489976
+            }
+          }
+        ]
+      },
+      "hmac": {
+        "name": "standalone HMAC create/verify for 67108864 encrypted bytes",
+        "samples": 5,
+        "createTotalMs": {
+          "minMs": 124.77,
+          "medianMs": 131.795,
+          "maxMs": 136.769
+        },
+        "createHmacMs": {
+          "minMs": 68.625,
+          "medianMs": 74.239,
+          "maxMs": 76.708
+        },
+        "verifyTotalMs": {
+          "minMs": 124.006,
+          "medianMs": 133.104,
+          "maxMs": 143.566
+        },
+        "verifyHmacMs": {
+          "minMs": 68.09,
+          "medianMs": 74.895,
+          "maxMs": 76.579
+        },
+        "details": [
+          {
+            "createTotalMs": 124.77019999999902,
+            "createHmacMs": 72.1929999999993,
+            "verifyTotalMs": 134.8272999999972,
+            "verifyHmacMs": 74.89480000000185
+          },
+          {
+            "createTotalMs": 133.2329000000027,
+            "createHmacMs": 68.62549999999464,
+            "verifyTotalMs": 129.79320000000007,
+            "verifyHmacMs": 75.86639999999898
+          },
+          {
+            "createTotalMs": 136.7693999999974,
+            "createHmacMs": 76.70820000000094,
+            "verifyTotalMs": 124.00559999999678,
+            "verifyHmacMs": 68.09040000000095
+          },
+          {
+            "createTotalMs": 131.79529999999795,
+            "createHmacMs": 74.23860000000423,
+            "verifyTotalMs": 133.1039000000019,
+            "verifyHmacMs": 74.67250000000058
+          },
+          {
+            "createTotalMs": 129.94920000000275,
+            "createHmacMs": 76.70729999999458,
+            "verifyTotalMs": 143.5656999999992,
+            "verifyHmacMs": 76.57890000000043
+          }
+        ]
+      },
+      "restore": {
+        "name": "authenticated restore for 67108864 payload bytes",
+        "samples": 5,
+        "milliseconds": {
+          "minMs": 1240.208,
+          "medianMs": 1327.871,
+          "maxMs": 1348.404
+        },
+        "details": [
+          {
+            "restoredPayloadBytes": 67108864
+          },
+          {
+            "restoredPayloadBytes": 67108864
+          },
+          {
+            "restoredPayloadBytes": 67108864
+          },
+          {
+            "restoredPayloadBytes": 67108864
+          },
+          {
+            "restoredPayloadBytes": 67108864
+          }
+        ],
+        "memory": [
+          {
+            "before": {
+              "rssBytes": 499863552,
+              "heapUsedBytes": 6350872,
+              "externalBytes": 379618120,
+              "arrayBuffersBytes": 353941588,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 556776
+            },
+            "after": {
+              "rssBytes": 568397824,
+              "heapUsedBytes": 6448232,
+              "externalBytes": 448143980,
+              "arrayBuffersBytes": 422467512,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 622000
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 566493184,
+              "heapUsedBytes": 6354504,
+              "externalBytes": 448144288,
+              "arrayBuffersBytes": 422467756,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 623716
+            },
+            "after": {
+              "rssBytes": 566509568,
+              "heapUsedBytes": 6448760,
+              "externalBytes": 448143980,
+              "arrayBuffersBytes": 422467512,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 623716
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 566464512,
+              "heapUsedBytes": 6355552,
+              "externalBytes": 448144288,
+              "arrayBuffersBytes": 422467756,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 623716
+            },
+            "after": {
+              "rssBytes": 566505472,
+              "heapUsedBytes": 6449136,
+              "externalBytes": 448143980,
+              "arrayBuffersBytes": 422467512,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 623716
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 566681600,
+              "heapUsedBytes": 6355312,
+              "externalBytes": 448144288,
+              "arrayBuffersBytes": 422467756,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 623716
+            },
+            "after": {
+              "rssBytes": 566718464,
+              "heapUsedBytes": 6449512,
+              "externalBytes": 448143980,
+              "arrayBuffersBytes": 422467512,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 623716
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 568111104,
+              "heapUsedBytes": 6357704,
+              "externalBytes": 448144288,
+              "arrayBuffersBytes": 422467756,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 623716
+            },
+            "after": {
+              "rssBytes": 568111104,
+              "heapUsedBytes": 6454736,
+              "externalBytes": 448143980,
+              "arrayBuffersBytes": 422467512,
+              "wasmMemoryBytes": 16777216,
+              "processMaxRssPlatformUnits": 623716
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

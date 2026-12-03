@@ -1,0 +1,7 @@
+diff --git a/build-openssl.sh b/build-openssl.sh
+--- a/build-openssl.sh
++++ b/build-openssl.sh
+@@ -30,2 +30,3 @@
+ echo "Extracting OpenSSL..."
+ tar xzf "${BUILD_BASE}/$OPENSSL_TAR" -C "$EMCC_BUILD_DIR"
++patch -d "$SRC_DIR" -p1 < "$ROOT_DIR/patches/openssl-359-emscripten-entropy.patch"

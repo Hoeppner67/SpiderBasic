@@ -1,0 +1,16 @@
+Zusammenfassung des vom Nutzer übermittelten F5-Berichts
+Anwendung: SQLite_TestSuite.sb
+Ausführung: interaktiv über SpiderBasic-IDE, F5
+Browserkennung: im Bericht nicht enthalten
+
+Initialisierung I-00 bis I-06: 7 bestanden
+Kompatibilität C-01 bis C-25: 25 bestanden
+Datentypen D-01 bis D-21: 21 bestanden
+Transaktionen T-01 bis T-23: 23 bestanden
+Fehlerbehandlung E-01 bis E-23: 23 bestanden
+SQL Q-01 bis Q-35: 35 bestanden
+
+Ergebnis: 134 bestanden, 0 fehlgeschlagen. Laufzeit: 543 ms
+
+Dies ist eine Zusammenfassung; der vollständige Einzelbericht wurde vom
+Nutzer im Gespräch übermittelt.

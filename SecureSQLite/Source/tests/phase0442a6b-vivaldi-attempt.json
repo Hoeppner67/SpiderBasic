@@ -1,0 +1,20 @@
+{
+  "phase": "0.4.4.2a.6b",
+  "capturedAt": "2026-11-26",
+  "status": "BLOCKED",
+  "browser": {
+    "name": "Vivaldi",
+    "version": "8.3.4191.47",
+    "executable": "C:\\Users\\Thors\\AppData\\Local\\Vivaldi\\Application\\vivaldi.exe"
+  },
+  "runner": "Chromium DevTools Protocol",
+  "testPage": "dist/phase0442a6b-spiderbasic/Phase0442a6b_SpiderBasicIntegrationTest.html",
+  "candidateLoaded": false,
+  "checksExecuted": 0,
+  "failure": "No DevTools response to Network.enable within the configured 12-second protocol timeout; the runner stopped before Page.navigate.",
+  "externalRequests": "Not observed because Network.enable did not complete; no zero-request claim is made.",
+  "cleanup": {
+    "testBrowserProcessesExited": true,
+    "temporaryProfileRemoved": true
+  }
+}

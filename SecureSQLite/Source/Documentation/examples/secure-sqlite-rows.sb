@@ -1,0 +1,12 @@
+XIncludeFile "SecureSQLite.pbi"
+Global Session.i, Database.s
+Procedure DatabaseEvent()
+  Select SQLite::AsyncType()
+    Case SQLite::#Async_Initialized : Database = "secure-sqlite-doc-rows-" + Str(ElapsedMilliseconds()) + "-" + Str(Random(999999)) : SQLite::Create(Database, "synthetic-documentation-password")
+    Case SQLite::#Async_Created : Session = SQLite::JobSession(SQLite::AsyncJob()) : SQLite::FinishJob(SQLite::AsyncJob()) : SQLite::Query(Session, "SELECT 1 AS example_row")
+    Case SQLite::#Async_QueryCompleted : Debug "Rows: " + Str(SQLite::Rows(SQLite::AsyncJob())) : SQLite::FinishJob(SQLite::AsyncJob())
+    Case SQLite::#Async_Error : Debug SQLite::AsyncResult()
+  EndSelect
+EndProcedure
+SQLite::BindASync(@DatabaseEvent())
+SQLite::Initialize()

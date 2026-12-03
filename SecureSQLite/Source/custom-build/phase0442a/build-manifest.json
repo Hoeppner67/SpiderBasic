@@ -1,0 +1,130 @@
+{
+  "phase": "0.4.4.2a",
+  "candidate": "phase0442a-clean",
+  "status": "isolated evaluation candidate; not production-approved",
+  "source": {
+    "portRepositoryHead": "ecb5b2d977b302ba7a94bd0bd0868433a2fdb627",
+    "portRepositoryBase": "sqlcipher-emsdk701-experiment",
+    "portWorkingTree": "fresh clone with local build patches applied; Git tree was dirty while build output directories were reset",
+    "sqlcipherVersion": "4.20.0",
+    "sqlcipherSourceCommit": "355d4db92d3404e71faa8088d071a71d767807f4",
+    "sqliteRuntimeVersion": "3.54.1"
+  },
+  "toolchain": {
+    "emscripten": "7.0.1",
+    "emscriptenCommit": "ac0578743420bcbe9a4f77d0b6599c25f8d43702",
+    "defaultEnvironmentEmscripten": "4.0.12-git",
+    "node": "24.11.1"
+  },
+  "openssl": {
+    "version": "3.5.9",
+    "sourceArchiveSha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+    "wasmArchiveSha256": "fbe86efcd79dafb16dbe9d5eb2070b2315869bc14d065d31519a61eac8855425",
+    "runtimeProvider": "OpenSSL 3.5.9 29 Sep 2026",
+    "entropyPatch": "../patches/openssl-359-emscripten-entropy.patch",
+    "entropyPatchSha256": "90f07bf930384364b969c5367be24172daffb6846910e02fa9d2fa3a221e6d28"
+  },
+  "sqliteObject": {
+    "sha256": "0bc970c4d7da5a0e737c755344185db3f41088ac44db5beb3a21af21d5dcfb97",
+    "sqliteHeaderVersion": "3.54.1"
+  },
+  "bridge": {
+    "source": "../phase0442-bridge.c",
+    "linkScript": "../build-phase0442.sh",
+    "objectSha256": "4122a9828169f6a9dd74f1b9cf52c27c04d7b03a2281ef5cd0767c85a1f88ede",
+    "moduleSha256": "7f6c6833f215ed95f5e632111bcae65949a4d63c2338e5ac0a78b51109574705"
+  },
+  "reproducibility": {
+    "buildStyle": "two independent isolated WSL clean checkouts with identical build patches applied",
+    "nixOffline": true,
+    "cleanBuildCheckout": "/home/sqlcipher-build/phase0442a-clean",
+    "secondaryCheckout": "/home/sqlcipher-build/phase0442a-repro",
+    "secondaryPortRepositoryHead": "ecb5b2d977b302ba7a94bd0bd0868433a2fdb627",
+    "secondarySqlcipherSourceCommit": "355d4db92d3404e71faa8088d071a71d767807f4",
+    "reproducibleEnvironment": {
+      "opensslPrefix": "/sqlcipher-build/openssl",
+      "sourceDateEpoch": 0,
+      "timezone": "UTC",
+      "locale": "C",
+      "zipTimestampsNormalized": true
+    },
+    "secondaryLibcryptoArchiveSha256": "fbe86efcd79dafb16dbe9d5eb2070b2315869bc14d065d31519a61eac8855425",
+    "secondarySqliteObjectSha256": "0bc970c4d7da5a0e737c755344185db3f41088ac44db5beb3a21af21d5dcfb97",
+    "secondaryBridgeObjectSha256": "4122a9828169f6a9dd74f1b9cf52c27c04d7b03a2281ef5cd0767c85a1f88ede",
+    "secondaryModuleSha256": "7f6c6833f215ed95f5e632111bcae65949a4d63c2338e5ac0a78b51109574705",
+    "additionalArtifactSha256": {
+      "candidateCjs": "1d8e3d4434c4a32259d997e16f6a72804a1afcbb2470266e4c237f4420f32501",
+      "candidateEsm": "d2115a6de10b7c0000bea05d7302a95378fceef890c3e7f165a28310787173ab",
+      "candidateWasm": "84eb1c1a392bcb29ae97068d8b97544c2d5eeeac126bb6bc4e4e26007b4ecbc2",
+      "normalizedZip": "f5721b67f42500efaa7c856279d0a9e9f18d52b11ff03cbecff56999b6d38115"
+    },
+    "bitIdentical": true,
+    "differenceSummary": "Both clean builds match across all 985 libcrypto.a members, SQLCipher and bridge objects, CJS/ESM/WASM outputs, normalized ZIP, and final bridge module.",
+    "buildLog": "../build-logs/phase0442a-clean-build.log",
+    "successfulLinkLog": "../build-logs/phase0442a-link-success.log",
+    "firstLinkToWindowsMount": "failed because Emscripten temporary-output rename crossed filesystems; successful link was built inside WSL and copied after verification"
+  },
+  "runtimeVerification": {
+    "browsers": [
+      "VS Code integrated Chromium 150",
+      "Headless Microsoft Edge 158.0.4370.33"
+    ],
+    "sqlite": "3.54.1",
+    "sqlcipher": "4.20.0 community",
+    "openssl": "3.5.9",
+    "externalRequests": 0,
+    "testsPassed": 12,
+    "expectedLimitations": 1,
+    "testsFailed": 0,
+    "chromiumResultFile": "../../tests/phase0442a-chromium-result.json",
+    "edgeResultFile": "../../tests/phase0442a-edge-result.json"
+  },
+  "regressionSuites": {
+    "firstCandidate": {
+      "browser": "Headless Microsoft Edge 158.0.4370.33",
+      "core": { "passed": 18, "failed": 0, "resultFile": "../../tests/phase0442a-core-edge-result.json" },
+      "snapshot": { "passed": 12, "failed": 0, "resultFile": "../../tests/phase0442a-snapshot-edge-result.json" },
+      "spiderBasic": { "passed": 134, "failed": 0, "resultFile": "../../tests/phase0442a-spiderbasic-edge-result.json" },
+      "externalRequests": 0
+    },
+    "secondaryReproduction": {
+      "browser": "Headless Microsoft Edge 158.0.4370.33",
+      "core": { "passed": 18, "failed": 0, "resultFile": "../../tests/phase0442a-repro-core-edge-result.json" },
+      "snapshot": { "passed": 12, "failed": 0, "resultFile": "../../tests/phase0442a-repro-snapshot-edge-result.json" },
+      "spiderBasic": { "passed": 134, "failed": 0, "resultFile": "../../tests/phase0442a-repro-spiderbasic-edge-result.json" },
+      "externalRequests": 0
+    }
+  },
+  "nodeValidation": {
+    "evaluationVendorSuite": {
+      "passed": 12,
+      "failed": 0,
+      "candidateSpecific": false
+    },
+    "candidatePackageSuite": {
+      "passedGroups": 6,
+      "failedGroups": 0,
+      "candidateSpecific": true,
+      "passed": ["End-to-End", "File Database", "Encryption", "Typed Query", "Unit Tests", "Cross-Platform Tests"],
+      "failures": [],
+      "harnessFixes": [
+        "Initialization is checked through the observable virtual filesystem instead of Module.calledRun.",
+        "The generated cross-platform fixture is present in both candidate checkouts; SHA-256 cff2565673f9416855b5dde6023d241ddd70b34ee5fb716ac23434cae0d8b980."
+      ]
+    },
+    "candidateCjsEvaluationAdapter": "blocked: low-level SQLiteAPI requires _malloc, which the standard candidate CJS output does not expose"
+  },
+  "opensslSecurityStatus": {
+    "candidateVersion": "3.5.9",
+    "officialAdvisory": "https://openssl-library.org/news/secadv/20261117.txt",
+    "releaseWithFixes": "3.5.10",
+    "scheduledDate": "2026-12-01",
+    "gate": "open; evaluate the released update before production consideration"
+  },
+  "openGates": [
+    "candidate CJS output cannot run the evaluation low-level API suite because _malloc is not exposed",
+    "OpenSSL 3.5.9 security suitability; 3.5.10 fixes are scheduled for 2026-12-01",
+    "raw-key architecture and authenticated snapshot design",
+    "anti-rollback requires an independently protected monotonic trust anchor"
+  ]
+}

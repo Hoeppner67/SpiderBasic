@@ -1,0 +1,155 @@
+﻿DeclareModule BridgeProbe
+  Declare.i Add(A.i, B.i)
+EndDeclareModule
+
+Module BridgeProbe
+  Procedure.i Add(A.i, B.i)
+    Protected Result.i
+    !v_result = globalThis.SQLCipherPhase042BridgeProbe.add(v_a, v_b);
+    ProcedureReturn Result
+  EndProcedure
+EndModule
+
+Enumeration
+  #Report
+  #Run
+EndEnumeration
+
+Global Report.s, Passed.i, Failed.i, SuccessJob.i, FailureJob.i
+Global Started.i, TimerTicks.i, Running.i, LoadStarted.i, BridgeAvailable.i
+
+Procedure Record(Id.s, Description.s, Expected.s, Actual.s, Ok.i, ErrorText.s, Duration.i)
+  Protected Status.s
+  If Ok
+    Status = "BESTANDEN"
+    Passed + 1
+  Else
+    Status = "FEHLGESCHLAGEN"
+    Failed + 1
+  EndIf
+  Report + Id + " | " + Description + #CRLF$
+  Report + "Soll: " + Expected + #CRLF$ + "Ist: " + Actual + #CRLF$
+  Report + "Status: " + Status + " | Laufzeit: " + Str(Duration) + " ms" + #CRLF$
+  If ErrorText <> "" : Report + "Fehler: " + ErrorText + #CRLF$ : EndIf
+  Report + #CRLF$
+  SetGadgetText(#Report, Report)
+EndProcedure
+
+Procedure PublishResult()
+  Report + "Ergebnis: " + Str(Passed) + " bestanden, " + Str(Failed) + " fehlgeschlagen." + #CRLF$
+  SetGadgetText(#Report, Report)
+  !document.body.setAttribute('data-phase042-bridge-state', g_failed === 0 ? 'PASSED' : 'FAILED');
+  !document.body.setAttribute('data-phase042-bridge-passed', String(g_passed));
+  !document.body.setAttribute('data-phase042-bridge-failed', String(g_failed));
+EndProcedure
+
+Procedure RunBridge()
+  Protected Present.i, Answer.i, Sum.i, ModuleSum.i, Start.i
+  Protected Input.s, Output.s, Exception.s, BridgeError.s
+  If Running : ProcedureReturn : EndIf
+  Report = "" : Passed = 0 : Failed = 0 : TimerTicks = 0
+  !document.body.setAttribute('data-phase042-bridge-state', 'RUNNING');
+  Start = ElapsedMilliseconds()
+  !v_present = typeof globalThis.SQLCipherPhase042BridgeProbe === 'object' ? 1 : 0;
+  Record("B-01", "Namensraum", "vorhanden", Str(Present), Present, "", ElapsedMilliseconds() - Start)
+  If Not Present
+    PublishResult()
+    ProcedureReturn
+  EndIf
+
+  Start = ElapsedMilliseconds()
+  !try { v_answer = globalThis.SQLCipherPhase042BridgeProbe.answer(); } catch(e) { v_bridgeerror = String(e.message); }
+  Record("B-02", "Funktion und Zahlenrückgabe", "42", Str(Answer), Bool(Answer = 42 And BridgeError = ""), BridgeError, ElapsedMilliseconds() - Start)
+
+  Start = ElapsedMilliseconds() : BridgeError = ""
+  !try { v_sum = globalThis.SQLCipherPhase042BridgeProbe.add(19, 23); } catch(e) { v_bridgeerror = String(e.message); }
+  Record("B-03", "Zwei Ganzzahlen", "19 + 23 = 42", Str(Sum), Bool(Sum = 42 And BridgeError = ""), BridgeError, ElapsedMilliseconds() - Start)
+
+  Start = ElapsedMilliseconds() : BridgeError = ""
+  Input = "Test äöü 😀 " + Chr(34) + #LF$ + "Zeile"
+  !try { v_output = globalThis.SQLCipherPhase042BridgeProbe.echo(v_input); } catch(e) { v_bridgeerror = String(e.message); }
+  Record("B-04", "Zeichenkette und Unicode", Input, Output, Bool(Input = Output And BridgeError = ""), BridgeError, ElapsedMilliseconds() - Start)
+
+  Start = ElapsedMilliseconds()
+  !try { globalThis.SQLCipherPhase042BridgeProbe.fail(); } catch(e) { v_exception = String(e.message); }
+  Record("B-05", "JavaScript-Ausnahme", "BRIDGE_TEST_EXCEPTION", Exception, Bool(Exception = "BRIDGE_TEST_EXCEPTION"), "", ElapsedMilliseconds() - Start)
+
+  Start = ElapsedMilliseconds() : BridgeError = ""
+  !try {
+  ModuleSum = BridgeProbe::Add(20, 22)
+  !} catch(e) { v_bridgeerror = String(e.message); }
+  Record("B-06", "Aufruf aus SpiderBasic-Modul", "42", Str(ModuleSum), Bool(ModuleSum = 42 And BridgeError = ""), BridgeError, ElapsedMilliseconds() - Start)
+
+  Started = ElapsedMilliseconds() : BridgeError = ""
+  !try { g_successjob = globalThis.SQLCipherPhase042BridgeProbe.startPromise(false); g_failurejob = globalThis.SQLCipherPhase042BridgeProbe.startPromise(true); } catch(e) { v_bridgeerror = String(e.message); }
+  If SuccessJob <= 0 Or FailureJob <= 0 Or BridgeError <> ""
+    Record("B-07", "Promises starten", "zwei Jobkennungen", "Start fehlgeschlagen", #False, BridgeError, ElapsedMilliseconds() - Started)
+    PublishResult()
+    ProcedureReturn
+  EndIf
+  Record("B-07", "Promises starten", "zwei Jobkennungen", "zwei Jobkennungen", #True, "", ElapsedMilliseconds() - Started)
+  Running = #True
+  AddWindowTimer(0, 42, 25)
+EndProcedure
+
+Procedure PollBridge()
+  Protected SuccessStatus.i, FailureStatus.i, SuccessValue.s, FailureValue.s, BridgeError.s
+  If Not Running Or EventTimer() <> 42 : ProcedureReturn : EndIf
+  TimerTicks + 1
+  !try { v_successstatus = globalThis.SQLCipherPhase042BridgeProbe.status(g_successjob); v_failurestatus = globalThis.SQLCipherPhase042BridgeProbe.status(g_failurejob); v_successvalue = globalThis.SQLCipherPhase042BridgeProbe.value(g_successjob); v_failurevalue = globalThis.SQLCipherPhase042BridgeProbe.value(g_failurejob); } catch(e) { v_bridgeerror = String(e.message); }
+  If BridgeError = "" And (SuccessStatus = 1 Or FailureStatus = 1) And ElapsedMilliseconds() - Started < 5000
+    ProcedureReturn
+  EndIf
+  RemoveWindowTimer(0, 42)
+  Running = #False
+  Record("B-08", "SpiderBasic-Timer", "mindestens ein Timerereignis", Str(TimerTicks), Bool(TimerTicks > 0), BridgeError, ElapsedMilliseconds() - Started)
+  Record("B-09", "Erfolgreiches Promise", "Status 2; Promise äöü 😀", Str(SuccessStatus) + "; " + SuccessValue, Bool(SuccessStatus = 2 And SuccessValue = "Promise äöü 😀"), BridgeError, ElapsedMilliseconds() - Started)
+  Record("B-10", "Fehlerhaftes Promise", "Status 3; PROMISE_TEST_EXCEPTION", Str(FailureStatus) + "; " + FailureValue, Bool(FailureStatus = 3 And FailureValue = "PROMISE_TEST_EXCEPTION"), BridgeError, ElapsedMilliseconds() - Started)
+  !try { globalThis.SQLCipherPhase042BridgeProbe.finish(g_successjob); globalThis.SQLCipherPhase042BridgeProbe.finish(g_failurejob); } catch(e) { v_bridgeerror = String(e.message); }
+  If BridgeError <> ""
+    Record("B-11", "Jobfreigabe", "erfolgreich", "fehlgeschlagen", #False, BridgeError, ElapsedMilliseconds() - Started)
+  EndIf
+  PublishResult()
+EndProcedure
+
+Procedure HandleButton()
+  If EventGadget() = #Run : RunBridge() : EndIf
+EndProcedure
+
+Procedure PollBridgeLoad()
+  Protected Status.i, LoadError.s
+  If EventTimer() <> 41 : ProcedureReturn : EndIf
+  !v_status = globalThis.SQLCipherPhase042ProbeLoad.status; v_loaderror = globalThis.SQLCipherPhase042ProbeLoad.error;
+  If Status = 1 And ElapsedMilliseconds() - LoadStarted < 10000 : ProcedureReturn : EndIf
+  RemoveWindowTimer(0, 41)
+  If Status = 2
+    SetGadgetText(#Report, "Lokale Bridge geladen. Test kann gestartet werden.")
+    DisableGadget(#Run, #False)
+  Else
+    If LoadError = "" : LoadError = "Zeitüberschreitung beim Laden der lokalen Bridge." : EndIf
+    Record("B-LOAD", "Lokale Bridge laden", "Bridge verfügbar", "nicht verfügbar", #False, LoadError, ElapsedMilliseconds() - LoadStarted)
+    PublishResult()
+  EndIf
+EndProcedure
+
+OpenWindow(0, 0, 0, 850, 600, "Phase 0.4.2 - JavaScript-Bridge", #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+EditorGadget(#Report, 15, 15, 820, 515, #PB_Editor_ReadOnly)
+ButtonGadget(#Run, 15, 545, 240, 35, "Bridge-Test ausführen")
+BindEvent(#PB_Event_Gadget, @HandleButton())
+BindEvent(#PB_Event_Timer, @PollBridge())
+BindEvent(#PB_Event_Timer, @PollBridgeLoad())
+!g_bridgeavailable = typeof globalThis.SQLCipherPhase042BridgeProbe === 'object' ? 1 : 0;
+If Not BridgeAvailable
+  DisableGadget(#Run, #True)
+  SetGadgetText(#Report, "Lokale Bridge wird geladen ...")
+  LoadStarted = ElapsedMilliseconds()
+  !globalThis.SQLCipherPhase042ProbeLoad = { status: 1, error: '' };
+  !try {
+  !  const script = document.createElement('script');
+  !  script.src = 'phase042-bridge-test.js';
+  !  script.onload = () => { const load = globalThis.SQLCipherPhase042ProbeLoad; if (typeof globalThis.SQLCipherPhase042BridgeProbe === 'object') load.status = 2; else { load.status = 3; load.error = 'Bridge-Namensraum fehlt nach dem Laden.'; } };
+  !  script.onerror = () => { const load = globalThis.SQLCipherPhase042ProbeLoad; load.status = 3; load.error = 'Lokale JavaScript-Datei konnte nicht geladen werden.'; };
+  !  document.head.appendChild(script);
+  !} catch(e) { globalThis.SQLCipherPhase042ProbeLoad.status = 3; globalThis.SQLCipherPhase042ProbeLoad.error = String(e.message); }
+  AddWindowTimer(0, 41, 50)
+EndIf

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Phase 0.4.4.4 - A1/A2/B1 Integrationstest</title>
+  <style>
+    body { font-family: sans-serif; max-width: 1000px; margin: 24px auto; }
+    button { margin: 4px 8px 4px 0; }
+    pre { background: #f4f4f4; padding: 12px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Phase 0.4.4.4 - vollständiger A1/A2/B1-Dateiroundtrip</h1>
+  <button id="initialize">Datenbank A erzeugen</button>
+  <button id="prepare-a1" disabled>A1 vorbereiten</button>
+  <button id="download-a1" disabled>A1 herunterladen</button>
+  <button id="evolve-a" disabled>Datenbank A weiterentwickeln</button>
+  <button id="prepare-a2" disabled>A2 vorbereiten</button>
+  <button id="download-a2" disabled>A2 herunterladen</button>
+  <input id="a1-file" type="file" accept=".sbsnap" disabled>
+  <input id="historical-a1-file" type="file" accept=".sbsnap" disabled>
+  <button id="confirm-historical" disabled>HistoricalRestore bestätigen</button>
+  <button id="prepare-b1" disabled>B1 vorbereiten</button>
+  <button id="download-b1" disabled>B1 herunterladen</button>
+  <input id="b1-file" type="file" accept=".sbsnap" disabled>
+  <button id="copy-report">Bericht kopieren</button>
+  <pre id="status">Nicht initialisiert.</pre>
+  <pre id="report"></pre>
+  <script type="module" src="./Phase0444_A1A2B1IntegrationTest.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{
+  "reportVersion": 1,
+  "testRunId": "149f0997-b821-4832-b19e-6d06e5ded12d",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "generatedAt": "2026-11-26T18:08:20.721Z",
+  "expectedFilename": "SecurityLibrary-Snapshot-20261126-190820.sbsnap",
+  "expectedFileSize": 20568,
+  "expectedSnapshotSha256": "f98e7437c2f67bab1ceae6d6e32396b4200a80bf58f18eceaf6924d35d7bd909",
+  "preparedBlobSha256": "f98e7437c2f67bab1ceae6d6e32396b4200a80bf58f18eceaf6924d35d7bd909",
+  "formatVersion": 1,
+  "snapshotProfile": "phase5",
+  "dataRevisionBeforeExport": 7,
+  "dataRevisionAfterExport": 7,
+  "candidateGeneration": 2,
+  "exportStatus": "DownloadTriggered",
+  "restoreComparisonStateUnchanged": true,
+  "databaseIdentityUnchanged": true,
+  "externalRequestsObserved": [],
+  "roundtripStatus": "PASSED",
+  "roundtripSource": "Original snapshot buffer; downloaded file reread not exposed",
+  "unicodeComplete": true,
+  "blobComplete": true,
+  "foreignKeyCheckPassed": true,
+  "integrityCheckPassed": true,
+  "phase": "0.4.4.3.2",
+  "candidatePhase": "0.4.4.2a.5",
+  "syntheticDataOnly": true,
+  "browserDownloadTriggered": true,
+  "checks": [
+    {
+      "id": "I01",
+      "description": "Synthetic encrypted database initialized",
+      "status": "PASSED",
+      "detail": {
+        "sqlite": null
+      }
+    },
+    {
+      "id": "E01",
+      "description": "Authenticated snapshot prepared",
+      "status": "PASSED",
+      "detail": {
+        "filename": "SecurityLibrary-Snapshot-20261126-190820.sbsnap",
+        "size": 20568,
+        "mimeType": "application/vnd.securitylibrary.sbsnapshot",
+        "dataRevision": 7,
+        "snapshotGeneration": 2,
+        "expectedSnapshotSha256": "f98e7437c2f67bab1ceae6d6e32396b4200a80bf58f18eceaf6924d35d7bd909",
+        "preparedBlobSha256": "f98e7437c2f67bab1ceae6d6e32396b4200a80bf58f18eceaf6924d35d7bd909"
+      }
+    },
+    {
+      "id": "E02",
+      "description": "Browser download triggered by user interaction",
+      "status": "PASSED",
+      "detail": {
+        "jobId": 1,
+        "state": "DownloadTriggered"
+      }
+    },
+    {
+      "id": "R01",
+      "description": "Existing Snapshot NormalRestore roundtrip",
+      "status": "PASSED",
+      "detail": {
+        "source": "original snapshot buffer",
+        "unicodeComplete": true,
+        "blobComplete": true,
+        "foreignKeyCheckPassed": true,
+        "integrityCheckPassed": true
+      }
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0
+  }
+}

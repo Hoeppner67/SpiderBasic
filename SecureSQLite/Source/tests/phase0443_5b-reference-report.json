@@ -1,0 +1,15 @@
+{
+  "reportVersion":1,
+  "testRunId":"9cd182d0-9044-4eff-90ef-5d0b748a1702",
+  "browser":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "expectedFilename":"SecurityLibrary-Snapshot-20261126-202123.sbsnap",
+  "expectedFileSize":24664,
+  "expectedSnapshotSha256":"ab1cc809eeed27ac239b295a478d6467081e336f573ae100d0fb9a2a9ef9d5a0",
+  "preparedBlobSha256":"ab1cc809eeed27ac239b295a478d6467081e336f573ae100d0fb9a2a9ef9d5a0",
+  "formatVersion":1,
+  "snapshotProfile":"phase5",
+  "candidatePhase":"0.4.4.3.5",
+  "dataRevisionBeforeExport":9,
+  "dataRevisionAfterExport":9,
+  "externalRequestsObserved":[]
+}

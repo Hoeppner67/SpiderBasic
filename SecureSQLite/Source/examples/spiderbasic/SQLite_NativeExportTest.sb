@@ -1,0 +1,31 @@
+﻿Enumeration
+  #Report
+  #Run
+EndEnumeration
+
+Procedure RunExport()
+  If Not OpenDatabase(0)
+    SetGadgetText(#Report, "FEHLGESCHLAGEN | Datenbank öffnen: " + DatabaseError())
+    !document.body.setAttribute('data-native-export-state', 'FAILED');
+    ProcedureReturn
+  EndIf
+  If Not DatabaseUpdate(0, "CREATE TABLE synthetic(n INTEGER)") Or Not DatabaseUpdate(0, "INSERT INTO synthetic VALUES (42)")
+    SetGadgetText(#Report, "FEHLGESCHLAGEN | Testdaten erstellen: " + DatabaseError())
+    CloseDatabase(0)
+    !document.body.setAttribute('data-native-export-state', 'FAILED');
+    ProcedureReturn
+  EndIf
+  ExportDatabase(0, "phase043-native-synthetic.sqlite")
+  CloseDatabase(0)
+  SetGadgetText(#Report, "Exportanforderung gestellt; der Download muss separat überprüft werden.")
+  !document.body.setAttribute('data-native-export-state', 'REQUESTED');
+EndProcedure
+
+Procedure ButtonEvent()
+  If EventGadget() = #Run : DisableGadget(#Run, #True) : RunExport() : EndIf
+EndProcedure
+
+OpenWindow(0, 0, 0, 800, 280, "Nativer Exporttest - künstliche Daten", #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+EditorGadget(#Report, 15, 15, 770, 160, #PB_Editor_ReadOnly)
+ButtonGadget(#Run, 15, 195, 220, 35, "Export-Test ausführen")
+BindEvent(#PB_Event_Gadget, @ButtonEvent())

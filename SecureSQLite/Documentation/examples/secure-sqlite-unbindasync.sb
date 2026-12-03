@@ -1,0 +1,20 @@
+﻿XIncludeFile "SecureSQLite.pbi"
+Global Database.s
+Procedure CleanupEvent()
+  If SQLite::AsyncType() = SQLite::#Async_Inspected
+    Debug "Inspection after unbind: " + SQLite::JobInfo(SQLite::AsyncJob())
+    SQLite::FinishJob(SQLite::AsyncJob())
+  EndIf : EndProcedure
+Procedure DatabaseEvent()
+  Protected UnbindResult.i
+  If SQLite::AsyncType() = SQLite::#Async_Initialized
+    Debug "Initialized callback ran."
+    UnbindResult = SQLite::UnBindAsync(@DatabaseEvent()) : Debug "Unbound: " + Str(UnbindResult)
+    Database = "secure-sqlite-doc-unbind-" + Str(ElapsedMilliseconds()) + "-" + Str(Random(999999))
+    SQLite::Inspect(Database)
+  ElseIf SQLite::AsyncType() = SQLite::#Async_Inspected : Debug "Unbind failed; application callback ran."
+  EndIf
+EndProcedure
+SQLite::BindASync(@DatabaseEvent())
+SQLite::BindASync(@CleanupEvent(), SQLite::#Async_Inspected)
+SQLite::Initialize()

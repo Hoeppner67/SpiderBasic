@@ -1,0 +1,144 @@
+{
+  "browser": "Edg/158.0.4370.33",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "generatedAt": "2026-11-25T19:19:45.245Z",
+  "externalRequests": [],
+  "results": [
+    {
+      "name": "SQLCipher_IntegrationTest",
+      "state": "PASSED",
+      "report": {
+        "versions": "SQLite: 3.49.2 · SQLCipher: 4.9.0 community",
+        "summary": "Ausgeführt: 18 · Bestanden: 18 · Fehlgeschlagen: 0. Nicht angezeigte Prüfungen wurden nicht ausgeführt.",
+        "rows": [
+          [
+            "I-01",
+            "JavaScript-Modul und WASM initialisieren\nErwartet: Promise erfolgreich abgeschlossen; lokales WASM verfügbar",
+            "Initialisierung abgeschlossen",
+            "BESTANDEN",
+            "69.90 ms"
+          ],
+          [
+            "I-02",
+            "Mehrfache Initialisierungsanforderungen\nErwartet: Gleichzeitige Anforderungen verwenden dieselbe Instanz",
+            "Beide Anforderungen lieferten dieselbe Instanz",
+            "BESTANDEN",
+            "69.90 ms"
+          ],
+          [
+            "D-01",
+            "Verschlüsselte Datenbank erstellen\nErwartet: Verbindung mit gesetztem Passwort wird geöffnet",
+            "Datenbank geöffnet",
+            "BESTANDEN",
+            "2.40 ms"
+          ],
+          [
+            "V-01",
+            "Laufzeitversionen abfragen\nErwartet: sqlite_version() und cipher_version liefern Versionswerte",
+            "SQLite 3.49.2; SQLCipher 4.9.0 community",
+            "BESTANDEN",
+            "0.10 ms"
+          ],
+          [
+            "S-01",
+            "SQL-Funktionalität und typisierte Parameter prüfen\nErwartet: Prepared INSERT/SELECT, NULL, Emoji, Gleitkomma, exaktes 64-Bit-Ergebnis und BLOB; BigInt-Bindung wird explizit abgelehnt",
+            "SQL, NULL, Emoji, Gleitkomma, exaktes BigInt-Ergebnis, explizit abgelehnte BigInt-Bindung, BLOB, FK und JOIN korrekt",
+            "BESTANDEN",
+            "247.30 ms"
+          ],
+          [
+            "T-01",
+            "Transaktionen mit COMMIT und ROLLBACK prüfen\nErwartet: COMMIT bleibt erhalten und Änderung nach ROLLBACK ist nicht vorhanden",
+            "COMMIT erhalten; ROLLBACK verworfen",
+            "BESTANDEN",
+            "1.60 ms"
+          ],
+          [
+            "X-03",
+            "Dateikopie während aktiver Transaktion untersuchen\nErwartet: Aktive Transaktion wird nicht als konsistente Exportgrenze verwendet; Verhalten dokumentieren",
+            "Rollback-Journal vorhanden; kopierte Hauptdatei enthielt den nicht bestätigten Datensatz nicht. Kein allgemeiner Snapshot-Nachweis.",
+            "BESTANDEN",
+            "214.10 ms"
+          ],
+          [
+            "W-01",
+            "Export der Hauptdatei bei aktivem WAL untersuchen\nErwartet: Eine bestätigte WAL-Änderung kann in der allein kopierten Hauptdatei fehlen",
+            "Bestätigter Datensatz war im WAL, aber nicht in der isoliert kopierten Hauptdatei.",
+            "BESTANDEN",
+            "481.20 ms"
+          ],
+          [
+            "E-01",
+            "Verschlüsselten Export prüfen\nErwartet: WASM-Datei hat keinen normalen SQLite-Dateikopf und enthält keine Testmarker im Klartext",
+            "MEMFS-Datei mit 16384 Byte; Marker nicht als Klartext gefunden",
+            "BESTANDEN",
+            "0.50 ms"
+          ],
+          [
+            "E-02",
+            "Verschlüsselten Export erneut öffnen\nErwartet: Richtiges Passwort authentifiziert Schema, Unicode, BLOB und Beziehungen in neuer Datei",
+            "Schema, Unicode, BLOB und JOIN in neuer Datei wiederhergestellt",
+            "BESTANDEN",
+            "240.60 ms"
+          ],
+          [
+            "X-04",
+            "Wiederholten Export und Import prüfen\nErwartet: Zwei weitere Datei-Rundläufe erhalten die gespeicherten Testdaten",
+            "Zwei verschlüsselte Datei-Rundläufe bestanden",
+            "BESTANDEN",
+            "439.60 ms"
+          ],
+          [
+            "E-03",
+            "Falsches Passwort ablehnen\nErwartet: Schema-/Datenzugriff nach falschem Passwort schlägt fehl",
+            "Falsches Passwort abgelehnt",
+            "BESTANDEN",
+            "218.30 ms"
+          ],
+          [
+            "E-04",
+            "Zugriff ohne Passwort ablehnen\nErwartet: Schema-/Datenzugriff ohne Schlüssel schlägt fehl",
+            "Zugriff ohne Passwort abgelehnt",
+            "BESTANDEN",
+            "0.40 ms"
+          ],
+          [
+            "E-05",
+            "Datenbankintegrität prüfen\nErwartet: integrity_check ergibt ok; foreign_key_check liefert keine Zeilen",
+            "integrity_check=ok; foreign_key_check=keine Verstöße",
+            "BESTANDEN",
+            "0.50 ms"
+          ],
+          [
+            "E-08",
+            "SQLCipher-Seitenintegrität prüfen\nErwartet: cipher_integrity_check liefert keine Fehlerzeilen",
+            "Keine HMAC-/Seitengrößenfehler gemeldet",
+            "BESTANDEN",
+            "0.20 ms"
+          ],
+          [
+            "K-01",
+            "256-Bit-SQLCipher-Rohschlüssel prüfen\nErwartet: crypto.getRandomValues erzeugt 32 Byte; dokumentiertes x'…'-Raw-Key-Format öffnet den Datei-Export",
+            "256-Bit-Rohschlüssel: Datei-Export importiert, anderer Schlüssel abgelehnt",
+            "BESTANDEN",
+            "2.30 ms"
+          ],
+          [
+            "E-06",
+            "Manipulierte authentifizierte Seite ablehnen\nErwartet: Änderung an Chiffretext einer Datenbankseite wird beim Lesen erkannt",
+            "Manipulierte Seite beim authentifizierten Schemazugriff abgelehnt",
+            "BESTANDEN",
+            "209.60 ms"
+          ],
+          [
+            "E-07",
+            "Abgeschnittene Datenbankdatei ablehnen\nErwartet: Datenbank mit abgeschnittenem Inhalt wird beim Lesen kontrolliert abgelehnt",
+            "Abgeschnittene Datei beim authentifizierten Schemazugriff abgelehnt",
+            "BESTANDEN",
+            "209.50 ms"
+          ]
+        ]
+      }
+    }
+  ]
+}

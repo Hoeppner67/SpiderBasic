@@ -1,0 +1,60 @@
+{
+  "phase": "0.4.4.2a",
+  "basedOn": "Phase 0.4.4.2 snapshot probe",
+  "generatedAt": "2026-11-26T09:58:27.397Z",
+  "completedAt": "2026-11-26T09:58:28.371Z",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36",
+    "chromiumBrandVersion": "150"
+  },
+  "declaredBuildCandidate": {
+    "emscripten": "7.0.1",
+    "sqlcipher": "4.9.0 community",
+    "openssl": "3.5.9",
+    "verifiedFromInputs": false
+  },
+  "runtimeVersions": {
+    "sqlite": "3.49.2",
+    "sqlcipher": "4.9.0 community",
+    "openSSLProvider": "OpenSSL 3.5.9 29 Sep 2026"
+  },
+  "tests": [
+    { "id": "V01", "status": "PASSED", "name": "Loaded WASM SQLite and SQLCipher versions" },
+    { "id": "A01", "status": "PASSED", "name": "Authorizer allowlist" },
+    { "id": "A02", "status": "PASSED", "name": "DETACH denial and transaction state", "openSSLProvider": "OpenSSL 3.5.9 29 Sep 2026" },
+    { "id": "S01", "status": "PASSED", "name": "Active transaction blocks snapshot without rollback" },
+    { "id": "K01", "status": "PASSED", "name": "Passphrase length validation" },
+    { "id": "S02", "status": "PASSED", "name": "Encrypted IndexedDB persistence without passphrase metadata" },
+    { "id": "S03", "status": "PASSED", "name": "Generation advance and prior snapshot retention" },
+    { "id": "R01", "status": "PASSED", "name": "Fresh-instance restore and wrong-passphrase rejection" },
+    { "id": "C01", "status": "PASSED", "name": "Open statement count and checked close" },
+    { "id": "F01", "status": "PASSED", "name": "Invalid storage input preserves committed snapshot" },
+    { "id": "B01", "status": "EXPECTED_LIMITATION", "name": "Older valid head accepted under NoAntiRollback" },
+    { "id": "S04", "status": "PASSED", "name": "Generation high-water avoids number reuse" },
+    { "id": "N01", "status": "PASSED", "name": "No external network resources" }
+  ],
+  "boundaries": [
+    { "operation": "ATTACH", "outcome": "DENIED" },
+    { "operation": "journal mode change", "outcome": "DENIED" },
+    { "operation": "writable_schema", "outcome": "DENIED" },
+    { "operation": "temporary table", "outcome": "DENIED" },
+    { "operation": "key change", "outcome": "DENIED" },
+    { "operation": "rekey", "outcome": "DENIED" },
+    { "operation": "cipher export", "outcome": "DENIED" },
+    { "operation": "extension loading", "outcome": "DENIED" },
+    { "operation": "VACUUM INTO", "outcome": "DENIED" },
+    { "operation": "DETACH", "outcome": "DENIED" },
+    { "operation": "replay older valid IndexedDB head", "outcome": "ACCEPTED_BY_POLICY", "antiRollback": false }
+  ],
+  "networkResources": [
+    "http://127.0.0.1:41731/tests/phase0442-browser.mjs",
+    "http://127.0.0.1:41731/custom-build/phase0442/dist/sqlcipher.mjs",
+    "http://127.0.0.1:41731/src/phase0442-snapshot.mjs"
+  ],
+  "externalRequests": [],
+  "summary": {
+    "passed": 12,
+    "expectedLimitations": 1,
+    "failed": 0
+  }
+}

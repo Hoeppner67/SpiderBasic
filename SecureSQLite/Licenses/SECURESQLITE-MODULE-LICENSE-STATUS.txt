@@ -1,0 +1,12 @@
+SecureSQLite module licensing status
+=====================================
+
+No separate license file, SPDX identifier, or explicit license grant for
+SecureSQLite was found in the supplied project files. This status notice does
+not grant any rights to the SecureSQLite module, its JavaScript runtime
+modules, examples, or documentation. Third-party licenses in this directory
+apply only to their respective components.
+
+The publisher/rightsholder must provide the intended SecureSQLite license
+terms before public redistribution or before users rely on rights beyond
+those already granted to them.

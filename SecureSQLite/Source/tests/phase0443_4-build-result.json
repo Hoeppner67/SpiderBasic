@@ -1,0 +1,25 @@
+{
+  "phase":"0.4.4.3.4",
+  "toolchain":{
+    "emscripten":"7.0.1",
+    "sqlcipher":"4.20.0 Community",
+    "sqlite":"3.54.1",
+    "openssl":"3.5.9"
+  },
+  "cleanBuilds":[
+    {
+      "outputDirectory":"/home/sqlcipher-build/phase0443_4-clean",
+      "cacheDirectory":"/home/sqlcipher-build/phase0443_4-cache",
+      "sqlcipherMjsSha256":"ab0e6ed9898912a4c8fa8a2a9c35c01da988c0b6d9c3538a6bb696a26f18e279"
+    },
+    {
+      "outputDirectory":"/home/sqlcipher-build/phase0443_4-clean-J",
+      "cacheDirectory":"/home/sqlcipher-build/phase0443_4-cache-J",
+      "sqlcipherMjsSha256":"ab0e6ed9898912a4c8fa8a2a9c35c01da988c0b6d9c3538a6bb696a26f18e279"
+    }
+  ],
+  "finalArtifactBitIdentical":true,
+  "embeddedWasmHashExtraction":"Not separately extracted; final mjs SHA-256 is the independently reproduced artifact.",
+  "functionalReproducibility":true,
+  "candidateLocalCopy":"dist/phase0443_4/sqlcipher.mjs"
+}

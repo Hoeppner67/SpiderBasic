@@ -1,0 +1,22 @@
+{
+  "phase":"0.4.4.3.5",
+  "candidate":"dist/phase0443_5/sqlcipher.mjs",
+  "candidateSha256":"57522152f9c1a0094346599f4301a4a16197b82551068f59a3949fc658b5013f",
+  "candidateBytes":3687496,
+  "twoCleanBuilds":[
+    {"outputDirectory":"/home/sqlcipher-build/phase0443_5-clean","cacheDirectory":"/home/sqlcipher-build/phase0443_5-cache","sha256":"57522152f9c1a0094346599f4301a4a16197b82551068f59a3949fc658b5013f"},
+    {"outputDirectory":"/home/sqlcipher-build/phase0443_5-clean-J","cacheDirectory":"/home/sqlcipher-build/phase0443_5-cache-J","sha256":"57522152f9c1a0094346599f4301a4a16197b82551068f59a3949fc658b5013f"}
+  ],
+  "bitIdentical":true,
+  "embeddedWasmBytes":3216436,
+  "embeddedWasmMagic":"0061736d01000000",
+  "embeddedWasmValidated":true,
+  "embeddedWasmSha256":"29f23a15901be98f9a42731ea42d9d903a89da9ffe8858c5a27f4311e9801a44",
+  "runtime":{
+    "sqlite":"3.54.1",
+    "sqlcipher":"4.20.0 community",
+    "emscripten":"7.0.1",
+    "preupdateHook":true,
+    "faultInjectionExportAbsent":true
+  }
+}

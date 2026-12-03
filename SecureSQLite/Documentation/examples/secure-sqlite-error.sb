@@ -1,0 +1,2 @@
+﻿XIncludeFile "SecureSQLite.pbi"
+Debug SQLite::Error()

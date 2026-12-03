@@ -1,0 +1,14 @@
+{
+  "browser": "Edg/158.0.4370.33",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "generatedAt": "2026-11-25T19:06:46.718Z",
+  "externalRequests": [],
+  "results": [
+    {
+      "name": "SQLite_NativeExportTest",
+      "state": "PASSED",
+      "report": "Exportanforderung gestellt; der Download muss separat überprüft werden.",
+      "downloadBytes": 8192
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "browser": "Edg/158.0.4370.33",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "generatedAt": "2026-11-26T11:29:31.492Z",
+  "externalRequests": [],
+  "results": [
+    {
+      "name": "examples/browser/Phase0442_SnapshotProbe",
+      "state": "PASSED",
+      "report": {
+        "phase": "0.4.4.2a",
+        "generatedAt": "2026-11-26T11:29:30.373Z",
+        "selectedBuild": {
+          "id": "phase0442a-repro",
+          "modulePath": "../custom-build/phase0442a-repro/dist/sqlcipher.mjs"
+        },
+        "browser": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "brand": "158"
+        },
+        "runtimeVersions": {
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "openSSLProvider": "OpenSSL 3.5.9 29 Sep 2026"
+        },
+        "tests": [
+          {
+            "id": "V01",
+            "description": "Read SQLite and SQLCipher versions from the loaded WASM",
+            "status": "PASSED",
+            "ms": 1.2000000029802322,
+            "detail": {
+              "sqlite": "3.54.1",
+              "sqlcipher": "4.20.0 community",
+              "openSSLProvider": "OpenSSL 3.5.9 29 Sep 2026"
+            }
+          },
+          {
+            "id": "A01",
+            "description": "Authorizer allows required SQL and blocks unsafe operations",
+            "status": "PASSED",
+            "ms": 239.40000000596046,
+            "detail": {
+              "acceptedSql": [
+                "CREATE TABLE",
+                "INSERT",
+                "SELECT",
+                "PRAGMA table_info",
+                "PRAGMA foreign_key_check"
+              ]
+            }
+          },
+          {
+            "id": "A02",
+            "description": "DETACH is denied and transaction state is inspected",
+            "status": "PASSED",
+            "ms": 216.09999999403954,
+            "detail": {
+              "attachedDatabaseWasCreatedBeforePolicy": true,
+              "transactionStateObserved": true,
+              "openSSLProvider": "OpenSSL 3.5.9 29 Sep 2026"
+            }
+          },
+          {
+            "id": "S01",
+            "description": "An active transaction blocks snapshots without rollback",
+            "status": "PASSED",
+            "ms": 0.8999999910593033,
+            "detail": {
+              "rolledBackByCaller": true
+            }
+          },
+          {
+            "id": "K01",
+            "description": "Passphrase length is checked before use",
+            "status": "PASSED",
+            "ms": 16.399999991059303,
+            "detail": {
+              "minimumUtf8Bytes": 12,
+              "tooShortRejected": true
+            }
+          },
+          {
+            "id": "S02",
+            "description": "Encrypted bytes persist atomically without passphrase metadata",
+            "status": "PASSED",
+            "ms": 25.30000001192093,
+            "detail": {
+              "generation": 1,
+              "bytes": 8192,
+              "passphraseStored": false
+            }
+          },
+          {
+            "id": "S03",
+            "description": "Generations advance and the previous snapshot remains available",
+            "status": "PASSED",
+            "ms": 4.5999999940395355,
+            "detail": {
+              "previousRetained": 1,
+              "latest": 2
+            }
+          },
+          {
+            "id": "R01",
+            "description": "Fresh WASM instance restores and verifies the snapshot",
+            "status": "PASSED",
+            "ms": 407.6000000089407,
+            "detail": {
+              "restoredGeneration": 2,
+              "wrongPassphraseRejected": true
+            }
+          },
+          {
+            "id": "C01",
+            "description": "Open statement is counted and checked close reports SQLITE_BUSY",
+            "status": "PASSED",
+            "ms": 0.3999999910593033,
+            "detail": {
+              "busyCloseRejected": true,
+              "checkedCloseAfterFinalize": true
+            }
+          },
+          {
+            "id": "F01",
+            "description": "Invalid storage input leaves the committed snapshot unchanged",
+            "status": "PASSED",
+            "ms": 3.300000011920929,
+            "detail": {
+              "generationPreserved": 2
+            }
+          },
+          {
+            "id": "B01",
+            "description": "NoAntiRollback policy is explicit: an older valid generation is accepted",
+            "status": "EXPECTED_LIMITATION",
+            "detail": {
+              "selectedGeneration": 1,
+              "antiRollback": false
+            }
+          },
+          {
+            "id": "S04",
+            "description": "Storage generation high-water avoids reusing a generation number",
+            "status": "PASSED",
+            "ms": 2.0999999940395355,
+            "detail": {
+              "generationAfterRollback": 3,
+              "antiRollback": false
+            }
+          },
+          {
+            "id": "N01",
+            "description": "No external network resources are loaded",
+            "status": "PASSED"
+          }
+        ],
+        "boundaries": [
+          {
+            "operation": "ATTACH",
+            "outcome": "DENIED"
+          },
+          {
+            "operation": "journal mode change",
+            "outcome": "DENIED"
+          },
+          {
+            "operation": "writable_schema",
+            "outcome": "DENIED"
+          },
+          {
+            "operation": "temporary table",
+            "outcome": "DENIED"
+          },
+          {
+            "operation": "key change",
+            "outcome": "DENIED"
+          },
+          {
+            "operation": "rekey",
+            "outcome": "DENIED"
+          },
+          {
+            "operation": "cipher export",
+            "outcome": "DENIED"
+          },
+          {
+            "operation": "extension loading",
+            "outcome": "DENIED"
+          },
+          {
+            "operation": "VACUUM INTO",
+            "outcome": "DENIED"
+          },
+          {
+            "operation": "DETACH",
+            "outcome": "DENIED"
+          },
+          {
+            "operation": "replay older valid IndexedDB head",
+            "outcome": "ACCEPTED_BY_POLICY",
+            "antiRollback": false
+          }
+        ],
+        "networkResources": [
+          "http://127.0.0.1:41731/tests/phase0442-browser.mjs",
+          "http://127.0.0.1:41731/src/phase0442-snapshot.mjs",
+          "http://127.0.0.1:41731/custom-build/phase0442a-repro/dist/sqlcipher.mjs",
+          "http://127.0.0.1:41731/favicon.ico"
+        ],
+        "externalRequests": [],
+        "completedAt": "2026-11-26T11:29:31.390Z",
+        "summary": {
+          "passed": 12,
+          "expectedLimitations": 1,
+          "failed": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+diff --git a/build-openssl.sh b/build-openssl.sh
+--- a/build-openssl.sh
++++ b/build-openssl.sh
+@@ -45,8 +45,8 @@ echo "Configuring OpenSSL for WASM..."
+     no-shared \
+     no-dso \
+     no-tests \
+-    --prefix="$INSTALL_DIR" \
+-    --openssldir="$INSTALL_DIR" \
++    --prefix="/sqlcipher-build/openssl" \
++    --openssldir="/sqlcipher-build/openssl" \
+     CC="emcc" \
+     AR="emar" \
+     RANLIB="emranlib" \

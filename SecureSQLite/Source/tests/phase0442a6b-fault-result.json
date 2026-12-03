@@ -1,0 +1,22 @@
+{
+  "phase": "0.4.4.2a.6b",
+  "artifact": {
+    "path": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\sqlcipher-build\\phase0442a6b-fault-clean-20261126172953\\sqlcipher.mjs",
+    "sha256": "a2fabf65f099e7aeee03e7dbb200e070e7cbee3b3267bd49c4c51046262cc115",
+    "bytes": 3685067,
+    "testOnlyFaultExport": true,
+    "faultExportInNormalCandidate": false
+  },
+  "command": "PHASE0442A5_TEST_MODULE=<artifact.path> node --test custom-build/tests/phase0442a5-fault-injection.test.mjs",
+  "tests": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      "metadata read failure rolls back the snapshot lock and permits a retry",
+      "revision-stage failure leaves the transaction retryable and data atomic",
+      "commit failure after revision staging rolls back data and revision together",
+      "failed statement rollback poisons the connection until close and reopen"
+    ]
+  }
+}

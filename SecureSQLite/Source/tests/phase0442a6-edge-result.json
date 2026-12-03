@@ -1,0 +1,137 @@
+{
+  "phase": "0.4.4.2a.6",
+  "runner": "Microsoft Edge DevTools Protocol",
+  "capturedAt": "2026-11-26T15:55:15.072Z",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.45",
+    "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.4"
+  },
+  "candidateModule": "dist/phase0442a5/sqlcipher.mjs",
+  "candidateSha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3",
+  "report": {
+    "phase": "0.4.4.2a.6",
+    "candidatePhase": "0.4.4.2a.5",
+    "generatedAt": "2026-11-26T15:55:15.055Z",
+    "artifact": {
+      "url": "http://127.0.0.1:50333/dist/phase0442a5/sqlcipher.mjs",
+      "sha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3"
+    },
+    "runtime": {
+      "wasmTestFaultExportPresent": false,
+      "sqlite": "3.54.1",
+      "sqlcipher": "4.20.0 community"
+    },
+    "checks": [
+      {
+        "id": "L01",
+        "description": "Candidate exports and fault hook boundary",
+        "status": "PASSED",
+        "durationMs": 66.3999999910593,
+        "detail": {
+          "phase5Exports": true,
+          "faultInjectionExportAbsent": true
+        }
+      },
+      {
+        "id": "L02",
+        "description": "Encrypted database creation, runtime versions and schema transaction",
+        "status": "PASSED",
+        "durationMs": 66.20000000298023,
+        "detail": {
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "dataRevision": 2,
+          "foreignKeysEnforcedByAdapter": true
+        }
+      },
+      {
+        "id": "L03",
+        "description": "Relational data, parameters, Unicode, BLOB, FK and savepoint rollback",
+        "status": "PASSED",
+        "durationMs": 14.799999997019768,
+        "detail": {
+          "relationalContentMatches": true,
+          "foreignKeyRejected": true,
+          "revision": 3
+        }
+      },
+      {
+        "id": "L04",
+        "description": "Multiple snapshots preserve identity and revision and increment generation only",
+        "status": "PASSED",
+        "durationMs": 4.799999997019768,
+        "detail": {
+          "dataRevision": 3,
+          "snapshotGenerationAdvanced": true,
+          "profile": "phase5"
+        }
+      },
+      {
+        "id": "L05",
+        "description": "Tampered snapshot is rejected before import while a valid restore remains possible",
+        "status": "PASSED",
+        "durationMs": 9.200000002980232,
+        "detail": {
+          "hmacTamperingRejected": true,
+          "sourceKeyStillUsable": true,
+          "importOnlyAfterAuthentication": true
+        }
+      },
+      {
+        "id": "L06",
+        "description": "Close/reopen and restored relational content retain metadata",
+        "status": "PASSED",
+        "durationMs": 6.100000008940697,
+        "detail": {
+          "closeReopen": true,
+          "identityAndRevisionRetained": true
+        }
+      },
+      {
+        "id": "L07",
+        "description": "Second transaction and snapshot restore",
+        "status": "PASSED",
+        "durationMs": 15.5,
+        "detail": {
+          "secondSnapshotRestored": true,
+          "revision": 4
+        }
+      },
+      {
+        "id": "L08",
+        "description": "Older valid snapshot remains restorable (NoAntiRollback limitation)",
+        "status": "PASSED",
+        "durationMs": 5.799999997019768,
+        "detail": {
+          "olderSnapshotAccepted": true,
+          "restoredRevision": 3,
+          "antiRollbackPresent": false
+        }
+      },
+      {
+        "id": "L09",
+        "description": "Repeated create/release cycles return key and database-file counts to baseline",
+        "status": "PASSED",
+        "durationMs": 16.200000002980232,
+        "detail": {
+          "cycles": 3,
+          "activeKeysReturnedToBaseline": true,
+          "temporaryFilesReturnedToBaseline": true
+        }
+      }
+    ],
+    "summary": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 205.79999999701977,
+      "externalRequests": 0
+    },
+    "externalRequests": [],
+    "completedAt": "2026-11-26T15:55:15.056Z"
+  },
+  "externalRequests": []
+}

@@ -1,0 +1,946 @@
+{
+  "phase": "0.4.4.2a.4",
+  "runner": "Microsoft Edge DevTools Protocol",
+  "capturedAt": "2026-11-26T13:07:09.411Z",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.45",
+    "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.4"
+  },
+  "candidateSha256": "c6b2e6ca03dd2ac48afa04f14a6a8ec552502c848f1980a39b13629da0fbea6f",
+  "report": {
+    "phase": "0.4.4.2a.4",
+    "generatedAt": "2026-11-26T13:06:38.635Z",
+    "browser": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "brand": "158"
+    },
+    "candidate": {
+      "moduleUrl": "http://127.0.0.1:57031/dist/phase0442a3/sqlcipher.mjs",
+      "moduleSha256": "c6b2e6ca03dd2ac48afa04f14a6a8ec552502c848f1980a39b13629da0fbea6f",
+      "expectedModuleSha256": "c6b2e6ca03dd2ac48afa04f14a6a8ec552502c848f1980a39b13629da0fbea6f",
+      "opensslBuildVersion": "3.5.9",
+      "opensslRuntimeProbe": "No OpenSSL version export is included in the stabilized bridge."
+    },
+    "runtimeVersions": {
+      "sqlite": "3.54.1",
+      "sqlcipher": "4.20.0 community",
+      "opensslBuild": "3.5.9",
+      "opensslRuntimeProbe": "No OpenSSL version export is included in the stabilized bridge."
+    },
+    "tests": [
+      {
+        "id": "A01",
+        "description": "Authentifizierter SQLCipher-Snapshot-Rundlauf",
+        "expected": "HMAC-Verifikation erfolgt vor Restore; SQLCipher- und Fremdschlüsselintegrität bleiben erhalten",
+        "status": "PASSED",
+        "ms": 17.899999991059303,
+        "detail": {
+          "snapshotBytes": 8280,
+          "restoredRows": 1,
+          "hmacVerifiedBeforeImport": true
+        }
+      },
+      {
+        "id": "B01",
+        "description": "Speicher- und Leistungsbenchmarks mit synthetischen SQLCipher-Datenbanken",
+        "expected": "Sechs Größen; Aufwärmrunde plus fünf Messungen je Operation",
+        "status": "PASSED",
+        "ms": 30287,
+        "detail": {
+          "sizes": 6,
+          "samplesPerOperation": 5,
+          "results": [
+            {
+              "targetPayloadBytes": 65536,
+              "encryptedDatabaseBytes": 73728,
+              "snapshotBytes": 73816,
+              "afterWarmupSamples": 5,
+              "snapshotCreationMs": {
+                "medianMs": 1.2999999970197678,
+                "minimumMs": 1.0999999940395355,
+                "maximumMs": 1.6000000089406967,
+                "samples": 5
+              },
+              "headerEncodingMs": {
+                "medianMs": 0.09999999403953552,
+                "minimumMs": 0,
+                "maximumMs": 0.10000000894069672,
+                "samples": 5
+              },
+              "hmacKeyDerivationForCreateMs": {
+                "medianMs": 0,
+                "minimumMs": 0,
+                "maximumMs": 1.300000011920929,
+                "samples": 5
+              },
+              "hmacGenerationMs": {
+                "medianMs": 0.09999999403953552,
+                "minimumMs": 0,
+                "maximumMs": 0.20000000298023224,
+                "samples": 5
+              },
+              "totalAuthenticatedSnapshotCreationMs": {
+                "medianMs": 0.29999999701976776,
+                "minimumMs": 0.10000000894069672,
+                "maximumMs": 1.5,
+                "samples": 5
+              },
+              "snapshotFormatVerificationMs": {
+                "medianMs": 0,
+                "minimumMs": 0,
+                "maximumMs": 0.10000000894069672,
+                "samples": 5
+              },
+              "hmacKeyDerivationForVerifyMs": {
+                "medianMs": 0,
+                "minimumMs": 0,
+                "maximumMs": 0.09999999403953552,
+                "samples": 5
+              },
+              "hmacVerificationMs": {
+                "medianMs": 0.09999999403953552,
+                "minimumMs": 0,
+                "maximumMs": 0.09999999403953552,
+                "samples": 5
+              },
+              "totalVerificationMs": {
+                "medianMs": 0.09999999403953552,
+                "minimumMs": 0.09999999403953552,
+                "maximumMs": 0.29999999701976776,
+                "samples": 5
+              },
+              "observedJavaScriptHeapBeforeBytes": 94940137,
+              "observedJavaScriptHeapAfterBytes": 94940137,
+              "observedHeapDeltaBytes": 0,
+              "peakMemoryMeasured": false
+            },
+            {
+              "targetPayloadBytes": 1048576,
+              "encryptedDatabaseBytes": 1077248,
+              "snapshotBytes": 1077336,
+              "afterWarmupSamples": 5,
+              "snapshotCreationMs": {
+                "medianMs": 10.700000002980232,
+                "minimumMs": 10.299999997019768,
+                "maximumMs": 12.5,
+                "samples": 5
+              },
+              "headerEncodingMs": {
+                "medianMs": 0.5,
+                "minimumMs": 0.3999999910593033,
+                "maximumMs": 1.2000000029802322,
+                "samples": 5
+              },
+              "hmacKeyDerivationForCreateMs": {
+                "medianMs": 0.09999999403953552,
+                "minimumMs": 0,
+                "maximumMs": 0.20000000298023224,
+                "samples": 5
+              },
+              "hmacGenerationMs": {
+                "medianMs": 1.2999999970197678,
+                "minimumMs": 1.2999999970197678,
+                "maximumMs": 1.4000000059604645,
+                "samples": 5
+              },
+              "totalAuthenticatedSnapshotCreationMs": {
+                "medianMs": 2.7000000029802322,
+                "minimumMs": 2.2999999970197678,
+                "maximumMs": 3.3999999910593033,
+                "samples": 5
+              },
+              "snapshotFormatVerificationMs": {
+                "medianMs": 0.5,
+                "minimumMs": 0.3999999910593033,
+                "maximumMs": 0.7000000029802322,
+                "samples": 5
+              },
+              "hmacKeyDerivationForVerifyMs": {
+                "medianMs": 0,
+                "minimumMs": 0,
+                "maximumMs": 0.20000000298023224,
+                "samples": 5
+              },
+              "hmacVerificationMs": {
+                "medianMs": 1.5,
+                "minimumMs": 1.3999999910593033,
+                "maximumMs": 1.8999999910593033,
+                "samples": 5
+              },
+              "totalVerificationMs": {
+                "medianMs": 2.6000000089406967,
+                "minimumMs": 2.5,
+                "maximumMs": 4.200000002980232,
+                "samples": 5
+              },
+              "observedJavaScriptHeapBeforeBytes": 121433335,
+              "observedJavaScriptHeapAfterBytes": 121433335,
+              "observedHeapDeltaBytes": 0,
+              "peakMemoryMeasured": false
+            },
+            {
+              "targetPayloadBytes": 8388608,
+              "encryptedDatabaseBytes": 8568832,
+              "snapshotBytes": 8568920,
+              "afterWarmupSamples": 5,
+              "snapshotCreationMs": {
+                "medianMs": 149.59999999403954,
+                "minimumMs": 146.19999998807907,
+                "maximumMs": 155.40000000596046,
+                "samples": 5
+              },
+              "headerEncodingMs": {
+                "medianMs": 2.7999999970197678,
+                "minimumMs": 2.6000000089406967,
+                "maximumMs": 4,
+                "samples": 5
+              },
+              "hmacKeyDerivationForCreateMs": {
+                "medianMs": 0.09999999403953552,
+                "minimumMs": 0,
+                "maximumMs": 0.19999998807907104,
+                "samples": 5
+              },
+              "hmacGenerationMs": {
+                "medianMs": 9.200000002980232,
+                "minimumMs": 9,
+                "maximumMs": 11.099999994039536,
+                "samples": 5
+              },
+              "totalAuthenticatedSnapshotCreationMs": {
+                "medianMs": 16.600000008940697,
+                "minimumMs": 15.899999991059303,
+                "maximumMs": 20,
+                "samples": 5
+              },
+              "snapshotFormatVerificationMs": {
+                "medianMs": 2.7999999970197678,
+                "minimumMs": 2.5,
+                "maximumMs": 4.299999997019768,
+                "samples": 5
+              },
+              "hmacKeyDerivationForVerifyMs": {
+                "medianMs": 0.20000000298023224,
+                "minimumMs": 0.10000000894069672,
+                "maximumMs": 4.799999997019768,
+                "samples": 5
+              },
+              "hmacVerificationMs": {
+                "medianMs": 9.800000011920929,
+                "minimumMs": 9.5,
+                "maximumMs": 11.399999991059303,
+                "samples": 5
+              },
+              "totalVerificationMs": {
+                "medianMs": 17.700000002980232,
+                "minimumMs": 15.700000002980232,
+                "maximumMs": 24.200000002980232,
+                "samples": 5
+              },
+              "observedJavaScriptHeapBeforeBytes": 166014271,
+              "observedJavaScriptHeapAfterBytes": 223395101,
+              "observedHeapDeltaBytes": 57380830,
+              "peakMemoryMeasured": false
+            },
+            {
+              "targetPayloadBytes": 16777216,
+              "encryptedDatabaseBytes": 17133568,
+              "snapshotBytes": 17133656,
+              "afterWarmupSamples": 5,
+              "snapshotCreationMs": {
+                "medianMs": 291,
+                "minimumMs": 289.29999999701977,
+                "maximumMs": 305.6000000089407,
+                "samples": 5
+              },
+              "headerEncodingMs": {
+                "medianMs": 5.4000000059604645,
+                "minimumMs": 5.199999988079071,
+                "maximumMs": 5.5,
+                "samples": 5
+              },
+              "hmacKeyDerivationForCreateMs": {
+                "medianMs": 0.09999999403953552,
+                "minimumMs": 0.09999999403953552,
+                "maximumMs": 0.20000000298023224,
+                "samples": 5
+              },
+              "hmacGenerationMs": {
+                "medianMs": 19.099999994039536,
+                "minimumMs": 18.600000008940697,
+                "maximumMs": 19.900000005960464,
+                "samples": 5
+              },
+              "totalAuthenticatedSnapshotCreationMs": {
+                "medianMs": 31.400000005960464,
+                "minimumMs": 31,
+                "maximumMs": 32.1000000089407,
+                "samples": 5
+              },
+              "snapshotFormatVerificationMs": {
+                "medianMs": 5.0999999940395355,
+                "minimumMs": 4.300000011920929,
+                "maximumMs": 6.399999991059303,
+                "samples": 5
+              },
+              "hmacKeyDerivationForVerifyMs": {
+                "medianMs": 0.20000000298023224,
+                "minimumMs": 0.09999999403953552,
+                "maximumMs": 2.7000000029802322,
+                "samples": 5
+              },
+              "hmacVerificationMs": {
+                "medianMs": 18.69999998807907,
+                "minimumMs": 17.599999994039536,
+                "maximumMs": 21.700000002980232,
+                "samples": 5
+              },
+              "totalVerificationMs": {
+                "medianMs": 30.30000001192093,
+                "minimumMs": 28.200000002980232,
+                "maximumMs": 36.599999994039536,
+                "samples": 5
+              },
+              "observedJavaScriptHeapBeforeBytes": 274137208,
+              "observedJavaScriptHeapAfterBytes": 436860287,
+              "observedHeapDeltaBytes": 162723079,
+              "peakMemoryMeasured": false
+            },
+            {
+              "targetPayloadBytes": 33554432,
+              "encryptedDatabaseBytes": 34263040,
+              "snapshotBytes": 34263128,
+              "afterWarmupSamples": 5,
+              "snapshotCreationMs": {
+                "medianMs": 594.8999999910593,
+                "minimumMs": 584,
+                "maximumMs": 610.2000000029802,
+                "samples": 5
+              },
+              "headerEncodingMs": {
+                "medianMs": 10.699999988079071,
+                "minimumMs": 7.899999991059303,
+                "maximumMs": 12.100000008940697,
+                "samples": 5
+              },
+              "hmacKeyDerivationForCreateMs": {
+                "medianMs": 0.29999999701976776,
+                "minimumMs": 0.09999999403953552,
+                "maximumMs": 5.699999988079071,
+                "samples": 5
+              },
+              "hmacGenerationMs": {
+                "medianMs": 41.5,
+                "minimumMs": 37.400000005960464,
+                "maximumMs": 45.8999999910593,
+                "samples": 5
+              },
+              "totalAuthenticatedSnapshotCreationMs": {
+                "medianMs": 68,
+                "minimumMs": 61.599999994039536,
+                "maximumMs": 77.09999999403954,
+                "samples": 5
+              },
+              "snapshotFormatVerificationMs": {
+                "medianMs": 11.400000005960464,
+                "minimumMs": 10.600000008940697,
+                "maximumMs": 17.700000002980232,
+                "samples": 5
+              },
+              "hmacKeyDerivationForVerifyMs": {
+                "medianMs": 0.20000000298023224,
+                "minimumMs": 0.10000000894069672,
+                "maximumMs": 10.799999997019768,
+                "samples": 5
+              },
+              "hmacVerificationMs": {
+                "medianMs": 42.099999994039536,
+                "minimumMs": 37.5,
+                "maximumMs": 48.70000000298023,
+                "samples": 5
+              },
+              "totalVerificationMs": {
+                "medianMs": 73.3999999910593,
+                "minimumMs": 62.900000005960464,
+                "maximumMs": 84.8999999910593,
+                "samples": 5
+              },
+              "observedJavaScriptHeapBeforeBytes": 429742194,
+              "observedJavaScriptHeapAfterBytes": 789083713,
+              "observedHeapDeltaBytes": 359341519,
+              "peakMemoryMeasured": false
+            },
+            {
+              "targetPayloadBytes": 67108864,
+              "encryptedDatabaseBytes": 68521984,
+              "snapshotBytes": 68522072,
+              "afterWarmupSamples": 5,
+              "snapshotCreationMs": {
+                "medianMs": 2681.5,
+                "minimumMs": 1355.3999999910593,
+                "maximumMs": 3299.8999999910593,
+                "samples": 5
+              },
+              "headerEncodingMs": {
+                "medianMs": 28.599999994039536,
+                "minimumMs": 24.80000001192093,
+                "maximumMs": 29.799999997019768,
+                "samples": 5
+              },
+              "hmacKeyDerivationForCreateMs": {
+                "medianMs": 0.30000001192092896,
+                "minimumMs": 0.09999999403953552,
+                "maximumMs": 17.600000008940697,
+                "samples": 5
+              },
+              "hmacGenerationMs": {
+                "medianMs": 96.79999999701977,
+                "minimumMs": 78.5,
+                "maximumMs": 104.5,
+                "samples": 5
+              },
+              "totalAuthenticatedSnapshotCreationMs": {
+                "medianMs": 165.09999999403954,
+                "minimumMs": 137.59999999403954,
+                "maximumMs": 181.20000000298023,
+                "samples": 5
+              },
+              "snapshotFormatVerificationMs": {
+                "medianMs": 25.099999994039536,
+                "minimumMs": 20.799999997019768,
+                "maximumMs": 31.099999994039536,
+                "samples": 5
+              },
+              "hmacKeyDerivationForVerifyMs": {
+                "medianMs": 0.20000000298023224,
+                "minimumMs": 0.09999999403953552,
+                "maximumMs": 29.100000008940697,
+                "samples": 5
+              },
+              "hmacVerificationMs": {
+                "medianMs": 78.5,
+                "minimumMs": 75,
+                "maximumMs": 100.70000000298023,
+                "samples": 5
+              },
+              "totalVerificationMs": {
+                "medianMs": 146.19999998807907,
+                "minimumMs": 131.19999998807907,
+                "maximumMs": 162.3999999910593,
+                "samples": 5
+              },
+              "observedJavaScriptHeapBeforeBytes": 843978638,
+              "observedJavaScriptHeapAfterBytes": 1151408047,
+              "observedHeapDeltaBytes": 307429409,
+              "peakMemoryMeasured": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "F01",
+        "description": "Legacy-, abgeschnittene, angehängte und übergroße Eingaben zurückweisen",
+        "expected": "Kein Legacy-Fallback; exakte Länge und Größenlimit gelten",
+        "status": "PASSED",
+        "ms": 0.7999999970197678,
+        "detail": {
+          "legacyFallback": false,
+          "malformedInputsRejected": true
+        }
+      },
+      {
+        "id": "L01",
+        "description": "Fehlgeschlagene Verifikation importiert keine Datenbank und überträgt keinen Schlüssel",
+        "expected": "Quelle bleibt wiederöffnungsfähig; kein Zielpfad wird angelegt",
+        "status": "PASSED",
+        "ms": 13,
+        "detail": {
+          "wrongKeyRejected": true,
+          "tamperRejected": true,
+          "legacyRejected": true,
+          "noTargetOnFailure": true,
+          "sourceRemainedUsable": true,
+          "restoredValue": "SYNTHETIC-SNAPSHOT-A"
+        }
+      },
+      {
+        "id": "N01",
+        "description": "Keine externen Laufzeitressourcen",
+        "expected": "Alle geladenen Ressourcen bleiben same-origin",
+        "status": "PASSED",
+        "ms": 0.29999999701976776,
+        "detail": {
+          "resourceCount": 11,
+          "externalRequests": []
+        }
+      },
+      {
+        "id": "NAR",
+        "description": "Vollständigen älteren gültigen Snapshot ausdrücklich akzeptieren",
+        "expected": "NoAntiRollback: ohne vertrauenswürdige externe Vergleichsbasis bleibt Replay möglich",
+        "status": "PASSED",
+        "ms": 4.299999997019768,
+        "detail": {
+          "olderSnapshotAccepted": true,
+          "antiRollbackProtection": false
+        }
+      },
+      {
+        "id": "R01",
+        "description": "Geladenes Kandidatenmodul und Laufzeitversionen",
+        "expected": "Modulhash stimmt; SQLite/SQLCipher und OpenSSL-Buildversion angezeigt",
+        "status": "PASSED",
+        "ms": 375.5,
+        "detail": {
+          "candidateModuleSha256": "c6b2e6ca03dd2ac48afa04f14a6a8ec552502c848f1980a39b13629da0fbea6f",
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "opensslBuild": "3.5.9",
+          "opensslRuntimeProbe": "No OpenSSL version export is included in the stabilized bridge."
+        }
+      },
+      {
+        "id": "T01",
+        "description": "Metadaten-, Daten- und Tagmanipulationen zurückweisen",
+        "expected": "Jede veränderte authentifizierte Komponente wird abgelehnt",
+        "status": "PASSED",
+        "ms": 0.8999999910593033,
+        "detail": {
+          "mutationsRejected": 11
+        }
+      },
+      {
+        "id": "T02",
+        "description": "Header, Datenbankdatei und Tags zwischen Snapshots austauschen",
+        "expected": "Gemischte Snapshotkomponenten werden abgelehnt",
+        "status": "PASSED",
+        "ms": 0.5,
+        "detail": {
+          "componentSwapsRejected": 3
+        }
+      },
+      {
+        "id": "V01",
+        "description": "HKDF-, HMAC- und vollständiger Snapshot-Referenzvektor",
+        "expected": "RFC 5869, RFC 4231 und unabhängiger Snapshot-Vektor stimmen bytegenau",
+        "status": "PASSED",
+        "ms": 1.2999999970197678,
+        "detail": {
+          "rfc5869": "passed",
+          "rfc4231": "passed",
+          "snapshotSha256Tag": true
+        }
+      }
+    ],
+    "benchmarks": [
+      {
+        "targetPayloadBytes": 65536,
+        "encryptedDatabaseBytes": 73728,
+        "snapshotBytes": 73816,
+        "afterWarmupSamples": 5,
+        "snapshotCreationMs": {
+          "medianMs": 1.2999999970197678,
+          "minimumMs": 1.0999999940395355,
+          "maximumMs": 1.6000000089406967,
+          "samples": 5
+        },
+        "headerEncodingMs": {
+          "medianMs": 0.09999999403953552,
+          "minimumMs": 0,
+          "maximumMs": 0.10000000894069672,
+          "samples": 5
+        },
+        "hmacKeyDerivationForCreateMs": {
+          "medianMs": 0,
+          "minimumMs": 0,
+          "maximumMs": 1.300000011920929,
+          "samples": 5
+        },
+        "hmacGenerationMs": {
+          "medianMs": 0.09999999403953552,
+          "minimumMs": 0,
+          "maximumMs": 0.20000000298023224,
+          "samples": 5
+        },
+        "totalAuthenticatedSnapshotCreationMs": {
+          "medianMs": 0.29999999701976776,
+          "minimumMs": 0.10000000894069672,
+          "maximumMs": 1.5,
+          "samples": 5
+        },
+        "snapshotFormatVerificationMs": {
+          "medianMs": 0,
+          "minimumMs": 0,
+          "maximumMs": 0.10000000894069672,
+          "samples": 5
+        },
+        "hmacKeyDerivationForVerifyMs": {
+          "medianMs": 0,
+          "minimumMs": 0,
+          "maximumMs": 0.09999999403953552,
+          "samples": 5
+        },
+        "hmacVerificationMs": {
+          "medianMs": 0.09999999403953552,
+          "minimumMs": 0,
+          "maximumMs": 0.09999999403953552,
+          "samples": 5
+        },
+        "totalVerificationMs": {
+          "medianMs": 0.09999999403953552,
+          "minimumMs": 0.09999999403953552,
+          "maximumMs": 0.29999999701976776,
+          "samples": 5
+        },
+        "observedJavaScriptHeapBeforeBytes": 94940137,
+        "observedJavaScriptHeapAfterBytes": 94940137,
+        "observedHeapDeltaBytes": 0,
+        "peakMemoryMeasured": false
+      },
+      {
+        "targetPayloadBytes": 1048576,
+        "encryptedDatabaseBytes": 1077248,
+        "snapshotBytes": 1077336,
+        "afterWarmupSamples": 5,
+        "snapshotCreationMs": {
+          "medianMs": 10.700000002980232,
+          "minimumMs": 10.299999997019768,
+          "maximumMs": 12.5,
+          "samples": 5
+        },
+        "headerEncodingMs": {
+          "medianMs": 0.5,
+          "minimumMs": 0.3999999910593033,
+          "maximumMs": 1.2000000029802322,
+          "samples": 5
+        },
+        "hmacKeyDerivationForCreateMs": {
+          "medianMs": 0.09999999403953552,
+          "minimumMs": 0,
+          "maximumMs": 0.20000000298023224,
+          "samples": 5
+        },
+        "hmacGenerationMs": {
+          "medianMs": 1.2999999970197678,
+          "minimumMs": 1.2999999970197678,
+          "maximumMs": 1.4000000059604645,
+          "samples": 5
+        },
+        "totalAuthenticatedSnapshotCreationMs": {
+          "medianMs": 2.7000000029802322,
+          "minimumMs": 2.2999999970197678,
+          "maximumMs": 3.3999999910593033,
+          "samples": 5
+        },
+        "snapshotFormatVerificationMs": {
+          "medianMs": 0.5,
+          "minimumMs": 0.3999999910593033,
+          "maximumMs": 0.7000000029802322,
+          "samples": 5
+        },
+        "hmacKeyDerivationForVerifyMs": {
+          "medianMs": 0,
+          "minimumMs": 0,
+          "maximumMs": 0.20000000298023224,
+          "samples": 5
+        },
+        "hmacVerificationMs": {
+          "medianMs": 1.5,
+          "minimumMs": 1.3999999910593033,
+          "maximumMs": 1.8999999910593033,
+          "samples": 5
+        },
+        "totalVerificationMs": {
+          "medianMs": 2.6000000089406967,
+          "minimumMs": 2.5,
+          "maximumMs": 4.200000002980232,
+          "samples": 5
+        },
+        "observedJavaScriptHeapBeforeBytes": 121433335,
+        "observedJavaScriptHeapAfterBytes": 121433335,
+        "observedHeapDeltaBytes": 0,
+        "peakMemoryMeasured": false
+      },
+      {
+        "targetPayloadBytes": 8388608,
+        "encryptedDatabaseBytes": 8568832,
+        "snapshotBytes": 8568920,
+        "afterWarmupSamples": 5,
+        "snapshotCreationMs": {
+          "medianMs": 149.59999999403954,
+          "minimumMs": 146.19999998807907,
+          "maximumMs": 155.40000000596046,
+          "samples": 5
+        },
+        "headerEncodingMs": {
+          "medianMs": 2.7999999970197678,
+          "minimumMs": 2.6000000089406967,
+          "maximumMs": 4,
+          "samples": 5
+        },
+        "hmacKeyDerivationForCreateMs": {
+          "medianMs": 0.09999999403953552,
+          "minimumMs": 0,
+          "maximumMs": 0.19999998807907104,
+          "samples": 5
+        },
+        "hmacGenerationMs": {
+          "medianMs": 9.200000002980232,
+          "minimumMs": 9,
+          "maximumMs": 11.099999994039536,
+          "samples": 5
+        },
+        "totalAuthenticatedSnapshotCreationMs": {
+          "medianMs": 16.600000008940697,
+          "minimumMs": 15.899999991059303,
+          "maximumMs": 20,
+          "samples": 5
+        },
+        "snapshotFormatVerificationMs": {
+          "medianMs": 2.7999999970197678,
+          "minimumMs": 2.5,
+          "maximumMs": 4.299999997019768,
+          "samples": 5
+        },
+        "hmacKeyDerivationForVerifyMs": {
+          "medianMs": 0.20000000298023224,
+          "minimumMs": 0.10000000894069672,
+          "maximumMs": 4.799999997019768,
+          "samples": 5
+        },
+        "hmacVerificationMs": {
+          "medianMs": 9.800000011920929,
+          "minimumMs": 9.5,
+          "maximumMs": 11.399999991059303,
+          "samples": 5
+        },
+        "totalVerificationMs": {
+          "medianMs": 17.700000002980232,
+          "minimumMs": 15.700000002980232,
+          "maximumMs": 24.200000002980232,
+          "samples": 5
+        },
+        "observedJavaScriptHeapBeforeBytes": 166014271,
+        "observedJavaScriptHeapAfterBytes": 223395101,
+        "observedHeapDeltaBytes": 57380830,
+        "peakMemoryMeasured": false
+      },
+      {
+        "targetPayloadBytes": 16777216,
+        "encryptedDatabaseBytes": 17133568,
+        "snapshotBytes": 17133656,
+        "afterWarmupSamples": 5,
+        "snapshotCreationMs": {
+          "medianMs": 291,
+          "minimumMs": 289.29999999701977,
+          "maximumMs": 305.6000000089407,
+          "samples": 5
+        },
+        "headerEncodingMs": {
+          "medianMs": 5.4000000059604645,
+          "minimumMs": 5.199999988079071,
+          "maximumMs": 5.5,
+          "samples": 5
+        },
+        "hmacKeyDerivationForCreateMs": {
+          "medianMs": 0.09999999403953552,
+          "minimumMs": 0.09999999403953552,
+          "maximumMs": 0.20000000298023224,
+          "samples": 5
+        },
+        "hmacGenerationMs": {
+          "medianMs": 19.099999994039536,
+          "minimumMs": 18.600000008940697,
+          "maximumMs": 19.900000005960464,
+          "samples": 5
+        },
+        "totalAuthenticatedSnapshotCreationMs": {
+          "medianMs": 31.400000005960464,
+          "minimumMs": 31,
+          "maximumMs": 32.1000000089407,
+          "samples": 5
+        },
+        "snapshotFormatVerificationMs": {
+          "medianMs": 5.0999999940395355,
+          "minimumMs": 4.300000011920929,
+          "maximumMs": 6.399999991059303,
+          "samples": 5
+        },
+        "hmacKeyDerivationForVerifyMs": {
+          "medianMs": 0.20000000298023224,
+          "minimumMs": 0.09999999403953552,
+          "maximumMs": 2.7000000029802322,
+          "samples": 5
+        },
+        "hmacVerificationMs": {
+          "medianMs": 18.69999998807907,
+          "minimumMs": 17.599999994039536,
+          "maximumMs": 21.700000002980232,
+          "samples": 5
+        },
+        "totalVerificationMs": {
+          "medianMs": 30.30000001192093,
+          "minimumMs": 28.200000002980232,
+          "maximumMs": 36.599999994039536,
+          "samples": 5
+        },
+        "observedJavaScriptHeapBeforeBytes": 274137208,
+        "observedJavaScriptHeapAfterBytes": 436860287,
+        "observedHeapDeltaBytes": 162723079,
+        "peakMemoryMeasured": false
+      },
+      {
+        "targetPayloadBytes": 33554432,
+        "encryptedDatabaseBytes": 34263040,
+        "snapshotBytes": 34263128,
+        "afterWarmupSamples": 5,
+        "snapshotCreationMs": {
+          "medianMs": 594.8999999910593,
+          "minimumMs": 584,
+          "maximumMs": 610.2000000029802,
+          "samples": 5
+        },
+        "headerEncodingMs": {
+          "medianMs": 10.699999988079071,
+          "minimumMs": 7.899999991059303,
+          "maximumMs": 12.100000008940697,
+          "samples": 5
+        },
+        "hmacKeyDerivationForCreateMs": {
+          "medianMs": 0.29999999701976776,
+          "minimumMs": 0.09999999403953552,
+          "maximumMs": 5.699999988079071,
+          "samples": 5
+        },
+        "hmacGenerationMs": {
+          "medianMs": 41.5,
+          "minimumMs": 37.400000005960464,
+          "maximumMs": 45.8999999910593,
+          "samples": 5
+        },
+        "totalAuthenticatedSnapshotCreationMs": {
+          "medianMs": 68,
+          "minimumMs": 61.599999994039536,
+          "maximumMs": 77.09999999403954,
+          "samples": 5
+        },
+        "snapshotFormatVerificationMs": {
+          "medianMs": 11.400000005960464,
+          "minimumMs": 10.600000008940697,
+          "maximumMs": 17.700000002980232,
+          "samples": 5
+        },
+        "hmacKeyDerivationForVerifyMs": {
+          "medianMs": 0.20000000298023224,
+          "minimumMs": 0.10000000894069672,
+          "maximumMs": 10.799999997019768,
+          "samples": 5
+        },
+        "hmacVerificationMs": {
+          "medianMs": 42.099999994039536,
+          "minimumMs": 37.5,
+          "maximumMs": 48.70000000298023,
+          "samples": 5
+        },
+        "totalVerificationMs": {
+          "medianMs": 73.3999999910593,
+          "minimumMs": 62.900000005960464,
+          "maximumMs": 84.8999999910593,
+          "samples": 5
+        },
+        "observedJavaScriptHeapBeforeBytes": 429742194,
+        "observedJavaScriptHeapAfterBytes": 789083713,
+        "observedHeapDeltaBytes": 359341519,
+        "peakMemoryMeasured": false
+      },
+      {
+        "targetPayloadBytes": 67108864,
+        "encryptedDatabaseBytes": 68521984,
+        "snapshotBytes": 68522072,
+        "afterWarmupSamples": 5,
+        "snapshotCreationMs": {
+          "medianMs": 2681.5,
+          "minimumMs": 1355.3999999910593,
+          "maximumMs": 3299.8999999910593,
+          "samples": 5
+        },
+        "headerEncodingMs": {
+          "medianMs": 28.599999994039536,
+          "minimumMs": 24.80000001192093,
+          "maximumMs": 29.799999997019768,
+          "samples": 5
+        },
+        "hmacKeyDerivationForCreateMs": {
+          "medianMs": 0.30000001192092896,
+          "minimumMs": 0.09999999403953552,
+          "maximumMs": 17.600000008940697,
+          "samples": 5
+        },
+        "hmacGenerationMs": {
+          "medianMs": 96.79999999701977,
+          "minimumMs": 78.5,
+          "maximumMs": 104.5,
+          "samples": 5
+        },
+        "totalAuthenticatedSnapshotCreationMs": {
+          "medianMs": 165.09999999403954,
+          "minimumMs": 137.59999999403954,
+          "maximumMs": 181.20000000298023,
+          "samples": 5
+        },
+        "snapshotFormatVerificationMs": {
+          "medianMs": 25.099999994039536,
+          "minimumMs": 20.799999997019768,
+          "maximumMs": 31.099999994039536,
+          "samples": 5
+        },
+        "hmacKeyDerivationForVerifyMs": {
+          "medianMs": 0.20000000298023224,
+          "minimumMs": 0.09999999403953552,
+          "maximumMs": 29.100000008940697,
+          "samples": 5
+        },
+        "hmacVerificationMs": {
+          "medianMs": 78.5,
+          "minimumMs": 75,
+          "maximumMs": 100.70000000298023,
+          "samples": 5
+        },
+        "totalVerificationMs": {
+          "medianMs": 146.19999998807907,
+          "minimumMs": 131.19999998807907,
+          "maximumMs": 162.3999999910593,
+          "samples": 5
+        },
+        "observedJavaScriptHeapBeforeBytes": 843978638,
+        "observedJavaScriptHeapAfterBytes": 1151408047,
+        "observedHeapDeltaBytes": 307429409,
+        "peakMemoryMeasured": false
+      }
+    ],
+    "completedAt": "2026-11-26T13:07:09.346Z",
+    "networkResources": [
+      "http://127.0.0.1:57031/tests/phase0442a4-browser.mjs",
+      "http://127.0.0.1:57031/dist/phase0442a3/sqlcipher.mjs",
+      "http://127.0.0.1:57031/src/phase0442-snapshot.mjs",
+      "http://127.0.0.1:57031/src/phase0442a3/sqlcipher-adapter.mjs",
+      "http://127.0.0.1:57031/src/phase0442a3/key-manager.mjs",
+      "http://127.0.0.1:57031/src/phase0442a3/wasm-key-transfer.mjs",
+      "http://127.0.0.1:57031/src/phase0442a4/snapshot-authenticator.mjs",
+      "http://127.0.0.1:57031/src/phase0442a4/snapshot-format.mjs",
+      "http://127.0.0.1:57031/src/phase0442a3/secure-random.mjs",
+      "http://127.0.0.1:57031/src/phase0442a4/snapshot-metadata.mjs",
+      "http://127.0.0.1:57031/favicon.ico"
+    ],
+    "externalRequests": [],
+    "summary": {
+      "passed": 10,
+      "failed": 0,
+      "executed": 10
+    }
+  },
+  "externalRequests": []
+}

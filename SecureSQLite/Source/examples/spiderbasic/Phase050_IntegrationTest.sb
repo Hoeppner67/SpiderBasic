@@ -1,0 +1,547 @@
+﻿IncludeFile "..\..\..\SecureSQLite.pbi"
+
+Enumeration
+  #Log
+EndEnumeration
+
+Global Scenario.s, Database.s, Report.s
+Global PW1.s = "synthetic-password-one"
+Global PW2.s = "synthetic-password-two"
+Global Stage.i, Job.i, LastJob.i, NextAfterJob.i, Expected.s
+Global Session.i, VSession.i, AfterVerify.i, RowIndex.i, Attempts.i
+Global Memory.i, Copy.i, Blob.i, Blob2.i, Backup.i, Tampered.i
+Global SourceDigest.s, CopyDigest.s, BlobMiB.i = 25, BlobSize.i
+Global Started.i, Finished.i
+
+Procedure ReadParameters()
+  !g_scenario = new URLSearchParams(location.hash.slice(1)).get('scenario') || '';
+  !g_database = new URLSearchParams(location.hash.slice(1)).get('db') || '';
+  !g_blobmib = Number(new URLSearchParams(location.hash.slice(1)).get('blob') || 25);
+  BlobSize = BlobMiB * 1048576
+EndProcedure
+
+Procedure Finish(Ok.i)
+  If Finished : ProcedureReturn : EndIf
+  Finished = #True
+  RemoveWindowTimer(0, 71)
+  !let reportElement = document.querySelector('#report');
+  !if (!reportElement) { reportElement = document.createElement('pre'); reportElement.id = 'report'; reportElement.hidden = true; document.body.appendChild(reportElement); }
+  !globalThis.__phase050.scenario = g_scenario;
+  !globalThis.__phase050.elapsedMilliseconds = Date.now() - globalThis.__phase050.startedAt;
+  !reportElement.textContent = JSON.stringify(globalThis.__phase050);
+  !document.body.setAttribute('data-phase050-state', v_ok ? 'PASSED' : 'FAILED');
+EndProcedure
+
+Procedure Check(Name.s, Ok.i, Detail.s = "")
+  Protected Status.s = "OK  "
+  If Not Ok : Status = "FAIL" : EndIf
+  !globalThis.__phase050.checks.push({ name: v_name, ok: v_ok ? true : false, detail: v_detail });
+  Report + Status + " " + Name
+  If Detail <> "" : Report + " | " + Detail : EndIf
+  Report + #LF$
+  SetGadgetText(#Log, Report)
+  If Not Ok : Finish(#False) : EndIf
+EndProcedure
+
+Procedure.s JsonField(Json.s, Field.s)
+  Protected Result.s
+  !v_result = String(JSON.parse(v_json)[v_field]);
+  ProcedureReturn Result
+EndProcedure
+
+Procedure.s Command()
+  Protected Result.s
+  !v_result = globalThis.__phase050Command || '';
+  ProcedureReturn Result
+EndProcedure
+
+Procedure.i ResolveFaultReady()
+  Protected Result.i
+  !v_result = globalThis.__phase050ResolveFaultReady ? 1 : 0;
+  ProcedureReturn Result
+EndProcedure
+
+Procedure.s ResolveFaultError()
+  Protected Result.s
+  !v_result = globalThis.__phase050ResolveFaultError || '';
+  ProcedureReturn Result
+EndProcedure
+
+Procedure InstallResolveFault(Session.i)
+  !globalThis.__phase050InstallResolveFault(v_session).then(() => globalThis.__phase050ResolveFaultReady = true).catch(error => globalThis.__phase050ResolveFaultError = error.message);
+EndProcedure
+
+Procedure.i DigestJob(Buffer.i)
+  Protected Result.i
+  !v_result = globalThis.SecureSQLiteBridge.diagnostics.startDigest(v_buffer);
+  ProcedureReturn Result
+EndProcedure
+
+Procedure.i CopyMemoryThroughBridge(Buffer.i)
+  Protected Result.i
+  !v_result = globalThis.SecureSQLiteBridge.diagnostics.copyMemory(v_buffer);
+  ProcedureReturn Result
+EndProcedure
+
+Procedure.i OpenSessionCount()
+  Protected Result.i
+  !v_result = globalThis.SecureSQLiteBridge.diagnostics.openSessionCount();
+  ProcedureReturn Result
+EndProcedure
+
+Procedure.i OpenJobCount()
+  Protected Result.i
+  !v_result = globalThis.SecureSQLiteBridge.diagnostics.openJobCount();
+  ProcedureReturn Result
+EndProcedure
+
+Procedure FillPattern(Buffer.i, Size.i)
+  Protected Position.i
+  For Position = 0 To Size - 1
+    PokeA(Buffer, Position, (Position * 31 + (Position >> 8)) & 255)
+  Next
+EndProcedure
+
+Procedure.s Placeholders(Rows.i, Columns.i)
+  Protected Row.i, Column.i, Text.s, Tuple.s = "("
+  For Column = 1 To Columns
+    If Column > 1 : Tuple + "," : EndIf
+    Tuple + "?"
+  Next
+  Tuple + ")"
+  For Row = 1 To Rows
+    If Row > 1 : Text + "," : EndIf
+    Text + Tuple
+  Next
+  ProcedureReturn Text
+EndProcedure
+
+Procedure.s Emoji()
+  Protected Result.s
+  !v_result = String.fromCodePoint(0x1F600);
+  ProcedureReturn Result
+EndProcedure
+
+Procedure.s ParentName(Id.i)
+  ProcedureReturn "Parent " + Chr(228) + Chr(246) + Chr(252) + " " + Emoji() + " " + Str(Id)
+EndProcedure
+
+Procedure Go(NewJob.i, NextStage.i, ExpectedError.s = "")
+  If Finished : ProcedureReturn : EndIf
+  If NewJob = 0
+    Check("job start step " + Str(Stage), #False, SQLite::ErrorName() + ": " + SQLite::Error())
+    ProcedureReturn
+  EndIf
+  Job = NewJob
+  NextAfterJob = NextStage
+  Expected = ExpectedError
+EndProcedure
+
+Procedure Tick()
+  Protected Status.i, Batch.i, Index.i, Id.i, Sql.s, Name.s, Size.i, Match.i
+  If EventTimer() <> 71 Or Finished : ProcedureReturn : EndIf
+  If ElapsedMilliseconds() - Started > 300000
+    Check("timeout in step " + Str(Stage), #False)
+    ProcedureReturn
+  EndIf
+
+  If Job <> 0
+    Status = SQLite::JobStatus(Job)
+    If Status = SQLite::#Job_Running : ProcedureReturn : EndIf
+    LastJob = Job
+    Job = 0
+    If Status = SQLite::#Job_Failed
+      Name = SQLite::JobErrorName(LastJob)
+      If Expected = "" Or (Expected <> "*" And Expected <> Name)
+        Check("job step " + Str(Stage), #False, Name + ": " + SQLite::JobError(LastJob))
+      Else
+        Check("expected failure at step " + Str(Stage), #True, Name)
+      EndIf
+    ElseIf Expected <> ""
+      Check("expected failure at step " + Str(Stage), #False, "The job succeeded.")
+    EndIf
+    Stage = NextAfterJob
+    If Finished : ProcedureReturn : EndIf
+  EndIf
+
+  Select Stage
+    Case 0
+      If SQLite::Initialize() = 0
+        Check("initialize start", #False, SQLite::Error())
+      Else
+        Stage = 1
+      EndIf
+    Case 1
+      Status = SQLite::InitializeStatus()
+      If Status = SQLite::#Init_Failed
+        Check("initialize", #False, SQLite::ErrorName() + ": " + SQLite::Error())
+      ElseIf Status = SQLite::#Init_Ready
+        Check("initialize", #True, "SQLCipher WebAssembly ready")
+        Select Scenario
+          Case "bridge64" : Stage = 200
+          Case "e2e" : Stage = 2
+          Case "verify" : Stage = 300
+          Case "hold" : Stage = 400
+          Case "contend" : Stage = 500
+          Case "transactions" : Stage = 600
+          Case "resolve" : Stage = 700
+          Default
+            Check("scenario", #False, Scenario)
+        EndSelect
+      EndIf
+
+    ; Complete SQLite end-to-end scenario.
+    Case 2
+      Go(SQLite::Create(Database, PW1), 3)
+    Case 3
+      Session = SQLite::JobSession(LastJob)
+      Check("create password-protected dataset", Bool(Session <> 0), Database)
+      Go(SQLite::Update(Session, "CREATE TABLE parent (id INTEGER PRIMARY KEY, name TEXT NOT NULL)"), 4)
+    Case 4
+      Go(SQLite::Update(Session, "CREATE TABLE child (id INTEGER PRIMARY KEY, parent_id INTEGER NOT NULL REFERENCES parent(id), label TEXT, amount REAL, note TEXT, payload BLOB)"), 5)
+    Case 5
+      If RowIndex < 10
+        For Index = 0 To 9
+          Id = RowIndex * 10 + Index
+          SQLite::BindLong(Session, Index * 2 + 1, Id)
+          SQLite::BindString(Session, Index * 2 + 2, ParentName(Id))
+        Next
+        RowIndex + 1
+        Go(SQLite::Update(Session, "INSERT INTO parent(id, name) VALUES " + Placeholders(10, 2)), 5)
+      Else
+        Check("parent rows inserted", #True, "100 rows in 10 statements")
+        RowIndex = 0
+        Stage = 6
+      EndIf
+    Case 6
+      If RowIndex < 20
+        For Index = 0 To 9
+          Id = RowIndex * 10 + Index + 1
+          SQLite::BindLong(Session, Index * 5 + 1, Id)
+          SQLite::BindLong(Session, Index * 5 + 2, Id % 100)
+          SQLite::BindString(Session, Index * 5 + 3, "child-" + Str(Id))
+          SQLite::BindDouble(Session, Index * 5 + 4, Id * 1.5)
+          If Id % 2 = 1
+            SQLite::BindNull(Session, Index * 5 + 5)
+          Else
+            SQLite::BindString(Session, Index * 5 + 5, "note-" + Str(Id))
+          EndIf
+        Next
+        RowIndex + 1
+        Go(SQLite::Update(Session, "INSERT INTO child(id, parent_id, label, amount, note) VALUES " + Placeholders(10, 5)), 6)
+      Else
+        Check("child rows inserted", #True, "200 rows in 20 statements")
+        RowIndex = 0
+        Stage = 7
+      EndIf
+    Case 7
+      Blob = AllocateMemory(BlobSize)
+      Check("allocate BLOB", Bool(Blob <> 0 And MemorySize(Blob) = BlobSize), Str(BlobSize) + " bytes")
+      FillPattern(Blob, BlobSize)
+      Go(DigestJob(Blob), 8)
+    Case 8
+      SourceDigest = JsonField(SQLite::JobInfo(LastJob), "sha256")
+      SQLite::BindLong(Session, 1, 1000)
+      SQLite::BindLong(Session, 2, 0)
+      SQLite::BindString(Session, 3, "blob")
+      SQLite::BindBlob(Session, 4, Blob)
+      Go(SQLite::Update(Session, "INSERT INTO child(id, parent_id, label, payload) VALUES (?, ?, ?, ?)"), 9)
+    Case 9
+      Go(SQLite::Commit(Session, "e2e-commit-1"), 10)
+    Case 10
+      Check("commit confirmed", #True, "blob sha256 " + SourceDigest)
+      VSession = Session
+      AfterVerify = 11
+      Stage = 100
+    Case 11
+      Go(SQLite::ExportBackup(Session, PW1), 12)
+    Case 12
+      Backup = SQLite::TakeBuffer(LastJob)
+      Check("backup export", Bool(Backup <> 0 And MemorySize(Backup) > BlobSize), Str(MemorySize(Backup)) + " bytes")
+      Go(SQLite::ValidateBackup(Backup, PW1), 13)
+    Case 13
+      Check("backup validation", Bool(JsonField(SQLite::JobInfo(LastJob), "valid") = "true"), SQLite::JobInfo(LastJob))
+      Go(SQLite::ValidateBackup(Backup, "synthetic-wrong-password"), 14, "*")
+    Case 14
+      Tampered = CopyMemoryThroughBridge(Backup)
+      Index = PeekA(Tampered, 4096)
+      If Index & 1 : Index - 1 : Else : Index + 1 : EndIf
+      PokeA(Tampered, 4096, Index)
+      Go(SQLite::ValidateBackup(Tampered, PW1), 15, "*")
+    Case 15
+      Go(SQLite::Lock(Session), 16)
+    Case 16
+      Go(SQLite::Open(Database, PW1), 17)
+    Case 17
+      Session = SQLite::JobSession(LastJob)
+      Check("reopen after lock", Bool(Session <> 0))
+      VSession = Session
+      AfterVerify = 18
+      Stage = 100
+    Case 18
+      Go(SQLite::Open(Database, PW1), 19, "STORAGE_BUSY")
+    Case 19
+      Go(SQLite::ChangePassword(Session, PW1, PW2), 20)
+    Case 20
+      Go(SQLite::Lock(Session), 21)
+    Case 21
+      Go(SQLite::Open(Database, PW1), 22, "*")
+    Case 22
+      Go(SQLite::Open(Database, PW2), 23)
+    Case 23
+      Session = SQLite::JobSession(LastJob)
+      Check("open with changed password", Bool(Session <> 0))
+      VSession = Session
+      AfterVerify = 24
+      Stage = 100
+    Case 24
+      Go(SQLite::Lock(Session), 25)
+    Case 25
+      Go(SQLite::ImportBackup(Database + "-import", Backup, PW1), 26)
+    Case 26
+      Check("backup import into empty namespace", Bool(JsonField(SQLite::JobInfo(LastJob), "imported") = "true"), SQLite::JobInfo(LastJob))
+      Go(SQLite::Open(Database + "-import", PW1), 27)
+    Case 27
+      Session = SQLite::JobSession(LastJob)
+      Check("open imported dataset", Bool(Session <> 0))
+      VSession = Session
+      AfterVerify = 28
+      Stage = 100
+    Case 28
+      Go(SQLite::Release(Session), 29)
+    Case 29
+      Go(SQLite::ImportBackup(Database, Backup, PW1), 30, "STORAGE_CONFLICT")
+    Case 30
+      Go(SQLite::Open(Database, PW2), 31)
+    Case 31
+      Session = SQLite::JobSession(LastJob)
+      Check("existing dataset kept after rejected import", Bool(Session <> 0))
+      VSession = Session
+      AfterVerify = 32
+      Stage = 100
+    Case 32
+      Go(SQLite::Lock(Session), 33)
+    Case 33
+      SQLite::FinishJob(LastJob)
+      LastJob = 0
+      Check("all sessions closed and jobs finished", Bool(OpenSessionCount() = 0 And OpenJobCount() = 0), Str(OpenSessionCount()) + " sessions, " + Str(OpenJobCount()) + " jobs")
+      Finish(#True)
+
+    ; Shared data verification.
+    Case 100
+      Go(SQLite::Query(VSession, "SELECT COUNT(*) AS n FROM parent"), 101)
+    Case 101
+      Check("parent count", Bool(SQLite::GetLong(LastJob, 0, 0) = 100), SQLite::GetString(LastJob, 0, 0))
+      Go(SQLite::Query(VSession, "SELECT COUNT(*) AS n FROM child"), 102)
+    Case 102
+      Check("child count", Bool(SQLite::GetLong(LastJob, 0, 0) = 201), SQLite::GetString(LastJob, 0, 0))
+      SQLite::BindLong(VSession, 1, 7)
+      Go(SQLite::Query(VSession, "SELECT name FROM parent WHERE id = ?"), 103)
+    Case 103
+      Check("unicode text", Bool(SQLite::GetString(LastJob, 0, 0) = ParentName(7)), SQLite::GetString(LastJob, 0, 0))
+      Go(SQLite::Query(VSession, "SELECT amount, note FROM child WHERE id = 1"), 104)
+    Case 104
+      Check("real value and NULL", Bool(SQLite::GetDouble(LastJob, 0, 0) = 1.5 And SQLite::ColumnType(LastJob, 0, 1) = SQLite::#Type_Null))
+      Go(SQLite::Query(VSession, "SELECT payload FROM child WHERE id = 1000"), 105)
+    Case 105
+      Blob2 = SQLite::GetBlob(LastJob, 0, 0)
+      Match = 0
+      If Blob2 <> 0 And MemorySize(Blob2) = BlobSize
+        Match = CompareMemory(Blob, 0, Blob2, 0, BlobSize)
+      EndIf
+      Check("BLOB read back", Bool(Match = 1), Str(BlobSize) + " bytes compared")
+      FreeMemory(Blob2)
+      Blob2 = 0
+      Stage = AfterVerify
+
+    ; Bridge scenario with a 64 MiB SpiderBasic memory buffer.
+    Case 200
+      Size = 64 * 1048576
+      Memory = AllocateMemory(Size)
+      Check("allocate 64 MiB SpiderBasic memory", Bool(Memory <> 0 And MemorySize(Memory) = Size), Str(Size) + " bytes")
+      FillPattern(Memory, Size)
+      Go(DigestJob(Memory), 201)
+    Case 201
+      Size = 64 * 1048576
+      SourceDigest = JsonField(SQLite::JobInfo(LastJob), "sha256")
+      Copy = CopyMemoryThroughBridge(Memory)
+      Check("bridge copy returned", Bool(Copy <> 0 And MemorySize(Copy) = Size))
+      Check("bridge copy is byte-identical", Bool(CompareMemory(Memory, 0, Copy, 0, Size) = 1))
+      Go(DigestJob(Copy), 202)
+    Case 202
+      CopyDigest = JsonField(SQLite::JobInfo(LastJob), "sha256")
+      Check("bridge digests match", Bool(SourceDigest = CopyDigest), SourceDigest)
+      PokeA(Copy, 0, (PeekA(Copy, 0) + 128) & 255)
+      Check("bridge copy is independent", Bool(PeekA(Memory, 0) <> PeekA(Copy, 0)))
+      Finish(#True)
+
+    ; Reload scenario.
+    Case 300
+      Blob = AllocateMemory(BlobSize)
+      FillPattern(Blob, BlobSize)
+      Go(DigestJob(Blob), 301)
+    Case 301
+      SourceDigest = JsonField(SQLite::JobInfo(LastJob), "sha256")
+      Go(SQLite::Open(Database, PW2), 302)
+    Case 302
+      Session = SQLite::JobSession(LastJob)
+      Check("open after page reload", Bool(Session <> 0), "blob sha256 " + SourceDigest)
+      VSession = Session
+      AfterVerify = 303
+      Stage = 100
+    Case 303
+      Go(SQLite::Release(Session), 304)
+    Case 304
+      Finish(#True)
+
+    ; First tab of the multi-tab scenario.
+    Case 400
+      Go(SQLite::Create(Database, PW1), 401)
+    Case 401
+      Session = SQLite::JobSession(LastJob)
+      Go(SQLite::Update(Session, "CREATE TABLE t (v TEXT)"), 402)
+    Case 402
+      SQLite::BindString(Session, 1, "held-data")
+      Go(SQLite::Update(Session, "INSERT INTO t(v) VALUES (?)"), 403)
+    Case 403
+      Go(SQLite::Commit(Session, "hold-commit-1"), 404)
+    Case 404
+      !document.body.setAttribute('data-phase050-state', 'READY');
+      Stage = 405
+    Case 405
+      If Command() = "lock"
+        Go(SQLite::Lock(Session), 406)
+      EndIf
+    Case 406
+      Finish(#True)
+
+    ; Second tab of the multi-tab scenario.
+    Case 500
+      Go(SQLite::Open(Database, PW1), 501, "STORAGE_BUSY")
+    Case 501
+      Attempts + 1
+      If Attempts < 3
+        Stage = 500
+      Else
+        !document.body.setAttribute('data-phase050-state', 'WAITING');
+        Stage = 502
+      EndIf
+    Case 502
+      If Command() = "retry"
+        Go(SQLite::Open(Database, PW1), 503)
+      EndIf
+    Case 503
+      Session = SQLite::JobSession(LastJob)
+      Check("open after first tab locked", Bool(Session <> 0))
+      Go(SQLite::Query(Session, "SELECT v FROM t"), 504)
+    Case 504
+      Check("data visible in second tab", Bool(SQLite::Rows(LastJob) = 1 And SQLite::GetString(LastJob, 0, 0) = "held-data"))
+      Go(SQLite::Release(Session), 505)
+    Case 505
+      Finish(#True)
+
+    ; SQL transactions and exact SQLite integer representation.
+    Case 600
+      Go(SQLite::Create(Database, PW1), 601)
+    Case 601
+      Session = SQLite::JobSession(LastJob)
+      Check("transaction scenario created", Bool(Session <> 0))
+      Go(SQLite::Update(Session, "CREATE TABLE tx_values (value INTEGER)"), 602)
+    Case 602
+      Go(SQLite::Commit(Session, "transaction-schema-commit"), 603)
+    Case 603
+      Go(SQLite::Update(Session, "BEGIN IMMEDIATE"), 604)
+    Case 604
+      SQLite::BindLong(Session, 1, 23)
+      Go(SQLite::Update(Session, "INSERT INTO tx_values(value) VALUES (?)"), 605)
+    Case 605
+      Go(SQLite::State(Session), 606)
+    Case 606
+      Check("open SQL transaction reported", Bool(JsonField(SQLite::JobInfo(LastJob), "transactionOpen") = "true" And JsonField(SQLite::JobInfo(LastJob), "hasUncommittedChanges") = "true" And JsonField(SQLite::JobInfo(LastJob), "canLock") = "false"), SQLite::JobInfo(LastJob))
+      Go(SQLite::Commit(Session, "forbidden-open-transaction"), 607, "ERR_SNAPSHOT_BUSY")
+    Case 607
+      Go(SQLite::ExportBackup(Session, PW1), 608, "ERR_UNCOMMITTED_CHANGES")
+    Case 608
+      Go(SQLite::ChangePassword(Session, PW1, PW2), 609, "ERR_UNCOMMITTED_CHANGES")
+    Case 609
+      Go(SQLite::Lock(Session), 610, "ERR_UNCOMMITTED_CHANGES")
+    Case 610
+      Go(SQLite::Release(Session), 611, "ERR_UNCOMMITTED_CHANGES")
+    Case 611
+      Go(SQLite::Update(Session, "ROLLBACK"), 612)
+    Case 612
+      Go(SQLite::State(Session), 613)
+    Case 613
+      Check("rollback restored clean persistent state", Bool(JsonField(SQLite::JobInfo(LastJob), "transactionOpen") = "false" And JsonField(SQLite::JobInfo(LastJob), "hasUncommittedChanges") = "false" And JsonField(SQLite::JobInfo(LastJob), "canLock") = "true"), SQLite::JobInfo(LastJob))
+      Go(SQLite::Query(Session, "SELECT 9223372036854775807 AS value"), 614)
+    Case 614
+      Check("large integer has exact string representation", Bool(SQLite::GetString(LastJob, 0, 0) = "9223372036854775807"), SQLite::GetString(LastJob, 0, 0))
+      SQLite::GetLong(LastJob, 0, 0)
+      Check("unsafe integer conversion rejected", Bool(SQLite::ErrorName() = "ERR_BRIDGE_RESULT"), SQLite::ErrorName())
+      Go(SQLite::Update(Session, "BEGIN"), 615)
+    Case 615
+      SQLite::BindLong(Session, 1, 42)
+      Go(SQLite::Update(Session, "INSERT INTO tx_values(value) VALUES (?)"), 616)
+    Case 616
+      Go(SQLite::Update(Session, "COMMIT"), 617)
+    Case 617
+      Go(SQLite::Commit(Session, "transaction-commit"), 618)
+    Case 618
+      Go(SQLite::Query(Session, "SELECT value FROM tx_values"), 619)
+    Case 619
+      Check("SQL commit and persistent commit are distinct", Bool(SQLite::Rows(LastJob) = 1 And SQLite::GetLong(LastJob, 0, 0) = 42))
+      Go(SQLite::Lock(Session), 620)
+    Case 620
+      Finish(#True)
+
+    ; Resolve a commit whose successful IndexedDB outcome is deliberately hidden.
+    Case 700
+      Go(SQLite::Create(Database, PW1), 701)
+    Case 701
+      Session = SQLite::JobSession(LastJob)
+      Go(SQLite::Update(Session, "CREATE TABLE resolved_values (value INTEGER)"), 702)
+    Case 702
+      SQLite::BindLong(Session, 1, 1)
+      Go(SQLite::Update(Session, "INSERT INTO resolved_values(value) VALUES (?)"), 703)
+    Case 703
+      Go(SQLite::Commit(Session, "resolve-initial-commit"), 704)
+    Case 704
+      SQLite::BindLong(Session, 1, 2)
+      Go(SQLite::Update(Session, "INSERT INTO resolved_values(value) VALUES (?)"), 705)
+    Case 705
+      InstallResolveFault(Session)
+      Stage = 706
+    Case 706
+      If ResolveFaultError() <> ""
+        Check("test-only commit fault installed", #False, ResolveFaultError())
+      ElseIf ResolveFaultReady()
+        Check("test-only commit fault installed", #True)
+        Go(SQLite::Commit(Session, "resolve-unknown-commit"), 707, "STORAGE_COMMIT_UNKNOWN")
+      EndIf
+    Case 707
+      !globalThis.__phase050RestoreResolveFault();
+      Go(SQLite::ResolveCommit(Session), 708)
+    Case 708
+      Check("compiled API resolves confirmed unknown outcome", Bool(JsonField(SQLite::JobInfo(LastJob), "status") = "Commit_Confirmed"), SQLite::JobInfo(LastJob))
+      Go(SQLite::Query(Session, "SELECT COUNT(*) AS n FROM resolved_values"), 709)
+    Case 709
+      Check("confirmed commit was not repeated", Bool(SQLite::GetLong(LastJob, 0, 0) = 2), SQLite::GetString(LastJob, 0, 0))
+      Go(SQLite::Lock(Session), 710)
+    Case 710
+      Finish(#True)
+  EndSelect
+
+  If LastJob <> 0
+    SQLite::FinishJob(LastJob)
+    LastJob = 0
+  EndIf
+EndProcedure
+
+OpenWindow(0, 0, 0, 900, 520, "Phase 0.5.0 - SecureSQLite SpiderBasic integration", #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+EditorGadget(#Log, 15, 15, 870, 490, #PB_Editor_ReadOnly)
+BindEvent(#PB_Event_Timer, @Tick())
+!globalThis.__phase050 = { phase: '0.5.0', checks: [], startedAt: Date.now() };
+!document.body.setAttribute('data-phase050-state', 'RUNNING');
+ReadParameters()
+Started = ElapsedMilliseconds()
+AddWindowTimer(0, 71, 10)

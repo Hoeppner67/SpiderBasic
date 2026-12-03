@@ -1,0 +1,62 @@
+{
+  "phase": "0.4.4.2a.3",
+  "candidate": "phase0442a3",
+  "generatedAt": "2026-11-26T11:57:30.836Z",
+  "completedAt": "2026-11-26T11:57:31.053Z",
+  "browser": {
+    "userAgent": "VS Code integrated Chromium 150",
+    "brand": "150"
+  },
+  "toolchain": {
+    "sqlcipher": "4.20.0",
+    "sqlite": "3.54.1",
+    "openssl": "3.5.9",
+    "emscripten": "7.0.1",
+    "emscriptenCommit": "ac0578743420bcbe9a4f77d0b6599c25f8d43702"
+  },
+  "artifacts": {
+    "bridgeObjectSha256": "e62b78c020ff4fe9861b38ad7315b6bf17897837f7095a2028abd523bd084bb7",
+    "moduleSha256": "784999008634b6cf213930aa489f8e5daced62be5fdc60a183d286ad2e3d5c48"
+  },
+  "tests": [
+    { "id": "V01", "description": "Read SQLCipher runtime version from the candidate module", "status": "PASSED" },
+    { "id": "K01", "description": "Raw-key bridge writes a database readable through SQLCipher PRAGMA x-hex", "status": "PASSED" },
+    { "id": "K02", "description": "SQLCipher PRAGMA raw-key database opens through the managed bridge; wrong key rejected and file preserved", "status": "PASSED" },
+    { "id": "K03", "description": "Concurrent encrypted databases and snapshot restore remain isolated", "status": "PASSED" },
+    { "id": "F01", "description": "Plaintext and corrupt files are rejected without removal", "status": "PASSED" },
+    { "id": "F02", "description": "Exclusive creation and invalid managed handles are rejected safely", "status": "PASSED" },
+    { "id": "N01", "description": "No external network resources are loaded", "status": "PASSED" }
+  ],
+  "snapshotRegression": {
+    "generatedAt": "2026-11-26T11:59:45.202Z",
+    "completedAt": "2026-11-26T11:59:47.491Z",
+    "passed": 12,
+    "expectedLimitations": 1,
+    "failed": 0
+  },
+  "nodeEvaluationSuite": {
+    "command": "node --test tests\\*.test.mjs",
+    "passed": 23,
+    "failed": 0
+  },
+  "edgeProbe": {
+    "status": "BLOCKED",
+    "reason": "The installed Edge CLI returned no DOM output for --dump-dom; no test result could be verified."
+  },
+  "networkResources": "localhost only",
+  "externalRequests": [],
+  "unexecuted": [
+    "Headless Microsoft Edge candidate run (blocked: Edge CLI returned no DOM output)",
+    "18-case core Edge regression suite",
+    "134-case SpiderBasic Edge regression suite",
+    "Independent second build reproduction"
+  ],
+  "productionApproved": false,
+  "summary": {
+    "focusedBrowserPassed": 7,
+    "focusedBrowserFailed": 0,
+    "snapshotRegressionPassed": 12,
+    "nodeTestsPassed": 23,
+    "externalRequests": 0
+  }
+}

@@ -1,0 +1,6 @@
+Source/node_modules/
+Source/dist/
+Source/BuildArchive/
+Source/examples/spiderbasic/phase042-assets/
+Source/**/__pycache__/
+Source/**/*.pyc

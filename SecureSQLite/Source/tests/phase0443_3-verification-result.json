@@ -1,0 +1,97 @@
+{
+  "verifier": "independent structural/byte verifier",
+  "file": "C:\\Users\\Thors\\Documents\\Entwicklung\\SpiderBasic\\evaluation\\sqlcipher-wasm\\tests\\phase0443_3-exported-and-imported-snapshot.sbsnap",
+  "report": "C:\\Users\\Thors\\Documents\\Entwicklung\\SpiderBasic\\evaluation\\sqlcipher-wasm\\tests\\phase0443_3-reference-report.json",
+  "fileSize": 20568,
+  "sha256": "b3a1e73b63d7fb41346529548b53308af033f60ea6f2fc83d03f7846f7e34ead",
+  "magic": "SBSNAUTH",
+  "formatVersion": 1,
+  "algorithmId": 1,
+  "snapshotProfile": 1,
+  "headerLength": 56,
+  "hmacLength": 32,
+  "declaredDatabaseLength": 20480,
+  "candidateGeneration": 1,
+  "dataRevision": 7,
+  "hmacFieldPresent": true,
+  "cryptographicHmacValidated": false,
+  "hmacLimitation": "This independent verifier has no DEK and cannot validate HMAC cryptographically",
+  "checks": [
+    {
+      "id": "F01",
+      "passed": true,
+      "detail": "Downloaded file exists"
+    },
+    {
+      "id": "F02",
+      "passed": true,
+      "detail": "Size 20568 expected 20568"
+    },
+    {
+      "id": "F03",
+      "passed": true,
+      "detail": "SHA-256 b3a1e73b63d7fb41346529548b53308af033f60ea6f2fc83d03f7846f7e34ead expected b3a1e73b63d7fb41346529548b53308af033f60ea6f2fc83d03f7846f7e34ead"
+    },
+    {
+      "id": "F04",
+      "passed": true,
+      "detail": "Snapshot and prepared blob hashes match: b3a1e73b63d7fb41346529548b53308af033f60ea6f2fc83d03f7846f7e34ead"
+    },
+    {
+      "id": "F05",
+      "passed": true,
+      "detail": "Magic matches SBSNAUTH"
+    },
+    {
+      "id": "F06",
+      "passed": true,
+      "detail": "File length is not shorter than a minimum snapshot"
+    },
+    {
+      "id": "F07",
+      "passed": true,
+      "detail": "Format version 1"
+    },
+    {
+      "id": "F08",
+      "passed": true,
+      "detail": "Algorithm ID 1"
+    },
+    {
+      "id": "F09",
+      "passed": true,
+      "detail": "Snapshot profile 1"
+    },
+    {
+      "id": "F10",
+      "passed": true,
+      "detail": "Declared length matches actual length"
+    },
+    {
+      "id": "F11",
+      "passed": true,
+      "detail": "Database length is within the 72 MiB evaluation range"
+    },
+    {
+      "id": "F12",
+      "passed": true,
+      "detail": "Generation and revision are valid positive integers"
+    },
+    {
+      "id": "F13",
+      "passed": true,
+      "detail": "File is within the 75.497.560-byte maximum"
+    },
+    {
+      "id": "F14",
+      "passed": true,
+      "detail": "Encrypted database length is not too short"
+    },
+    {
+      "id": "F15",
+      "passed": true,
+      "detail": "In-memory and file lengths match"
+    }
+  ],
+  "passed": true
+}

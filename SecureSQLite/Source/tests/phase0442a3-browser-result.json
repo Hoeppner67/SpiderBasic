@@ -1,0 +1,91 @@
+{
+  "phase": "0.4.4.2a.3b",
+  "candidate": "phase0442a3",
+  "generatedAt": "2026-11-26T12:44:01.614Z",
+  "completedAt": "2026-11-26T12:44:01.688Z",
+  "browser": {
+    "userAgent": "VS Code integrated Chromium 150",
+    "brand": "150"
+  },
+  "toolchain": {
+    "sqlcipher": "4.20.0 community",
+    "sqlcipherCommit": "355d4db92d3404e71faa8088d071a71d767807f4",
+    "sqlite": "3.54.1",
+    "openssl": "3.5.9",
+    "emscripten": "7.0.1",
+    "emscriptenCommit": "ac0578743420bcbe9a4f77d0b6599c25f8d43702",
+    "node": "v24.18.0"
+  },
+  "artifacts": {
+    "bridgeObjectSha256": "934f0b736ddb7f9fe70a880b71d329e4915ff1d2f1e558d9af86eacf31d60fdb",
+    "moduleSha256": "c6b2e6ca03dd2ac48afa04f14a6a8ec552502c848f1980a39b13629da0fbea6f",
+    "independentBuildMatched": true
+  },
+  "focusedBrowserRuns": [
+    {
+      "browser": "VS Code integrated Chromium 150",
+      "generatedAt": "2026-11-26T12:44:01.614Z",
+      "passed": 15,
+      "failed": 0,
+      "externalRequests": 0
+    },
+    {
+      "browser": "Microsoft Edge 158.0.4370.45",
+      "generatedAt": "2026-11-26T12:43:54.850Z",
+      "passed": 15,
+      "failed": 0,
+      "externalRequests": 0,
+      "candidateSha256": "c6b2e6ca03dd2ac48afa04f14a6a8ec552502c848f1980a39b13629da0fbea6f"
+    }
+  ],
+  "regressionSuites": {
+    "coreEdge": {
+      "browser": "Microsoft Edge 158.0.4370.45",
+      "passed": 18,
+      "failed": 0,
+      "externalRequests": 0
+    },
+    "snapshotEdge": {
+      "browser": "Microsoft Edge 158.0.4370.45",
+      "passed": 12,
+      "expectedLimitations": 1,
+      "failed": 0,
+      "externalRequests": 0
+    },
+    "spiderBasicEdge": {
+      "browser": "Microsoft Edge 158.0.4370.45",
+      "mainSuitePassed": 134,
+      "mainSuiteFailed": 0,
+      "supportingSuitesPassed": 5,
+      "expectedBlockedAdapterNegativeControl": true,
+      "externalRequests": 0
+    },
+    "node": {
+      "command": "npm.cmd test",
+      "passed": 25,
+      "failed": 0
+    }
+  },
+  "resultFiles": [
+    "phase0442a3-edge-result.json",
+    "phase0442a3-core-edge-result.json",
+    "phase0442a3-snapshot-edge-result.json",
+    "phase0442a3-spiderbasic-edge-result.json"
+  ],
+  "expectedDiagnostics": [
+    "Wrong-key checks emit SQLCipher HMAC/decryption errors and are rejected as expected.",
+    "The SpiderBasic blocked-adapter negative control is expected to fail; it verifies the adapter-load failure path."
+  ],
+  "productionApproved": false,
+  "externalRequests": [],
+  "summary": {
+    "focusedBrowserPassed": 30,
+    "focusedBrowserFailed": 0,
+    "coreEdgePassed": 18,
+    "snapshotEdgePassed": 12,
+    "spiderBasicMainSuitePassed": 134,
+    "nodeTestsPassed": 25,
+    "externalRequests": 0,
+    "productionApproved": false
+  }
+}

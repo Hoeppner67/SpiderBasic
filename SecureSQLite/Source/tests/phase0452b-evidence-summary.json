@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "phase": "0.4.5.2b",
+  "syntheticDataOnly": true,
+  "productionRelease": false,
+  "evidenceKind": "curated-summary-of-direct-browser-observations",
+  "edgeRunnerOutput": false,
+  "browser": "Integrated VS Code Chromium 150",
+  "node": {
+    "command": "npm test",
+    "status": "PASS",
+    "passed": 87,
+    "failed": 0,
+    "includesSnapshotRestore": true,
+    "includesCInjection": true,
+    "includesBackupInjection": true
+  },
+  "browserChecks": {
+    "initFaultPoints": {
+      "status": "PASS",
+      "count": 4,
+      "persistentReadbackAfterReopen": true
+    },
+    "commitFaultPoints": {
+      "status": "PASS",
+      "count": 8,
+      "persistentReadbackAfterReopen": true
+    },
+    "simulatedQuota": {
+      "status": "PASS",
+      "errorCode": "STORAGE_QUOTA_EXCEEDED",
+      "previousHeadPreserved": true
+    },
+    "twoTabCAS": {
+      "status": "PASS",
+      "cases": ["different-operation-ids", "identical-operation-ids"],
+      "exactlyOneWinnerPerCase": true
+    },
+    "commitResolution": {
+      "status": "PASS",
+      "confirmed": "Commit_Confirmed",
+      "missingOperation": "Commit_Unknown",
+      "prunedHistory": "Commit_Unknown",
+      "inconsistentRecord": "Commit_Unknown",
+      "regressedHead": "Commit_Unknown",
+      "missingOperationId": "STORAGE_SCHEMA_INVALID",
+      "reusedIdDifferentBytes": "STORAGE_CONFLICT"
+    },
+    "binaryOwnership": {
+      "status": "PASS",
+      "immediateMutationIsolated": true,
+      "asyncMutationIsolated": true,
+      "viewByteOffset": 19,
+      "extraBackingBytesPersisted": false,
+      "detachedArrayBufferRejected": true,
+      "invalidTypesRejected": true,
+      "oversizeRejected": true,
+      "sharedArrayBuffer": "UNAVAILABLE",
+      "browserAppViewFixture": "INVALID_FIXTURE_DIRECT_TEST_USED"
+    },
+    "commitCycles": {
+      "status": "PASS",
+      "count": 24,
+      "maximumRetainedSnapshots": 2,
+      "integrityCheckedEachCycle": true
+    },
+    "lifecycle": {
+      "status": "PASS",
+      "blockedUpgrade": "STORAGE_BLOCKED",
+      "versionchangeClosesConnection": true
+    },
+    "storageSizes": {
+      "status": "PASS",
+      "repetitions": 3,
+      "sizesBytes": [65536, 1048576, 8388608, 16777216, 33554432, 67108864],
+      "readbackIntegrityChecked": true,
+      "medianMilliseconds": {
+        "65536": {"build": 0.1, "commit": 1.8, "read": 0.6},
+        "1048576": {"build": 2.3, "commit": 5.7, "read": 3.5},
+        "8388608": {"build": 104.2, "commit": 20.7, "read": 24.0},
+        "16777216": {"build": 36.4, "commit": 38.0, "read": 46.4},
+        "33554432": {"build": 72.6, "commit": 79.8, "read": 99.0},
+        "67108864": {"build": 145.4, "commit": 153.9, "read": 155.5}
+      },
+      "minMaxSamples": "NOT_RETAINED"
+    }
+  },
+  "blockedOrDeferred": {
+    "edgeBrowserRun": "BLOCKED",
+    "fullBrowserRestartSameProfile": "BLOCKED",
+    "processAbort": "BLOCKED",
+    "realQuotaExhaustion": "BLOCKED",
+    "sharedArrayBufferCase": "BLOCKED",
+    "performanceMinMedianMax": "DEFERRED",
+    "fullBrowserAppRun": "NO_COMPLETED_REPORT"
+  },
+  "sqlcipherHashes": {
+    "javascript": "57522152F9C1A0094346599F4301A4A16197B82551068F59A3949FC658B5013F",
+    "embeddedWasm": "29F23A15901BE98F9A42731EA42D9D903A89DA9FFE8858C5A27F4311E9801A44"
+  },
+  "recommendationPhase0453": "NO"
+}

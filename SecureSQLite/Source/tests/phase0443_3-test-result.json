@@ -1,0 +1,27 @@
+{
+  "phase":"0.4.4.3.3",
+  "node":{"passed":70,"failed":0,"skipped":0},
+  "focusedImport":{"passed":5,"failed":0,"skipped":0},
+  "cFaultInjection":{"passed":4,"failed":0,"skipped":0},
+  "edgeRoundtrip":{
+    "browser":"Microsoft Edge 158.0.4370.45",
+    "status":"PASSED",
+    "downloadedFileUsedAsImportInput":true,
+    "fileSize":20568,
+    "sha256":"b3a1e73b63d7fb41346529548b53308af033f60ea6f2fc83d03f7846f7e34ead",
+    "externalRequests":0,
+    "unicodeComplete":true,
+    "blobComplete":true,
+    "foreignKeyCheckPassed":true,
+    "integrityCheckPassed":true
+  },
+  "sourceSha256":{
+    "src/phase0443_2/file-job-manager.mjs":"d1819dcdce55663d42c0b15d5351167259f1c2cef86effbb2f3ee08ffd7e951f",
+    "src/phase0443_2/snapshot-file-exporter.mjs":"d13a9648e239266e62a21a166c91a267657bf148f6d3c15ac7b4bd3f0215433d",
+    "src/phase0443_3/snapshot-file-importer.mjs":"dedda59fcbfd14586165bf3a0a1c21d6c02a9030183e6066159f9e21f9c77d45",
+    "examples/browser/Phase0443_3_FileImportTest.js":"e987e2b2c7ec4f99bbf87b110641e650fa11a9c8c91482027a911202d235b8f3",
+    "tests/phase0443_3-file-import.test.mjs":"1dcbc1db3bf0a93f6880fa576dd42e5d31f104fd136aeb292302fb4e7f56e6f2",
+    "tests/phase0443_3-edge-roundtrip.mjs":"433c68c1fad8b8bfc84b110aafed634e2f804a4cd552cb322f4b0ec3b32ddd26",
+    "scripts/verify-exported-snapshot.mjs":"57079e90ca5b8f2138b9864cc7fc8fd30ffb75a111f07f7a582d7c78d3694b7a"
+  }
+}

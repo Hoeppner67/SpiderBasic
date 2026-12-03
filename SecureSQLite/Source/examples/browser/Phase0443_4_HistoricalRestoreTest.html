@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Phase 0.4.4.3.4 - Historische Wiederherstellung</title>
+  <style>
+    body { font-family: sans-serif; max-width: 960px; margin: 24px auto; }
+    button { margin: 4px 8px 4px 0; }
+    pre { background: #f4f4f4; padding: 12px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Historische Wiederherstellung als eigenständige Datenbank</h1>
+  <p>Der ältere Datenbestand wird als eigenständige Datenbank wiederhergestellt. Deine aktuelle Datenbank bleibt erhalten.</p>
+  <button id="initialize">Datenbank A erzeugen</button>
+  <button id="prepare-export" disabled>Historischen Snapshot vorbereiten</button>
+  <button id="download" disabled>Snapshot herunterladen</button>
+  <input id="import-file" type="file" accept=".sbsnap,application/vnd.securitylibrary.sbsnapshot" disabled>
+  <button id="confirm" disabled>HistoricalRestore bestätigen</button>
+  <button id="copy-report">Bericht kopieren</button>
+  <pre id="status">Nicht initialisiert.</pre>
+  <pre id="report"></pre>
+  <script type="module" src="./Phase0443_4_HistoricalRestoreTest.js"></script>
+</body>
+</html>

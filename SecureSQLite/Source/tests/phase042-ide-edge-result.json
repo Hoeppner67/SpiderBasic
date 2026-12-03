@@ -1,0 +1,28 @@
+{
+  "browser": "Edg/158.0.4370.33",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "generatedAt": "2026-11-25T18:20:58.170Z",
+  "externalRequests": [],
+  "results": [
+    {
+      "name": "SQLite_IDEProbe",
+      "state": "PASSED",
+      "report": "B-ALL | JavaScript-Bridge\nSoll: isolierter Bridge-Test bestanden\nIst: B-01 | Namensraum\nSoll: vorhanden\nIst: 1\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-02 | Funktion und Zahlenrückgabe\nSoll: 42\nIst: 42\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-03 | Zwei Ganzzahlen\nSoll: 19 + 23 = 42\nIst: 42\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-04 | Zeichenkette und Unicode\nSoll: Test äöü 😀 \"\nZeile\nIst: Test äöü 😀 \"\nZeile\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-05 | JavaScript-Ausnahme\nSoll: BRIDGE_TEST_EXCEPTION\nIst: BRIDGE_TEST_EXCEPTION\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-06 | Aufruf aus SpiderBasic-Modul\nSoll: 42\nIst: 42\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-07 | Promises starten\nSoll: zwei Jobkennungen\nIst: zwei Jobkennungen\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-08 | SpiderBasic-Timer\nSoll: mindestens ein Timerereignis\nIst: 3\nStatus: BESTANDEN | Laufzeit: 78 ms\n\nB-09 | Erfolgreiches Promise\nSoll: Status 2; Promise äöü 😀\nIst: 2; Promise äöü 😀\nStatus: BESTANDEN | Laufzeit: 80 ms\n\nB-10 | Fehlerhaftes Promise\nSoll: Status 3; PROMISE_TEST_EXCEPTION\nIst: 3; PROMISE_TEST_EXCEPTION\nStatus: BESTANDEN | Laufzeit: 82 ms\n\nErgebnis: 10 bestanden, 0 fehlgeschlagen.\n\nStatus: BESTANDEN | Laufzeit: 357 ms\n\nI-00 | SQL vor Initialisierung\nSoll: expliziter Fehler\nIst: SQLCipher ist nicht initialisiert.\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nI-01 | Initialisierung\nSoll: bereit\nIst: SQLCipher bereit\nStatus: BESTANDEN | Laufzeit: 409 ms\n\nS-3 | Minimaltest\nSoll: Versionen, Unicode und 42, geschlossen\nIst: SQLite 3.49.2; SQLCipher 4.9.0 community; Test äöü 😀 / 42\nStatus: BESTANDEN | Laufzeit: 61 ms\n\nS-4 | Parameterbindung\nSoll: Unicode, -42, 42 und ungültige Parameter\nIst: Unicode, Anführungszeichen, Zeilenumbruch, -42 und 42; Wiederholung und Fehler geprüft\nStatus: BESTANDEN | Laufzeit: 4 ms\n\nS-5 | Transaktionen\nSoll: COMMIT erhalten, ROLLBACK verworfen\nIst: COMMIT erhalten; UPDATE nach ROLLBACK verworfen\nStatus: BESTANDEN | Laufzeit: 5 ms\n\nS-6 | Fehlerbehandlung\nSoll: Ungültige Aufrufe melden Fehler\nIst: Alle geprüften Fehler explizit gemeldet\nStatus: BESTANDEN | Laufzeit: 4 ms\n\n"
+    },
+    {
+      "name": "SQLite_IDEProbe",
+      "state": "FAILED",
+      "report": "I-BRIDGE | SQLCipher-Bridge laden\nSoll: Bridge verfügbar\nIst: nicht verfügbar\nStatus: FEHLGESCHLAGEN | Laufzeit: 55 ms\nFehler: SQLCipher-Bridge konnte nicht geladen werden. Build-Phase042.ps1 ausführen.\n\n"
+    },
+    {
+      "name": "SQLite_IDEProbe",
+      "state": "FAILED",
+      "report": "B-ALL | JavaScript-Bridge\nSoll: isolierter Bridge-Test bestanden\nIst: B-01 | Namensraum\nSoll: vorhanden\nIst: 1\nStatus: BESTANDEN | Laufzeit: 1 ms\n\nB-02 | Funktion und Zahlenrückgabe\nSoll: 42\nIst: 42\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-03 | Zwei Ganzzahlen\nSoll: 19 + 23 = 42\nIst: 42\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-04 | Zeichenkette und Unicode\nSoll: Test äöü 😀 \"\nZeile\nIst: Test äöü 😀 \"\nZeile\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-05 | JavaScript-Ausnahme\nSoll: BRIDGE_TEST_EXCEPTION\nIst: BRIDGE_TEST_EXCEPTION\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-06 | Aufruf aus SpiderBasic-Modul\nSoll: 42\nIst: 42\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-07 | Promises starten\nSoll: zwei Jobkennungen\nIst: zwei Jobkennungen\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nB-08 | SpiderBasic-Timer\nSoll: mindestens ein Timerereignis\nIst: 3\nStatus: BESTANDEN | Laufzeit: 77 ms\n\nB-09 | Erfolgreiches Promise\nSoll: Status 2; Promise äöü 😀\nIst: 2; Promise äöü 😀\nStatus: BESTANDEN | Laufzeit: 79 ms\n\nB-10 | Fehlerhaftes Promise\nSoll: Status 3; PROMISE_TEST_EXCEPTION\nIst: 3; PROMISE_TEST_EXCEPTION\nStatus: BESTANDEN | Laufzeit: 79 ms\n\nErgebnis: 10 bestanden, 0 fehlgeschlagen.\n\nStatus: BESTANDEN | Laufzeit: 361 ms\n\nI-00 | SQL vor Initialisierung\nSoll: expliziter Fehler\nIst: SQLCipher ist nicht initialisiert.\nStatus: BESTANDEN | Laufzeit: 0 ms\n\nI-01 | Initialisierung\nSoll: bereit\nIst: fehlgeschlagen oder Zeitüberschreitung\nStatus: FEHLGESCHLAGEN | Laufzeit: 63 ms\nFehler: Adapter konnte nicht geladen werden: Failed to fetch dynamically imported module: http://127.0.0.1:19080/phase042-assets/src/sqlcipher-adapter.js\n\n"
+    },
+    {
+      "name": "SQLite_IDEProbe",
+      "state": "FAILED",
+      "report": "B-ALL | JavaScript-Bridge\nSoll: isolierter Bridge-Test bestanden\nIst: B-LOAD | Lokale Bridge laden\nSoll: Bridge verfügbar\nIst: nicht verfügbar\nStatus: FEHLGESCHLAGEN | Laufzeit: 60 ms\nFehler: Lokale JavaScript-Datei konnte nicht geladen werden.\n\nErgebnis: 0 bestanden, 1 fehlgeschlagen.\n\nStatus: FEHLGESCHLAGEN | Laufzeit: 163 ms\nFehler:  FAILED\n\n"
+    }
+  ]
+}

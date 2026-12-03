@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline API reference and developer guide for SecureSQLite and SpiderBasic 4.00.">
+  <title>SQLite::ExportBackup() — SecureSQLite 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">S</span><span>SecureSQLite <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="active" href="../commands/index.html">Commands and constants</a><a class="" href="../guides/index.html">Guides</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/commands/exportbackup.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="active" href="../commands/index.html">Commands and constants</a><a class="" href="../guides/index.html">Guides</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      <p class="sidebar-label">Backup and Restore</p><div class="sidebar-command-list"><a class="sidebar-command active" href="../commands/exportbackup.html">ExportBackup()</a><a class="sidebar-command" href="../commands/importbackup.html">ImportBackup()</a><a class="sidebar-command" href="../commands/takebuffer.html">TakeBuffer()</a><a class="sidebar-command" href="../commands/validatebackup.html">ValidateBackup()</a></div><hr>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Constants and errors</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, and topics …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>SecureSQLite 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <header class="page-heading"><h1>SQLite::ExportBackup()</h1><p>Creates an authenticated backup of the last confirmed persistent state.</p></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb navigation"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="index.html">Commands and constants</a><span aria-hidden="true">/</span><a href="index.html#backup-and-restore">Backup and Restore</a></nav>
+<header class="page-heading"><p class="eyebrow">Backup and Restore</p><h1>SQLite::ExportBackup()</h1><p>Creates an authenticated backup of the last confirmed persistent state.</p></header>
+<nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#syntax">SpiderBasic call</a></li><li><a href="#description">Description</a></li><li><a href="#parameters">Parameters</a></li><li><a href="#return">Return value</a></li><li><a href="#notes">Remarks</a></li><li><a href="#errors">Error codes</a></li><li><a href="#examples">Example</a></li><li><a href="#related">See also</a></li><li><a href="#platforms">Supported platforms</a></li></ol></nav>
+<section class="command-section" id="syntax"><h2>SpiderBasic call</h2><div class="code-wrap"><div class="code-heading"><span>SpiderBasic call</span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">SQLite::ExportBackup(Session.i, Password.s)</code></pre></div></section>
+<section class="command-section" id="description"><h2>Description</h2><p>Creates an authenticated backup of the last confirmed persistent state.</p></section>
+<section class="command-section" id="parameters"><h2>Parameters</h2><table><thead><tr><th>Parameter</th><th>Meaning</th><th>Default</th></tr></thead><tbody><tr><td><code>Session.i</code></td><td>Open session handle returned by JobSession().</td><td><code>—</code></td></tr><tr><td><code>Password.s</code></td><td>Password, 10–1024 UTF-16 code units.</td><td><code>—</code></td></tr></tbody></table></section>
+<section class="command-section" id="return"><h2>Return value</h2><p>See the declared return type.</p></section>
+<section class="command-section" id="constants"><h2>Constants</h2><table><thead><tr><th>Constant</th><th>Meaning</th><th>Usage</th></tr></thead><tbody><tr><td><code>SQLite::#Async_BackupExported</code></td><td>Authenticated backup export completed.</td><td>TakeBuffer() transfers caller-owned memory.</td></tr></tbody></table><p><a href="../commands/index.html#all-constants">Central constants overview</a></p></section>
+<section class="command-section" id="notes"><h2>Remarks</h2><p><strong>Notes:</strong> Exports only the last confirmed persistent state; uncommitted in-memory edits are not included.</p><p><strong>Required session state and effects:</strong> Requires an open eligible session without pending work or unpersisted changes, and the password that authenticates the exported key envelope. It exports the last confirmed state.</p></section>
+<section class="command-section" id="errors"><h2>Error codes</h2><p>Read immediate failures with <code>SQLite::ErrorName()</code> and <code>SQLite::Error()</code>. The complete offline error-code reference is available in the <a href="../guides/errors.html">Error codes</a> guide.</p></section>
+<section class="command-section" id="examples"><h2>Example</h2><p>Short, command-focused SpiderBasic example. Prerequisites and asynchronous completion handling are described above.</p><p><a href="../../examples/secure-sqlite-exportbackup.sb">Download the complete SpiderBasic source</a>.</p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">XIncludeFile &quot;SecureSQLite.pbi&quot;
+
+Global Session.i, Job.i, Database.s, Buffer.i
+Procedure DatabaseEvent()
+  Select SQLite::AsyncType()
+    Case SQLite::#Async_Initialized : Database = &quot;secure-sqlite-doc-exportbackup-&quot; + Str(ElapsedMilliseconds()) + &quot;-&quot; + Str(Random(999999)) : SQLite::Create(Database, &quot;synthetic-documentation-password&quot;)
+    Case SQLite::#Async_Created : Session = SQLite::JobSession(SQLite::AsyncJob()) : SQLite::FinishJob(SQLite::AsyncJob()) : SQLite::Commit(Session, &quot;documentation-exportbackup-&quot; + Str(ElapsedMilliseconds()))
+    Case SQLite::#Async_Committed : SQLite::FinishJob(SQLite::AsyncJob()) : SQLite::ExportBackup(Session, &quot;synthetic-documentation-password&quot;)
+    Case SQLite::#Async_BackupExported : Debug &quot;Backup exported: &quot; + Str(SQLite::AsyncJob()) : SQLite::FinishJob(SQLite::AsyncJob())
+    Case SQLite::#Async_Error : Job = SQLite::AsyncJob()
+      Debug SQLite::AsyncResult()
+      If Buffer : FreeMemory(Buffer) : Buffer = 0 : EndIf
+      If Job : SQLite::FinishJob(Job) : EndIf
+  EndSelect : EndProcedure
+SQLite::BindASync(@DatabaseEvent()) : SQLite::Initialize()</code></pre></div></section>
+<section class="command-section" id="related"><h2>See also</h2><ul><li><a href="takebuffer.html">SQLite::TakeBuffer()</a></li><li><a href="validatebackup.html">SQLite::ValidateBackup()</a></li><li><a href="importbackup.html">SQLite::ImportBackup()</a></li><li><a href="../commands/index.html#all-constants">Constants and error codes</a></li><li><a href="../guides/index.html">Guides</a></li></ul></section>
+<section class="command-section" id="platforms"><h2>Supported platforms</h2><p>SpiderBasic 4.00. Browser runtime requires Web Crypto, IndexedDB, Web Locks, WebAssembly, and same-origin module loading. Microsoft Edge is the reference browser.</p></section>
+
+      <footer class="footer"><p>This documentation uses only local relative resources and works offline. No external connection is required.</p><p>SecureSQLite 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

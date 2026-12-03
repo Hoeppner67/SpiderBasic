@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline API reference and developer guide for SecureSQLite and SpiderBasic 4.00.">
+  <title>Guides — SecureSQLite 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">S</span><span>SecureSQLite <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../guides/index.html">Guides</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/guides/index.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../guides/index.html">Guides</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Constants and errors</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, and topics …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>SecureSQLite 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <header class="page-heading"><p class="eyebrow">GUIDES</p><h1>Guides</h1><p>Foundations, workflows, and security boundaries of the public API.</p></header><div class="chapter-grid"><article class="chapter-card" id="installation"><h2><a href="installation.html">Installation</a></h2><p>Install the module and its complete Libraries runtime beside the generated application.</p></article><article class="chapter-card" id="getting-started"><h2><a href="getting-started.html">Getting started</a></h2><p>Check browser prerequisites, register an event procedure, then initialize once.</p></article><article class="chapter-card" id="database-creation"><h2><a href="database-creation.html">Database creation</a></h2><p>Create and open a protected database without replacing existing state.</p></article><article class="chapter-card" id="database-opening"><h2><a href="database-opening.html">Database opening</a></h2><p>Open existing data only after authenticating its key envelope.</p></article><article class="chapter-card" id="structural-inspection"><h2><a href="structural-inspection.html">Structural inspection</a></h2><p>Inspect a namespace without a password or key derivation.</p></article><article class="chapter-card" id="sql-queries-and-updates"><h2><a href="sql-queries-and-updates.html">SQL queries and updates</a></h2><p>Execute one prepared SQL statement per operation.</p></article><article class="chapter-card" id="parameterized-sql"><h2><a href="parameterized-sql.html">Parameterized SQL</a></h2><p>Bind data separately from SQL text to avoid concatenating user values.</p></article><article class="chapter-card" id="blob-processing"><h2><a href="blob-processing.html">BLOB processing</a></h2><p>Use caller-owned SpiderBasic memory and explicit cleanup for binary data.</p></article><article class="chapter-card" id="sql-transactions"><h2><a href="sql-transactions.html">SQL transactions</a></h2><p>Separate SQLite transaction boundaries from persistent snapshot commits.</p></article><article class="chapter-card" id="asynchronous-jobs"><h2><a href="asynchronous-jobs.html">Asynchronous event control</a></h2><p>Register completion events and start operations without application timers.</p></article><article class="chapter-card" id="persistent-storage"><h2><a href="persistent-storage.html">Persistent storage</a></h2><p>Understand what a confirmed browser-storage commit guarantees.</p></article><article class="chapter-card" id="commit-resolution"><h2><a href="commit-resolution.html">Commit resolution</a></h2><p>Resolve an unknown commit outcome explicitly before further persistence.</p></article><article class="chapter-card" id="password-change"><h2><a href="password-change.html">Password change</a></h2><p>Change envelope protection without claiming database-key rotation.</p></article><article class="chapter-card" id="session-locking"><h2><a href="session-locking.html">Session locking</a></h2><p>Close a session and invalidate its active key ownership.</p></article><article class="chapter-card" id="inactivity-locking"><h2><a href="inactivity-locking.html">Inactivity locking</a></h2><p>Build application-level inactivity behavior around explicit lock results.</p></article><article class="chapter-card" id="backup-and-restore"><h2><a href="backup-and-restore.html">Backup and restore</a></h2><p>Export authenticated encrypted backups and import only to empty namespaces.</p></article><article class="chapter-card" id="security-architecture"><h2><a href="security-architecture.html">Security architecture</a></h2><p>Review the key, authentication, locking, and persistence boundaries.</p></article><article class="chapter-card" id="known-limitations"><h2><a href="known-limitations.html">Known limitations</a></h2><p>Keep the evaluation boundary and browser-storage limitations explicit.</p></article><article class="chapter-card" id="notes-reference"><h2><a href="notes-reference.html">SecureSQLite_Notes demo</a></h2><p>Explore the public API in the integrated SpiderBasic demo.</p></article><article class="chapter-card"><h2><a href="errors.html">Error reference</a></h2><p>Meaning, cause, handling, and permitted next operations.</p></article></div>
+      <footer class="footer"><p>This documentation uses only local relative resources and works offline. No external connection is required.</p><p>SecureSQLite 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

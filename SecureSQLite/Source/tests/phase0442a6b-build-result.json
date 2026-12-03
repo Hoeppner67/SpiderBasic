@@ -1,0 +1,161 @@
+{
+  "phase": "0.4.4.2a.6b",
+  "capturedAt": "2026-11-26",
+  "toolchain": {
+    "host": "Windows 11 x64 with WSL2 Ubuntu 24.04",
+    "buildUser": "sqlcipher-build",
+    "emscripten": "7.0.1 (ac0578743420bcbe9a4f77d0b6599c25f8d43702)",
+    "activation": "source /home/sqlcipher-build/sqlcipher-tools/emsdk/emsdk_env.sh",
+    "unusedAlternative": "Nix profile contained Emscripten 4.0.12; it was not used."
+  },
+  "pinnedInputs": {
+    "sqlcipherVersion": "4.20.0 Community",
+    "sqlcipherCommit": "355d4db92d3404e71faa8088d071a71d767807f4",
+    "sqliteVersion": "3.54.1",
+    "opensslVersion": "3.5.9",
+    "inputSha256": {
+      "sqlite3.c": "3d72000aeed88a2d5e3f62fa64454c08122f2115787f674d208e32fb51874b06",
+      "sqlite3.h": "e36eb6ed4de77e56a633866a8f84ed339785662d0cf79cf099f420b638bf28ec",
+      "sqlite_cfg.h": "3171bb47c357ef14b06852ce5c711d8752ae3a5fcbe156c0b363628f234356a4",
+      "opensslv.h": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda",
+      "libcrypto.a": "fbe86efcd79dafb16dbe9d5eb2070b2315869bc14d065d31519a61eac8855425",
+      "phase0442a5-bridge.c": "21fdd6fa3d0988dcca804a6d7e7c89fc4737be02f81e4d4ce5c4f273adc89a40",
+      "build-phase0442a5.sh": "4064ab4d3495877c477d26337976fa1c21a02441e051f4f1478ed5dbf0720d61"
+    }
+  },
+  "buildConfiguration": {
+    "sqliteCompileFlags": [
+      "-DNDEBUG",
+      "-fPIC",
+      "-O2",
+      "-g",
+      "-flto",
+      "-DSQLITE_HAS_CODEC",
+      "-DSQLCIPHER_CRYPTO_OPENSSL",
+      "-DSQLITE_TEMP_STORE=2",
+      "-DSQLITE_ENABLE_PREUPDATE_HOOK",
+      "-DSQLITE_EXTRA_INIT=sqlcipher_extra_init",
+      "-DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown",
+      "-DSQLITE_ENABLE_MATH_FUNCTIONS",
+      "-DSQLITE_ENABLE_PERCENTILE",
+      "-DSQLITE_THREADSAFE=1"
+    ],
+    "linkFlags": [
+      "-sENVIRONMENT=web",
+      "-sEXPORT_NAME=initSqlcipher",
+      "-sSINGLE_FILE=1",
+      "-sMODULARIZE=1",
+      "-sINITIAL_MEMORY=16777216",
+      "-sMAXIMUM_MEMORY=2147483648",
+      "-sALLOW_MEMORY_GROWTH=1",
+      "-sSTACK_SIZE=524288",
+      "-O3",
+      "-flto",
+      "--closure=0"
+    ],
+    "cachePolicy": "Two previously absent output directories and two distinct, fresh EM_CACHE directories."
+  },
+  "independentCleanBuilds": [
+    {
+      "outputDirectory": "/home/sqlcipher-build/phase0442a6b-clean-20261126172013-I",
+      "emscriptenCache": "/home/sqlcipher-build/phase0442a6b-cache-20261126172013-I",
+      "sqlite3ObjectSha256": "a3f381d67a491de3f1c4471c60d4692da43257d5f3b0252b7a1f823021c22753",
+      "bridgeObjectSha256": "bb7150b6ad08fb7b217e62e66af26b83e214aa41519335a3e291af11116f5d5c",
+      "sqlcipherMjsSha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3"
+    },
+    {
+      "outputDirectory": "/home/sqlcipher-build/phase0442a6b-clean-20261126172013-J",
+      "emscriptenCache": "/home/sqlcipher-build/phase0442a6b-cache-20261126172013-J",
+      "sqlite3ObjectSha256": "31952d9be757b43b3b9ca14af94e5d981d5181bedbcb4c6c108692d020c0bf15",
+      "bridgeObjectSha256": "d5ad1f2ccd8763ef228d5678e4b7e50df4938252ac448e73aff67d6924aec0d8",
+      "sqlcipherMjsSha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3"
+    }
+  ],
+  "artifactComparison": {
+    "finalJavaScriptBitIdentical": true,
+    "embeddedWasmBytes": 3214248,
+    "embeddedWasmSha256": "2c3bd8d4b532a335a71005dbff9d3ac35da906d8a4033ec337bda4332b6f8655",
+    "embeddedWasmBitIdentical": true,
+    "libcryptoSha256InBothBuilds": "fbe86efcd79dafb16dbe9d5eb2070b2315869bc14d065d31519a61eac8855425",
+    "intermediateObjectsBitIdentical": false,
+    "intermediateDifferenceInvestigation": "Textual LLVM IR from both sqlite3.o and bridge.o becomes identical after normalizing build-output and EM_CACHE paths. Raw bitcode differences are confined to output ModuleID and debug-info references to distinct cache paths.",
+    "functionalReproducibility": "Confirmed for the pinned WSL environment and sources; both outputs pass the same runtime and regression checks.",
+    "scopeLimit": "No cross-platform or independently provisioned toolchain reproducibility claim is made."
+  },
+  "runtimeVerification": {
+    "sqliteVersion": "3.54.1",
+    "sqlcipherVersion": "4.20.0 community",
+    "preupdateHookCompileOption": true,
+    "faultInjectionExportInNormalBuild": false,
+    "requiredWasmExports": [
+      "_malloc",
+      "_free",
+      "_sqlite3_errmsg",
+      "_sqlite3_column_count",
+      "_sqlite3_column_name",
+      "_sqlite3_column_type",
+      "_sqlite3_column_blob",
+      "_sqlite3_column_bytes",
+      "_sqlite3_column_text",
+      "_sqlite3_bind_blob",
+      "_sqlite3_bind_text",
+      "_sqlite3_bind_int64",
+      "_sqlite3_bind_double",
+      "_sqlite3_bind_null",
+      "_sqlite3_bind_parameter_count",
+      "_sqlite3_get_autocommit",
+      "_phase0442a5_open_new",
+      "_phase0442a5_open_existing",
+      "_phase0442a5_apply_raw_key",
+      "_phase0442a5_initialize",
+      "_phase0442a5_install_authorizer",
+      "_phase0442a5_read_metadata",
+      "_phase0442a5_prepare",
+      "_phase0442a5_step",
+      "_phase0442a5_finalize",
+      "_phase0442a5_transaction_state",
+      "_phase0442a5_open_statement_count",
+      "_phase0442a5_snapshot_begin",
+      "_phase0442a5_snapshot_end",
+      "_phase0442a5_close"
+    ],
+    "requiredRuntimeCompileOptions": [
+      "HAS_CODEC",
+      "TEMP_STORE=2",
+      "ENABLE_PREUPDATE_HOOK",
+      "EXTRA_INIT=sqlcipher_extra_init",
+      "EXTRA_SHUTDOWN=sqlcipher_extra_shutdown",
+      "ENABLE_MATH_FUNCTIONS",
+      "ENABLE_PERCENTILE",
+      "THREADSAFE=1"
+    ]
+  },
+  "faultInjectionBuild": {
+    "outputDirectory": "/home/sqlcipher-build/phase0442a6b-fault-clean-20261126172953",
+    "emscriptenCache": "/home/sqlcipher-build/phase0442a6b-fault-cache-20261126172953",
+    "testOnlyExport": "_phase0442a5_test_inject_fault",
+    "sqlcipherMjsSha256": "a2fabf65f099e7aeee03e7dbb200e070e7cbee3b3267bd49c4c51046262cc115",
+    "tests": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "regressionRuns": {
+    "nodeTests": {
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0
+    },
+    "faultInjectionTests": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidateSha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3"
+  },
+  "warnings": [
+    "Pinned sqlite3.c emits an unsequenced volatile-access warning in sqlcipher_memcmp.",
+    "Emscripten reports the existing $allocateUTF8 JS-library symbol as deprecated."
+  ]
+}

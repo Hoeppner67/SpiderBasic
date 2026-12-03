@@ -1,0 +1,69 @@
+{
+  "reportVersion": 1,
+  "phase": "0.4.4.3.4",
+  "testRunId": "3029027e-7839-4fdc-bd89-a875afcac39f",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "generatedAt": "2026-11-26T18:43:03.835Z",
+  "syntheticDataOnly": true,
+  "externalRequestsObserved": [],
+  "checks": [
+    {
+      "id": "I01",
+      "description": "Synthetic database A initialized",
+      "status": "PASSED",
+      "detail": {
+        "unicode": true,
+        "blob": true,
+        "foreignKey": true
+      }
+    },
+    {
+      "id": "H01",
+      "description": "Authenticated historical snapshot prepared",
+      "status": "PASSED",
+      "detail": {
+        "filename": "SecurityLibrary-Snapshot-20261126-194254.sbsnap",
+        "size": 24664,
+        "sha256": "9b97a7f005bfa8b03187f534063b2fa4b1bea74d657183956899243e0d26e964",
+        "dataRevision": 9,
+        "snapshotGeneration": 1
+      }
+    },
+    {
+      "id": "H02",
+      "description": "Historical snapshot download triggered",
+      "status": "PASSED",
+      "detail": {
+        "state": "DownloadTriggered"
+      }
+    },
+    {
+      "id": "H03",
+      "description": "Historical file selected and awaiting confirmation",
+      "status": "PASSED",
+      "detail": {
+        "fileName": "SecurityLibrary-Snapshot-20261126-194254.sbsnap",
+        "fileSize": 24664,
+        "historicalRevision": 9,
+        "historicalGeneration": 1,
+        "currentRevision": "available"
+      }
+    },
+    {
+      "id": "H04",
+      "description": "HistoricalRestore created independent database B",
+      "status": "PASSED",
+      "detail": {
+        "databaseALabel": "aktueller-stand",
+        "databaseBLabel": "historisch-neuer-stand",
+        "independentWrites": true,
+        "foreignKeyCheckPassed": true,
+        "integrityCheckPassed": true
+      }
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0
+  }
+}

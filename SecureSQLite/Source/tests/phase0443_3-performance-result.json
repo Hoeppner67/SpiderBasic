@@ -1,0 +1,13 @@
+{
+  "phase":"0.4.4.3.3",
+  "node":"v24.18.0",
+  "warmups":1,
+  "measuredRepeats":5,
+  "results":[
+    {"sizeBytes":65536,"medianMs":18.09790000000004,"minimumMs":14.556699999999978,"maximumMs":20.859299999999962},
+    {"sizeBytes":1048576,"medianMs":61.781600000000026,"minimumMs":52.66740000000004,"maximumMs":67.5326},
+    {"sizeBytes":8388608,"medianMs":592.0448000000001,"minimumMs":536.0281999999997,"maximumMs":641.9415000000004},
+    {"sizeBytes":33554432,"medianMs":2405.4331,"minimumMs":2227.788099999998,"maximumMs":2548.0242},
+    {"sizeBytes":67108864,"medianMs":4632.437999999995,"minimumMs":4619.767699999997,"maximumMs":4764.037899999996}
+  ]
+}

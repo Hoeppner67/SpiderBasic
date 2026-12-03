@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>SQLCipher WASM – Integrationstest</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 1050px; margin: 2rem auto; padding: 0 1rem; color: #17212b; }
+    h1 { margin-bottom: .25rem; }
+    .note { border-left: 4px solid #bf7b00; padding: .65rem 1rem; background: #fff8e8; }
+    .controls { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+    button, input { font: inherit; padding: .45rem .7rem; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    #versions, #summary { padding: .7rem; background: #f2f5f8; border-radius: .3rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #cbd3da; padding: .5rem; text-align: left; vertical-align: top; }
+    th { background: #edf1f4; }
+    .PASS { color: #146c2e; font-weight: 700; }
+    .FAIL { color: #a32121; font-weight: 700; }
+    .PENDING { color: #705b00; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>SQLCipher WASM – Integrationstest</h1>
+  <p>Eigenständiger Browser-Test ohne SpiderBasic. Ausschließlich künstliche Testdaten verwenden.</p>
+  <p class="note"><strong>Evaluationshinweis:</strong> Ein grüner Test belegt nur das konkret ausgeführte Verhalten. Er ist kein vollständiger kryptografischer Sicherheitsnachweis und keine Produktionsfreigabe.</p>
+  <p>Leistungsmessungen: <a href="./SQLCipher_Benchmark.html">Browser-Benchmark öffnen</a>.</p>
+
+  <h2>Initialisierung und Laufzeitversionen</h2>
+  <p id="init-status" role="status">Noch nicht initialisiert.</p>
+  <div id="versions">SQLite: nicht ermittelt · SQLCipher: nicht ermittelt</div>
+
+  <h2>Prüfungen</h2>
+  <div class="controls">
+    <button id="initialize">SQLCipher initialisieren</button>
+    <button id="run-tests" disabled>Alle Kernprüfungen ausführen</button>
+    <button id="export" disabled>Verschlüsselte Datenbank exportieren</button>
+    <label>Verschlüsselte Datei importieren
+      <input id="import-file" type="file" accept=".db,.sqlite,.bin">
+    </label>
+    <button id="copy-report">Testbericht kopieren</button>
+  </div>
+  <p id="summary">Noch keine Prüfungen ausgeführt.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nr.</th><th>Beschreibung / Erwartung</th><th>Tatsächliches Ergebnis</th>
+        <th>Status</th><th>Laufzeit</th>
+      </tr>
+    </thead>
+    <tbody id="results"></tbody>
+  </table>
+
+  <script type="module" src="../../src/browser-test.js"></script>
+</body>
+</html>

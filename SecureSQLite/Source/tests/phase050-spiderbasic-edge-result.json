@@ -1,0 +1,849 @@
+{
+  "phase": "0.5.0",
+  "status": "PASS",
+  "syntheticDataOnly": true,
+  "executablePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "scenarios": {
+    "bridge64": {
+      "state": "PASSED",
+      "report": {
+        "phase": "0.5.0",
+        "checks": [
+          {
+            "name": "initialize",
+            "ok": true,
+            "detail": "SQLCipher WebAssembly ready"
+          },
+          {
+            "name": "allocate 64 MiB SpiderBasic memory",
+            "ok": true,
+            "detail": "67108864 bytes"
+          },
+          {
+            "name": "bridge copy returned",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "bridge copy is byte-identical",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "bridge digests match",
+            "ok": true,
+            "detail": "6a977cb81a0a90abd339d456141b8c07d5d7c73253dbd458e5051dcbed2262ca"
+          },
+          {
+            "name": "bridge copy is independent",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "startedAt": 1796061403169,
+        "scenario": "bridge64",
+        "elapsedMilliseconds": 852
+      },
+      "kdfCalls": [],
+      "byteLength": 67108864,
+      "independentSha256": "6a977cb81a0a90abd339d456141b8c07d5d7c73253dbd458e5051dcbed2262ca"
+    },
+    "e2e": {
+      "state": "PASSED",
+      "report": {
+        "phase": "0.5.0",
+        "checks": [
+          {
+            "name": "initialize",
+            "ok": true,
+            "detail": "SQLCipher WebAssembly ready"
+          },
+          {
+            "name": "create password-protected dataset",
+            "ok": true,
+            "detail": "synthetic-050-89ed7c15-4dde-4352-ae99-b1be5a40c488"
+          },
+          {
+            "name": "parent rows inserted",
+            "ok": true,
+            "detail": "100 rows in 10 statements"
+          },
+          {
+            "name": "child rows inserted",
+            "ok": true,
+            "detail": "200 rows in 20 statements"
+          },
+          {
+            "name": "allocate BLOB",
+            "ok": true,
+            "detail": "26214400 bytes"
+          },
+          {
+            "name": "commit confirmed",
+            "ok": true,
+            "detail": "blob sha256 efb98fb872a3b533f775a23738bfb6a32676f64fa400c459f1f5133991950032"
+          },
+          {
+            "name": "parent count",
+            "ok": true,
+            "detail": "100"
+          },
+          {
+            "name": "child count",
+            "ok": true,
+            "detail": "201"
+          },
+          {
+            "name": "unicode text",
+            "ok": true,
+            "detail": "Parent äöü 😀 7"
+          },
+          {
+            "name": "real value and NULL",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "BLOB read back",
+            "ok": true,
+            "detail": "26214400 bytes compared"
+          },
+          {
+            "name": "backup export",
+            "ok": true,
+            "detail": "26788248 bytes"
+          },
+          {
+            "name": "backup validation",
+            "ok": true,
+            "detail": "{\"valid\":true,\"databaseIdentity\":\"b7bffa390e64a922662ab37bf5019d0f\",\"snapshotGeneration\":2,\"dataRevision\":34,\"managementRevision\":2}"
+          },
+          {
+            "name": "expected failure at step 13",
+            "ok": true,
+            "detail": "ERR_ENVELOPE_AUTH"
+          },
+          {
+            "name": "expected failure at step 14",
+            "ok": true,
+            "detail": "ERR_BACKUP_AUTH"
+          },
+          {
+            "name": "reopen after lock",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "parent count",
+            "ok": true,
+            "detail": "100"
+          },
+          {
+            "name": "child count",
+            "ok": true,
+            "detail": "201"
+          },
+          {
+            "name": "unicode text",
+            "ok": true,
+            "detail": "Parent äöü 😀 7"
+          },
+          {
+            "name": "real value and NULL",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "BLOB read back",
+            "ok": true,
+            "detail": "26214400 bytes compared"
+          },
+          {
+            "name": "expected failure at step 18",
+            "ok": true,
+            "detail": "STORAGE_BUSY"
+          },
+          {
+            "name": "expected failure at step 21",
+            "ok": true,
+            "detail": "ERR_ENVELOPE_AUTH"
+          },
+          {
+            "name": "open with changed password",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "parent count",
+            "ok": true,
+            "detail": "100"
+          },
+          {
+            "name": "child count",
+            "ok": true,
+            "detail": "201"
+          },
+          {
+            "name": "unicode text",
+            "ok": true,
+            "detail": "Parent äöü 😀 7"
+          },
+          {
+            "name": "real value and NULL",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "BLOB read back",
+            "ok": true,
+            "detail": "26214400 bytes compared"
+          },
+          {
+            "name": "backup import into empty namespace",
+            "ok": true,
+            "detail": "{\"imported\":true,\"databaseIdentity\":\"b7bffa390e64a922662ab37bf5019d0f\",\"snapshotGeneration\":2,\"dataRevision\":34,\"managementRevision\":2}"
+          },
+          {
+            "name": "open imported dataset",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "parent count",
+            "ok": true,
+            "detail": "100"
+          },
+          {
+            "name": "child count",
+            "ok": true,
+            "detail": "201"
+          },
+          {
+            "name": "unicode text",
+            "ok": true,
+            "detail": "Parent äöü 😀 7"
+          },
+          {
+            "name": "real value and NULL",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "BLOB read back",
+            "ok": true,
+            "detail": "26214400 bytes compared"
+          },
+          {
+            "name": "expected failure at step 29",
+            "ok": true,
+            "detail": "STORAGE_CONFLICT"
+          },
+          {
+            "name": "existing dataset kept after rejected import",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "parent count",
+            "ok": true,
+            "detail": "100"
+          },
+          {
+            "name": "child count",
+            "ok": true,
+            "detail": "201"
+          },
+          {
+            "name": "unicode text",
+            "ok": true,
+            "detail": "Parent äöü 😀 7"
+          },
+          {
+            "name": "real value and NULL",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "BLOB read back",
+            "ok": true,
+            "detail": "26214400 bytes compared"
+          },
+          {
+            "name": "all sessions closed and jobs finished",
+            "ok": true,
+            "detail": "0 sessions, 0 jobs"
+          }
+        ],
+        "startedAt": 1796061404682,
+        "scenario": "e2e",
+        "elapsedMilliseconds": 13263
+      },
+      "kdfCalls": [
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        }
+      ],
+      "pbkdf2": {
+        "calls": 14,
+        "iterations": 600000,
+        "hash": "SHA-256"
+      }
+    },
+    "reloadVerify": {
+      "state": "PASSED",
+      "report": {
+        "phase": "0.5.0",
+        "checks": [
+          {
+            "name": "initialize",
+            "ok": true,
+            "detail": "SQLCipher WebAssembly ready"
+          },
+          {
+            "name": "open after page reload",
+            "ok": true,
+            "detail": "blob sha256 efb98fb872a3b533f775a23738bfb6a32676f64fa400c459f1f5133991950032"
+          },
+          {
+            "name": "parent count",
+            "ok": true,
+            "detail": "100"
+          },
+          {
+            "name": "child count",
+            "ok": true,
+            "detail": "201"
+          },
+          {
+            "name": "unicode text",
+            "ok": true,
+            "detail": "Parent äöü 😀 7"
+          },
+          {
+            "name": "real value and NULL",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "BLOB read back",
+            "ok": true,
+            "detail": "26214400 bytes compared"
+          }
+        ],
+        "startedAt": 1796061418459,
+        "scenario": "verify",
+        "elapsedMilliseconds": 1851
+      },
+      "kdfCalls": [
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        }
+      ]
+    },
+    "browserRestartVerify": {
+      "state": "PASSED",
+      "report": {
+        "phase": "0.5.0",
+        "checks": [
+          {
+            "name": "initialize",
+            "ok": true,
+            "detail": "SQLCipher WebAssembly ready"
+          },
+          {
+            "name": "open after page reload",
+            "ok": true,
+            "detail": "blob sha256 efb98fb872a3b533f775a23738bfb6a32676f64fa400c459f1f5133991950032"
+          },
+          {
+            "name": "parent count",
+            "ok": true,
+            "detail": "100"
+          },
+          {
+            "name": "child count",
+            "ok": true,
+            "detail": "201"
+          },
+          {
+            "name": "unicode text",
+            "ok": true,
+            "detail": "Parent äöü 😀 7"
+          },
+          {
+            "name": "real value and NULL",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "BLOB read back",
+            "ok": true,
+            "detail": "26214400 bytes compared"
+          }
+        ],
+        "startedAt": 1796061422683,
+        "scenario": "verify",
+        "elapsedMilliseconds": 1912
+      },
+      "kdfCalls": [
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        }
+      ]
+    },
+    "multiTabFirst": {
+      "state": "PASSED",
+      "report": {
+        "phase": "0.5.0",
+        "checks": [
+          {
+            "name": "initialize",
+            "ok": true,
+            "detail": "SQLCipher WebAssembly ready"
+          }
+        ],
+        "startedAt": 1796061425093,
+        "scenario": "hold",
+        "elapsedMilliseconds": 1721
+      },
+      "kdfCalls": [
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        }
+      ]
+    },
+    "multiTabSecond": {
+      "state": "PASSED",
+      "report": {
+        "phase": "0.5.0",
+        "checks": [
+          {
+            "name": "initialize",
+            "ok": true,
+            "detail": "SQLCipher WebAssembly ready"
+          },
+          {
+            "name": "expected failure at step 500",
+            "ok": true,
+            "detail": "STORAGE_BUSY"
+          },
+          {
+            "name": "expected failure at step 500",
+            "ok": true,
+            "detail": "STORAGE_BUSY"
+          },
+          {
+            "name": "expected failure at step 500",
+            "ok": true,
+            "detail": "STORAGE_BUSY"
+          },
+          {
+            "name": "open after first tab locked",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "data visible in second tab",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "startedAt": 1796061426240,
+        "scenario": "contend",
+        "elapsedMilliseconds": 1013
+      },
+      "kdfCalls": [
+        {
+          "method": "deriveKey",
+          "algorithm": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "saltBytes": 16
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        },
+        {
+          "method": "deriveKey",
+          "algorithm": "HKDF",
+          "hash": "SHA-256",
+          "saltBytes": 32
+        }
+      ],
+      "refusedWhileHeld": 3
+    }
+  },
+  "browserVersion": "158.0.4370.45",
+  "diagnostics": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:64075/favicon.ico",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:64075/favicon.ico"
+  ]
+}

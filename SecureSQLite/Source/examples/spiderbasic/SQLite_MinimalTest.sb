@@ -1,0 +1,323 @@
+XIncludeFile "../../../SecureSQLite.pbi"
+
+Enumeration
+  #Report
+  #Bridge
+  #Initialize
+  #Minimal
+  #Parameters
+  #Transactions
+  #Errors
+  #All
+  #Copy
+EndEnumeration
+
+Global Report.s, Detail.s, InitStarted.i, RunAllAfterInit.i, Passed.i, Failed.i
+Global BridgeStarted.i, BridgeRunning.i, RunAllAfterBridge.i
+Global BridgeScriptReady.i, BridgeLoadStarted.i
+
+Procedure Record(Id.s, Description.s, Expected.s, Actual.s, Ok.i, ErrorText.s, Started.i)
+  Protected Status.s
+  If Ok
+    Status = "BESTANDEN" : Passed + 1
+  Else
+    Status = "FEHLGESCHLAGEN" : Failed + 1
+  EndIf
+  Report + Id + " | " + Description + #CRLF$ + "Soll: " + Expected + #CRLF$
+  Report + "Ist: " + Actual + #CRLF$ + "Status: " + Status + " | Laufzeit: " + Str(ElapsedMilliseconds() - Started) + " ms" + #CRLF$
+  If ErrorText <> "" : Report + "Fehler: " + ErrorText + #CRLF$ : EndIf
+  Report + #CRLF$
+  SetGadgetText(#Report, Report)
+  !document.body.setAttribute('data-phase042-passed', String(g_passed));
+  !document.body.setAttribute('data-phase042-failed', String(g_failed));
+EndProcedure
+
+Procedure.i Need(Condition.i, Stage.s)
+  If Not Condition
+    Detail = Stage + ": " + SQLite::Error()
+    ProcedureReturn #False
+  EndIf
+  ProcedureReturn #True
+EndProcedure
+
+Procedure.i ExpectError(Result.i, Stage.s)
+  Protected ErrorText.s = SQLite::Error()
+  If Result Or ErrorText = ""
+    Detail = Stage + ": Fehler wurde nicht explizit gemeldet."
+    ProcedureReturn #False
+  EndIf
+  ProcedureReturn #True
+EndProcedure
+
+Procedure.s ReadVersion(SQL.s)
+  Protected Value.s
+  If Not Need(SQLite::Query(0, SQL), "Versionsabfrage") : ProcedureReturn "" : EndIf
+  If Not Need(SQLite::NextRow(0), "Versionszeile") : ProcedureReturn "" : EndIf
+  Value = SQLite::GetString(0, 0)
+  If Not Need(Bool(SQLite::Error() = "" And Value <> ""), "Versionswert") : ProcedureReturn "" : EndIf
+  If Not Need(SQLite::FinishQuery(0), "Versionsabfrage abschließen") : ProcedureReturn "" : EndIf
+  ProcedureReturn Value
+EndProcedure
+
+Procedure.i RunMinimal()
+  Protected SQLiteVersion.s, CipherVersion.s, Name.s, Value.i
+  Detail = ""
+  If Not Need(SQLite::Open(0), "Öffnen") : ProcedureReturn #False : EndIf
+  SQLiteVersion = ReadVersion("SELECT sqlite_version()")
+  If SQLiteVersion = "" : ProcedureReturn #False : EndIf
+  CipherVersion = ReadVersion("PRAGMA cipher_version")
+  If CipherVersion = "" : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "CREATE TABLE test(name TEXT, value INTEGER)"), "CREATE") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::SetString(0, 0, "Test äöü 😀"), "SetString") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::SetLong(0, 1, 42), "SetLong") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "INSERT INTO test VALUES (?, ?)"), "INSERT") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Query(0, "SELECT name, value FROM test"), "SELECT") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::NextRow(0), "NextRow") : ProcedureReturn #False : EndIf
+  Name = SQLite::GetString(0, 0)
+  If Not Need(Bool(SQLite::Error() = ""), "GetString") : ProcedureReturn #False : EndIf
+  Value = SQLite::GetLong(0, 1)
+  If Not Need(Bool(SQLite::Error() = ""), "GetLong") : ProcedureReturn #False : EndIf
+  If Not Need(Bool(Name = "Test äöü 😀" And Value = 42), "Soll/Ist") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::FinishQuery(0), "FinishQuery") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Close(0), "Close") : ProcedureReturn #False : EndIf
+  If Not Need(Bool(Not SQLite::IsOpen(0)), "IsOpen") : ProcedureReturn #False : EndIf
+  Detail = "SQLite " + SQLiteVersion + "; SQLCipher " + CipherVersion + "; " + Name + " / " + Str(Value)
+  ProcedureReturn #True
+EndProcedure
+
+Procedure.i RunParameters()
+  Protected Text.s = "äöü 😀 ' " + Chr(34) + #LF$ + "neue Zeile", Actual.s
+  Detail = ""
+  If Not Need(SQLite::Open(0), "Öffnen") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "CREATE TABLE test(s TEXT, n INTEGER)"), "CREATE") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::SetString(0, 0, Text), "Textparameter") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::SetLong(0, 1, -42), "Negativer Parameter") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "INSERT INTO test VALUES (?, ?)"), "INSERT") : ProcedureReturn #False : EndIf
+  If Not ExpectError(SQLite::Update(0, "INSERT INTO test VALUES (?, ?)"), "Fehlende Parameter") : ProcedureReturn #False : EndIf
+  If Not ExpectError(SQLite::SetLong(0, -1, 1), "Ungültiger Parameterindex") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::SetString(0, 0, Text), "Textparameter erneut") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::SetLong(0, 1, 42), "Positiver Parameter") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "INSERT INTO test VALUES (?, ?)"), "INSERT erneut") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Query(0, "SELECT s, n FROM test ORDER BY n"), "SELECT") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::NextRow(0), "Erste Zeile") : ProcedureReturn #False : EndIf
+  Actual = SQLite::GetString(0, 0)
+  If Not Need(Bool(SQLite::Error() = "" And Actual = Text), "Unicode und Anführungszeichen") : ProcedureReturn #False : EndIf
+  If Not Need(Bool(SQLite::GetLong(0, 1) = -42 And SQLite::Error() = ""), "Negativer Wert") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::NextRow(0), "Zweite Zeile") : ProcedureReturn #False : EndIf
+  If Not Need(Bool(SQLite::GetLong(0, 1) = 42 And SQLite::Error() = ""), "Positiver Wert") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::FinishQuery(0), "FinishQuery") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Close(0), "Close") : ProcedureReturn #False : EndIf
+  Detail = "Unicode, Anführungszeichen, Zeilenumbruch, -42 und 42; Wiederholung und Fehler geprüft"
+  ProcedureReturn #True
+EndProcedure
+
+Procedure.i RunTransactions()
+  Detail = ""
+  If Not Need(SQLite::Open(0), "Öffnen") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "CREATE TABLE test(n INTEGER)"), "CREATE") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "BEGIN TRANSACTION"), "BEGIN") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "INSERT INTO test VALUES (42)"), "INSERT") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "COMMIT"), "COMMIT") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "BEGIN TRANSACTION"), "BEGIN") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "UPDATE test SET n = 7"), "UPDATE") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Update(0, "ROLLBACK"), "ROLLBACK") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Query(0, "SELECT n FROM test"), "SELECT") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::NextRow(0), "Zeile") : ProcedureReturn #False : EndIf
+  If Not Need(Bool(SQLite::GetLong(0, 0) = 42 And SQLite::Error() = ""), "Rollback-Wert") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::FinishQuery(0), "FinishQuery") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Close(0), "Close") : ProcedureReturn #False : EndIf
+  Detail = "COMMIT erhalten; UPDATE nach ROLLBACK verworfen"
+  ProcedureReturn #True
+EndProcedure
+
+Procedure.i RunErrors()
+  Detail = ""
+  If Not ExpectError(SQLite::Open(-2), "Ungültige Kennung") : ProcedureReturn #False : EndIf
+  If Not ExpectError(SQLite::Open(0, 1), "Puffer") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Open(0), "Öffnen") : ProcedureReturn #False : EndIf
+  If Not ExpectError(SQLite::Open(0), "Doppelte Kennung") : ProcedureReturn #False : EndIf
+  If Not ExpectError(SQLite::Update(0, "INVALID SQL"), "Ungültiges SQL") : ProcedureReturn #False : EndIf
+  If Not ExpectError(SQLite::Query(0, "SELECT * FROM missing_table"), "Fehlende Tabelle") : ProcedureReturn #False : EndIf
+  If Not ExpectError(SQLite::NextRow(0), "Navigation ohne Abfrage") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Query(0, "SELECT 42"), "SELECT") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::NextRow(0), "Zeile") : ProcedureReturn #False : EndIf
+  If Not ExpectError(SQLite::GetLong(0, 9), "Spaltenindex") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::FinishQuery(0), "FinishQuery") : ProcedureReturn #False : EndIf
+  If Not ExpectError(SQLite::GetLong(0, 0), "Zugriff nach Finish") : ProcedureReturn #False : EndIf
+  If Not Need(SQLite::Close(0), "Close") : ProcedureReturn #False : EndIf
+  If Not ExpectError(SQLite::NextRow(0), "Zugriff nach Close") : ProcedureReturn #False : EndIf
+  Detail = "Alle geprüften Fehler explizit gemeldet"
+  ProcedureReturn #True
+EndProcedure
+
+Procedure RunOne(Kind.i)
+  Protected Started.i = ElapsedMilliseconds(), Ok.i, Name.s, Expected.s
+  If Not SQLite::IsReady()
+    Record("S-00", "SQLCipher bereit", "Initialisierung abgeschlossen", "nicht bereit", #False, SQLite::Error(), Started)
+    ProcedureReturn
+  EndIf
+  Select Kind
+    Case #Minimal : Name = "Minimaltest" : Expected = "Versionen, Unicode und 42, geschlossen" : Ok = RunMinimal()
+    Case #Parameters : Name = "Parameterbindung" : Expected = "Unicode, -42, 42 und ungültige Parameter" : Ok = RunParameters()
+    Case #Transactions : Name = "Transaktionen" : Expected = "COMMIT erhalten, ROLLBACK verworfen" : Ok = RunTransactions()
+    Case #Errors : Name = "Fehlerbehandlung" : Expected = "Ungültige Aufrufe melden Fehler" : Ok = RunErrors()
+  EndSelect
+  If Ok
+    Record("S-" + Str(Kind), Name, Expected, Detail, #True, "", Started)
+  Else
+    Record("S-" + Str(Kind), Name, Expected, "Prüfung fehlgeschlagen", #False, Detail, Started)
+    If SQLite::IsOpen(0)
+      If Not SQLite::Close(0)
+        Record("S-CLEAN", "Datenbank schließen", "geschlossen", "fehlgeschlagen", #False, SQLite::Error(), Started)
+      EndIf
+    EndIf
+  EndIf
+EndProcedure
+
+Procedure RunSQLTests()
+  RunOne(#Minimal) : RunOne(#Parameters) : RunOne(#Transactions) : RunOne(#Errors)
+  !document.body.setAttribute('data-phase042-state', g_failed === 0 ? 'PASSED' : 'FAILED');
+EndProcedure
+
+Procedure Initialize()
+  Protected Before.i, Started.i = ElapsedMilliseconds()
+  If SQLite::InitializeStatus() <> SQLite::#Init_NotStarted : ProcedureReturn : EndIf
+  Before = SQLite::Update(0, "SELECT 1")
+  Record("I-00", "SQL vor Initialisierung", "expliziter Fehler", SQLite::Error(), Bool(Before = 0 And SQLite::Error() <> ""), "", Started)
+  InitStarted = Started
+  If SQLite::Initialize()
+    AddWindowTimer(0, 43, 50)
+  Else
+    Record("I-01", "Initialisierung", "bereit", "nicht gestartet", #False, SQLite::Error(), Started)
+  EndIf
+EndProcedure
+
+Procedure PollInitialize()
+  Protected Status.i
+  If EventTimer() <> 43 : ProcedureReturn : EndIf
+  Status = SQLite::InitializeStatus()
+  If Status = SQLite::#Init_Initializing And ElapsedMilliseconds() - InitStarted < 15000 : ProcedureReturn : EndIf
+  RemoveWindowTimer(0, 43)
+  If Status = SQLite::#Init_Ready And SQLite::IsReady()
+    Record("I-01", "Initialisierung", "bereit", "SQLCipher bereit", #True, "", InitStarted)
+    If RunAllAfterInit : RunAllAfterInit = #False : RunSQLTests() : EndIf
+  Else
+    Record("I-01", "Initialisierung", "bereit", "fehlgeschlagen oder Zeitüberschreitung", #False, SQLite::Error(), InitStarted)
+    !document.body.setAttribute('data-phase042-state', 'FAILED');
+  EndIf
+EndProcedure
+
+Procedure StartBridge()
+  Protected BridgeError.s
+  If BridgeRunning : ProcedureReturn : EndIf
+  BridgeStarted = ElapsedMilliseconds()
+  !try {
+  !  const frame = document.createElement('iframe');
+  !  const probe = { frame, clicked: false };
+  !  globalThis.SQLCipherPhase042FrameProbe = probe;
+  !  frame.style.cssText = 'position:absolute;left:-10000px;top:0;width:900px;height:650px';
+  !  frame.src = globalThis.SQLCipherPhase042BridgePage;
+  !  document.body.appendChild(frame);
+  !} catch(e) { v_bridgeerror = String(e.message); }
+  If BridgeError <> ""
+    Record("B-ALL", "JavaScript-Bridge", "isolierter Bridge-Test bestanden", "Start fehlgeschlagen", #False, BridgeError, BridgeStarted)
+    RunAllAfterBridge = #False
+    !document.body.setAttribute('data-phase042-state', 'FAILED');
+    ProcedureReturn
+  EndIf
+  BridgeRunning = #True
+  AddWindowTimer(0, 44, 50)
+EndProcedure
+
+Procedure PollBridge()
+  Protected State.s, BridgeReport.s, BridgeError.s
+  If Not BridgeRunning Or EventTimer() <> 44 : ProcedureReturn : EndIf
+  !try { const probe = globalThis.SQLCipherPhase042FrameProbe; const doc = probe.frame.contentDocument; if (doc?.body) { if (!probe.clicked) { const button = [...doc.querySelectorAll('[role=button]')].find(item => item.textContent.includes('Bridge-Test')); if (button && button.getAttribute('aria-disabled') !== 'true') { probe.clicked = true; button.click(); } } v_state = doc.body.getAttribute('data-phase042-bridge-state') || ''; v_bridgereport = doc.querySelector('textarea')?.value || ''; } } catch(e) { v_bridgeerror = String(e.message); }
+  If State <> "PASSED" And State <> "FAILED" And BridgeError = "" And ElapsedMilliseconds() - BridgeStarted < 15000 : ProcedureReturn : EndIf
+  RemoveWindowTimer(0, 44)
+  BridgeRunning = #False
+  !globalThis.SQLCipherPhase042FrameProbe.frame.remove(); delete globalThis.SQLCipherPhase042FrameProbe;
+  If State = "PASSED" And BridgeError = ""
+    Record("B-ALL", "JavaScript-Bridge", "isolierter Bridge-Test bestanden", BridgeReport, #True, "", BridgeStarted)
+    If RunAllAfterBridge
+      RunAllAfterBridge = #False
+      If SQLite::IsReady()
+        RunSQLTests()
+      ElseIf SQLite::InitializeStatus() = SQLite::#Init_NotStarted
+        RunAllAfterInit = #True : Initialize()
+      Else
+        Record("I-01", "Initialisierung", "bereit", "nicht bereit", #False, SQLite::Error(), BridgeStarted)
+        !document.body.setAttribute('data-phase042-state', 'FAILED');
+      EndIf
+    EndIf
+  Else
+    If BridgeError = "" And State = "" : BridgeError = "Zeitüberschreitung beim Bridge-Test." : EndIf
+    Record("B-ALL", "JavaScript-Bridge", "isolierter Bridge-Test bestanden", BridgeReport, #False, BridgeError + " " + State, BridgeStarted)
+    RunAllAfterBridge = #False
+    !document.body.setAttribute('data-phase042-state', 'FAILED');
+  EndIf
+EndProcedure
+
+Procedure PollBridgeScript()
+  Protected Status.i, LoadError.s, Button.i
+  If EventTimer() <> 45 : ProcedureReturn : EndIf
+  !v_status = globalThis.SQLCipherPhase042ScriptLoad.status; v_loaderror = globalThis.SQLCipherPhase042ScriptLoad.error;
+  If Status = 1 And ElapsedMilliseconds() - BridgeLoadStarted < 10000 : ProcedureReturn : EndIf
+  RemoveWindowTimer(0, 45)
+  If Status = 2
+    SetGadgetText(#Report, "Lokale SQLCipher-Bridge geladen. Tests können gestartet werden.")
+    For Button = #Bridge To #All : DisableGadget(Button, #False) : Next
+  Else
+    If LoadError = "" : LoadError = "Zeitüberschreitung beim Laden der SQLCipher-Bridge." : EndIf
+    Record("I-BRIDGE", "SQLCipher-Bridge laden", "Bridge verfügbar", "nicht verfügbar", #False, LoadError, BridgeLoadStarted)
+    !document.body.setAttribute('data-phase042-state', 'FAILED');
+  EndIf
+EndProcedure
+
+Procedure HandleButton()
+  Select EventGadget()
+    Case #Bridge
+      StartBridge()
+    Case #Initialize
+      Initialize()
+    Case #Minimal, #Parameters, #Transactions, #Errors
+      RunOne(EventGadget())
+    Case #All
+      If Not BridgeRunning : RunAllAfterBridge = #True : StartBridge() : EndIf
+    Case #Copy
+      !try { if (!navigator.clipboard) throw new Error('Zwischenablage nicht verfügbar'); navigator.clipboard.writeText(g_report).catch(e => { alert('Kopieren fehlgeschlagen: ' + e.message); }); } catch(e) { alert('Kopieren fehlgeschlagen: ' + e.message); }
+  EndSelect
+EndProcedure
+
+OpenWindow(0, 0, 0, 950, 690, "Phase 0.4.2 - SQLCipher SpiderBasic", #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+EditorGadget(#Report, 15, 15, 920, 480, #PB_Editor_ReadOnly)
+ButtonGadget(#Bridge, 15, 510, 210, 35, "JavaScript-Bridge prüfen")
+ButtonGadget(#Initialize, 240, 510, 210, 35, "SQLCipher initialisieren")
+ButtonGadget(#Minimal, 465, 510, 210, 35, "Minimaltest")
+ButtonGadget(#Parameters, 690, 510, 210, 35, "Parameterbindung")
+ButtonGadget(#Transactions, 15, 555, 210, 35, "Transaktionen")
+ButtonGadget(#Errors, 240, 555, 210, 35, "Fehlerbehandlung")
+ButtonGadget(#All, 465, 555, 210, 35, "Alle Tests")
+ButtonGadget(#Copy, 690, 555, 210, 35, "Bericht kopieren")
+BindEvent(#PB_Event_Gadget, @HandleButton())
+BindEvent(#PB_Event_Timer, @PollInitialize())
+BindEvent(#PB_Event_Timer, @PollBridge())
+BindEvent(#PB_Event_Timer, @PollBridgeScript())
+!g_bridgescriptready = typeof globalThis.SQLCipherPhase042 === 'object' ? 1 : 0;
+If BridgeScriptReady
+  !globalThis.SQLCipherPhase042BridgePage = 'JavaScriptBridge_Test.html';
+Else
+  For Button = #Bridge To #All : DisableGadget(Button, #True) : Next
+  SetGadgetText(#Report, "Lokale SQLCipher-Bridge wird geladen ...")
+  BridgeLoadStarted = ElapsedMilliseconds()
+  !globalThis.SQLCipherPhase042BridgePage = 'phase042-assets/JavaScriptBridge_Test.html';
+  !globalThis.SQLCipherPhase042ScriptLoad = { status: 1, error: '' };
+  !try {
+  !  const script = document.createElement('script');
+  !  script.src = 'phase042-assets/src/spiderbasic-bridge.js';
+  !  script.onload = () => { const load = globalThis.SQLCipherPhase042ScriptLoad; if (typeof globalThis.SQLCipherPhase042 === 'object') load.status = 2; else { load.status = 3; load.error = 'SQLCipher-Bridge-Namensraum fehlt nach dem Laden.'; } };
+  !  script.onerror = () => { const load = globalThis.SQLCipherPhase042ScriptLoad; load.status = 3; load.error = 'SQLCipher-Bridge konnte nicht geladen werden. Build-Phase042.ps1 ausführen.'; };
+  !  document.head.appendChild(script);
+  !} catch(e) { globalThis.SQLCipherPhase042ScriptLoad.status = 3; globalThis.SQLCipherPhase042ScriptLoad.error = String(e.message); }
+  AddWindowTimer(0, 45, 50)
+EndIf

@@ -1,0 +1,107 @@
+{
+  "phase": "0.4.5.3",
+  "evidenceKind": "curated-results-from-direct-browser-probes",
+  "syntheticDataOnly": true,
+  "integrationImplemented": false,
+  "browser": "VS Code integrated Chromium 150",
+  "engineSourceSha256AtPrecheck": "0262B4345FC08DBE9258E23F791072C6B8CF00BF457EB8C50B9D2C18AC5FE807",
+  "engineSourceSha256AtReadTest": "3031EA061244D1F8E89C24DE27380DE0CCEEC58E43D7F8D7428FB29D4E88A30E",
+  "adapterSourceSha256": "D83AF23AF044D823DFCDC86DE92094024AFE62BA1600F6F42B3578F53E47599F",
+  "precheck": {
+    "successfulCommit": {
+      "expected": "Commit confirmed and head 2 after reopening",
+      "actual": {"confirmed": true, "reopenedHeadGeneration": 2},
+      "status": "PASS"
+    },
+    "changedExpectedDataRevisionReplay": {
+      "expected": "STORAGE_CONFLICT",
+      "actual": "STORAGE_CONFLICT",
+      "status": "PASS"
+    },
+    "abortAfterSnapshotPut": {
+      "expected": "STORAGE_TRANSACTION_ABORTED; old head preserved; no aborted snapshot or operation",
+      "actual": {
+        "errorCode": "STORAGE_TRANSACTION_ABORTED",
+        "reopenedHeadGeneration": 2,
+        "generation2SnapshotPresent": true,
+        "generation3SnapshotPresent": false,
+        "generation3CommitPresent": false
+      },
+      "status": "PASS"
+    }
+  },
+  "integrationProbes": {
+    "consistentHeadSnapshotRead": {
+      "expected": "Matching head and snapshot in a single readonly transaction; invalid or missing input reported",
+      "actual": {
+        "readAfterReopen": "PASS",
+        "missingHead": "STORAGE_DATASET_INCOMPLETE",
+        "missingSnapshot": "STORAGE_SNAPSHOT_MISSING",
+        "invalidIdentity": "STORAGE_SCHEMA_INVALID",
+        "concurrentReadHeadGeneration": 1,
+        "concurrentReadSnapshotGeneration": 1,
+        "consistentDuringConcurrentCommit": true,
+        "regressionModule": "tests/phase0453-indexeddb-read.mjs",
+        "regressionModuleAfterReload": "PASS",
+        "syntheticDatabaseCleanup": "PASS"
+      },
+      "status": "PASS"
+    },
+    "generationAfterAbortedCommit": {
+      "expected": "A later attempt can prepare the immediate successor of the persistent head",
+      "actual": {
+        "persistentHead": 1,
+        "abortedCandidate": 2,
+        "abortCode": "STORAGE_TRANSACTION_ABORTED",
+        "nextSnapshotGeneration": 3,
+        "nextCommitError": "STORAGE_CONFLICT"
+      },
+      "status": "FAIL"
+    },
+    "existingNormalRestoreSameSession": {
+      "expected": "Relational data restored with Unicode and BLOB, integrity ok, no FK violations",
+      "actual": {
+        "normalRestore": true,
+        "unicode": "Synthetisch ä 漢字",
+        "blob": [0, 1, 128, 255],
+        "integrity": "ok",
+        "foreignKeyViolations": 0
+      },
+      "status": "PASS"
+    },
+    "tamperedHmacBeforeMemfsWrite": {
+      "expected": "ERR_SNAPSHOT_AUTH before FS.writeFile",
+      "actual": {"errorCode": "ERR_SNAPSHOT_AUTH", "writesBeforeRejection": 0},
+      "status": "PASS"
+    },
+    "reloadNormalRestoreContext": {
+      "expected": "Reload restores using existing NormalRestore without bypassing comparison state",
+      "actual": "Existing NormalRestore requires a closed source session with volatile comparison state; no reload bootstrap was implemented or tested.",
+      "status": "BLOCKED",
+      "evidenceType": "source-and-restore-policy-inspection"
+    }
+  },
+  "requiredIntegrationTests": {
+    "initialPersistence": "NOT EXECUTED",
+    "authenticatedPersistentRoundtrip": "NOT EXECUTED",
+    "followupCommitsAndRetention": "NOT EXECUTED",
+    "tamperedPersistentSnapshot": "NOT EXECUTED",
+    "wrongKey": "NOT EXECUTED",
+    "tamperedExternalMetadata": "NOT EXECUTED",
+    "failedIntegratedCommit": "NOT EXECUTED",
+    "integratedCASConflict": "NOT EXECUTED",
+    "unknownIntegratedCommit": "NOT EXECUTED",
+    "reload": "BLOCKED",
+    "integrationResourcesAndConfidentiality": "NOT EXECUTED"
+  },
+  "candidate": {
+    "javascriptSha256": "57522152F9C1A0094346599F4301A4A16197B82551068F59A3949FC658B5013F",
+    "previouslyExtractedWasmSha256": "29F23A15901BE98F9A42731EA42D9D903A89DA9FFE8858C5A27F4311E9801A44",
+    "previouslyExtractedWasmSizeBytes": 3216436
+  },
+  "nodeSuiteAfterEngineReadChange": {"status": "PASS", "passed": 87, "failed": 0},
+  "nodeSuiteAfterIntegration": "NOT EXECUTED",
+  "previousNodeSuite": {"phase": "0.4.5.2c", "passed": 87, "failed": 0},
+  "recommendationPhase0454": "NO",
+  "productionRelease": false
+}

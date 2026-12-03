@@ -1,0 +1,200 @@
+{
+  "reportVersion": 1,
+  "phase": "0.4.5.2c",
+  "syntheticDataOnly": true,
+  "productionRelease": false,
+  "testEnvironment": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36",
+    "description": "Integrated VS Code Chromium; direct browser evaluation calling the regular IndexedDBStorageEngine; IndexedDB readbacks reopened with new engine connections.",
+    "engineSource": "src/phase0452/indexeddb-storage-engine.mjs",
+    "engineSourceSha256": "0262B4345FC08DBE9258E23F791072C6B8CF00BF457EB8C50B9D2C18AC5FE807",
+    "moduleCacheBustedForFinalRun": true
+  },
+  "targetedCases": [
+    {
+      "name": "initializeDataset-offset-view-mutate-and-reopen",
+      "expected": {
+        "viewByteOffset": 13,
+        "snapshotBytes": 216,
+        "originalBytesPersistedExactly": true,
+        "extraBackingBufferBytesPersisted": false,
+        "readbackUsesNewConnection": true
+      },
+      "actual": {
+        "status": "PASS",
+        "viewByteOffset": 13,
+        "snapshotBytes": 216,
+        "storedArrayBufferBytes": 216,
+        "sourceBackingBufferBytes": 260,
+        "byteExact": true,
+        "mutationImmediatelyAfterCall": true,
+        "readbackUsesNewConnection": true,
+        "snapshotCount": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "commitSnapshot-offset-view-mutate-and-reopen",
+      "expected": {
+        "viewByteOffset": 29,
+        "snapshotBytes": 216,
+        "originalBytesPersistedExactly": true,
+        "extraBackingBufferBytesPersisted": false,
+        "readbackUsesNewConnection": true
+      },
+      "actual": {
+        "status": "PASS",
+        "viewByteOffset": 29,
+        "snapshotBytes": 216,
+        "storedArrayBufferBytes": 216,
+        "sourceBackingBufferBytes": 292,
+        "byteExact": true,
+        "mutationImmediatelyAfterCall": true,
+        "readbackUsesNewConnection": true,
+        "snapshotCount": 2,
+        "headGeneration": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "same-operation-id-identical-complete-input",
+      "expected": {
+        "resultReused": true,
+        "headUnchanged": true,
+        "snapshotCountUnchanged": true
+      },
+      "actual": {
+        "status": "PASS",
+        "resultReused": true,
+        "headGeneration": 2,
+        "snapshotCount": 2,
+        "persistentReadbackAfterOperation": true
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "same-operation-id-different-expectedDataRevision",
+      "initialProbe": {
+        "status": "FAIL",
+        "observed": "No error; operation was treated as idempotent because previousDataRevision was not persisted."
+      },
+      "fix": "Persist previousDataRevision on each commit record and require it in the existing-operation metadata match.",
+      "finalRegression": {
+        "expected": "STORAGE_CONFLICT",
+        "actual": "STORAGE_CONFLICT",
+        "persistentHeadGeneration": 2,
+        "persistentSnapshotCount": 2,
+        "status": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "same-operation-id-different-newDataRevision",
+      "expected": "STORAGE_CONFLICT",
+      "actual": {
+        "errorCode": "STORAGE_CONFLICT",
+        "persistentHeadGeneration": 2,
+        "persistentSnapshotCount": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "replay-confirmed-commit-after-head-advance",
+      "expected": {
+        "resultReused": true,
+        "newHeadNotOverwritten": true,
+        "oldCommittedSnapshotStillExact": true
+      },
+      "actual": {
+        "status": "PASS",
+        "resultReused": true,
+        "headGenerationBeforeAndAfterReplay": 3,
+        "oldCommittedSnapshotStillExact": true,
+        "persistentReadbackAfterOperation": true
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "same-operation-id-different-snapshot-bytes",
+      "expected": "STORAGE_CONFLICT",
+      "actual": {
+        "errorCode": "STORAGE_CONFLICT",
+        "persistentHeadGeneration": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "reset-persistent-head-behind-commit",
+      "expected": {
+        "resolution": "Commit_Unknown",
+        "headGeneration": 1
+      },
+      "actual": {
+        "resolution": "Commit_Unknown",
+        "reason": "CommitRecordAheadOfHead",
+        "headGeneration": 1,
+        "readbackAfterNewConnection": true
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "existing-browser-app-ownership-fixture",
+      "expected": "Fixture directly passes the actual offset view to initializeDataset and commitSnapshot.",
+      "actual": "Fixture file was not changed; existing helper still builds a separate snapshot. Equivalent focused direct calls against the regular engine passed.",
+      "status": "BLOCKED"
+    }
+  ],
+  "carriedForwardFromPhase0452b": {
+    "reason": "The added previousDataRevision field does not change transaction ordering or fault boundaries.",
+    "initFaultPoints": {
+      "status": "PASS",
+      "count": 4,
+      "freshConnectionPersistentReadback": true
+    },
+    "commitFaultPoints": {
+      "status": "PASS",
+      "count": 8,
+      "freshConnectionPersistentReadback": true
+    },
+    "twoTabCAS": "PASS",
+    "simulatedQuota": "PASS",
+    "retention": "PASS",
+    "lifecycle": "PASS",
+    "commitCycles": {
+      "status": "PASS",
+      "count": 24
+    },
+    "binaryStorageMatrixThrough64MiB": "PASS",
+    "evidenceSource": "tests/phase0452b-evidence-summary.json"
+  },
+  "regressions": {
+    "nodeCommand": "npm test",
+    "status": "PASS",
+    "passed": 87,
+    "failed": 0,
+    "includesSnapshotRestore": true,
+    "includesCFaultInjection": true,
+    "includesBackupFaultInjection": true,
+    "nodeSyntaxCheck": "PASS",
+    "gitDiffCheck": "PASS"
+  },
+  "deferredChecksNotRun": {
+    "fullEdgeE2E": "BLOCKED",
+    "fullBrowserRestart": "BLOCKED",
+    "forcedProcessAbort": "BLOCKED",
+    "realBrowserQuota": "BLOCKED",
+    "additionalPerformanceAndStorageMatrix": "DEFERRED",
+    "largeSqlCipherRestore": "DEFERRED",
+    "mobileDevices": "DEFERRED",
+    "historicalSpiderBasicSuites": "DEFERRED",
+    "carryTo": "Phase 0.4.5.6 where applicable"
+  },
+  "artifactHashes": {
+    "sqlcipherJavascriptSha256": "57522152F9C1A0094346599F4301A4A16197B82551068F59A3949FC658B5013F",
+    "embeddedWasmSha256": "29F23A15901BE98F9A42731EA42D9D903A89DA9FFE8858C5A27F4311E9801A44"
+  },
+  "overallStatus": "PASS_WITH_BLOCKED_FIXTURE_INTEGRATION",
+  "phase0453RestrictedDevelopmentRecommendation": "NO",
+  "productionRelease": "NOT_APPROVED",
+  "finishedAt": "2026-11-29T20:29:56.841Z"
+}

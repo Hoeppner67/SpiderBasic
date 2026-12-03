@@ -1,0 +1,87 @@
+B-ALL | JavaScript-Bridge
+Soll: isolierter Bridge-Test bestanden
+Ist: B-01 | Namensraum
+Soll: vorhanden
+Ist: 1
+Status: BESTANDEN | Laufzeit: 0 ms
+
+B-02 | Funktion und Zahlenrückgabe
+Soll: 42
+Ist: 42
+Status: BESTANDEN | Laufzeit: 1 ms
+
+B-03 | Zwei Ganzzahlen
+Soll: 19 + 23 = 42
+Ist: 42
+Status: BESTANDEN | Laufzeit: 0 ms
+
+B-04 | Zeichenkette und Unicode
+Soll: Test äöü 😀 "
+Zeile
+Ist: Test äöü 😀 "
+Zeile
+Status: BESTANDEN | Laufzeit: 0 ms
+
+B-05 | JavaScript-Ausnahme
+Soll: BRIDGE_TEST_EXCEPTION
+Ist: BRIDGE_TEST_EXCEPTION
+Status: BESTANDEN | Laufzeit: 0 ms
+
+B-06 | Aufruf aus SpiderBasic-Modul
+Soll: 42
+Ist: 42
+Status: BESTANDEN | Laufzeit: 0 ms
+
+B-07 | Promises starten
+Soll: zwei Jobkennungen
+Ist: zwei Jobkennungen
+Status: BESTANDEN | Laufzeit: 0 ms
+
+B-08 | SpiderBasic-Timer
+Soll: mindestens ein Timerereignis
+Ist: 3
+Status: BESTANDEN | Laufzeit: 78 ms
+
+B-09 | Erfolgreiches Promise
+Soll: Status 2; Promise äöü 😀
+Ist: 2; Promise äöü 😀
+Status: BESTANDEN | Laufzeit: 79 ms
+
+B-10 | Fehlerhaftes Promise
+Soll: Status 3; PROMISE_TEST_EXCEPTION
+Ist: 3; PROMISE_TEST_EXCEPTION
+Status: BESTANDEN | Laufzeit: 80 ms
+
+Ergebnis: 10 bestanden, 0 fehlgeschlagen.
+
+Status: BESTANDEN | Laufzeit: 310 ms
+
+I-00 | SQL vor Initialisierung
+Soll: expliziter Fehler
+Ist: SQLCipher ist nicht initialisiert.
+Status: BESTANDEN | Laufzeit: 0 ms
+
+I-01 | Initialisierung
+Soll: bereit
+Ist: SQLCipher bereit
+Status: BESTANDEN | Laufzeit: 403 ms
+
+S-3 | Minimaltest
+Soll: Versionen, Unicode und 42, geschlossen
+Ist: SQLite 3.49.2; SQLCipher 4.9.0 community; Test äöü 😀 / 42
+Status: BESTANDEN | Laufzeit: 69 ms
+
+S-4 | Parameterbindung
+Soll: Unicode, -42, 42 und ungültige Parameter
+Ist: Unicode, Anführungszeichen, Zeilenumbruch, -42 und 42; Wiederholung und Fehler geprüft
+Status: BESTANDEN | Laufzeit: 4 ms
+
+S-5 | Transaktionen
+Soll: COMMIT erhalten, ROLLBACK verworfen
+Ist: COMMIT erhalten; UPDATE nach ROLLBACK verworfen
+Status: BESTANDEN | Laufzeit: 4 ms
+
+S-6 | Fehlerbehandlung
+Soll: Ungültige Aufrufe melden Fehler
+Ist: Alle geprüften Fehler explizit gemeldet
+Status: BESTANDEN | Laufzeit: 2 ms

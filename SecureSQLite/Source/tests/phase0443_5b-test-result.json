@@ -1,0 +1,19 @@
+{
+  "phase":"0.4.4.3.5b",
+  "candidateSha256":"57522152f9c1a0094346599f4301a4a16197b82551068f59a3949fc658b5013f",
+  "node":{"passed":85,"failed":0,"skipped":0},
+  "existingC4Fault":{"passed":4,"failed":0,"skipped":0},
+  "backupFault":{"passed":8,"failed":0,"skipped":0},
+  "keyScope":{"passed":2,"failed":0,"skipped":0},
+  "bridgeNegative":{"passed":1,"failed":0,"skipped":0},
+  "candidateCompatibility":{"passed":1,"failed":0,"skipped":0},
+  "edge":{"passed":6,"failed":0,"skipped":0,"externalRequests":0},
+  "embeddedWasm":{
+    "bytes":3216436,
+    "sha256":"29f23a15901be98f9a42731ea42d9d903a89da9ffe8858c5a27f4311e9801a44",
+    "magic":"0061736d01000000",
+    "validated":true
+  },
+  "deferred":["64-MiB browser memory matrix","historical SpiderBasic compatibility suites"],
+  "open":["full A1/A2/B1 browser sequence","four cross-candidate HMAC/DEK combinations"]
+}

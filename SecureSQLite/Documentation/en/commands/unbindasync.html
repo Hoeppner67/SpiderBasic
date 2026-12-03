@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline API reference and developer guide for SecureSQLite and SpiderBasic 4.00.">
+  <title>SQLite::UnBindAsync() — SecureSQLite 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">S</span><span>SecureSQLite <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="active" href="../commands/index.html">Commands and constants</a><a class="" href="../guides/index.html">Guides</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/commands/unbindasync.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="active" href="../commands/index.html">Commands and constants</a><a class="" href="../guides/index.html">Guides</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      <p class="sidebar-label">Job Management</p><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/asyncjob.html">AsyncJob()</a><a class="sidebar-command" href="../commands/asyncresult.html">AsyncResult()</a><a class="sidebar-command" href="../commands/asynctype.html">AsyncType()</a><a class="sidebar-command" href="../commands/bindasync.html">BindASync()</a><a class="sidebar-command" href="../commands/finishjob.html">FinishJob()</a><a class="sidebar-command" href="../commands/isbusy.html">IsBusy()</a><a class="sidebar-command" href="../commands/joberror.html">JobError()</a><a class="sidebar-command" href="../commands/joberrorname.html">JobErrorName()</a><a class="sidebar-command" href="../commands/jobinfo.html">JobInfo()</a><a class="sidebar-command" href="../commands/jobsession.html">JobSession()</a><a class="sidebar-command" href="../commands/jobstatus.html">JobStatus()</a><a class="sidebar-command active" href="../commands/unbindasync.html">UnBindAsync()</a></div><hr>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Constants and errors</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, and topics …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>SecureSQLite 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <header class="page-heading"><h1>SQLite::UnBindAsync()</h1><p>Removes a SQLite async event procedure registration.</p></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb navigation"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="index.html">Commands and constants</a><span aria-hidden="true">/</span><a href="index.html#job-management">Job Management</a></nav>
+<header class="page-heading"><p class="eyebrow">Job Management</p><h1>SQLite::UnBindAsync()</h1><p>Removes a SQLite async event procedure registration.</p></header>
+<nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#syntax">SpiderBasic call</a></li><li><a href="#description">Description</a></li><li><a href="#parameters">Parameters</a></li><li><a href="#return">Return value</a></li><li><a href="#notes">Remarks</a></li><li><a href="#errors">Error codes</a></li><li><a href="#examples">Example</a></li><li><a href="#related">See also</a></li><li><a href="#platforms">Supported platforms</a></li></ol></nav>
+<section class="command-section" id="syntax"><h2>SpiderBasic call</h2><div class="code-wrap"><div class="code-heading"><span>SpiderBasic call</span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">SQLite::UnBindAsync(*Callback, AsyncEvent.i = #Async_All)</code></pre></div></section>
+<section class="command-section" id="description"><h2>Description</h2><p>Removes a SQLite async event procedure registration.</p></section>
+<section class="command-section" id="parameters"><h2>Parameters</h2><table><thead><tr><th>Parameter</th><th>Meaning</th><th>Default</th></tr></thead><tbody><tr><td><code>*Callback</code></td><td>Argument as defined by the declared SecureSQLite API signature.</td><td><code>—</code></td></tr><tr><td><code>AsyncEvent.i</code></td><td>Argument as defined by the declared SecureSQLite API signature.</td><td><code>#Async_All</code></td></tr></tbody></table></section>
+<section class="command-section" id="return"><h2>Return value</h2><p>See the declared return type.</p></section>
+<section class="command-section" id="constants"><h2>Constants</h2><table><thead><tr><th>Constant</th><th>Meaning</th><th>Usage</th></tr></thead><tbody><tr><td><code>SQLite::#Async_All</code></td><td>Registers or removes a procedure for all SQLite async event types.</td><td>Use as the optional event type.</td></tr></tbody></table><p><a href="../commands/index.html#all-constants">Central constants overview</a></p></section>
+<section class="command-section" id="notes"><h2>Remarks</h2><p>Removes a SQLite async event procedure registration.</p></section>
+<section class="command-section" id="errors"><h2>Error codes</h2><p>Read immediate failures with <code>SQLite::ErrorName()</code> and <code>SQLite::Error()</code>. The complete offline error-code reference is available in the <a href="../guides/errors.html">Error codes</a> guide.</p></section>
+<section class="command-section" id="examples"><h2>Example</h2><p>Short, command-focused SpiderBasic example. Prerequisites and asynchronous completion handling are described above.</p><p><a href="../../examples/secure-sqlite-unbindasync.sb">Download the complete SpiderBasic source</a>.</p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">XIncludeFile &quot;SecureSQLite.pbi&quot;
+Global Database.s
+Procedure CleanupEvent()
+  If SQLite::AsyncType() = SQLite::#Async_Inspected
+    Debug &quot;Inspection after unbind: &quot; + SQLite::JobInfo(SQLite::AsyncJob())
+    SQLite::FinishJob(SQLite::AsyncJob())
+  EndIf : EndProcedure
+Procedure DatabaseEvent()
+  Protected UnbindResult.i
+  If SQLite::AsyncType() = SQLite::#Async_Initialized
+    Debug &quot;Initialized callback ran.&quot;
+    UnbindResult = SQLite::UnBindAsync(@DatabaseEvent()) : Debug &quot;Unbound: &quot; + Str(UnbindResult)
+    Database = &quot;secure-sqlite-doc-unbind-&quot; + Str(ElapsedMilliseconds()) + &quot;-&quot; + Str(Random(999999))
+    SQLite::Inspect(Database)
+  ElseIf SQLite::AsyncType() = SQLite::#Async_Inspected : Debug &quot;Unbind failed; application callback ran.&quot;
+  EndIf
+EndProcedure
+SQLite::BindASync(@DatabaseEvent())
+SQLite::BindASync(@CleanupEvent(), SQLite::#Async_Inspected)
+SQLite::Initialize()</code></pre></div></section>
+<section class="command-section" id="related"><h2>See also</h2><ul><li><a href="jobstatus.html">SQLite::JobStatus()</a></li><li><a href="joberror.html">SQLite::JobError()</a></li><li><a href="joberrorname.html">SQLite::JobErrorName()</a></li><li><a href="jobsession.html">SQLite::JobSession()</a></li><li><a href="../commands/index.html#all-constants">Constants and error codes</a></li><li><a href="../guides/index.html">Guides</a></li></ul></section>
+<section class="command-section" id="platforms"><h2>Supported platforms</h2><p>SpiderBasic 4.00. Browser runtime requires Web Crypto, IndexedDB, Web Locks, WebAssembly, and same-origin module loading. Microsoft Edge is the reference browser.</p></section>
+
+      <footer class="footer"><p>This documentation uses only local relative resources and works offline. No external connection is required.</p><p>SecureSQLite 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

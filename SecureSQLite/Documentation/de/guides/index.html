@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline-API-Referenz und Entwicklerhandbuch für SecureSQLite und SpiderBasic 4.00.">
+  <title>Anleitungen — SecureSQLite 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">S</span><span>SecureSQLite <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Hauptnavigation"><a class="" href="../index.html">Übersicht</a><a class="" href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../guides/index.html">Anleitungen</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/guides/index.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p>
+      <a class="" href="../index.html">Übersicht</a><a class="" href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../guides/index.html">Anleitungen</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a>
+      <hr>
+      
+      <a href="../commands/index.html#all-commands">Alphabetischer Befehlsindex</a>
+      <a href="../commands/index.html#all-constants">Konstanten und Fehler</a>
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen, Signaturen und Themen suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine passenden Einträge.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>SecureSQLite 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <header class="page-heading"><p class="eyebrow">HANDBUCH</p><h1>Anleitungen</h1><p>Grundlagen, Abläufe und Sicherheitsgrenzen der öffentlichen API.</p></header><div class="chapter-grid"><article class="chapter-card" id="installation"><h2><a href="installation.html">Installation</a></h2><p>Das Modul und die vollständige Libraries-Laufzeit neben der erzeugten Anwendung installieren.</p></article><article class="chapter-card" id="getting-started"><h2><a href="getting-started.html">Erste Schritte</a></h2><p>Browser-Voraussetzungen prüfen, eine Ereignisprozedur registrieren und einmal initialisieren.</p></article><article class="chapter-card" id="database-creation"><h2><a href="database-creation.html">Datenbank erstellen</a></h2><p>Eine geschützte Datenbank erstellen und öffnen, ohne vorhandene Daten zu ersetzen.</p></article><article class="chapter-card" id="database-opening"><h2><a href="database-opening.html">Datenbank öffnen</a></h2><p>Vorhandene Daten erst nach Authentifizierung der Schlüsselhülle öffnen.</p></article><article class="chapter-card" id="structural-inspection"><h2><a href="structural-inspection.html">Strukturelle Prüfung</a></h2><p>Einen Namespace ohne Passwort oder Schlüsselableitung untersuchen.</p></article><article class="chapter-card" id="sql-queries-and-updates"><h2><a href="sql-queries-and-updates.html">SQL-Abfragen und Änderungen</a></h2><p>Pro Vorgang eine vorbereitete SQL-Anweisung ausführen.</p></article><article class="chapter-card" id="parameterized-sql"><h2><a href="parameterized-sql.html">Parametrisierte SQL-Anweisungen</a></h2><p>Daten getrennt vom SQL-Text binden, statt Benutzerwerte anzuhängen.</p></article><article class="chapter-card" id="blob-processing"><h2><a href="blob-processing.html">BLOB-Verarbeitung</a></h2><p>Benutzereigenen SpiderBasic-Speicher und explizite Bereinigung für Binärdaten verwenden.</p></article><article class="chapter-card" id="sql-transactions"><h2><a href="sql-transactions.html">SQL-Transaktionen</a></h2><p>SQLite-Transaktionsgrenzen von persistenten Snapshot-Commits unterscheiden.</p></article><article class="chapter-card" id="asynchronous-jobs"><h2><a href="asynchronous-jobs.html">Asynchrone Ereignissteuerung</a></h2><p>Abschlussereignisse registrieren und Vorgänge ohne Timer starten.</p></article><article class="chapter-card" id="persistent-storage"><h2><a href="persistent-storage.html">Persistente Speicherung</a></h2><p>Verstehen, was ein bestätigter Browser-Speicher-Commit gewährleistet.</p></article><article class="chapter-card" id="commit-resolution"><h2><a href="commit-resolution.html">Commit-Auflösung</a></h2><p>Einen unbekannten Commit-Ausgang vor weiterer Speicherung ausdrücklich auflösen.</p></article><article class="chapter-card" id="password-change"><h2><a href="password-change.html">Passwortwechsel</a></h2><p>Schlüsselhüllenschutz ändern, ohne eine Datenbankschlüsselrotation vorzutäuschen.</p></article><article class="chapter-card" id="session-locking"><h2><a href="session-locking.html">Sitzungssperrung</a></h2><p>Eine Sitzung schließen und ihren aktiven Schlüsselbesitz invalidieren.</p></article><article class="chapter-card" id="inactivity-locking"><h2><a href="inactivity-locking.html">Inaktivitätssperre</a></h2><p>Anwendungsseitige Inaktivitätssperren anhand des expliziten Sperrergebnisses umsetzen.</p></article><article class="chapter-card" id="backup-and-restore"><h2><a href="backup-and-restore.html">Sicherung und Wiederherstellung</a></h2><p>Authentifizierte verschlüsselte Sicherungen exportieren und nur in leere Namespaces importieren.</p></article><article class="chapter-card" id="security-architecture"><h2><a href="security-architecture.html">Sicherheitsarchitektur</a></h2><p>Schlüssel-, Authentifizierungs-, Sperr- und Speichergrenzen verstehen.</p></article><article class="chapter-card" id="known-limitations"><h2><a href="known-limitations.html">Bekannte Einschränkungen</a></h2><p>Evaluierungsgrenzen und Einschränkungen des Browser-Speichers beachten.</p></article><article class="chapter-card" id="notes-reference"><h2><a href="notes-reference.html">Demo SecureSQLite_Notes</a></h2><p>Die öffentliche API in der integrierten SpiderBasic-Demo kennenlernen.</p></article><article class="chapter-card"><h2><a href="errors.html">Fehlerreferenz</a></h2><p>Bedeutung, Ursache, Behandlung und zulässige Folgeoperationen.</p></article></div>
+      <footer class="footer"><p>Diese Dokumentation verwendet ausschließlich lokale relative Ressourcen und funktioniert offline. Keine externe Verbindung ist erforderlich.</p><p>SecureSQLite 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

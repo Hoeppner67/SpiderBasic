@@ -1,0 +1,11 @@
+﻿XIncludeFile "SecureSQLite.pbi"
+
+Global Session.i, Job.i, Database.s
+Procedure DatabaseEvent()
+  Select SQLite::AsyncType()
+    Case SQLite::#Async_Initialized : Debug "Initialize status: " + Str(SQLite::InitializeStatus())
+    Case SQLite::#Async_Error : Job = SQLite::AsyncJob()
+      Debug SQLite::AsyncResult()
+      If Job : SQLite::FinishJob(Job) : EndIf
+  EndSelect : EndProcedure
+SQLite::BindASync(@DatabaseEvent()) : SQLite::Initialize()

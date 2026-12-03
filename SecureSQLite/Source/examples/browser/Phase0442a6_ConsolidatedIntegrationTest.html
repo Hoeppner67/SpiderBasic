@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase 0.4.4.2a.6 - Konsolidierter Integrationstest</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 80rem; padding: 0 1rem; }
+    button { font: inherit; padding: .5rem .8rem; }
+    pre { background: #f3f4f6; overflow: auto; padding: 1rem; white-space: pre-wrap; }
+    [data-phase0442a6-state="FAILED"] { color: #a00; }
+    [data-phase0442a6-state="PASSED"] { color: #075; }
+  </style>
+</head>
+<body>
+  <h1>Phase 0.4.4.2a.6 - Konsolidierter Integrationstest</h1>
+  <p>
+    Verwendet ausschließlich synthetische relationale Daten. Schlüsselwerte
+    werden weder angezeigt noch in den Bericht aufgenommen. Kein Netzabruf
+    außerhalb dieses lokalen Testservers ist vorgesehen.
+  </p>
+  <p id="status" role="status">Test wird initialisiert.</p>
+  <p><button id="copy-report" type="button">Testbericht kopieren</button> <span id="copy-status"></span></p>
+  <pre id="report" aria-live="polite"></pre>
+  <script type="module" src="../../tests/phase0442a6-browser.mjs"></script>
+</body>
+</html>

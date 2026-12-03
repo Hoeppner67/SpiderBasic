@@ -1,0 +1,14 @@
+﻿XIncludeFile "SecureSQLite.pbi"
+
+Global Session.i, Job.i, Database.s
+Procedure DatabaseEvent()
+  Select SQLite::AsyncType()
+    Case SQLite::#Async_Initialized : Database = "secure-sqlite-doc-update-" + Str(ElapsedMilliseconds()) + "-" + Str(Random(999999)) : SQLite::Create(Database, "synthetic-documentation-password")
+    Case SQLite::#Async_Created : Session = SQLite::JobSession(SQLite::AsyncJob()) : SQLite::FinishJob(SQLite::AsyncJob())
+      SQLite::Update(Session, "CREATE TABLE example (value TEXT)")
+    Case SQLite::#Async_UpdateCompleted : Debug "Update completed: " + Str(SQLite::AsyncJob()) : SQLite::FinishJob(SQLite::AsyncJob())
+    Case SQLite::#Async_Error : Job = SQLite::AsyncJob()
+      Debug SQLite::AsyncResult()
+      If Job : SQLite::FinishJob(Job) : EndIf
+  EndSelect : EndProcedure
+SQLite::BindASync(@DatabaseEvent()) : SQLite::Initialize()

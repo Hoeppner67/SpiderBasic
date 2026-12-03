@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline-API-Referenz und Entwicklerhandbuch für SecureSQLite und SpiderBasic 4.00.">
+  <title>SQLite::GetDouble() — SecureSQLite 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">S</span><span>SecureSQLite <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Hauptnavigation"><a class="" href="../index.html">Übersicht</a><a class="active" href="../commands/index.html">Befehle und Konstanten</a><a class="" href="../guides/index.html">Anleitungen</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/commands/getdouble.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p>
+      <a class="" href="../index.html">Übersicht</a><a class="active" href="../commands/index.html">Befehle und Konstanten</a><a class="" href="../guides/index.html">Anleitungen</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a>
+      <hr>
+      <p class="sidebar-label">Abfrageergebnisse</p><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/columnname.html">ColumnName()</a><a class="sidebar-command" href="../commands/columns.html">Columns()</a><a class="sidebar-command" href="../commands/columntype.html">ColumnType()</a><a class="sidebar-command" href="../commands/getblob.html">GetBlob()</a><a class="sidebar-command active" href="../commands/getdouble.html">GetDouble()</a><a class="sidebar-command" href="../commands/getlong.html">GetLong()</a><a class="sidebar-command" href="../commands/getstring.html">GetString()</a><a class="sidebar-command" href="../commands/rows.html">Rows()</a></div><hr>
+      <a href="../commands/index.html#all-commands">Alphabetischer Befehlsindex</a>
+      <a href="../commands/index.html#all-constants">Konstanten und Fehler</a>
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen, Signaturen und Themen suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine passenden Einträge.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>SecureSQLite 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <header class="page-heading"><h1>SQLite::GetDouble()</h1><p>Gibt eine Abfragezelle als Gleitkommazahl zurück.</p></header>
+<nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="index.html">Befehle und Konstanten</a><span aria-hidden="true">/</span><a href="index.html#query-results">Abfrageergebnisse</a></nav>
+<header class="page-heading"><p class="eyebrow">Abfrageergebnisse</p><h1>SQLite::GetDouble()</h1><p>Gibt eine Abfragezelle als Gleitkommazahl zurück.</p></header>
+<nav class="command-toc" aria-label="Auf dieser Seite"><strong>Auf dieser Seite</strong><ol><li><a href="#syntax">Syntax</a></li><li><a href="#description">Beschreibung</a></li><li><a href="#parameters">Parameter</a></li><li><a href="#return">Rückgabewert</a></li><li><a href="#notes">Hinweise</a></li><li><a href="#errors">Fehlercodes</a></li><li><a href="#examples">Beispiele</a></li><li><a href="#related">Siehe auch</a></li><li><a href="#platforms">Unterstützte Plattformen</a></li></ol></nav>
+<section class="command-section" id="syntax"><h2>Syntax</h2><div class="code-wrap"><div class="code-heading"><span>SpiderBasic-Aufruf</span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">SQLite::GetDouble(Job.i, Row.i, Column.i)</code></pre></div></section>
+<section class="command-section" id="description"><h2>Beschreibung</h2><p>Gibt eine Abfragezelle als Gleitkommazahl zurück.</p></section>
+<section class="command-section" id="parameters"><h2>Parameter</h2><table><thead><tr><th>Parameter</th><th>Bedeutung</th><th>Standard</th></tr></thead><tbody><tr><td><code>Job.i</code></td><td>Aktive Auftrags-ID aus einer asynchronen Start-Prozedur.</td><td><code>—</code></td></tr><tr><td><code>Row.i</code></td><td>Nullbasierter Zeilenindex.</td><td><code>—</code></td></tr><tr><td><code>Column.i</code></td><td>Nullbasierter Spaltenindex.</td><td><code>—</code></td></tr></tbody></table></section>
+<section class="command-section" id="return"><h2>Rückgabewert</h2><p>Gleitkommawert oder 0 bei ungültigem Zugriff/ungültiger Konvertierung.</p></section>
+
+<section class="command-section" id="notes"><h2>Hinweise</h2><p>Gibt eine Abfragezelle als Gleitkommazahl zurück.</p></section>
+<section class="command-section" id="errors"><h2>Fehlercodes</h2><p>Unmittelbare Fehler mit <code>SQLite::ErrorName()</code> und <code>SQLite::Error()</code> lesen. Die vollständige Offline-Fehlerreferenz steht im Leitfaden <a href="../guides/errors.html">Fehlercodes</a>.</p></section>
+<section class="command-section" id="examples"><h2>Beispiele</h2><p>Kurzes, befehlsbezogenes SpiderBasic-Beispiel. Voraussetzungen und asynchrone Abschlussbehandlung stehen oben.</p><p><a href="../../examples/secure-sqlite-getdouble.sb">Vollständigen SpiderBasic-Quelltext herunterladen</a>.</p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">XIncludeFile &quot;SecureSQLite.pbi&quot;
+
+Global Session.i, Job.i, Database.s, Buffer.i
+Procedure DatabaseEvent()
+  Select SQLite::AsyncType()
+    Case SQLite::#Async_Initialized : Database = &quot;secure-sqlite-doc-getdouble-&quot; + Str(ElapsedMilliseconds()) + &quot;-&quot; + Str(Random(999999)) : SQLite::Create(Database, &quot;synthetic-documentation-password&quot;)
+    Case SQLite::#Async_Created : Session = SQLite::JobSession(SQLite::AsyncJob()) : SQLite::FinishJob(SQLite::AsyncJob())
+      SQLite::Query(Session, &quot;SELECT 3.5 AS example_value&quot;)
+    Case SQLite::#Async_QueryCompleted : Debug &quot;Double: &quot; + StrD(SQLite::GetDouble(SQLite::AsyncJob(), 0, 0)) : SQLite::FinishJob(SQLite::AsyncJob())
+    Case SQLite::#Async_Error : Job = SQLite::AsyncJob()
+      Debug SQLite::AsyncResult()
+      If Job : SQLite::FinishJob(Job) : EndIf
+  EndSelect : EndProcedure
+SQLite::BindASync(@DatabaseEvent()) : SQLite::Initialize()</code></pre></div></section>
+<section class="command-section" id="related"><h2>Siehe auch</h2><ul><li><a href="rows.html">SQLite::Rows()</a></li><li><a href="columns.html">SQLite::Columns()</a></li><li><a href="columnname.html">SQLite::ColumnName()</a></li><li><a href="columntype.html">SQLite::ColumnType()</a></li><li><a href="../commands/index.html#all-constants">Konstanten und Fehlercodes</a></li><li><a href="../guides/index.html">Anleitungen</a></li></ul></section>
+<section class="command-section" id="platforms"><h2>Unterstützte Plattformen</h2><p>SpiderBasic 4.00. Die Browserlaufzeit benötigt Web Crypto, IndexedDB, Web Locks, WebAssembly und Same-Origin-Modulladen. Microsoft Edge ist Referenzbrowser.</p></section>
+
+      <footer class="footer"><p>Diese Dokumentation verwendet ausschließlich lokale relative Ressourcen und funktioniert offline. Keine externe Verbindung ist erforderlich.</p><p>SecureSQLite 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+﻿Enumeration
+  #Report
+  #Run
+EndEnumeration
+Global Report.s, Passed.i, Failed.i
+
+Procedure Check(Ok.i, Description.s, Actual.s)
+  If Ok
+    Passed + 1 : Report + "BESTANDEN"
+  Else
+    Failed + 1 : Report + "FEHLGESCHLAGEN"
+  EndIf
+  Report + " | " + Description + " | Ist: " + Actual + #CRLF$
+  SetGadgetText(#Report, Report)
+EndProcedure
+
+Procedure RunReference()
+  Protected Text.s = "Test äöü 😀 ' " + Chr(34) + #LF$ + "Zeile"
+  Protected ReadText.s, ReadValue.i, Missing.i, MissingError.s, BlobSize.i, Auto.i
+  Protected *Input, *Output, *Export
+  DisableGadget(#Run, #True)
+  Report = "" : Passed = 0 : Failed = 0
+  If Not OpenDatabase(0)
+    Check(#False, "OpenDatabase(0)", DatabaseError())
+    ProcedureReturn
+  EndIf
+  Check(IsDatabase(0), "IsDatabase", Str(IsDatabase(0)))
+  If Not DatabaseUpdate(0, "CREATE TABLE test(s TEXT, n INTEGER)")
+    Check(#False, "CREATE", DatabaseError()) : CloseDatabase(0) : ProcedureReturn
+  EndIf
+  SetDatabaseString(0, 0, Text)
+  SetDatabaseLong(0, 1, -42)
+  Check(DatabaseUpdate(0, "INSERT INTO test VALUES (?, ?)"), "INSERT mit Indizes 0 und 1", DatabaseError())
+  Missing = DatabaseUpdate(0, "INSERT INTO test VALUES (?, ?)")
+  MissingError = DatabaseError()
+  Report + "BEOBACHTUNG | erneuter INSERT ohne gesetzte Parameter | Rückgabe: " + Str(Missing) + " | Fehler: " + MissingError + #CRLF$
+  SetDatabaseLong(0, -1, 7)
+  Missing = DatabaseUpdate(0, "INSERT INTO test VALUES (?, ?)")
+  MissingError = DatabaseError()
+  Report + "BEOBACHTUNG | Parameterindex -1 und INSERT | Rückgabe: " + Str(Missing) + " | Fehler: " + MissingError + #CRLF$
+  If DatabaseQuery(0, "SELECT count(*) FROM test WHERE s IS NULL AND n IS NULL") And NextDatabaseRow(0)
+    Report + "BEOBACHTUNG | Zeilen mit zwei NULL-Werten: " + Str(GetDatabaseLong(0, 0)) + #CRLF$
+    FinishDatabaseQuery(0)
+  Else
+    Check(#False, "NULL-Beobachtung", DatabaseError()) : CloseDatabase(0) : ProcedureReturn
+  EndIf
+  If Not DatabaseQuery(0, "SELECT s, n FROM test WHERE n = -42")
+    Check(#False, "SELECT", DatabaseError()) : CloseDatabase(0) : ProcedureReturn
+  EndIf
+  If NextDatabaseRow(0)
+    ReadText = GetDatabaseString(0, 0)
+    ReadValue = GetDatabaseLong(0, 1)
+    Check(Bool(ReadText = Text And ReadValue = -42), "Unicode und Ganzzahl", ReadText + " / " + Str(ReadValue))
+  Else
+    Check(#False, "NextDatabaseRow", DatabaseError())
+  EndIf
+  FinishDatabaseQuery(0)
+  If Not DatabaseUpdate(0, "BEGIN TRANSACTION")
+    Check(#False, "BEGIN", DatabaseError()) : CloseDatabase(0) : ProcedureReturn
+  EndIf
+  If Not DatabaseUpdate(0, "INSERT INTO test VALUES ('commit', 42)")
+    Check(#False, "INSERT", DatabaseError()) : CloseDatabase(0) : ProcedureReturn
+  EndIf
+  If Not DatabaseUpdate(0, "COMMIT")
+    Check(#False, "COMMIT", DatabaseError()) : CloseDatabase(0) : ProcedureReturn
+  EndIf
+  If Not DatabaseUpdate(0, "BEGIN TRANSACTION")
+    Check(#False, "BEGIN", DatabaseError()) : CloseDatabase(0) : ProcedureReturn
+  EndIf
+  If Not DatabaseUpdate(0, "UPDATE test SET n = 7 WHERE s = 'commit'")
+    Check(#False, "UPDATE", DatabaseError()) : CloseDatabase(0) : ProcedureReturn
+  EndIf
+  If Not DatabaseUpdate(0, "ROLLBACK")
+    Check(#False, "ROLLBACK", DatabaseError()) : CloseDatabase(0) : ProcedureReturn
+  EndIf
+  If DatabaseQuery(0, "SELECT n FROM test WHERE s = 'commit'") And NextDatabaseRow(0)
+    Check(Bool(GetDatabaseLong(0, 0) = 42), "COMMIT und ROLLBACK", Str(GetDatabaseLong(0, 0)))
+    FinishDatabaseQuery(0)
+  Else
+    Check(#False, "COMMIT und ROLLBACK", DatabaseError())
+  EndIf
+  Missing = DatabaseQuery(0, "SELECT * FROM missing_table")
+  MissingError = DatabaseError()
+  Check(Bool(Missing = 0 And MissingError <> ""), "Fehlende Tabelle", MissingError)
+  Check(Bool(DatabaseID(0) <> 0), "DatabaseID", "Referenz vorhanden")
+  If DatabaseUpdate(0, "CREATE TABLE phase043_native(s TEXT, n INTEGER, q INTEGER, f REAL, d REAL, z TEXT, b BLOB)")
+    *Input = AllocateMemory(3)
+    If *Input
+      PokeA(*Input, 0, 0) : PokeA(*Input, 1, 128) : PokeA(*Input, 2, 255)
+      SetDatabaseString(0, 0, "ä😀")
+      SetDatabaseLong(0, 1, -42)
+      SetDatabaseQuad(0, 2, 9007199254740991)
+      SetDatabaseFloat(0, 3, 1.25)
+      SetDatabaseDouble(0, 4, -2.5)
+      SetDatabaseNull(0, 5)
+      SetDatabaseBlob(0, 6, *Input, 3)
+      Check(DatabaseUpdate(0, "INSERT INTO phase043_native VALUES (?, ?, ?, ?, ?, ?, ?)"), "Typisierte Parameter", DatabaseError())
+      FreeMemory(*Input)
+      Check(Bool(AffectedDatabaseRows(0) = 1), "AffectedDatabaseRows", Str(AffectedDatabaseRows(0)))
+      If DatabaseQuery(0, "SELECT s AS Name, n, q, f, d, z, b FROM phase043_native") And NextDatabaseRow(0)
+        Check(Bool(DatabaseColumns(0) = 7), "DatabaseColumns", Str(DatabaseColumns(0)))
+        Check(Bool(DatabaseColumnName(0, 0) = "Name"), "DatabaseColumnName", DatabaseColumnName(0, 0))
+        Check(Bool(DatabaseColumnIndex(0, "Name") = 0 And DatabaseColumnIndex(0, "name") = -1), "DatabaseColumnIndex", Str(DatabaseColumnIndex(0, "name")))
+        Check(Bool(GetDatabaseString(0, 0) = "ä😀" And GetDatabaseLong(0, 1) = -42), "String und Long", GetDatabaseString(0, 0) + " / " + Str(GetDatabaseLong(0, 1)))
+        Check(Bool(GetDatabaseQuad(0, 2) = 9007199254740991), "Quad im sicheren Zahlenbereich", Str(GetDatabaseQuad(0, 2)))
+        Check(Bool(GetDatabaseFloat(0, 3) = 1.25 And GetDatabaseDouble(0, 4) = -2.5), "Float und Double", StrD(GetDatabaseDouble(0, 4)))
+        Check(CheckDatabaseNull(0, 5), "CheckDatabaseNull", Str(CheckDatabaseNull(0, 5)))
+        *Output = GetDatabaseBlob(0, 6)
+        If *Output
+          BlobSize = MemorySize(*Output)
+          Check(Bool(BlobSize = 3 And PeekA(*Output, 0) = 0 And PeekA(*Output, 1) = 128 And PeekA(*Output, 2) = 255), "BLOB mit Nullbyte", Str(BlobSize))
+          FreeMemory(*Output)
+        Else
+          Check(#False, "BLOB mit Nullbyte", "Kein Speicherpuffer")
+        EndIf
+        FinishDatabaseQuery(0)
+      Else
+        Check(#False, "Typisierte Abfrage", DatabaseError())
+      EndIf
+    Else
+      Check(#False, "BLOB-Speicher reservieren", "AllocateMemory fehlgeschlagen")
+    EndIf
+  Else
+    Check(#False, "Typisierte Tabelle erstellen", DatabaseError())
+  EndIf
+  If DatabaseQuery(0, "SELECT 1 AS n UNION ALL SELECT 2", #PB_Database_DynamicCursor)
+    If NextDatabaseRow(0) And NextDatabaseRow(0) And FirstDatabaseRow(0)
+      ReadValue = GetDatabaseLong(0, 0)
+      Check(Bool(ReadValue = 1), "FirstDatabaseRow setzt aktuellen Wert zurück", Str(ReadValue))
+    Else
+      Check(#False, "FirstDatabaseRow", DatabaseError())
+    EndIf
+    FinishDatabaseQuery(0)
+  Else
+    Check(#False, "Dynamische Abfrage", DatabaseError())
+  EndIf
+  *Export = ExportDatabaseMemory(0)
+  If *Export
+    Check(Bool(MemorySize(*Export) > 0), "ExportDatabaseMemory (künstliche Daten)", Str(MemorySize(*Export)))
+    If OpenDatabase(1, *Export)
+      If DatabaseQuery(1, "SELECT count(*) FROM phase043_native") And NextDatabaseRow(1)
+        Check(Bool(GetDatabaseLong(1, 0) = 1), "OpenDatabase mit Speicherpuffer", Str(GetDatabaseLong(1, 0)))
+        FinishDatabaseQuery(1)
+      Else
+        Check(#False, "OpenDatabase mit Speicherpuffer", DatabaseError())
+      EndIf
+      CloseDatabase(1)
+    Else
+      Check(#False, "OpenDatabase mit Speicherpuffer", DatabaseError())
+    EndIf
+    FreeMemory(*Export)
+  Else
+    Check(#False, "ExportDatabaseMemory (künstliche Daten)", "Kein Speicherpuffer")
+  EndIf
+  CloseDatabase(0)
+  Check(Bool(Not IsDatabase(0)), "CloseDatabase", Str(IsDatabase(0)))
+  Auto = OpenDatabase(#PB_Any)
+  If Auto > 0
+    Check(IsDatabase(Auto), "OpenDatabase #PB_Any", Str(Auto))
+    CloseDatabase(#PB_All)
+    Missing = DatabaseUpdate(Auto, "CREATE TABLE after_close_all(n INTEGER)")
+    Check(Bool(Missing = 0), "CloseDatabase #PB_All schließt automatisch vergebene Kennung", Str(Missing))
+    If Missing : CloseDatabase(Auto) : EndIf
+  Else
+    Check(#False, "OpenDatabase #PB_Any", DatabaseError())
+  EndIf
+  Report + "Ergebnis: " + Str(Passed) + " bestanden, " + Str(Failed) + " fehlgeschlagen." + #CRLF$
+  Report + "Für einen erneuten Referenzlauf die Seite neu laden." + #CRLF$
+  SetGadgetText(#Report, Report)
+  !document.body.setAttribute('data-native-state', g_failed === 0 ? 'PASSED' : 'FAILED');
+EndProcedure
+
+Procedure HandleButton()
+  If EventGadget() = #Run : RunReference() : EndIf
+EndProcedure
+
+OpenWindow(0, 0, 0, 900, 600, "Phase 0.4.2 - Native SQLite-Referenz", #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+EditorGadget(#Report, 15, 15, 870, 500, #PB_Editor_ReadOnly)
+ButtonGadget(#Run, 15, 530, 240, 35, "Native Referenz ausführen")
+BindEvent(#PB_Event_Gadget, @HandleButton())

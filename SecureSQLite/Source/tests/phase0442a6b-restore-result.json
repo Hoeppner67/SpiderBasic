@@ -1,0 +1,101 @@
+{
+  "phase": "0.4.4.2a.6b",
+  "policy": "User-approved session-scoped NormalRestore; synthetic data only",
+  "capturedAt": "2026-11-26",
+  "candidate": {
+    "module": "dist/phase0442a5/sqlcipher.mjs",
+    "sha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3",
+    "unchangedFromIndependentCleanBuilds": true,
+    "embeddedWasmBytes": 3214248,
+    "embeddedWasmSha256": "2c3bd8d4b532a335a71005dbff9d3ac35da906d8a4033ec337bda4332b6f8655"
+  },
+  "sourceSha256": {
+    "src/phase0442a5/sqlcipher-adapter.mjs": "343693dff0e64944759f0e45cbd2f7186cb72fb7cfdda4d1f14610ad4b7ca6fc",
+    "src/phase0442a6/consolidated-integration.mjs": "ea502a2b5263a0404f55de68e538558ba2eb205b4ac598c36d7d36622d3ef8d4",
+    "tests/phase0442a6b-restore-policy.test.mjs": "2439407e9490c74f819295888dce819d674793acb31c627c0da8a6c4b27e1010",
+    "tests/phase0442a5-browser.mjs": "2be2e3b574473490a7519640f5fb635b1d2d02550e1f19f0aae76e32bfa1a797",
+    "tests/phase0442a6-consolidated.test.mjs": "4dba7bc2b3fac72a97d769bb4015b31ea230d4efb4918144d3aa981b904472eb"
+  },
+  "runs": {
+    "node": {
+      "command": "npm.cmd test",
+      "passed": 60,
+      "failed": 0,
+      "skipped": 0,
+      "includesFocusedRestorePolicyCases": 6
+    },
+    "cFaultInjection": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "testModuleSha256": "a2fabf65f099e7aeee03e7dbb200e070e7cbee3b3267bd49c4c51046262cc115",
+      "testOnlyFaultExport": true,
+      "faultExportInNormalCandidate": false,
+      "evidence": "phase0442a6b-fault-result.json"
+    },
+    "phase5AdapterEdge": {
+      "browser": "Microsoft Edge 158.0.4370.45",
+      "runner": "Chromium DevTools Protocol",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "externalRequests": 0,
+      "evidence": "phase0442a6b-restore-phase5-edge-result.json"
+    },
+    "consolidatedEdge": {
+      "browser": "Microsoft Edge 158.0.4370.45",
+      "runner": "Chromium DevTools Protocol",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "externalRequests": 0,
+      "evidence": "phase0442a6b-edge-restore-result.json"
+    },
+    "spiderBasicInitiatedEdge": {
+      "browser": "Microsoft Edge 158.0.4370.45",
+      "initiator": "SpiderBasic 4.00 test application",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "externalRequests": 0,
+      "evidence": "phase0442a6b-spiderbasic-restore-edge-result.json"
+    }
+  },
+  "totals": {
+    "distinctRunChecks": 91,
+    "passed": 91,
+    "failed": 0,
+    "skipped": 0,
+    "focusedRestoreTestsAreIncludedInNodeCount": true
+  },
+  "browserLimitations": {
+    "vivaldi": {
+      "status": "BLOCKED",
+      "version": "8.3.4191.47",
+      "checksExecuted": 0,
+      "reason": "CDP Network.enable timed out before page navigation"
+    },
+    "integratedChromium": {
+      "status": "NOT EXECUTED",
+      "reason": "Integrated browser CDP connection failed before candidate navigation"
+    },
+    "legacySpiderBasicSuites": {
+      "status": "NOT EXECUTED",
+      "reason": "The historical 134-case main suite and five supporting suites use the legacy synchronous wrapper, not the isolated asynchronous Phase .5 adapter"
+    }
+  },
+  "buildReproducibility": {
+    "independentCleanBuilds": 2,
+    "separateOutputAndEmscriptenCacheDirectories": true,
+    "functionalReproducibility": true,
+    "javascriptBitIdentical": true,
+    "embeddedWasmBitIdentical": true,
+    "intermediateObjectsBitIdentical": false,
+    "details": "Object-file differences normalize to distinct output/cache paths and debug references; see phase0442a6b-build-result.json."
+  },
+  "risk": {
+    "fullLocalResetAntiRollback": "ACCEPTED LIMITATION for this synthetic evaluation only; not production risk acceptance",
+    "productionApproval": false,
+    "phase0442a6cStarted": false
+  }
+}

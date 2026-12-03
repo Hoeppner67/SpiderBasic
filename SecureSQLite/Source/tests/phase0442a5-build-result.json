@@ -1,0 +1,119 @@
+{
+  "phase": "0.4.4.2a.5",
+  "capturedAt": "2026-11-26",
+  "source": {
+    "sqlcipherVersion": "4.20.0 Community",
+    "sqlcipherCommit": "355d4db92d3404e71faa8088d071a71d767807f4",
+    "sqliteVersion": "3.54.1",
+    "opensslVersion": "3.5.9",
+    "emscripten": "7.0.1 (ac0578743420bcbe9a4f77d0b6599c25f8d43702)"
+  },
+  "inputSha256": {
+    "sqlite3.c": "3d72000aeed88a2d5e3f62fa64454c08122f2115787f674d208e32fb51874b06",
+    "sqlite3.h": "e36eb6ed4de77e56a633866a8f84ed339785662d0cf79cf099f420b638bf28ec",
+    "sqlite_cfg.h": "3171bb47c357ef14b06852ce5c711d8752ae3a5fcbe156c0b363628f234356a4",
+    "libcrypto.a": "fbe86efcd79dafb16dbe9d5eb2070b2315869bc14d065d31519a61eac8855425",
+    "phase0442a5-bridge.c": "21fdd6fa3d0988dcca804a6d7e7c89fc4737be02f81e4d4ce5c4f273adc89a40",
+    "build-phase0442a5.sh": "4064ab4d3495877c477d26337976fa1c21a02441e051f4f1478ed5dbf0720d61"
+  },
+  "compileOptions": [
+    "SQLITE_HAS_CODEC",
+    "SQLCIPHER_CRYPTO_OPENSSL",
+    "SQLITE_TEMP_STORE=2",
+    "SQLITE_ENABLE_PREUPDATE_HOOK",
+    "SQLITE_EXTRA_INIT=sqlcipher_extra_init",
+    "SQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown",
+    "SQLITE_ENABLE_MATH_FUNCTIONS",
+    "SQLITE_ENABLE_PERCENTILE",
+    "SQLITE_THREADSAFE=1"
+  ],
+  "compilerFlags": [
+    "-DNDEBUG",
+    "-fPIC",
+    "-O2",
+    "-g",
+    "-flto",
+    "-DBUILD_sqlite",
+    "-D_HAVE_SQLITE_CONFIG_H"
+  ],
+  "linkerFlags": [
+    "-sENVIRONMENT=web",
+    "-sEXPORT_NAME=initSqlcipher",
+    "-sSINGLE_FILE=1",
+    "-sMODULARIZE=1",
+    "-sINITIAL_MEMORY=16777216",
+    "-sMAXIMUM_MEMORY=2147483648",
+    "-sALLOW_MEMORY_GROWTH=1",
+    "-sSTACK_SIZE=524288",
+    "-O3",
+    "-flto",
+    "--closure=0"
+  ],
+  "verification": {
+    "sqlite3_preupdate_hookSymbol": true,
+    "ENABLE_PREUPDATE_HOOKRuntimeCompileOption": true,
+    "runtimeVersions": {
+      "sqlite": "3.54.1",
+      "sqlcipher": "4.20.0 community"
+    },
+    "requiredWasmExportsCheckedByAdapter": [
+      "_phase0442a5_open_new",
+      "_phase0442a5_open_existing",
+      "_phase0442a5_apply_raw_key",
+      "_phase0442a5_initialize",
+      "_phase0442a5_install_authorizer",
+      "_phase0442a5_read_metadata",
+      "_phase0442a5_prepare",
+      "_phase0442a5_step",
+      "_phase0442a5_finalize",
+      "_phase0442a5_transaction_state",
+      "_phase0442a5_open_statement_count",
+      "_phase0442a5_snapshot_begin",
+      "_phase0442a5_snapshot_end",
+      "_phase0442a5_close"
+    ],
+    "normalBuildExcludesTestFaultExport": true
+  },
+  "artifact": {
+    "outputMode": "Emscripten SINGLE_FILE; WebAssembly module embedded in sqlcipher.mjs",
+    "separateWasmFile": false,
+    "sqlcipherMjsSha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3",
+    "embeddedWasmBytes": 3214248,
+    "embeddedWasmSha256": "2c3bd8d4b532a335a71005dbff9d3ac35da906d8a4033ec337bda4332b6f8655",
+    "cleanBuilds": [
+      {
+        "outputDirectory": "/home/sqlcipher-build/phase0442a5-final-repro-I",
+        "emscriptenCache": "/home/sqlcipher-build/phase0442a5-final-cache-I",
+        "sqlite3ObjectSha256": "d844ac5641edf233343c4ca325abc28d7801814f2fb1a312f0446e6abbd2248a",
+        "bridgeObjectSha256": "4f8222a2f469f04e732843070824b605108844d8677912ea8f0b31e18ad054c8",
+        "sqlcipherMjsSha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3"
+      },
+      {
+        "outputDirectory": "/home/sqlcipher-build/phase0442a5-final-repro-J",
+        "emscriptenCache": "/home/sqlcipher-build/phase0442a5-final-cache-J",
+        "sqlite3ObjectSha256": "ecb48e9346af710366c9486d4e46740ee2a8de0bf5111f15b8977d0c99edc995",
+        "bridgeObjectSha256": "654ed9c1683e66456d6bf813baf143a70fc3c1f7d2d3e6aba565731b8143a3d4",
+        "sqlcipherMjsSha256": "debff2e5f46fe5ba94273a04d27f8e9de6681a751eaf108acc772af65d3043b3"
+      }
+    ],
+    "faultInjectionTestBuild": {
+      "outputDirectory": "/home/sqlcipher-build/phase0442a5-fault-test-20261126d",
+      "emscriptenCache": "/home/sqlcipher-build/phase0442a5-fault-cache-20261126d",
+      "testOnlyExport": "_phase0442a5_test_inject_fault",
+      "sqlcipherMjsSha256": "a2fabf65f099e7aeee03e7dbb200e070e7cbee3b3267bd49c4c51046262cc115",
+      "tests": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "comparison": {
+      "finalJavaScriptBitIdentical": true,
+      "embeddedWasmBitIdentical": true,
+      "intermediateObjectsBitIdentical": false,
+      "intermediateDifferenceInvestigation": "sqlite3.o and bridge.o differed across isolated caches. Their final linked single-file JS/WASM artifact hashes matched exactly; no root cause for intermediate-object byte differences was established.",
+      "wasmHashMethod": "Extracted the binaryDecode string, reconstructed Emscripten byte decoding, and validated with WebAssembly.Module.",
+      "functionalReproducibility": "confirmed by matching final artifacts and passing runtime/regression tests"
+    }
+  }
+}

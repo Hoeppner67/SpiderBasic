@@ -1,0 +1,14 @@
+﻿XIncludeFile "SecureSQLite.pbi"
+
+Global Session.i, Job.i, Database.s
+Procedure DatabaseEvent()
+  Select SQLite::AsyncType()
+    Case SQLite::#Async_Initialized : Database = "secure-sqlite-doc-bindstring-" + Str(ElapsedMilliseconds()) + "-" + Str(Random(999999)) : SQLite::Create(Database, "synthetic-documentation-password")
+    Case SQLite::#Async_Created : Session = SQLite::JobSession(SQLite::AsyncJob()) : SQLite::FinishJob(SQLite::AsyncJob())
+      Job = SQLite::BindString(Session, 1, "Example") : Debug "Bind accepted: " + Str(Job) : SQLite::Query(Session, "SELECT ? AS value")
+    Case SQLite::#Async_QueryCompleted : Debug "Bound value: " + SQLite::GetString(SQLite::AsyncJob(), 0, 0) : SQLite::FinishJob(SQLite::AsyncJob())
+    Case SQLite::#Async_Error : Job = SQLite::AsyncJob()
+      Debug SQLite::AsyncResult()
+      If Job : SQLite::FinishJob(Job) : EndIf
+  EndSelect : EndProcedure
+SQLite::BindASync(@DatabaseEvent()) : SQLite::Initialize()

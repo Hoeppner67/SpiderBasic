@@ -1,0 +1,8 @@
+SQLite 3.54.1
+=============
+
+SQLite is in the public domain. The SecureSQLite runtime includes SQLite code
+as part of its SQLCipher WebAssembly module. SQLite's copyright and public
+domain information is available at:
+
+https://www.sqlite.org/copyright.html

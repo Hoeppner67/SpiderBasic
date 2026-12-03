@@ -1,0 +1,19 @@
+{
+  "phase":"0.4.4.3.5",
+  "node":{"passed":73,"failed":0,"skipped":0},
+  "cFaultInjection":{"passed":4,"failed":0,"skipped":0},
+  "historicalAndCopy":{"passed":2,"failed":0,"skipped":0},
+  "conflictMatrix":{"passed":9,"failed":0,"skipped":0},
+  "edge":{"passed":6,"failed":0,"skipped":0,"externalRequests":0},
+  "securityReview":{"confirmedVulnerabilities":0},
+  "candidateSha256":"57522152f9c1a0094346599f4301a4a16197b82551068f59a3949fc658b5013f",
+  "sourceSha256":{
+    "src/phase0442a5/key-manager.mjs":"4d8fc51bf41eb77c1b303473ded5ce0ca08c4c2dfb7b67bc2607be51eeadcd68",
+    "src/phase0442a5/sqlcipher-adapter.mjs":"d83af23af044d823dfcdc86de92094024afe62ba1600f6f42b3578f53e47599f",
+    "src/phase0443_4/historical-restore.mjs":"a8bb7d6addf681f25dbd3fe6688417e35b3337a3889674c527cc1c6ffac4811e",
+    "src/phase0443_2/file-job-manager.mjs":"67e23062239f4347cc8594945c9525cf295faa0ae3002f5adb01c26d2b863e05",
+    "custom-build/phase0442a5-bridge.c":"124c5c5965bf8c199bc8bedc85c8148b946b5797b2d8fe0679abb5ba594a6977",
+    "custom-build/build-phase0442a5.sh":"7209b7b314d8bcf011a35a26fe2fbe8ffe3947d593e5ca608819325b8bed1ff9",
+    "tests/phase0443_5-conflict-matrix.test.mjs":"995152b757aea02d4c5ded57f5acc9a25ae7fff58a70af50efda625ba998d504"
+  }
+}

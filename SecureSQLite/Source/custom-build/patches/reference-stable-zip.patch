@@ -1,0 +1,16 @@
+diff --git a/build-wasm.sh b/build-wasm.sh
+--- a/build-wasm.sh
++++ b/build-wasm.sh
+@@ -128,7 +128,11 @@ popd > /dev/null
+ 
+ # Copy to results directory and create archive
+ cp "$DIST_DIR"/* "$WASM_RESULTS_DIR/"
+-(cd "$WASM_RESULTS_DIR" && zip -r "${RESULTS_DIR}/sqlcipher-wasm.zip" .)
++for file in sqlcipher.cjs sqlcipher.mjs sqlcipher.wasm; do
++    TZ=UTC touch -d @315532800 "$WASM_RESULTS_DIR/$file"
++done
++(cd "$WASM_RESULTS_DIR" && TZ=UTC zip -X "${RESULTS_DIR}/sqlcipher-wasm.zip" \
++    sqlcipher.cjs sqlcipher.mjs sqlcipher.wasm)
+ 
+ echo -e "${GREEN}Build successful!${NC}"
+ echo -e "${GREEN}Output:${NC}"

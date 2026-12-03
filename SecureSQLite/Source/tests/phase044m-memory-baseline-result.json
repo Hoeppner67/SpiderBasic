@@ -1,0 +1,18 @@
+{
+  "phase":"0.4.4.M",
+  "node":"v24.18.0",
+  "platform":"win32",
+  "warmups":1,
+  "measuredRepeats":5,
+  "method":"process.memoryUsage plus candidate HEAPU8.byteLength",
+  "scope":"Node/Edge synthetic baseline; no peak or mobile guarantee",
+  "nodeResults":[
+    {"payloadSize":65536,"snapshotSizeNotMeasured":true,"snapshotMedianMs":6.515699999999981,"blobMedianMs":0.2615000000000123,"wasmBytes":16777216},
+    {"payloadSize":1048576,"snapshotMedianMs":24.62729999999999,"blobMedianMs":0.7364999999999782,"wasmBytes":16777216},
+    {"payloadSize":8388608,"snapshotMedianMs":347.5077000000001,"blobMedianMs":4.6609999999996035,"wasmBytes":26804224},
+    {"payloadSize":16777216,"snapshotMedianMs":686.6194999999998,"blobMedianMs":10.59650000000056,"wasmBytes":51970048},
+    {"payloadSize":33554432,"snapshotMedianMs":1478.1940999999988,"blobMedianMs":23.432699999999567,"wasmBytes":102301696},
+    {"payloadSize":67108864,"snapshotMedianMs":2937.4047999999966,"blobMedianMs":43.216700000004494,"wasmBytes":202964992}
+  ],
+  "edgeResult":"phase044m-edge-memory-result.json"
+}

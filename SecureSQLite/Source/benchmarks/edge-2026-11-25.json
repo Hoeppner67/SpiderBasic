@@ -1,0 +1,603 @@
+{
+  "browserVersion": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.33",
+    "revision": "@56b8f691820060b6e15f702165117f203442943f",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.3"
+  },
+  "randomSource": {
+    "unkeyedControl": {
+      "webCrypto": [
+        {
+          "phase": "open",
+          "bytes": 1024
+        }
+      ],
+      "deviceReads": [
+        {
+          "phase": "open",
+          "device": "/dev/urandom",
+          "bytes": 48
+        },
+        {
+          "phase": "open",
+          "device": "/dev/urandom",
+          "bytes": 44
+        }
+      ]
+    },
+    "keyedDatabase": {
+      "webCrypto": [
+        {
+          "phase": "open",
+          "bytes": 1024
+        }
+      ],
+      "deviceReads": [
+        {
+          "phase": "open",
+          "device": "/dev/urandom",
+          "bytes": 48
+        },
+        {
+          "phase": "open",
+          "device": "/dev/urandom",
+          "bytes": 44
+        }
+      ]
+    }
+  },
+  "randomFailure": {
+    "requests": 2,
+    "openError": "Failed to open database: 1",
+    "diagnostics": [
+      "2026-11-25 18:24:38.294: ERROR PROVIDER sqlcipher_openssl_random: RAND_bytes() returned 0",
+      "2026-11-25 18:24:38.295: ERROR PROVIDER sqlcipher_openssl_log_errors: ERR_get_error() returned 1c8000ba: error:1C8000BA:Provider routines::entropy source strength too weak",
+      "2026-11-25 18:24:38.295: ERROR PROVIDER sqlcipher_openssl_log_errors: ERR_get_error() returned 1c8000bd: error:1C8000BD:Provider routines::error retrieving entropy",
+      "2026-11-25 18:24:38.295: ERROR PROVIDER sqlcipher_openssl_log_errors: ERR_get_error() returned 1200006c: error:1200006C:random number generator::error instantiating drbg",
+      "2026-11-25 18:24:38.295: ERROR MEMORY sqlcipher_extra_init: failed to generate xoshiro seed 1"
+    ]
+  },
+  "benchmark": {
+    "generatedAt": "2026-11-25T17:25:26.757Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "hardwareConcurrency": 20,
+    "deviceMemory": 16,
+    "versions": {
+      "sqlite": "3.49.2",
+      "cipher": "4.9.0 community"
+    },
+    "repeats": 5,
+    "warmups": 1,
+    "results": [
+      {
+        "name": "Initialisierung einer neuen WASM-Instanz",
+        "samples": 5,
+        "milliseconds": {
+          "min": 16.5,
+          "median": 18.1,
+          "max": 21.2
+        },
+        "details": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      {
+        "name": "Erstellen mit Passwort",
+        "samples": 5,
+        "milliseconds": {
+          "min": 216.3,
+          "median": 237.6,
+          "max": 286.9
+        },
+        "details": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      {
+        "name": "Öffnen und Authentifizieren mit Passwort",
+        "samples": 5,
+        "milliseconds": {
+          "min": 222.6,
+          "median": 225.2,
+          "max": 248.5
+        },
+        "details": [
+          {
+            "rows": "1"
+          },
+          {
+            "rows": "1"
+          },
+          {
+            "rows": "1"
+          },
+          {
+            "rows": "1"
+          },
+          {
+            "rows": "1"
+          }
+        ]
+      },
+      {
+        "name": "Öffnen und Authentifizieren mit Rohschlüssel",
+        "samples": 5,
+        "milliseconds": {
+          "min": 0.2,
+          "median": 0.3,
+          "max": 0.4
+        },
+        "details": [
+          {
+            "rows": "1"
+          },
+          {
+            "rows": "1"
+          },
+          {
+            "rows": "1"
+          },
+          {
+            "rows": "1"
+          },
+          {
+            "rows": "1"
+          }
+        ]
+      },
+      {
+        "name": "100 Inserts Autocommit",
+        "samples": 5,
+        "milliseconds": {
+          "min": 19.8,
+          "median": 23.5,
+          "max": 27
+        },
+        "details": [
+          {
+            "rowsInserted": 100
+          },
+          {
+            "rowsInserted": 100
+          },
+          {
+            "rowsInserted": 100
+          },
+          {
+            "rowsInserted": 100
+          },
+          {
+            "rowsInserted": 100
+          }
+        ]
+      },
+      {
+        "name": "100 Inserts mit Transaktion",
+        "samples": 5,
+        "milliseconds": {
+          "min": 0.5,
+          "median": 0.7,
+          "max": 1
+        },
+        "details": [
+          {
+            "rowsInserted": 100
+          },
+          {
+            "rowsInserted": 100
+          },
+          {
+            "rowsInserted": 100
+          },
+          {
+            "rowsInserted": 100
+          },
+          {
+            "rowsInserted": 100
+          }
+        ]
+      },
+      {
+        "name": "1000 Inserts Autocommit",
+        "samples": 5,
+        "milliseconds": {
+          "min": 199.4,
+          "median": 205.6,
+          "max": 209.9
+        },
+        "details": [
+          {
+            "rowsInserted": 1000
+          },
+          {
+            "rowsInserted": 1000
+          },
+          {
+            "rowsInserted": 1000
+          },
+          {
+            "rowsInserted": 1000
+          },
+          {
+            "rowsInserted": 1000
+          }
+        ]
+      },
+      {
+        "name": "1000 Inserts mit Transaktion",
+        "samples": 5,
+        "milliseconds": {
+          "min": 2.7,
+          "median": 2.9,
+          "max": 3.1
+        },
+        "details": [
+          {
+            "rowsInserted": 1000
+          },
+          {
+            "rowsInserted": 1000
+          },
+          {
+            "rowsInserted": 1000
+          },
+          {
+            "rowsInserted": 1000
+          },
+          {
+            "rowsInserted": 1000
+          }
+        ]
+      },
+      {
+        "name": "10000 Inserts Autocommit",
+        "samples": 5,
+        "milliseconds": {
+          "min": 1943,
+          "median": 2031.1,
+          "max": 2117.9
+        },
+        "details": [
+          {
+            "rowsInserted": 10000
+          },
+          {
+            "rowsInserted": 10000
+          },
+          {
+            "rowsInserted": 10000
+          },
+          {
+            "rowsInserted": 10000
+          },
+          {
+            "rowsInserted": 10000
+          }
+        ]
+      },
+      {
+        "name": "10000 Inserts mit Transaktion",
+        "samples": 5,
+        "milliseconds": {
+          "min": 22,
+          "median": 22.6,
+          "max": 24.7
+        },
+        "details": [
+          {
+            "rowsInserted": 10000
+          },
+          {
+            "rowsInserted": 10000
+          },
+          {
+            "rowsInserted": 10000
+          },
+          {
+            "rowsInserted": 10000
+          },
+          {
+            "rowsInserted": 10000
+          }
+        ]
+      },
+      {
+        "name": "SELECT aller 10000 Zeilen einschließlich Authentifizierung",
+        "samples": 5,
+        "milliseconds": {
+          "min": 211,
+          "median": 223.2,
+          "max": 233.4
+        },
+        "details": [
+          {
+            "rows": 10000
+          },
+          {
+            "rows": 10000
+          },
+          {
+            "rows": 10000
+          },
+          {
+            "rows": 10000
+          },
+          {
+            "rows": 10000
+          }
+        ]
+      },
+      {
+        "name": "Verbindung schließen",
+        "samples": 5,
+        "milliseconds": {
+          "min": 0,
+          "median": 0.1,
+          "max": 0.1
+        },
+        "details": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      {
+        "name": "Export aus MEMFS mit 1000 Zeilen",
+        "samples": 5,
+        "milliseconds": {
+          "min": 0,
+          "median": 0.1,
+          "max": 0.1
+        },
+        "details": [
+          {
+            "bytes": 24576
+          },
+          {
+            "bytes": 24576
+          },
+          {
+            "bytes": 24576
+          },
+          {
+            "bytes": 24576
+          },
+          {
+            "bytes": 24576
+          }
+        ]
+      },
+      {
+        "name": "Import und Authentifizierung mit 1000 Zeilen",
+        "samples": 5,
+        "milliseconds": {
+          "min": 209.7,
+          "median": 218.7,
+          "max": 251.3
+        },
+        "details": [
+          {
+            "rows": "1000",
+            "bytes": 24576
+          },
+          {
+            "rows": "1000",
+            "bytes": 24576
+          },
+          {
+            "rows": "1000",
+            "bytes": 24576
+          },
+          {
+            "rows": "1000",
+            "bytes": 24576
+          },
+          {
+            "rows": "1000",
+            "bytes": 24576
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Dateigröße für 65536 Byte Nutzdaten",
+        "samples": 5,
+        "milliseconds": {
+          "min": 206.8,
+          "median": 220.6,
+          "max": 228.6
+        },
+        "details": [
+          {
+            "targetPayloadBytes": 65536,
+            "actualFileBytes": 73728
+          },
+          {
+            "targetPayloadBytes": 65536,
+            "actualFileBytes": 73728
+          },
+          {
+            "targetPayloadBytes": 65536,
+            "actualFileBytes": 73728
+          },
+          {
+            "targetPayloadBytes": 65536,
+            "actualFileBytes": 73728
+          },
+          {
+            "targetPayloadBytes": 65536,
+            "actualFileBytes": 73728
+          }
+        ]
+      },
+      {
+        "name": "Dateigröße für 1048576 Byte Nutzdaten",
+        "samples": 5,
+        "milliseconds": {
+          "min": 237.5,
+          "median": 239.3,
+          "max": 261
+        },
+        "details": [
+          {
+            "targetPayloadBytes": 1048576,
+            "actualFileBytes": 1077248
+          },
+          {
+            "targetPayloadBytes": 1048576,
+            "actualFileBytes": 1077248
+          },
+          {
+            "targetPayloadBytes": 1048576,
+            "actualFileBytes": 1077248
+          },
+          {
+            "targetPayloadBytes": 1048576,
+            "actualFileBytes": 1077248
+          },
+          {
+            "targetPayloadBytes": 1048576,
+            "actualFileBytes": 1077248
+          }
+        ]
+      },
+      {
+        "name": "Dateigröße für 8388608 Byte Nutzdaten",
+        "samples": 5,
+        "milliseconds": {
+          "min": 330.1,
+          "median": 333.7,
+          "max": 337.9
+        },
+        "details": [
+          {
+            "targetPayloadBytes": 8388608,
+            "actualFileBytes": 8568832
+          },
+          {
+            "targetPayloadBytes": 8388608,
+            "actualFileBytes": 8568832
+          },
+          {
+            "targetPayloadBytes": 8388608,
+            "actualFileBytes": 8568832
+          },
+          {
+            "targetPayloadBytes": 8388608,
+            "actualFileBytes": 8568832
+          },
+          {
+            "targetPayloadBytes": 8388608,
+            "actualFileBytes": 8568832
+          }
+        ]
+      },
+      {
+        "name": "Dateigröße für 16777216 Byte Nutzdaten",
+        "samples": 5,
+        "milliseconds": {
+          "min": 439.1,
+          "median": 449.4,
+          "max": 461.2
+        },
+        "details": [
+          {
+            "targetPayloadBytes": 16777216,
+            "actualFileBytes": 17133568
+          },
+          {
+            "targetPayloadBytes": 16777216,
+            "actualFileBytes": 17133568
+          },
+          {
+            "targetPayloadBytes": 16777216,
+            "actualFileBytes": 17133568
+          },
+          {
+            "targetPayloadBytes": 16777216,
+            "actualFileBytes": 17133568
+          },
+          {
+            "targetPayloadBytes": 16777216,
+            "actualFileBytes": 17133568
+          }
+        ]
+      },
+      {
+        "name": "Dateigröße für 33554432 Byte Nutzdaten",
+        "samples": 5,
+        "milliseconds": {
+          "min": 627.9,
+          "median": 662.2,
+          "max": 693.7
+        },
+        "details": [
+          {
+            "targetPayloadBytes": 33554432,
+            "actualFileBytes": 34263040
+          },
+          {
+            "targetPayloadBytes": 33554432,
+            "actualFileBytes": 34263040
+          },
+          {
+            "targetPayloadBytes": 33554432,
+            "actualFileBytes": 34263040
+          },
+          {
+            "targetPayloadBytes": 33554432,
+            "actualFileBytes": 34263040
+          },
+          {
+            "targetPayloadBytes": 33554432,
+            "actualFileBytes": 34263040
+          }
+        ]
+      },
+      {
+        "name": "Dateigröße für 67108864 Byte Nutzdaten",
+        "samples": 5,
+        "milliseconds": {
+          "min": 1058,
+          "median": 1068,
+          "max": 1079.7
+        },
+        "details": [
+          {
+            "targetPayloadBytes": 67108864,
+            "actualFileBytes": 68521984
+          },
+          {
+            "targetPayloadBytes": 67108864,
+            "actualFileBytes": 68521984
+          },
+          {
+            "targetPayloadBytes": 67108864,
+            "actualFileBytes": 68521984
+          },
+          {
+            "targetPayloadBytes": 67108864,
+            "actualFileBytes": 68521984
+          },
+          {
+            "targetPayloadBytes": 67108864,
+            "actualFileBytes": 68521984
+          }
+        ]
+      }
+    ]
+  }
+}

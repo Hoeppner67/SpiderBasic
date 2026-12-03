@@ -1,0 +1,107 @@
+﻿IncludeFile "..\SecureSQLite.pbi"
+
+Global LogGadget.i, Stage.i, Job.i, LastJob.i, NextStage.i, Session.i
+Global Database.s, Status.i, Message.s, Finished.i
+
+; Appends a line to the log.
+Procedure Note(Text.s)
+  SetGadgetText(LogGadget, GetGadgetText(LogGadget) + Text + #LF$)
+EndProcedure
+
+; Remembers a started job and the stage that follows it; a job that could not start ends the example.
+Procedure Queue(NewJob.i, FollowingStage.i)
+  If NewJob = 0
+    Note(SQLite::ErrorName() + ": " + SQLite::Error())
+    Note("Result: FAILED")
+    Finished = #True
+    ProcedureReturn
+  EndIf
+  Job = NewJob
+  NextStage = FollowingStage
+EndProcedure
+
+; Polls the running job, then runs the next stage of the example.
+Procedure DatabaseEvent()
+  If Finished : ProcedureReturn : EndIf
+  If Job <> 0
+    If SQLite::AsyncJob() <> Job : ProcedureReturn : EndIf
+    If SQLite::AsyncType() = SQLite::#Async_Error
+      Status = SQLite::#Job_Failed
+    Else
+      Status = SQLite::#Job_Succeeded
+    EndIf
+    LastJob = Job
+    Job = 0
+    If Status = SQLite::#Job_Failed
+      Note(SQLite::JobErrorName(LastJob) + ": " + SQLite::JobError(LastJob))
+      Note("Result: FAILED")
+      SQLite::FinishJob(LastJob)
+      Finished = #True
+      ProcedureReturn
+    EndIf
+    Stage = NextStage
+  EndIf
+
+  Select Stage
+    Case 0
+      Select SQLite::InitializeStatus()
+        Case SQLite::#Init_Ready
+          Stage = 1
+          Note("SecureSQLite initialized.")
+          Queue(SQLite::Create(Database, "example-password-not-for-production"), 2)
+        Case SQLite::#Init_Failed
+          Note(SQLite::ErrorName() + ": " + SQLite::Error())
+          Note("Result: FAILED")
+          Finished = #True
+      EndSelect
+    Case 1
+      Select SQLite::InitializeStatus()
+        Case SQLite::#Init_Ready
+          Note("SecureSQLite initialized.")
+          Queue(SQLite::Create(Database, "example-password-not-for-production"), 2)
+        Case SQLite::#Init_Failed
+          Note(SQLite::ErrorName() + ": " + SQLite::Error())
+          Note("Result: FAILED")
+          Finished = #True
+      EndSelect
+    Case 2
+      Session = SQLite::JobSession(LastJob)
+      Note("Created and opened " + Database)
+      Queue(SQLite::Update(Session, "CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT NOT NULL)"), 3)
+    Case 3
+      SQLite::BindString(Session, 1, "First synthetic note")
+      Queue(SQLite::Update(Session, "INSERT INTO notes(title) VALUES (?)"), 4)
+    Case 4
+      Queue(SQLite::Commit(Session, "basic-example-commit"), 5)
+    Case 5
+      Note("Persistent IndexedDB commit confirmed.")
+      Queue(SQLite::Query(Session, "SELECT id, title FROM notes ORDER BY id"), 6)
+    Case 6
+      Note("Rows: " + Str(SQLite::Rows(LastJob)))
+      If SQLite::Rows(LastJob) > 0
+        Note(SQLite::GetString(LastJob, 0, 0) + ": " + SQLite::GetString(LastJob, 0, 1))
+      EndIf
+      Queue(SQLite::Lock(Session), 7)
+    Case 7
+      Note("Database locked. Load this file in SpiderBasic 4.00 to run again.")
+      Note("Result: PASSED")
+      SQLite::FinishJob(LastJob)
+      LastJob = 0
+      Finished = #True
+  EndSelect
+
+  If LastJob <> 0
+    SQLite::FinishJob(LastJob)
+    LastJob = 0
+  EndIf
+EndProcedure
+
+Database = "secure-sqlite-basic-" + Str(ElapsedMilliseconds())
+OpenWindow(0, 0, 0, 640, 360, "SecureSQLite Basic example", #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+EditorGadget(0, 12, 12, 616, 336, #PB_Editor_ReadOnly)
+LogGadget = 0
+SQLite::BindASync(@DatabaseEvent())
+If SQLite::Initialize() = 0
+  Note(SQLite::ErrorName() + ": " + SQLite::Error())
+  Finished = #True
+EndIf

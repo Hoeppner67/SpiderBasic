@@ -1,0 +1,71 @@
+Enumeration
+  #Report
+  #Run
+EndEnumeration
+
+Global Report.s, Job.i, Started.i, Running.i
+
+Procedure PublishFailure(Message.s)
+  Report = "Phase .6b SpiderBasic-Test fehlgeschlagen: " + Message
+  SetGadgetText(#Report, Report)
+  !const report = { phase: '0.4.4.2a.6b', completedAt: new Date().toISOString(), summary: { passed: 0, failed: 1, skipped: 0 }, checks: [], fatalError: g_report };
+  !document.querySelector('#report').textContent = JSON.stringify(report);
+  !document.body.setAttribute('data-phase0442a6b-spiderbasic-state', 'FAILED');
+EndProcedure
+
+Procedure StartIntegration()
+  Protected BridgePresent.i, BridgeError.s
+  If Running : ProcedureReturn : EndIf
+  !v_bridgepresent = typeof globalThis.SQLCipherPhase0442a6bSpiderBasicBridge === 'object' ? 1 : 0;
+  If Not BridgePresent
+    PublishFailure("Die isolierte Phase-.5-Bridge wurde nicht geladen.")
+    ProcedureReturn
+  EndIf
+  Report = "Phase-.5-Kandidat wird aus der SpiderBasic-Anwendung geprüft ..."
+  SetGadgetText(#Report, Report)
+  !document.querySelector('#report').textContent = '';
+  !try { v_job = globalThis.SQLCipherPhase0442a6bSpiderBasicBridge.start(); } catch(e) { v_bridgeerror = String(e.message); }
+  If Job <= 0 Or BridgeError <> ""
+    If BridgeError = "" : BridgeError = "Der Testauftrag konnte nicht gestartet werden." : EndIf
+    PublishFailure(BridgeError)
+    ProcedureReturn
+  EndIf
+  Running = #True
+  Started = ElapsedMilliseconds()
+  AddWindowTimer(0, 71, 50)
+EndProcedure
+
+Procedure PollIntegration()
+  Protected Status.i, Result.s, BridgeError.s
+  If Not Running Or EventTimer() <> 71 : ProcedureReturn : EndIf
+  !try { v_status = globalThis.SQLCipherPhase0442a6bSpiderBasicBridge.status(g_job); v_result = globalThis.SQLCipherPhase0442a6bSpiderBasicBridge.report(g_job); } catch(e) { v_bridgeerror = String(e.message); }
+  If Status = 1 And BridgeError = "" And ElapsedMilliseconds() - Started < 180000 : ProcedureReturn : EndIf
+  RemoveWindowTimer(0, 71)
+  Running = #False
+  If Status = 2 And BridgeError = ""
+    Report = Result
+    SetGadgetText(#Report, Report)
+    !document.querySelector('#report').textContent = g_report;
+    !try { const report = JSON.parse(g_report); document.body.setAttribute('data-phase0442a6b-spiderbasic-state', report.summary.failed === 0 ? 'PASSED' : 'FAILED'); } catch(e) { document.body.setAttribute('data-phase0442a6b-spiderbasic-state', 'FAILED'); }
+  Else
+    If BridgeError = "" And ElapsedMilliseconds() - Started >= 180000
+      BridgeError = "Zeitüberschreitung beim Warten auf die Kandidatenprüfung."
+    ElseIf BridgeError = ""
+      BridgeError = Result
+    EndIf
+    PublishFailure(BridgeError)
+  EndIf
+  !try { globalThis.SQLCipherPhase0442a6bSpiderBasicBridge.finish(g_job); } catch(e) { document.body.setAttribute('data-phase0442a6b-spiderbasic-state', 'FAILED'); }
+EndProcedure
+
+Procedure HandleButton()
+  If EventGadget() = #Run : StartIntegration() : EndIf
+EndProcedure
+
+OpenWindow(0, 0, 0, 900, 620, "Phase 0.4.4.2a.6b - SpiderBasic-Kandidatenprüfung", #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+EditorGadget(#Report, 15, 15, 870, 540, #PB_Editor_ReadOnly)
+ButtonGadget(#Run, 15, 570, 280, 35, "Kandidatenprüfung starten")
+BindEvent(#PB_Event_Gadget, @HandleButton())
+BindEvent(#PB_Event_Timer, @PollIntegration())
+!document.body.setAttribute('data-phase0442a6b-spiderbasic-state', 'READY');
+StartIntegration()

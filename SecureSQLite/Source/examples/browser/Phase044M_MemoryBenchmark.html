@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Phase 0.4.4.M - Speicherbenchmark</title>
+  <style>
+    body { font-family: sans-serif; max-width: 1000px; margin: 24px auto; }
+    button { margin: 4px 8px 4px 0; }
+    pre { background: #f4f4f4; padding: 12px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Phase 0.4.4.M - Speicherbenchmark</h1>
+  <label>Nutzdaten: <select id="size">
+    <option value="65536">64 KiB</option>
+    <option value="1048576">1 MiB</option>
+    <option value="8388608">8 MiB</option>
+    <option value="16777216">16 MiB</option>
+    <option value="33554432">32 MiB</option>
+    <option value="67108864">64 MiB</option>
+  </select></label>
+  <button id="run">Benchmark ausführen</button>
+  <button id="copy-report">Bericht kopieren</button>
+  <pre id="status">Bereit.</pre>
+  <pre id="report"></pre>
+  <script type="module" src="./Phase044M_MemoryBenchmark.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "phase":"0.4.4.3.5",
+  "browser":"Microsoft Edge 158.0.4370.45",
+  "candidate":"dist/phase0443_5/sqlcipher.mjs",
+  "candidateSha256":"57522152f9c1a0094346599f4301a4a16197b82551068f59a3949fc658b5013f",
+  "status":"PASSED",
+  "checks":5,
+  "downloadedFile":{
+    "name":"SecurityLibrary-Snapshot-20261126-200230.sbsnap",
+    "size":24664,
+    "sha256":"ffb43292066482f6d681b8aa10e918416d252461a00fe27274620bc5340cfcd1"
+  },
+  "externalRequests":0,
+  "historicalRevision":9,
+  "independentWrites":true,
+  "foreignKeyCheckPassed":true,
+  "integrityCheckPassed":true
+}

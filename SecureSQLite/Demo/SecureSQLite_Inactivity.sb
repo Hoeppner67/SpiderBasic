@@ -1,0 +1,269 @@
+﻿IncludeFile "..\SecureSQLite.pbi"
+
+Enumeration
+  #Content
+  #Status
+  #AddChange
+  #Password
+  #Unlock
+EndEnumeration
+
+Global Stage.i, Job.i, LastJob.i, NextStage.i, Session.i
+Global Database.s, Password.s = "sample-inactivity-password"
+Global StatusCode.i, Finished.i, Locked.i, IdleMilliseconds.i, LastTick.i
+Global OperationId.s, JobFailure.s
+Global EnteredPassword.s, PasswordReady.i
+Global InactivityMinutes.i = 15
+
+; Shows a message in the status area.
+Procedure Note(Text.s)
+  SetGadgetText(#Status, Text)
+EndProcedure
+
+; Restarts the inactivity period. Every gadget event (click, typing) counts as user activity.
+Procedure OnActivity()
+  IdleMilliseconds = 0
+EndProcedure
+
+; Adds the time since the last call to the idle time. A backwards clock change is ignored.
+Procedure UpdateIdleTime()
+  Protected Now.i = ElapsedMilliseconds()
+  If Now > LastTick
+    IdleMilliseconds + (Now - LastTick)
+  EndIf
+  LastTick = Now
+EndProcedure
+
+; Shows the password input that replaces the hidden content.
+Procedure ShowPasswordPrompt()
+  HideGadget(#Password, #False)
+  HideGadget(#Unlock, #False)
+EndProcedure
+
+; Hides the password input after the database was reopened.
+Procedure HidePasswordPrompt()
+  HideGadget(#Password, #True)
+  HideGadget(#Unlock, #True)
+EndProcedure
+
+; Unlock button: hands the entered password to the state machine and clears the input.
+Procedure OnUnlockClick()
+  EnteredPassword = GetGadgetText(#Password)
+  SetGadgetText(#Password, "")
+  PasswordReady = #True
+EndProcedure
+
+; Returns the entered password once and forgets it.
+Procedure.s TakePassword()
+  Protected Result.s = EnteredPassword
+  EnteredPassword = ""
+  PasswordReady = #False
+  ProcedureReturn Result
+EndProcedure
+
+; Remembers a started job and the stage that follows it; a job that could not start ends the example.
+; Remembers a started job and the stage that follows it; a job that could not start ends the example.
+Procedure Queue(NewJob.i, FollowingStage.i)
+  If NewJob = 0
+    Note("Operation was not started: " + SQLite::ErrorName() + ". The content remains hidden.")
+    Finished = #True
+    ProcedureReturn
+  EndIf
+  Job = NewJob
+  NextStage = FollowingStage
+EndProcedure
+
+; Decides how a failed job is handled in the current stage.
+Procedure HandleJob()
+  JobFailure = SQLite::JobErrorName(LastJob)
+  Select Stage
+    Case 30
+      If JobFailure = "STORAGE_COMMIT_UNKNOWN"
+        Note("Commit outcome unknown. Resolving once; no commit retry will be sent.")
+        Queue(SQLite::ResolveCommit(Session), 31)
+        ProcedureReturn
+      EndIf
+    Case 31
+      If JobFailure <> ""
+        Note("Commit resolution failed (" + JobFailure + "). The session remains hidden and unlocked.")
+        Finished = #True
+        ProcedureReturn
+      EndIf
+    Case 40
+      If JobFailure <> ""
+        Note("Lock failed (" + JobFailure + "). Sensitive content remains hidden.")
+        Finished = #True
+        ProcedureReturn
+      EndIf
+    Case 51
+      Note("Reopen failed (" + JobFailure + "). The database remains locked; enter the password again.")
+      ShowPasswordPrompt()
+      Stage = 50
+      ProcedureReturn
+  EndSelect
+  If JobFailure <> ""
+    Note(JobFailure + ": " + SQLite::JobError(LastJob))
+    Finished = #True
+    ProcedureReturn
+  EndIf
+  Stage = NextStage
+EndProcedure
+
+; Releases the completed job after its stage has read the result.
+Procedure ReleaseJob()
+  If LastJob <> 0
+    SQLite::FinishJob(LastJob)
+    LastJob = 0
+  EndIf
+EndProcedure
+
+; Polls the running job and runs the next stage; stage 10 watches the idle time.
+Procedure DatabaseEvent()
+  If Job <> 0
+    If SQLite::AsyncJob() <> Job : ProcedureReturn : EndIf
+    If SQLite::AsyncType() = SQLite::#Async_Error
+      StatusCode = SQLite::#Job_Failed
+    Else
+      StatusCode = SQLite::#Job_Succeeded
+    EndIf
+  Else
+    ProcedureReturn
+  EndIf
+  If StatusCode = SQLite::#Job_Running : ProcedureReturn : EndIf
+  If Finished : ProcedureReturn : EndIf
+  If Job <> 0
+    LastJob = Job
+    Job = 0
+    Stage = NextStage
+    If StatusCode = SQLite::#Job_Failed
+      HandleJob()
+      If Finished
+        ReleaseJob()
+        ProcedureReturn
+      EndIf
+    EndIf
+  EndIf
+
+  If Stage = 10
+    ReleaseJob()
+    If IdleMilliseconds >= InactivityMinutes * 60 * 1000
+      SetGadgetText(#Content, "Sensitive content hidden while the database locks.")
+      Note("Inactivity threshold reached; checking state before locking.")
+      Queue(SQLite::State(Session), 20)
+    EndIf
+    ProcedureReturn
+  EndIf
+
+  Select Stage
+    Case 0
+      If SQLite::Initialize() = 0
+        Note(SQLite::ErrorName() + ": " + SQLite::Error())
+        Finished = #True
+      EndIf
+      Stage = 1
+    Case 1
+      Select SQLite::InitializeStatus()
+        Case SQLite::#Init_Ready
+          Queue(SQLite::Create(Database, Password), 2)
+        Case SQLite::#Init_Failed
+          Note(SQLite::ErrorName() + ": " + SQLite::Error())
+          Finished = #True
+      EndSelect
+    Case 2
+      Session = SQLite::JobSession(LastJob)
+      Queue(SQLite::Update(Session, "CREATE TABLE activity_log (value TEXT NOT NULL)"), 3)
+    Case 3
+      Queue(SQLite::Commit(Session, "inactivity-initial"), 4)
+    Case 4
+      SetGadgetText(#Content, "Synthetic sensitive content is visible only while unlocked.")
+      Note("Session unlocked. Default inactivity threshold: 15 minutes. Change InactivityMinutes to configure it; sample credential: sample-inactivity-password.")
+      IdleMilliseconds = 0
+      Stage = 10
+    Case 20
+      If FindString(SQLite::JobInfo(LastJob), #DQUOTE$ + "transactionOpen" + #DQUOTE$ + ":true") > 0
+        Note("Open SQL transaction: locking refused. Resolve it explicitly; no data was discarded.")
+        Finished = #True
+      ElseIf FindString(SQLite::JobInfo(LastJob), #DQUOTE$ + "pendingCommit" + #DQUOTE$ + ":true") > 0
+        Queue(SQLite::ResolveCommit(Session), 21)
+      ElseIf FindString(SQLite::JobInfo(LastJob), #DQUOTE$ + "hasUncommittedChanges" + #DQUOTE$ + ":true") > 0
+        OperationId = "inactivity-" + Str(ElapsedMilliseconds())
+        Queue(SQLite::Commit(Session, OperationId), 30)
+      Else
+        Queue(SQLite::Lock(Session), 40)
+      EndIf
+    Case 21
+      If FindString(SQLite::JobInfo(LastJob), "Commit_Confirmed") = 0
+        Note("Commit remains unresolved. It was not retried; content remains hidden.")
+        Finished = #True
+      Else
+        Queue(SQLite::State(Session), 20)
+      EndIf
+    Case 30
+      Queue(SQLite::State(Session), 20)
+    Case 31
+      If FindString(SQLite::JobInfo(LastJob), "Commit_Confirmed") = 0
+        Note("Commit remains unresolved. It was not retried; content remains hidden.")
+        Finished = #True
+      Else
+        Queue(SQLite::State(Session), 20)
+      EndIf
+    Case 40
+      Session = 0
+      Locked = #True
+      Note("Database locked. Enter the password to reopen it.")
+      ShowPasswordPrompt()
+      Stage = 50
+    Case 50
+      If PasswordReady
+        Password = TakePassword()
+        Queue(SQLite::Open(Database, Password), 51)
+        Password = ""
+      EndIf
+    Case 51
+      Session = SQLite::JobSession(LastJob)
+      If Session = 0
+        Note("Reopen failed. The database remains locked; enter the password again.")
+        ShowPasswordPrompt()
+        Stage = 50
+      Else
+        Locked = #False
+        HidePasswordPrompt()
+        SetGadgetText(#Content, "Synthetic sensitive content is visible only while unlocked.")
+        Note("Reopened. Activity timer restarted.")
+        IdleMilliseconds = 0
+        Stage = 10
+      EndIf
+  EndSelect
+  ReleaseJob()
+EndProcedure
+
+; Starts an uncommitted change that the inactivity lock must commit before locking.
+Procedure AddPendingChange()
+  If Locked Or Session = 0 Or Job <> 0 : ProcedureReturn : EndIf
+  SQLite::BindString(Session, 1, "synthetic uncommitted change")
+  Queue(SQLite::Update(Session, "INSERT INTO activity_log(value) VALUES (?)"), 10)
+  SetGadgetText(#Content, "Synthetic sensitive content hidden while the write completes.")
+EndProcedure
+
+Procedure Tick()
+  If EventTimer() <> 84 : ProcedureReturn : EndIf
+  UpdateIdleTime()
+EndProcedure
+
+Database = "secure-sqlite-inactivity-" + Str(ElapsedMilliseconds())
+OpenWindow(0, 0, 0, 680, 420, "SecureSQLite Inactivity example", #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+TextGadget(#Content, 12, 12, 656, 160, "Waiting for initialization.")
+TextGadget(#Status, 12, 182, 656, 100, "")
+StringGadget(#Password, 12, 296, 320, 28, "", #PB_String_Password)
+ButtonGadget(#Unlock, 344, 296, 120, 28, "Unlock")
+HidePasswordPrompt()
+ButtonGadget(#AddChange, 12, 360, 240, 32, "Add synthetic pending change")
+BindGadgetEvent(#AddChange, @AddPendingChange())
+BindGadgetEvent(#Unlock, @OnUnlockClick())
+BindEvent(#PB_Event_Gadget, @OnActivity())
+SQLite::BindASync(@DatabaseEvent())
+LastTick = ElapsedMilliseconds()
+BindEvent(#PB_Event_Timer, @Tick())
+AddWindowTimer(0, 84, 1000)
+SQLite::BindASync(@DatabaseEvent())
+AddWindowTimer(0, 84, 1000)

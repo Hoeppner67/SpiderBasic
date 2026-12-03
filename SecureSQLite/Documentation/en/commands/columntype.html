@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline API reference and developer guide for SecureSQLite and SpiderBasic 4.00.">
+  <title>SQLite::ColumnType() — SecureSQLite 1.0.0</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">S</span><span>SecureSQLite <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="active" href="../commands/index.html">Commands and constants</a><a class="" href="../guides/index.html">Guides</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/commands/columntype.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="active" href="../commands/index.html">Commands and constants</a><a class="" href="../guides/index.html">Guides</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      <p class="sidebar-label">Query Results</p><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/columnname.html">ColumnName()</a><a class="sidebar-command" href="../commands/columns.html">Columns()</a><a class="sidebar-command active" href="../commands/columntype.html">ColumnType()</a><a class="sidebar-command" href="../commands/getblob.html">GetBlob()</a><a class="sidebar-command" href="../commands/getdouble.html">GetDouble()</a><a class="sidebar-command" href="../commands/getlong.html">GetLong()</a><a class="sidebar-command" href="../commands/getstring.html">GetString()</a><a class="sidebar-command" href="../commands/rows.html">Rows()</a></div><hr>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Constants and errors</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, and topics …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No matching entries.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>SecureSQLite 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      <header class="page-heading"><h1>SQLite::ColumnType()</h1><p>Returns the public type constant for a query result cell.</p></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb navigation"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="index.html">Commands and constants</a><span aria-hidden="true">/</span><a href="index.html#query-results">Query Results</a></nav>
+<header class="page-heading"><p class="eyebrow">Query Results</p><h1>SQLite::ColumnType()</h1><p>Returns the public type constant for a query result cell.</p></header>
+<nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#syntax">SpiderBasic call</a></li><li><a href="#description">Description</a></li><li><a href="#parameters">Parameters</a></li><li><a href="#return">Return value</a></li><li><a href="#notes">Remarks</a></li><li><a href="#errors">Error codes</a></li><li><a href="#examples">Example</a></li><li><a href="#related">See also</a></li><li><a href="#platforms">Supported platforms</a></li></ol></nav>
+<section class="command-section" id="syntax"><h2>SpiderBasic call</h2><div class="code-wrap"><div class="code-heading"><span>SpiderBasic call</span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">SQLite::ColumnType(Job.i, Row.i, Column.i)</code></pre></div></section>
+<section class="command-section" id="description"><h2>Description</h2><p>Returns the public type constant for a query result cell.</p></section>
+<section class="command-section" id="parameters"><h2>Parameters</h2><table><thead><tr><th>Parameter</th><th>Meaning</th><th>Default</th></tr></thead><tbody><tr><td><code>Job.i</code></td><td>Live job ID returned by an asynchronous start procedure.</td><td><code>—</code></td></tr><tr><td><code>Row.i</code></td><td>Zero-based row index.</td><td><code>—</code></td></tr><tr><td><code>Column.i</code></td><td>Zero-based column index.</td><td><code>—</code></td></tr></tbody></table></section>
+<section class="command-section" id="return"><h2>Return value</h2><p>Integer value; see the procedure notes for state and conversion rules.</p></section>
+<section class="command-section" id="constants"><h2>Constants</h2><table><thead><tr><th>Constant</th><th>Meaning</th><th>Usage</th></tr></thead><tbody><tr><td><code>SQLite::#Type_Text</code></td><td>The cell is exposed as text; numeric values are represented as decimal text.</td><td>Returned for text and numeric cells exposed as text.</td></tr><tr><td><code>SQLite::#Type_Blob</code></td><td>The cell contains a BLOB value.</td><td>Returned for BLOB cells.</td></tr><tr><td><code>SQLite::#Type_Null</code></td><td>The cell contains SQL NULL.</td><td>Returned for SQL NULL cells.</td></tr></tbody></table><p><a href="../commands/index.html#all-constants">Central constants overview</a></p></section>
+<section class="command-section" id="notes"><h2>Remarks</h2><p>Returns the public type constant for a query result cell.</p></section>
+<section class="command-section" id="errors"><h2>Error codes</h2><p>Read immediate failures with <code>SQLite::ErrorName()</code> and <code>SQLite::Error()</code>. The complete offline error-code reference is available in the <a href="../guides/errors.html">Error codes</a> guide.</p></section>
+<section class="command-section" id="examples"><h2>Example</h2><p>Short, command-focused SpiderBasic example. Prerequisites and asynchronous completion handling are described above.</p><p><a href="../../examples/secure-sqlite-columntype.sb">Download the complete SpiderBasic source</a>.</p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">XIncludeFile &quot;SecureSQLite.pbi&quot;
+
+Global Session.i, Job.i, Database.s, Buffer.i
+Procedure DatabaseEvent()
+  Select SQLite::AsyncType()
+    Case SQLite::#Async_Initialized : Database = &quot;secure-sqlite-doc-columntype-&quot; + Str(ElapsedMilliseconds()) + &quot;-&quot; + Str(Random(999999)) : SQLite::Create(Database, &quot;synthetic-documentation-password&quot;)
+    Case SQLite::#Async_Created : Session = SQLite::JobSession(SQLite::AsyncJob()) : SQLite::FinishJob(SQLite::AsyncJob())
+      SQLite::Query(Session, &quot;SELECT 42 AS example_value&quot;)
+    Case SQLite::#Async_QueryCompleted : Debug &quot;Column type: &quot; + Str(SQLite::ColumnType(SQLite::AsyncJob(), 0, 0)) : SQLite::FinishJob(SQLite::AsyncJob())
+    Case SQLite::#Async_Error : Job = SQLite::AsyncJob()
+      Debug SQLite::AsyncResult()
+      If Job : SQLite::FinishJob(Job) : EndIf
+  EndSelect : EndProcedure
+SQLite::BindASync(@DatabaseEvent()) : SQLite::Initialize()</code></pre></div></section>
+<section class="command-section" id="related"><h2>See also</h2><ul><li><a href="rows.html">SQLite::Rows()</a></li><li><a href="columns.html">SQLite::Columns()</a></li><li><a href="columnname.html">SQLite::ColumnName()</a></li><li><a href="getstring.html">SQLite::GetString()</a></li><li><a href="../commands/index.html#all-constants">Constants and error codes</a></li><li><a href="../guides/index.html">Guides</a></li></ul></section>
+<section class="command-section" id="platforms"><h2>Supported platforms</h2><p>SpiderBasic 4.00. Browser runtime requires Web Crypto, IndexedDB, Web Locks, WebAssembly, and same-origin module loading. Microsoft Edge is the reference browser.</p></section>
+
+      <footer class="footer"><p>This documentation uses only local relative resources and works offline. No external connection is required.</p><p>SecureSQLite 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

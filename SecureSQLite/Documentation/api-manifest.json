@@ -1,0 +1,407 @@
+{
+  "publicProcedureCount": 48,
+  "publicConstantCount": 29,
+  "errorIdentifierCount": 128,
+  "guideCount": 19,
+  "languages": [
+    "de",
+    "en"
+  ],
+  "procedures": [
+    "Initialize",
+    "IsSupported",
+    "MissingFeatures",
+    "IsReady",
+    "InitializeStatus",
+    "Error",
+    "ErrorName",
+    "ErrorCode",
+    "Create",
+    "Open",
+    "Inspect",
+    "JobStatus",
+    "JobError",
+    "JobErrorName",
+    "JobSession",
+    "JobInfo",
+    "State",
+    "FinishJob",
+    "BindString",
+    "BindLong",
+    "BindDouble",
+    "BindNull",
+    "BindBlob",
+    "Update",
+    "Query",
+    "Rows",
+    "Columns",
+    "ColumnName",
+    "ColumnType",
+    "GetString",
+    "GetLong",
+    "GetDouble",
+    "GetBlob",
+    "Commit",
+    "ResolveCommit",
+    "Lock",
+    "Release",
+    "ChangePassword",
+    "ExportBackup",
+    "TakeBuffer",
+    "ValidateBackup",
+    "ImportBackup",
+    "BindASync",
+    "UnBindAsync",
+    "IsBusy",
+    "AsyncType",
+    "AsyncJob",
+    "AsyncResult"
+  ],
+  "constants": [
+    {
+      "name": "#Init_NotStarted",
+      "value": 0,
+      "commands": [
+        "InitializeStatus"
+      ]
+    },
+    {
+      "name": "#Init_Initializing",
+      "value": 1,
+      "commands": [
+        "InitializeStatus"
+      ]
+    },
+    {
+      "name": "#Init_Ready",
+      "value": 2,
+      "commands": [
+        "InitializeStatus",
+        "IsReady"
+      ]
+    },
+    {
+      "name": "#Init_Failed",
+      "value": 3,
+      "commands": [
+        "InitializeStatus",
+        "Error",
+        "ErrorName"
+      ]
+    },
+    {
+      "name": "#Job_Unknown",
+      "value": 0,
+      "commands": [
+        "JobStatus"
+      ]
+    },
+    {
+      "name": "#Job_Running",
+      "value": 1,
+      "commands": [
+        "JobStatus"
+      ]
+    },
+    {
+      "name": "#Job_Succeeded",
+      "value": 2,
+      "commands": [
+        "JobStatus"
+      ]
+    },
+    {
+      "name": "#Job_Failed",
+      "value": 3,
+      "commands": [
+        "JobStatus",
+        "JobErrorName",
+        "JobError"
+      ]
+    },
+    {
+      "name": "#Type_Text",
+      "value": 3,
+      "commands": [
+        "ColumnType",
+        "GetString"
+      ]
+    },
+    {
+      "name": "#Type_Blob",
+      "value": 4,
+      "commands": [
+        "ColumnType",
+        "GetBlob"
+      ]
+    },
+    {
+      "name": "#Type_Null",
+      "value": 5,
+      "commands": [
+        "ColumnType",
+        "GetString"
+      ]
+    },
+    {
+      "name": "#Async_All",
+      "value": 1001,
+      "commands": [
+        "BindASync",
+        "UnBindAsync"
+      ]
+    },
+    {
+      "name": "#Async_Initialized",
+      "value": 1002,
+      "commands": [
+        "Initialize"
+      ]
+    },
+    {
+      "name": "#Async_Created",
+      "value": 1003,
+      "commands": [
+        "Create"
+      ]
+    },
+    {
+      "name": "#Async_Opened",
+      "value": 1004,
+      "commands": [
+        "Open"
+      ]
+    },
+    {
+      "name": "#Async_Inspected",
+      "value": 1005,
+      "commands": [
+        "Inspect"
+      ]
+    },
+    {
+      "name": "#Async_StateRead",
+      "value": 1006,
+      "commands": [
+        "State"
+      ]
+    },
+    {
+      "name": "#Async_QueryCompleted",
+      "value": 1007,
+      "commands": [
+        "Query"
+      ]
+    },
+    {
+      "name": "#Async_UpdateCompleted",
+      "value": 1008,
+      "commands": [
+        "Update"
+      ]
+    },
+    {
+      "name": "#Async_Committed",
+      "value": 1009,
+      "commands": [
+        "Commit"
+      ]
+    },
+    {
+      "name": "#Async_CommitResolved",
+      "value": 1010,
+      "commands": [
+        "ResolveCommit"
+      ]
+    },
+    {
+      "name": "#Async_CommitUnknown",
+      "value": 1011,
+      "commands": [
+        "Commit",
+        "ResolveCommit"
+      ]
+    },
+    {
+      "name": "#Async_Locked",
+      "value": 1012,
+      "commands": [
+        "Lock"
+      ]
+    },
+    {
+      "name": "#Async_Released",
+      "value": 1013,
+      "commands": [
+        "Release"
+      ]
+    },
+    {
+      "name": "#Async_PasswordChanged",
+      "value": 1014,
+      "commands": [
+        "ChangePassword"
+      ]
+    },
+    {
+      "name": "#Async_BackupExported",
+      "value": 1015,
+      "commands": [
+        "ExportBackup"
+      ]
+    },
+    {
+      "name": "#Async_BackupValidated",
+      "value": 1016,
+      "commands": [
+        "ValidateBackup"
+      ]
+    },
+    {
+      "name": "#Async_BackupImported",
+      "value": 1017,
+      "commands": [
+        "ImportBackup"
+      ]
+    },
+    {
+      "name": "#Async_Error",
+      "value": 1018,
+      "commands": [
+        "BindASync",
+        "AsyncJob",
+        "AsyncResult"
+      ]
+    }
+  ],
+  "errorIdentifiers": [
+    "ERR_BACKUP_AUTH",
+    "ERR_BACKUP_FORMAT",
+    "ERR_BACKUP_IMPORT_STATE",
+    "ERR_BACKUP_KEY_MISMATCH",
+    "ERR_BACKUP_STATE",
+    "ERR_BACKUP_VERSION",
+    "ERR_BRIDGE_BUFFER",
+    "ERR_BRIDGE_HANDLE",
+    "ERR_BRIDGE_INTERNAL",
+    "ERR_BRIDGE_JOB_STATE",
+    "ERR_BRIDGE_LIMIT",
+    "ERR_BRIDGE_PARAMETER",
+    "ERR_BRIDGE_RESULT",
+    "ERR_COMMIT_AUTH",
+    "ERR_COMMIT_INPUT",
+    "ERR_COMMIT_PENDING",
+    "ERR_COMMIT_STATE",
+    "ERR_CRYPTO_UNAVAILABLE",
+    "ERR_DATABASE_ATTACHMENTS",
+    "ERR_DATABASE_AUXILIARY",
+    "ERR_DATABASE_CLOSE",
+    "ERR_DATABASE_EXISTS",
+    "ERR_DATABASE_FORMAT",
+    "ERR_DATABASE_IDENTITY",
+    "ERR_DATABASE_INTEGRITY",
+    "ERR_DATABASE_IN_USE",
+    "ERR_DATABASE_JOURNAL",
+    "ERR_DATABASE_METADATA",
+    "ERR_DATABASE_MISSING",
+    "ERR_DATABASE_OPEN",
+    "ERR_DATABASE_PATH",
+    "ERR_DATABASE_STATE",
+    "ERR_DATABASE_TEMP",
+    "ERR_DATABASE_UNAVAILABLE",
+    "ERR_ENTROPY",
+    "ERR_ENVELOPE_AUTH",
+    "ERR_ENVELOPE_FORMAT",
+    "ERR_ENVELOPE_IDENTITY",
+    "ERR_ENVELOPE_INPUT",
+    "ERR_ENVELOPE_PASSWORD",
+    "ERR_ENVELOPE_WRAP",
+    "ERR_FILE_OWNERSHIP",
+    "ERR_GENERATION_EXHAUSTED",
+    "ERR_HISTORICAL_ALLOC",
+    "ERR_HISTORICAL_BUSY",
+    "ERR_HISTORICAL_CONFIRMATION",
+    "ERR_HISTORICAL_COPY",
+    "ERR_HISTORICAL_SCOPE",
+    "ERR_HISTORICAL_SOURCE",
+    "ERR_HISTORICAL_SOURCE_MUTATION",
+    "ERR_HISTORICAL_TARGET",
+    "ERR_HISTORICAL_UNSUPPORTED",
+    "ERR_INITIALIZATION",
+    "ERR_INVALID_IDENTITY",
+    "ERR_INVALID_KEY",
+    "ERR_INVALID_KEY_HANDLE",
+    "ERR_INVALID_OPERATION",
+    "ERR_INVALID_WASM_ARGUMENT",
+    "ERR_KEY_DUPLICATION",
+    "ERR_KEY_ENVELOPE_WRAP",
+    "ERR_KEY_EXISTS",
+    "ERR_KEY_STATE",
+    "ERR_KEY_TRANSFER",
+    "ERR_KEY_UNAVAILABLE",
+    "ERR_NOT_INITIALIZED",
+    "ERR_OPERATION_IN_PROGRESS",
+    "ERR_PASSWORD_CHANGE_KEY_MISMATCH",
+    "ERR_PASSWORD_CHANGE_STATE",
+    "ERR_PATH_EXHAUSTED",
+    "ERR_RAW_KEY",
+    "ERR_RESTORE_COMPARISON",
+    "ERR_RESTORE_COMPARISON_MISSING",
+    "ERR_RESTORE_HISTORY",
+    "ERR_RESTORE_MODE",
+    "ERR_RESTORE_STALE_GENERATION",
+    "ERR_RESTORE_STALE_REVISION",
+    "ERR_SCHEMA_READ",
+    "ERR_SESSION_CLOSED",
+    "ERR_SESSION_STATE",
+    "ERR_SNAPSHOT_ALGORITHM",
+    "ERR_SNAPSHOT_ALLOC",
+    "ERR_SNAPSHOT_AUTH",
+    "ERR_SNAPSHOT_AUXILIARY",
+    "ERR_SNAPSHOT_BUSY",
+    "ERR_SNAPSHOT_DATABASE_BINDING",
+    "ERR_SNAPSHOT_FORMAT",
+    "ERR_SNAPSHOT_HMAC",
+    "ERR_SNAPSHOT_IDENTITY",
+    "ERR_SNAPSHOT_JOURNAL",
+    "ERR_SNAPSHOT_KEY_DERIVATION",
+    "ERR_SNAPSHOT_KEY_STATE",
+    "ERR_SNAPSHOT_LOCK",
+    "ERR_SNAPSHOT_METADATA",
+    "ERR_SNAPSHOT_PROFILE",
+    "ERR_SNAPSHOT_SHARED",
+    "ERR_SNAPSHOT_SOURCE",
+    "ERR_SNAPSHOT_STALE",
+    "ERR_SNAPSHOT_TOO_LARGE",
+    "ERR_SNAPSHOT_VERSION",
+    "ERR_SQLCIPHER_VERSION",
+    "ERR_STALE_KEY_OPERATION",
+    "ERR_STALE_OPERATION",
+    "ERR_STORAGE_LOCK_INPUT",
+    "ERR_STORAGE_LOCK_REQUIRED",
+    "ERR_STORAGE_LOCK_UNAVAILABLE",
+    "ERR_UNCOMMITTED_CHANGES",
+    "ERR_WASM_ALLOC",
+    "ERR_WASM_BOUNDS",
+    "ERR_WASM_EXPORT",
+    "ERR_WASM_HANDLE",
+    "ERR_WASM_POISONED",
+    "ERR_WASM_RUNTIME",
+    "ERR_WASM_STATE",
+    "STORAGE_AUTHENTICATION_REQUIRED",
+    "STORAGE_BLOCKED",
+    "STORAGE_BUSY",
+    "STORAGE_COMMIT_UNKNOWN",
+    "STORAGE_CONFLICT",
+    "STORAGE_DATASET_INCOMPLETE",
+    "STORAGE_MEMORY_BUDGET_EXCEEDED",
+    "STORAGE_QUOTA_EXCEEDED",
+    "STORAGE_SCHEMA_INVALID",
+    "STORAGE_SNAPSHOT_INVALID",
+    "STORAGE_SNAPSHOT_MISSING",
+    "STORAGE_STALE_OPERATION",
+    "STORAGE_TRANSACTION_ABORTED",
+    "STORAGE_UNAVAILABLE",
+    "STORAGE_VERSION_UNSUPPORTED"
+  ]
+}

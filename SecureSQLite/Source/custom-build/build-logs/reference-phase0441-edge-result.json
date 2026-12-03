@@ -1,0 +1,414 @@
+{
+  "browser": "Edg/158.0.4370.33",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "generatedAt": "2026-11-25T20:05:47.160Z",
+  "externalRequests": [],
+  "results": [
+    {
+      "name": "examples/browser/Phase0441_SnapshotProbe",
+      "state": "PASSED",
+      "report": {
+        "environment": "browser",
+        "generatedAt": "2026-11-25T20:05:44.843Z",
+        "tests": [
+          {
+            "id": "C01",
+            "description": "Neuer verschlüsselter Datenbestand",
+            "status": "PASSED",
+            "ms": 24.799999997019768
+          },
+          {
+            "id": "C02",
+            "description": "INSERT, mehrere COMMITs und Inhalt",
+            "status": "PASSED",
+            "ms": 7.100000001490116
+          },
+          {
+            "id": "C03",
+            "description": "Offene Transaktion wird abgelehnt; ROLLBACK",
+            "status": "PASSED",
+            "ms": 11.799999997019768
+          },
+          {
+            "id": "C04",
+            "description": "SAVEPOINT, RELEASE und ROLLBACK TO",
+            "status": "PASSED",
+            "ms": 11.199999995529652
+          },
+          {
+            "id": "C05",
+            "description": "SQL-Fehler und automatischer Abbruch",
+            "status": "PASSED",
+            "ms": 6.199999995529652
+          },
+          {
+            "id": "C06",
+            "description": "Materialisiertes Ergebnis und aktives Statement",
+            "status": "PASSED",
+            "ms": 3.899999998509884
+          },
+          {
+            "id": "C07",
+            "description": "Wiederholung und mehrere Datenbanken",
+            "status": "PASSED",
+            "ms": 11.800000004470348
+          },
+          {
+            "id": "S01",
+            "description": "Verschlüsselung, Schlüssel, Manipulation, Kürzung",
+            "status": "PASSED",
+            "ms": 4.600000001490116,
+            "detail": {
+              "bytes": 12288
+            }
+          },
+          {
+            "id": "F01",
+            "description": "Ungültige Zustände und Dateifehler",
+            "status": "PASSED",
+            "ms": 2.5
+          },
+          {
+            "id": "J01",
+            "description": "Journal-Modi und Wiederöffnung nach Commit/Rollback",
+            "status": "PASSED",
+            "ms": 31.899999998509884
+          },
+          {
+            "id": "B01",
+            "description": "Sicherheitsrelevante SQL-Operationen",
+            "status": "PASSED",
+            "ms": 20.399999998509884
+          },
+          {
+            "id": "P01",
+            "description": "Snapshot-Laufzeit und Dateigrößen",
+            "status": "PASSED",
+            "ms": 1919.4000000059605
+          }
+        ],
+        "journals": [
+          {
+            "requested": "DELETE",
+            "active": "delete",
+            "filesAfterCommit": [
+              "main"
+            ],
+            "filesDuringTransaction": [
+              "main",
+              "-journal"
+            ],
+            "autocommitInTransaction": 0,
+            "liveRowsAfterRollback": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ],
+            "filesAfterRollback": [
+              "main"
+            ],
+            "importRows": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ]
+          },
+          {
+            "requested": "TRUNCATE",
+            "active": "truncate",
+            "filesAfterCommit": [
+              "main",
+              "-journal"
+            ],
+            "filesDuringTransaction": [
+              "main",
+              "-journal"
+            ],
+            "autocommitInTransaction": 0,
+            "liveRowsAfterRollback": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ],
+            "filesAfterRollback": [
+              "main",
+              "-journal"
+            ],
+            "importRows": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ]
+          },
+          {
+            "requested": "PERSIST",
+            "active": "persist",
+            "filesAfterCommit": [
+              "main",
+              "-journal"
+            ],
+            "filesDuringTransaction": [
+              "main",
+              "-journal"
+            ],
+            "autocommitInTransaction": 0,
+            "liveRowsAfterRollback": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ],
+            "filesAfterRollback": [
+              "main",
+              "-journal"
+            ],
+            "importRows": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ]
+          },
+          {
+            "requested": "MEMORY",
+            "active": "memory",
+            "filesAfterCommit": [
+              "main"
+            ],
+            "filesDuringTransaction": [
+              "main"
+            ],
+            "autocommitInTransaction": 0,
+            "liveRowsAfterRollback": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ],
+            "filesAfterRollback": [
+              "main"
+            ],
+            "importRows": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ]
+          },
+          {
+            "requested": "WAL",
+            "active": "wal",
+            "filesAfterCommit": [
+              "main",
+              "-wal",
+              "-shm"
+            ],
+            "filesDuringTransaction": [
+              "main",
+              "-wal",
+              "-shm"
+            ],
+            "autocommitInTransaction": 0,
+            "liveRowsAfterRollback": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ],
+            "filesAfterRollback": [
+              "main",
+              "-wal",
+              "-shm"
+            ],
+            "importError": "Failed to prepare statement: no such table: child"
+          },
+          {
+            "requested": "OFF",
+            "active": "off",
+            "filesAfterCommit": [
+              "main"
+            ],
+            "filesDuringTransaction": [
+              "main"
+            ],
+            "autocommitInTransaction": 0,
+            "liveRowsAfterRollback": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ],
+            "filesAfterRollback": [
+              "main"
+            ],
+            "importRows": [
+              {
+                "id": "1",
+                "text_value": "committed",
+                "payload": "0080FF00",
+                "parent": "1"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "operation": "journal_mode",
+            "outcome": "accepted",
+            "detail": [
+              {
+                "journal_mode": "memory"
+              }
+            ]
+          },
+          {
+            "operation": "writable_schema",
+            "outcome": "accepted",
+            "detail": [
+              {
+                "writable_schema": "1"
+              }
+            ]
+          },
+          {
+            "operation": "load_extension",
+            "outcome": "error",
+            "error": "Failed to prepare statement: no such function: load_extension"
+          },
+          {
+            "operation": "ATTACH empty key and sqlcipher_export",
+            "outcome": "accepted",
+            "detail": {
+              "plaintextHeader": true,
+              "bytes": 12288,
+              "unkeyedRead": true
+            }
+          },
+          {
+            "operation": "VACUUM INTO",
+            "outcome": "accepted",
+            "detail": {
+              "plaintextHeader": false,
+              "bytes": 12288,
+              "originalKeyAndIntegrityValidated": true
+            }
+          },
+          {
+            "operation": "key on opened database",
+            "outcome": "accepted",
+            "detail": {
+              "originalDataStillReadable": true
+            }
+          },
+          {
+            "operation": "rekey",
+            "outcome": "accepted",
+            "detail": {
+              "newKeyReadsData": true
+            }
+          }
+        ],
+        "performance": [
+          {
+            "targetPayloadBytes": 65536,
+            "fileBytes": 73728,
+            "snapshotMs": 0.19999999552965164,
+            "closeMs": 0.10000000149011612,
+            "closedSnapshotMs": 0.10000000149011612,
+            "snapshotCopies": 1,
+            "jsHeapUsedBytes": 18293120
+          },
+          {
+            "targetPayloadBytes": 1048576,
+            "fileBytes": 1077248,
+            "snapshotMs": 0.5,
+            "closeMs": 0,
+            "closedSnapshotMs": 0.3999999985098839,
+            "snapshotCopies": 1,
+            "jsHeapUsedBytes": 18293120
+          },
+          {
+            "targetPayloadBytes": 8388608,
+            "fileBytes": 8568832,
+            "snapshotMs": 2.1999999955296516,
+            "closeMs": 0.20000000298023224,
+            "closedSnapshotMs": 2.5,
+            "snapshotCopies": 1,
+            "jsHeapUsedBytes": 91840927
+          },
+          {
+            "targetPayloadBytes": 16777216,
+            "fileBytes": 17133568,
+            "snapshotMs": 5.199999995529652,
+            "closeMs": 0,
+            "closedSnapshotMs": 7,
+            "snapshotCopies": 1,
+            "jsHeapUsedBytes": 152463481
+          },
+          {
+            "targetPayloadBytes": 33554432,
+            "fileBytes": 34263040,
+            "snapshotMs": 11.100000001490116,
+            "closeMs": 0.09999999403953552,
+            "closedSnapshotMs": 15.300000004470348,
+            "snapshotCopies": 1,
+            "jsHeapUsedBytes": 265439197
+          },
+          {
+            "targetPayloadBytes": 67108864,
+            "fileBytes": 68521984,
+            "snapshotMs": 16.799999997019768,
+            "closeMs": 0.10000000149011612,
+            "closedSnapshotMs": 35.70000000298023,
+            "snapshotCopies": 1,
+            "jsHeapUsedBytes": 439918859
+          }
+        ],
+        "exports": {
+          "_sqlite3_get_autocommit": "function",
+          "_sqlite3_txn_state": "undefined",
+          "_sqlite3_set_authorizer": "undefined",
+          "_sqlite3_backup_init": "undefined",
+          "_sqlite3_backup_step": "undefined",
+          "_sqlite3_backup_finish": "undefined",
+          "_sqlite3_next_stmt": "undefined",
+          "_sqlite3_key": "undefined",
+          "addFunction": "undefined",
+          "removeFunction": "undefined"
+        },
+        "versions": {
+          "sqlite": "3.49.2",
+          "sqlcipher": "4.9.0 community",
+          "relevantCompileOptions": [
+            "OMIT_LOAD_EXTENSION"
+          ]
+        },
+        "completedAt": "2026-11-25T20:05:47.058Z"
+      }
+    }
+  ]
+}

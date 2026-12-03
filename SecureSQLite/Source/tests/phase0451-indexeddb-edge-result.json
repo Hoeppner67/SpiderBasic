@@ -1,0 +1,58 @@
+{
+  "reportVersion": 1,
+  "phase": "0.4.5.1",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.45",
+    "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.4"
+  },
+  "runner": "Microsoft Edge headless CDP over DevToolsActivePort",
+  "probe": {
+    "phase": "0.4.5.1",
+    "candidate": "existing IndexedDB browser APIs",
+    "syntheticDataOnly": true,
+    "externalRequestsObserved": [],
+    "setupCommitted": true,
+    "strictSupported": true,
+    "durability": "strict",
+    "casCommitted": true,
+    "conflict": false,
+    "dataset": {
+      "key": "synthetic-dataset",
+      "databaseIdentity": "synthetic-identity",
+      "persistenceVersion": 1,
+      "snapshotGeneration": 2,
+      "dataRevision": 8,
+      "managementRevision": 2,
+      "headGeneration": 2
+    },
+    "snapshotGeneration": 2,
+    "commitOperationId": "synthetic-operation-2",
+    "binaryForm": "Uint8Array",
+    "blobRoundtrip": true,
+    "estimate": {
+      "quota": 10737444238,
+      "usage": 25998,
+      "usageDetails": {
+        "indexedDB": 25998
+      }
+    },
+    "persisted": false
+  },
+  "reload": {
+    "persistentDataAvailable": true,
+    "dataset": {
+      "key": "synthetic-dataset",
+      "databaseIdentity": "synthetic-identity",
+      "persistenceVersion": 1,
+      "snapshotGeneration": 2,
+      "dataRevision": 8,
+      "managementRevision": 2,
+      "headGeneration": 2
+    },
+    "snapshotGeneration": 2
+  },
+  "externalRequestsObserved": []
+}

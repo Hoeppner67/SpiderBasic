@@ -1,0 +1,17 @@
+{
+  "phase":"0.4.5.2",
+  "candidate":{
+    "jsSha256":"57522152f9c1a0094346599f4301a4a16197b82551068f59a3949fc658b5013f",
+    "wasmSha256":"29f23a15901be98f9a42731ea42d9d903a89da9ffe8858c5a27f4311e9801a44"
+  },
+  "node":{"passed":87,"failed":0,"skipped":0},
+  "existingCFault":{"passed":4,"failed":0,"skipped":0},
+  "edge":{"passed":1,"failed":0,"skipped":0,"externalRequests":0},
+  "securityReview":{"confirmedVulnerabilities":0},
+  "productionPersistence":false,
+  "sourceSha256":{
+    "src/phase0452/indexeddb-storage-engine.mjs":"a3ef66f157836f92fe6319820e1e23c15c846b0da4994b8a87bcb68bbc495455",
+    "examples/browser/Phase0452_IndexedDBStorageTest.js":"6bf1b2a178d913cb7f9abc0460976b76e62457321d471f9ead700541a8c9d408",
+    "tests/phase0452-indexeddb-storage-edge.mjs":"44889df70804f6ab29dff99dc811d26a3b6c5ea3bab3c38670d4b3349fe3811b"
+  }
+}

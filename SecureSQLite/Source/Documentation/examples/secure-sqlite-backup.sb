@@ -1,0 +1,149 @@
+﻿IncludeFile "..\..\..\SecureSQLite.pbi"
+
+Global LogGadget.i, SelectButton.i, Stage.i, Job.i, LastJob.i, NextStage.i, Session.i
+Global Database.s, ImportName.s, Password.s = "sample-backup-password"
+Global Backup.i, SelectedBackup.i, Status.i, Finished.i
+
+; Appends a line to the log.
+Procedure Note(Text.s)
+  SetGadgetText(LogGadget, GetGadgetText(LogGadget) + Text + #LF$)
+EndProcedure
+
+; Remembers a started job and the stage that follows it; a job that could not start ends the example.
+Procedure Queue(NewJob.i, FollowingStage.i)
+  If NewJob = 0
+    Note(SQLite::ErrorName() + ": " + SQLite::Error())
+    Finished = #True
+    ProcedureReturn
+  EndIf
+  Job = NewJob
+  NextStage = FollowingStage
+EndProcedure
+
+; Offers the encrypted backup buffer as a browser download.
+Procedure SaveBackup(Buffer.i)
+  Protected File.i = CreateFile(#PB_Any, "SecureSQLite-backup.ssbackup")
+  If File
+    WriteData(File, Buffer, 0, MemorySize(Buffer))
+    ExportFile(File, "application/octet-stream", "SecureSQLite-backup.ssbackup")
+    CloseFile(File)
+  EndIf
+EndProcedure
+
+; Lets the user choose the downloaded backup file and reads it into memory.
+Procedure SelectBackup()
+  Protected Name.s = OpenFileRequester(".ssbackup,application/octet-stream")
+  Protected File.i, Size.i
+  If Name = ""
+    ProcedureReturn
+  EndIf
+  File = ReadFile(#PB_Any, Name, 0, #PB_LocalFile)
+  If File
+    Size = Lof(File)
+    If Size > 0
+      SelectedBackup = AllocateMemory(Size)
+      ReadData(File, SelectedBackup, 0, Size)
+    EndIf
+    CloseFile(File)
+  EndIf
+EndProcedure
+
+; Polls the running job, then runs the next stage of the example.
+Procedure Tick()
+  If EventTimer() <> 83 Or Finished : ProcedureReturn : EndIf
+  If Job <> 0
+    Status = SQLite::JobStatus(Job)
+    If Status = SQLite::#Job_Running : ProcedureReturn : EndIf
+    LastJob = Job
+    Job = 0
+    If Status = SQLite::#Job_Failed
+      Note(SQLite::JobErrorName(LastJob) + ": " + SQLite::JobError(LastJob))
+      SQLite::FinishJob(LastJob)
+      Finished = #True
+      ProcedureReturn
+    EndIf
+    Stage = NextStage
+  EndIf
+
+  Select Stage
+    Case 0
+      If SQLite::Initialize() = 0
+        Note(SQLite::ErrorName() + ": " + SQLite::Error())
+        Finished = #True
+        ProcedureReturn
+      EndIf
+      Stage = 1
+    Case 1
+      Select SQLite::InitializeStatus()
+        Case SQLite::#Init_Ready
+          Queue(SQLite::Create(Database, Password), 2)
+        Case SQLite::#Init_Failed
+          Note(SQLite::ErrorName() + ": " + SQLite::Error())
+          Finished = #True
+      EndSelect
+    Case 2
+      Session = SQLite::JobSession(LastJob)
+      Queue(SQLite::Update(Session, "CREATE TABLE backup_sample (value TEXT NOT NULL)"), 3)
+    Case 3
+      SQLite::BindString(Session, 1, "synthetic backup record")
+      Queue(SQLite::Update(Session, "INSERT INTO backup_sample(value) VALUES (?)"), 4)
+    Case 4
+      Queue(SQLite::Commit(Session, "backup-example-commit"), 5)
+    Case 5
+      Queue(SQLite::ExportBackup(Session, Password), 6)
+    Case 6
+      Backup = SQLite::TakeBuffer(LastJob)
+      If Backup = 0
+        Note(SQLite::ErrorName() + ": " + SQLite::Error())
+        Finished = #True
+      Else
+        SaveBackup(Backup)
+        FreeMemory(Backup)
+        Backup = 0
+        Note("Backup downloaded. Select the saved .ssbackup file to validate and import it.")
+        DisableGadget(SelectButton, #False)
+        Stage = 7
+      EndIf
+    Case 7
+      If SelectedBackup <> 0
+        Queue(SQLite::ValidateBackup(SelectedBackup, Password), 8)
+      EndIf
+    Case 8
+      If FindString(SQLite::JobInfo(LastJob), #DQUOTE$ + "valid" + #DQUOTE$ + ":true") = 0
+        Note("Backup validation did not confirm the package.")
+        Finished = #True
+      Else
+        Note("Selected backup authenticated.")
+        ImportName = Database + "-restored"
+        Queue(SQLite::ImportBackup(ImportName, SelectedBackup, Password), 9)
+        SelectedBackup = 0
+      EndIf
+    Case 9
+      Queue(SQLite::Open(ImportName, Password), 10)
+    Case 10
+      Session = SQLite::JobSession(LastJob)
+      Queue(SQLite::Query(Session, "SELECT value FROM backup_sample"), 11)
+    Case 11
+      Note("Restored row: " + SQLite::GetString(LastJob, 0, 0))
+      Queue(SQLite::Lock(Session), 12)
+    Case 12
+      Note("Import completed in a new empty namespace. Existing data was never replaced.")
+      Finished = #True
+  EndSelect
+
+  If LastJob <> 0
+    SQLite::FinishJob(LastJob)
+    LastJob = 0
+  EndIf
+EndProcedure
+
+Database = "secure-sqlite-backup-" + Str(ElapsedMilliseconds())
+OpenWindow(0, 0, 0, 680, 390, "SecureSQLite Backup example", #PB_Window_SystemMenu | #PB_Window_ScreenCentered)
+EditorGadget(0, 12, 12, 656, 330, #PB_Editor_ReadOnly)
+LogGadget = 0
+ButtonGadget(1, 12, 350, 220, 28, "Select downloaded backup")
+SelectButton = 1
+DisableGadget(SelectButton, #True)
+BindGadgetEvent(SelectButton, @SelectBackup())
+BindEvent(#PB_Event_Timer, @Tick())
+AddWindowTimer(0, 83, 10)

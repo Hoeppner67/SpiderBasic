@@ -1,0 +1,18 @@
+diff --git a/lib.sh b/lib.sh
+--- a/lib.sh
++++ b/lib.sh
+@@ -55,6 +55,14 @@ patch_amalgamation() {
+             CC)          label="crypto_cc.c" ;;
+         esac
+ 
++        if [[ "$section" == "NSS" ]] && ! grep -q "Begin file $label" "$sqlite_c"; then
++            if grep -q "End of $label" "$sqlite_c"; then
++                echo "Incomplete $section provider markers" >&2
++                return 1
++            fi
++            echo "  $section provider is absent; nothing to disable"
++            continue
++        fi
+         local start end
+         start=$(grep -n "Begin file $label" "$sqlite_c" | head -1 | cut -d: -f1)
+         end=$(grep -n "End of $label" "$sqlite_c" | head -1 | cut -d: -f1)

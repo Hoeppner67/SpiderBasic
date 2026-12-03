@@ -1,0 +1,13 @@
+{
+  "phase": "0.4.4.3.2",
+  "status": "BLOCKED",
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "cdpPort": 9225,
+  "pageUrl": "http://127.0.0.1:41732/examples/browser/Phase0443_2_FileExportTest.html",
+  "downloadTriggered": false,
+  "downloadedFileVerified": false,
+  "manualDownloadConfirmed": false,
+  "reason": "Independent Node-CDP attempted against the Edge protocol, but the CDP endpoint rejected JSON params with CBOR deserialization errors. The browser test page was not reached through a completed protocol exchange.",
+  "candidateNoExternalRequestClaim": "NOT EXECUTED",
+  "fallback": "Node Blob/export and NormalRestore roundtrip evidence are valid but do not replace an actual browser download"
+}

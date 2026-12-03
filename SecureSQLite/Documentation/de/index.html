@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline-API-Referenz und Entwicklerhandbuch für SecureSQLite und SpiderBasic 4.00.">
+  <title>SecureSQLite-Referenz — SecureSQLite 1.0.0</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/search-index.js"></script>
+  <script defer src="../assets/documentation.js"></script>
+</head>
+<body data-language-root="">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span>SecureSQLite <small>1.0.0</small></span></a>
+    <nav class="topnav" aria-label="Hauptnavigation"><a class="active" href="index.html">Übersicht</a><a class="" href="commands/index.html">Befehle und Konstanten</a><a class="" href="guides/index.html">Anleitungen</a><a class="" href="examples/index.html">Beispiele</a><a class="" href="license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../en/index.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p>
+      <a class="active" href="index.html">Übersicht</a><a class="" href="commands/index.html">Befehle und Konstanten</a><a class="" href="guides/index.html">Anleitungen</a><a class="" href="examples/index.html">Beispiele</a><a class="" href="license/index.html">Lizenz</a>
+      <hr>
+      
+      <a href="commands/index.html#all-commands">Alphabetischer Befehlsindex</a>
+      <a href="commands/index.html#all-constants">Konstanten und Fehler</a>
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen, Signaturen und Themen suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine passenden Einträge.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>SecureSQLite 1.0.0</p>
+    </aside>
+    <main id="main" class="main-content">
+      
+<section class="hero"><p class="eyebrow">ENTWICKLERDOKUMENTATION</p><h1>SecureSQLite-Referenz</h1><p class="hero-lead">Offline-Entwicklerhandbuch und vollständige API-Referenz für SecureSQLite und SpiderBasic 4.00.</p><div class="hero-actions"><a class="button primary" href="commands/index.html">Befehle und Konstanten</a><a class="button secondary" href="guides/index.html">Anleitungen</a></div></section>
+<section class="content-section intro-copy"><h2>Über diese Referenz</h2><p>Diese eigenständige Dokumentation folgt Aufbau, Gestaltung, Navigation und technischer Umsetzung der WebUI-Dokumentation. Alle Referenzseiten, Suche, Syntaxhervorhebung und Kopierfunktionen sind lokal verfügbar.</p><p>Die Beispiele dieser Dokumentation sind für die Ausführung in der SpiderBasic-IDE mit aktiviertem Debugger vorgesehen. Die Ausgabe der Ergebnisse erfolgt über das Debug-Fenster.</p><p>Nur synthetische Testdaten verwenden. Diese Veröffentlichung ist nicht für uneingeschränkte Produktionsfreigabe bestimmt.</p></section>
+<section class="content-section"><h2>Themenübersicht</h2><div class="chapter-grid"><article class="chapter-card"><h2><a href="commands/index.html#initialization">Initialisierung</a></h2><p>Initialisierung und Laufzeitstatus. · 6 Befehle</p></article><article class="chapter-card"><h2><a href="commands/index.html#browser-compatibility">Browser-Kompatibilität</a></h2><p>Browser-Voraussetzungen vor der Laufzeitinitialisierung prüfen. · 2 Befehle</p></article><article class="chapter-card"><h2><a href="commands/index.html#database-management">Datenbankverwaltung</a></h2><p>Passwortgeschützte Datenbanken erstellen und öffnen. · 2 Befehle</p></article><article class="chapter-card"><h2><a href="commands/index.html#database-inspection">Datenbankprüfung</a></h2><p>Speicherstruktur ohne Passwort prüfen. · 1 Befehl</p></article><article class="chapter-card"><h2><a href="commands/index.html#session-management">Sitzungsverwaltung</a></h2><p>Sitzungsstatus lesen und Sitzungen sicher schließen. · 3 Befehle</p></article><article class="chapter-card"><h2><a href="commands/index.html#job-management">Auftragsverwaltung</a></h2><p>Asynchrone Aufträge abfragen, auslesen und freigeben. · 12 Befehle</p></article><article class="chapter-card"><h2><a href="commands/index.html#sql-statements">SQL-Anweisungen</a></h2><p>Je Auftrag eine SQL-Anweisung oder Abfrage ausführen. · 2 Befehle</p></article><article class="chapter-card"><h2><a href="commands/index.html#parameter-binding">Parameterbindung</a></h2><p>Kopierte, typisierte SQL-Werte binden. · 5 Befehle</p></article><article class="chapter-card"><h2><a href="commands/index.html#query-results">Abfrageergebnisse</a></h2><p>Typisierte Ergebnisse eines abgeschlossenen Abfrageauftrags lesen. · 8 Befehle</p></article><article class="chapter-card"><h2><a href="commands/index.html#persistent-storage">Persistente Speicherung</a></h2><p>Datenbanksnapshots authentifizieren und dauerhaft speichern. · 1 Befehl</p></article><article class="chapter-card"><h2><a href="commands/index.html#commit-resolution">Commit-Auflösung</a></h2><p>Einen unklaren Speicherausgang auflösen. · 1 Befehl</p></article><article class="chapter-card"><h2><a href="commands/index.html#password-management">Passwortverwaltung</a></h2><p>Erneut authentifizieren und den Datenbankschlüssel neu verpacken. · 1 Befehl</p></article><article class="chapter-card"><h2><a href="commands/index.html#backup-and-restore">Sicherung und Wiederherstellung</a></h2><p>Authentifizierte Sicherungen exportieren, prüfen und importieren. · 4 Befehle</p></article></div></section>
+<section class="content-section"><h2>Schnellstart</h2><p>Bei Bedarf vor der Initialisierung <code>IsSupported()</code> für eine frühe Kompatibilitätsentscheidung aufrufen. <code>BindASync(@DatabaseEvent())</code> registrieren, <code>AsyncType()</code> in der Prozedur auswerten und <code>Initialize()</code> einmal aufrufen. Erst nach <code>#Async_Initialized</code> Datenbankoperationen starten. Ergebnise nach Abschluss vor abhängigen Operationen lesen. Low-Level <code>JobStatus()</code> und <code>FinishJob()</code> bleiben ausdrücklich Ausnahmen.</p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">If SQLite::IsSupported() = #False
+  Debug SQLite::MissingFeatures()
+Else
+  Started = SQLite::Initialize()
+  ; Poll InitializeStatus() until #Init_Ready or #Init_Failed.
+EndIf</code></pre></div></section>
+<section class="content-section"><h2>Dokumentationsumfang</h2><p>48 öffentliche Befehle · 29 öffentliche Konstanten · 19 Anleitungen</p><p>Jede Befehlsseite enthält Syntax, Beschreibung, Parameter, Rückgabewert, Hinweise, Fehlercodes, Beispiel, Querverweise und Plattformangaben.</p></section>
+
+      <footer class="footer"><p>Diese Dokumentation verwendet ausschließlich lokale relative Ressourcen und funktioniert offline. Keine externe Verbindung ist erforderlich.</p><p>SecureSQLite 1.0.0 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+diff --git a/tools/create-test-db.cpp b/tools/create-test-db.cpp
+--- a/tools/create-test-db.cpp
++++ b/tools/create-test-db.cpp
+@@ -20,7 +20,7 @@ int main() {
+     char* errMsg = 0;
+     int rc;
+ 
+-    const char* dbPath = "/tmp/test-from-cpp.db";
++    const char* dbPath = "target/build/cross-platform-test-from-cpp.db";
+     const char* encryptionKey = "test-encryption-key-123";
+ 
+     std::cout << "Creating ENCRYPTED SQLCipher database: " << dbPath << std::endl;
+diff --git a/tools/prepare-cross-platform-test.sh b/tools/prepare-cross-platform-test.sh
+--- a/tools/prepare-cross-platform-test.sh
++++ b/tools/prepare-cross-platform-test.sh
+@@ -37,7 +37,7 @@ echo
+ 
+ # Step 3: Verify database file exists
+-DB_FILE="/tmp/test-from-cpp.db"
++DB_FILE="target/build/cross-platform-test-from-cpp.db"
+ if [ ! -f "$DB_FILE" ]; then
+     echo -e "${RED}✗ Database file not found: $DB_FILE${NC}"
+     exit 1
+ fi
+@@ -230,6 +230,6 @@ echo
+ echo -e "${YELLOW}Generated files:${NC}"
+ echo "  - tools/create-test-db           (C++ executable)"
+-echo "  - /tmp/test-from-cpp.db          (SQLite database)"
++echo "  - ${DB_FILE} (SQLite database)"
+ echo "  - test/cross-platform-db-test.cjs (JavaScript test with embedded DB)"
+ echo
+ echo -e "${YELLOW}To run the test:${NC}"

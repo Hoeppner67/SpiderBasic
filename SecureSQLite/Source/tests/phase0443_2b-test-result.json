@@ -1,0 +1,35 @@
+{
+  "phase": "0.4.4.3.2b",
+  "node": {"passed":65,"failed":0,"skipped":0},
+  "focusedExport": {"passed":5,"failed":0,"skipped":0},
+  "cFaultInjection": {"passed":4,"failed":0,"skipped":0},
+  "edgeDownload": {
+    "browser":"Microsoft Edge 158.0.4370.45",
+    "status":"PASSED",
+    "downloadTriggered":true,
+    "downloadedFileVerified":true,
+    "fileSize":20568,
+    "sha256":"f98e7437c2f67bab1ceae6d6e32396b4200a80bf58f18eceaf6924d35d7bd909",
+    "externalRequests":0
+  },
+  "roundtrip": {
+    "source":"Original snapshot buffer",
+    "unicodeComplete":true,
+    "blobComplete":true,
+    "foreignKeyCheckPassed":true,
+    "integrityCheckPassed":true,
+    "downloadedFileReread":false
+  },
+  "independentVerifier": {
+    "passed":true,
+    "checks":15,
+    "cryptographicHmacValidated":false,
+    "reason":"No DEK is exported or used by the independent verifier"
+  },
+  "artifacts": {
+    "downloadedSnapshot":"phase0443_2b-exported-snapshot.sbsnap",
+    "referenceReport":"phase0443_2b-reference-report.json",
+    "verificationResult":"phase0443_2b-verification-result.json",
+    "edgeResult":"phase0443_2b-edge-download-result.json"
+  }
+}
