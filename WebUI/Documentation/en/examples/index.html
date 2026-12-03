@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline developer guide and API reference for WebUI 1.0.1 and SpiderBasic 4.00.">
+  <title>Examples and practical workflows — WebUI 1.0.1</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.1</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="" href="../chapters/index.html">Command chapters</a><a class="active" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/examples/index.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="" href="../chapters/index.html">Command chapters</a><a class="active" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      
+      <a href="../chapters/index.html">Command chapters</a>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Alphabetical constant index</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, flags…" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No API entries match this search.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <header class="page-heading"><p class="eyebrow">WORKED EXAMPLES</p>
+      <h1>Examples and practical workflows</h1><p>The examples use the public WebUI API and documented SpiderBasic runtime calls only. All code is local and copyable.</p></header>
+      <section class="content-section" id="compile"><h2>Compile and include</h2>
+        <p>Run the compiler from the module directory. The /CHECK invocation validates the source without generating output.</p>
+        <div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">sbcompiler.exe WebUI.sbi /CHECK
+sbcompiler.exe WebUI.sbi /OUTPUT WebUIExample.html
+
+; In an application source:
+XIncludeFile &quot;WebUI.sbi&quot;</code></pre></div></section>
+      <section class="content-section" id="quick-start"><h2>Minimal two-page application</h2><p><a href="../index.html#quick-start">Read the related guide</a></p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">XIncludeFile &quot;WebUI.sbi&quot;
+
+Enumeration
+  #Welcome
+  #Controls
+EndEnumeration
+
+Enumeration 1
+  #ExampleTheme
+EndEnumeration
+
+Enumeration 100
+  #NameInput
+  #EnabledSwitch
+  #ApplyButton
+  #ResultText
+  #ControlsCard
+EndEnumeration
+
+Procedure MobileEvents()
+  Select EventMobile()
+    Case #ControlsCard
+      If EventType() = #PB_EventType_LeftClick
+        WebUI::ShowPage(#Controls)
+      EndIf
+    Case #ApplyButton
+      If EventType() = #PB_EventType_LeftClick
+        Name$ = WebUI::GetText(#NameInput)
+        If WebUI::GetState(#EnabledSwitch)
+          WebUI::SetText(#ResultText, &quot;Hello, &quot; + Name$ + &quot; — enabled&quot;)
+        Else
+          WebUI::SetText(#ResultText, &quot;Hello, &quot; + Name$)
+        EndIf
+      EndIf
+  EndSelect
+EndProcedure
+
+WebUI::CreateTheme(#ExampleTheme, RGB(40, 70, 91))
+WebUI::SetTheme(#ExampleTheme)
+
+If WebUI::OpenPage(#Welcome, &quot;Welcome&quot;)
+  WebUI::Text(#PB_Any, &quot;WebUI Example&quot;, WebUI::#Title)
+  WebUI::Card(#ControlsCard, &quot;Controls&quot;, &quot;Open the form example.&quot;)
+  WebUI::ClosePage()
+EndIf
+
+If WebUI::OpenPage(#Controls, &quot;Controls&quot;)
+  WebUI::Input(#NameInput, &quot;&quot;, &quot;Your name&quot;)
+  WebUI::Switch(#EnabledSwitch)
+  WebUI::Button(#ApplyButton, &quot;Apply&quot;)
+  WebUI::Text(#ResultText, &quot;Your result will appear here.&quot;)
+  WebUI::ClosePage()
+EndIf
+
+WebUI::Start(#Welcome)
+BindEvent(#PB_Event_Mobile, @MobileEvents())</code></pre></div></section><section class="content-section" id="state-events"><h2>Regular native event handling</h2><p><a href="../index.html#state-events">Read the related guide</a></p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">Procedure MobileEvents()
+  Gadget = EventMobile()
+  If EventType() = #PB_EventType_LeftClick And Gadget = #ApplyButton
+    Name$ = WebUI::GetText(#NameInput)
+    Enabled = WebUI::GetState(#EnabledSwitch)
+    WebUI::SetText(#ResultText, Name$ + &quot; / &quot; + Str(Enabled))
+  EndIf
+EndProcedure
+
+BindEvent(#PB_Event_Mobile, @MobileEvents())</code></pre></div></section><section class="content-section" id="themes-css"><h2>Theme and optional CSS override</h2><p><a href="../index.html#themes-css">Read the related guide</a></p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">WebUI::CreateTheme(#ExampleTheme, RGB(40, 70, 91))
+WebUI::SetTheme(#ExampleTheme)
+WebUI::SetThemeMode(WebUI::#DarkMode)
+WebUI::SetCSS(#ControlsCard, &quot;border-radius&quot;, &quot;12px&quot;)
+WebUI::ResetCSS(#ControlsCard, &quot;border-radius&quot;)</code></pre></div></section>
+      <section class="content-section" id="embedded-example"><h2>Embedded standalone example</h2><p>This is the actual example from WebUI.sbi, extracted during generation so the documentation does not drift from the module.</p>
+        <div class="code-wrap"><div class="code-heading"><span>WebUI.sbi — extracted at build time</span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">CompilerIf #PB_Compiler_IsMainFile
+
+  ; --- Constants ---
+  Enumeration
+    #Welcome
+    #ControlsPage
+  EndEnumeration
+
+  Enumeration 1
+    #BlueTheme
+    #GreenTheme
+    #BrownTheme
+  EndEnumeration
+
+  Enumeration 100
+    #AppMenu
+    #MenuWelcome
+    #MenuControls
+    #ControlsCard
+    #NameInput
+    #ExtraOption
+    #ApplyButton
+    #ClearButton
+    #BackButton
+    #ModeButton
+    #ResultText
+    #BlueThemeButton
+    #GreenThemeButton
+    #BrownThemeButton
+  EndEnumeration
+
+  ; --- Variables ---
+  Global ApplyCount.i
+
+  ; --- Event handling ---
+  Procedure StandaloneExampleEvents()
+    Protected Gadget.i = EventMobile()
+    Protected Event.i = EventType()
+    Protected Name$
+
+    If Event &lt;&gt; #PB_EventType_LeftClick
+      ProcedureReturn
+    EndIf
+
+    If Gadget = #ControlsCard
+      WebUI::ShowPage(#ControlsPage)
+      ProcedureReturn
+    EndIf
+
+    Select Gadget
+      Case #ApplyButton
+        ApplyCount + 1
+        Name$ = WebUI::GetText(#NameInput)
+        If Name$ = &quot;&quot; : Name$ = &quot;friend&quot; : EndIf
+        If WebUI::GetState(#ExtraOption)
+          WebUI::SetText(#ResultText, &quot;Hello, &quot; + Name$ + &quot;! The extra option is enabled. Apply count: &quot; + Str(ApplyCount))
+        Else
+          WebUI::SetText(#ResultText, &quot;Hello, &quot; + Name$ + &quot;! Apply count: &quot; + Str(ApplyCount))
+        EndIf
+      Case #ClearButton
+        WebUI::SetText(#NameInput, &quot;&quot;)
+        WebUI::SetState(#ExtraOption, #False)
+        WebUI::SetText(#ResultText, &quot;Your result will appear here.&quot;)
+        ApplyCount = 0
+      Case #ModeButton
+        If WebUI::GetThemeMode() = WebUI::#DarkMode
+          WebUI::SetThemeMode(WebUI::#LightMode)
+        Else
+          WebUI::SetThemeMode(WebUI::#DarkMode)
+        EndIf
+      Case #BlueThemeButton
+        WebUI::SetTheme(#BlueTheme)
+      Case #GreenThemeButton
+        WebUI::SetTheme(#GreenTheme)
+      Case #BrownThemeButton
+        WebUI::SetTheme(#BrownTheme)
+    EndSelect
+  EndProcedure
+
+  ; --- Theme setup ---
+  If Not WebUI::CreateTheme(#BlueTheme, RGB(40, 70, 91))
+    Debug &quot;Standalone example: could not create the blue theme.&quot;
+  EndIf
+  If Not WebUI::CreateTheme(#GreenTheme, RGB(53, 90, 48))
+    Debug &quot;Standalone example: could not create the green theme.&quot;
+  EndIf
+  If Not WebUI::CreateTheme(#BrownTheme, RGB(86, 66, 41))
+    Debug &quot;Standalone example: could not create the brown theme.&quot;
+  EndIf
+  If Not WebUI::SetTheme(#BlueTheme)
+    Debug &quot;Standalone example: could not activate the blue theme.&quot;
+  EndIf
+  WebUI::SetThemeMode(WebUI::#LightMode)
+
+  ; --- Page definitions ---
+  If WebUI::OpenPage(#Welcome, &quot;Welcome&quot;, WebUI::#Left)
+    If WebUI::OpenMenu(#AppMenu)
+      WebUI::AddMenuItem(#MenuWelcome, #Welcome, &quot;Welcome&quot;)
+      WebUI::AddMenuItem(#MenuControls, #ControlsPage, &quot;Controls&quot;)
+      WebUI::CloseMenu()
+    EndIf
+    WebUI::Text(#PB_Any, &quot;WebUI Example&quot;, WebUI::#Title)
+    WebUI::Text(#PB_Any, &quot;Welcome to WebUI.&quot;)
+    WebUI::Text(#PB_Any, &quot;Build responsive applications with SpiderBasic and the public WebUI API.&quot;)
+    If WebUI::Card(#ControlsCard, &quot;Controls&quot;, &quot;Open a page with working input controls.&quot;)
+      WebUI::SetCSS(#ControlsCard, &quot;border-radius&quot;, &quot;12px&quot;)
+    EndIf
+    If WebUI::OpenContainer(#PB_Any)
+      WebUI::Text(#PB_Any, &quot;Theme&quot;)
+      WebUI::Button(#BlueThemeButton, &quot;Blue&quot;)
+      WebUI::Button(#GreenThemeButton, &quot;Green&quot;)
+      WebUI::Button(#BrownThemeButton, &quot;Brown&quot;)
+      WebUI::CloseContainer()
+    EndIf
+    WebUI::ClosePage()
+  Else
+    Debug &quot;Standalone example: could not define the Welcome page.&quot;
+  EndIf
+
+  If WebUI::OpenPage(#ControlsPage, &quot;Controls&quot;, WebUI::#Left)
+    WebUI::Text(#PB_Any, &quot;Try the controls below.&quot;)
+    If WebUI::OpenContainer(#PB_Any)
+      WebUI::Input(#NameInput, &quot;&quot;, &quot;Your name&quot;)
+      WebUI::Switch(#ExtraOption)
+      WebUI::SetState(#ExtraOption, #False)
+      WebUI::Text(#PB_Any, &quot;Enable the extra option&quot;)
+      WebUI::Button(#ApplyButton, &quot;Apply&quot;)
+      WebUI::Button(#ClearButton, &quot;Clear&quot;)
+      WebUI::Button(#ModeButton, &quot;Toggle light / dark mode&quot;)
+      WebUI::Button(#BackButton, &quot;Back&quot;, WebUI::#BackButton)
+      WebUI::SetCSS(#NameInput, &quot;border-radius&quot;, &quot;8px&quot;)
+      WebUI::CloseContainer()
+    EndIf
+    WebUI::Text(#ResultText, &quot;Your result will appear here.&quot;)
+    If WebUI::OpenAccordion(#PB_Any, &quot;About this example&quot;)
+      WebUI::Text(#PB_Any, &quot;Create pages, add controls, and handle regular mobile events with the public WebUI API.&quot;)
+      WebUI::CloseAccordion()
+    EndIf
+    WebUI::ClosePage()
+  Else
+    Debug &quot;Standalone example: could not define the Controls page.&quot;
+  EndIf
+
+  ; --- Application start ---
+  WebUI::Start(#Welcome)
+  BindEvent(#PB_Event_Mobile, @StandaloneExampleEvents())
+
+CompilerEndIf</code></pre></div></section>
+      <footer class="footer"><p>The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data.</p><p>WebUI 1.0.1 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

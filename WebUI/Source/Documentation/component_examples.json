@@ -1,0 +1,159 @@
+{
+  "Calendar": {
+    "context": {"en": "Inside an open page, set the calendar view and add a dated event.", "de": "Innerhalb einer geöffneten Seite die Kalenderansicht einstellen und einen datierten Termin hinzufügen."},
+    "code": "WebUI::Calendar(#ExampleCalendar, WebUI::#ShowToday)\nWebUI::SetAttribute(#ExampleCalendar, \"View\", WebUI::#WeekView)\nView = WebUI::GetAttribute(#ExampleCalendar, \"View\")\nItem = WebUI::AddItem(#ExampleCalendar, \"Meeting\")\nWebUI::SetItemAttribute(#ExampleCalendar, Item, \"StartDate\", Date(2026, 12, 2, 9, 0, 0))\nWebUI::SetItemAttribute(#ExampleCalendar, Item, \"EndDate\", Date(2026, 12, 2, 10, 0, 0))",
+    "constants": ["#ExampleCalendar"]
+  },
+  "DatePicker": {
+    "context": {"en": "Inside an open page, create a date picker and read its selected date.", "de": "Innerhalb einer geöffneten Seite eine Datumsauswahl erstellen und das ausgewählte Datum lesen."},
+    "code": "WebUI::DatePicker(#ExampleDatePicker, Date(2026, 12, 2, 0, 0, 0))\nSelectedDate = WebUI::GetState(#ExampleDatePicker)",
+    "constants": ["#ExampleDatePicker"]
+  },
+  "Chart": {
+    "context": {"en": "Inside an open page, add a chart point and read the series average. Check unavailable results with IsNaN().", "de": "Innerhalb einer geöffneten Seite einen Diagrammpunkt hinzufügen und den Reihendurchschnitt lesen. Nicht verfügbare Ergebnisse mit IsNaN() prüfen."},
+    "code": "WebUI::Chart(#ExampleChart)\nSeries = WebUI::AddSeries(#ExampleChart, \"Sales\")\nItem = WebUI::AddItem(#ExampleChart, \"January\")\nWebUI::SetItemAttribute(#ExampleChart, Item, \"Series\", Series)\nWebUI::SetItemAttributeDouble(#ExampleChart, Item, \"Value\", 12.5)\nAverage.d = WebUI::GetStatistic(#ExampleChart, WebUI::#Average, Series)\nIf Not IsNaN(Average)\n  Debug Average\nEndIf",
+    "constants": ["#ExampleChart"]
+  },
+  "Table": {
+    "context": {"en": "Inside an open page, add a column before inserting a row.", "de": "Innerhalb einer geöffneten Seite vor dem Einfügen einer Zeile eine Spalte hinzufügen."},
+    "code": "WebUI::Table(#ExampleTable)\nWebUI::AddColumn(#ExampleTable, \"Name\")\nWebUI::AddItem(#ExampleTable, \"Ada\")",
+    "constants": ["#ExampleTable"]
+  },
+  "Timetable": {
+    "context": {"en": "Inside an open page, add a time slot and an entry for Monday. Times are seconds after midnight.", "de": "Innerhalb einer geöffneten Seite ein Zeitfenster und einen Eintrag für Montag hinzufügen. Zeiten sind Sekunden seit Mitternacht."},
+    "code": "WebUI::Timetable(#ExampleTimetable, WebUI::#ShowTimes)\nSlot = WebUI::AddTimeSlot(#ExampleTimetable, \"Morning\", 9 * 3600, 10 * 3600)\nItem = WebUI::AddItem(#ExampleTimetable, \"Meeting\")\nWebUI::SetItemAttribute(#ExampleTimetable, Item, \"Weekday\", 1)\nWebUI::SetItemAttribute(#ExampleTimetable, Item, \"StartSlot\", Slot)",
+    "constants": ["#ExampleTimetable"]
+  },
+  "OpenAccordion": {
+    "context": {"en": "Inside an open page, close the accordion after adding its contents.", "de": "Innerhalb einer geöffneten Seite das Akkordeon nach seinem Inhalt schließen."},
+    "code": "If WebUI::OpenAccordion(#ExampleAccordion, \"Details\", WebUI::#Expanded)\n  WebUI::Text(#ExampleAccordionText, \"Additional information\")\n  WebUI::CloseAccordion()\nEndIf",
+    "constants": ["#ExampleAccordion", "#ExampleAccordionText"]
+  },
+  "OpenTabBar": {
+    "context": {"en": "Inside an open page, close each tab and then the tab bar.", "de": "Innerhalb einer geöffneten Seite jeden Tab und anschließend die Tab-Leiste schließen."},
+    "code": "If WebUI::OpenTabBar(#ExampleTabBar)\n  If WebUI::OpenTab(\"Overview\")\n    WebUI::Text(#ExampleTabText, \"Overview content\")\n    WebUI::CloseTab()\n  EndIf\n  WebUI::CloseTabBar()\nEndIf",
+    "constants": ["#ExampleTabBar", "#ExampleTabText"]
+  },
+  "Button": {
+    "context": {"en": "Inside an open page, create a primary button.", "de": "Innerhalb einer geöffneten Seite eine primäre Schaltfläche erstellen."},
+    "code": "WebUI::Button(#ExampleButton, \"Save\", WebUI::#Primary)",
+    "constants": ["#ExampleButton"]
+  },
+  "Card": {
+    "context": {"en": "Inside an open page, create a card with a title and body.", "de": "Innerhalb einer geöffneten Seite eine Karte mit Titel und Text erstellen."},
+    "code": "WebUI::Card(#ExampleCard, \"Overview\", \"Current information\")",
+    "constants": ["#ExampleCard"]
+  },
+  "CheckBox": {
+    "context": {"en": "Inside an open page, create and check a checkbox.", "de": "Innerhalb einer geöffneten Seite ein Kontrollkästchen erstellen und aktivieren."},
+    "code": "WebUI::CheckBox(#ExampleCheckBox, \"Enabled\")\nWebUI::SetState(#ExampleCheckBox, #True)",
+    "constants": ["#ExampleCheckBox"]
+  },
+  "Option": {
+    "context": {"en": "Inside an open page, create two options in the same group.", "de": "Innerhalb einer geöffneten Seite zwei Optionen derselben Gruppe erstellen."},
+    "code": "WebUI::Option(#ExampleOptionFirst, \"First\", \"choice\")\nWebUI::Option(#ExampleOptionSecond, \"Second\", \"choice\")",
+    "constants": ["#ExampleOptionFirst", "#ExampleOptionSecond"]
+  },
+  "Switch": {
+    "context": {"en": "Inside an open page, create and enable a switch.", "de": "Innerhalb einer geöffneten Seite einen Schalter erstellen und einschalten."},
+    "code": "WebUI::Switch(#ExampleSwitch)\nWebUI::SetState(#ExampleSwitch, #True)",
+    "constants": ["#ExampleSwitch"]
+  },
+  "Editor": {
+    "context": {"en": "Inside an open page, create a multiline editor.", "de": "Innerhalb einer geöffneten Seite einen mehrzeiligen Editor erstellen."},
+    "code": "WebUI::Editor(#ExampleEditor, \"Notes\", 4)\nText$ = WebUI::GetText(#ExampleEditor)",
+    "constants": ["#ExampleEditor"]
+  },
+  "FilePicker": {
+    "context": {"en": "Inside an open page, allow the user to select image files.", "de": "Innerhalb einer geöffneten Seite die Auswahl von Bilddateien ermöglichen."},
+    "code": "WebUI::FilePicker(#ExampleFilePicker, \"image/*\", WebUI::#MultiSelect)\nCount = WebUI::CountItems(#ExampleFilePicker)",
+    "constants": ["#ExampleFilePicker"]
+  },
+  "TrackBar": {
+    "context": {"en": "Inside an open page, create a slider and set its value.", "de": "Innerhalb einer geöffneten Seite einen Schieberegler erstellen und seinen Wert setzen."},
+    "code": "WebUI::TrackBar(#ExampleTrackBar, 0, 100, 1)\nWebUI::SetState(#ExampleTrackBar, 50)",
+    "constants": ["#ExampleTrackBar"]
+  },
+  "ProgressBar": {
+    "context": {"en": "Inside an open page, create an indeterminate progress indicator.", "de": "Innerhalb einer geöffneten Seite eine Fortschrittsanzeige ohne festen Wert erstellen."},
+    "code": "WebUI::ProgressBar(#ExampleProgressBar, WebUI::#Indeterminate)",
+    "constants": ["#ExampleProgressBar"]
+  },
+  "OpenContainer": {
+    "context": {"en": "Inside an open page, add content to a container and close it.", "de": "Innerhalb einer geöffneten Seite Inhalt in einen Container einfügen und ihn schließen."},
+    "code": "If WebUI::OpenContainer(#ExampleContainer)\n  WebUI::Text(#ExampleContainerText, \"Container content\")\n  WebUI::CloseContainer()\nEndIf",
+    "constants": ["#ExampleContainer", "#ExampleContainerText"]
+  },
+  "OpenGrid": {
+    "context": {"en": "Inside an open page, create a grid and close it after its contents.", "de": "Innerhalb einer geöffneten Seite ein Grid erstellen und es nach seinem Inhalt schließen."},
+    "code": "If WebUI::OpenGrid(#ExampleGrid, 240, 2, 12)\n  WebUI::Text(#ExampleGridFirst, \"First\")\n  WebUI::Text(#ExampleGridSecond, \"Second\")\n  WebUI::CloseGrid()\nEndIf",
+    "constants": ["#ExampleGrid", "#ExampleGridFirst", "#ExampleGridSecond"]
+  },
+  "OpenField": {
+    "context": {"en": "Inside an open page, create a labeled field and close it after the control.", "de": "Innerhalb einer geöffneten Seite ein beschriftetes Feld erstellen und es nach dem Steuerelement schließen."},
+    "code": "If WebUI::OpenField(#ExampleField, \"Name\")\n  WebUI::Input(#ExampleFieldInput, \"\")\n  WebUI::CloseField()\nEndIf",
+    "constants": ["#ExampleField", "#ExampleFieldInput"]
+  },
+  "Input": {
+    "context": {"en": "Inside an open page, create an input and read its text.", "de": "Innerhalb einer geöffneten Seite ein Eingabefeld erstellen und seinen Text lesen."},
+    "code": "WebUI::Input(#ExampleInput, \"\", \"Name\")\nName$ = WebUI::GetText(#ExampleInput)",
+    "constants": ["#ExampleInput"]
+  },
+  "ComboBox": {
+    "context": {"en": "Inside an open page, add options and select the first item.", "de": "Innerhalb einer geöffneten Seite Optionen hinzufügen und den ersten Eintrag auswählen."},
+    "code": "WebUI::ComboBox(#ExampleComboBox)\nWebUI::AddItem(#ExampleComboBox, \"First\")\nWebUI::AddItem(#ExampleComboBox, \"Second\")\nWebUI::SetState(#ExampleComboBox, 0)\nSelected = WebUI::GetState(#ExampleComboBox)",
+    "constants": ["#ExampleComboBox"]
+  },
+  "List": {
+    "context": {"en": "Inside an open page, add tappable entries and count them.", "de": "Innerhalb einer geöffneten Seite antippbare Einträge hinzufügen und zählen."},
+    "code": "WebUI::List(#ExampleList)\nWebUI::AddItem(#ExampleList, \"First\", -1, WebUI::#Tappable)\nWebUI::AddItem(#ExampleList, \"Second\", -1, WebUI::#Tappable)\nItemCount = WebUI::CountItems(#ExampleList)",
+    "constants": ["#ExampleList"]
+  },
+  "TimePicker": {
+    "context": {"en": "Inside an open page, set a time in seconds after midnight.", "de": "Innerhalb einer geöffneten Seite eine Uhrzeit in Sekunden seit Mitternacht setzen."},
+    "code": "WebUI::TimePicker(#ExampleTimePicker, 9 * 3600)\nTimeValue = WebUI::GetState(#ExampleTimePicker)",
+    "constants": ["#ExampleTimePicker"]
+  },
+  "SpinBox": {
+    "context": {"en": "Inside an open page, create a numeric control and set its value.", "de": "Innerhalb einer geöffneten Seite ein Zahlenfeld erstellen und seinen Wert setzen."},
+    "code": "WebUI::SpinBox(#ExampleSpinBox, 0, 10, 1)\nWebUI::SetState(#ExampleSpinBox, 5)",
+    "constants": ["#ExampleSpinBox"]
+  },
+  "PaletteGadget": {
+    "context": {"en": "Inside an open page, create a palette and read its color.", "de": "Innerhalb einer geöffneten Seite eine Farbpalette erstellen und ihre Farbe lesen."},
+    "code": "WebUI::PaletteGadget(#ExamplePalette, RGB(40, 100, 180))\nColor = WebUI::GetState(#ExamplePalette)",
+    "constants": ["#ExamplePalette"]
+  },
+  "OpenDialog": {
+    "context": {"en": "Define a dialog and show it after starting the page.", "de": "Einen Dialog definieren und nach dem Start der Seite anzeigen."},
+    "code": "If WebUI::OpenDialog(#ExampleDialog, \"Details\")\n  WebUI::Text(#ExampleDialogText, \"Dialog content\")\n  WebUI::CloseDialog()\nEndIf",
+    "afterStart": "WebUI::ShowDialog(#ExampleDialog)",
+    "constants": ["#ExampleDialog", "#ExampleDialogText"]
+  },
+  "OpenNavBar": {
+    "context": {"en": "Inside an open page, add a page link to the navigation bar.", "de": "Innerhalb einer geöffneten Seite einen Seitenlink zur Navigationsleiste hinzufügen."},
+    "code": "If WebUI::OpenNavBar(#ExampleNavBar)\n  WebUI::AddMenuItem(#ExampleNavItem, #ExamplePage, \"Home\")\n  WebUI::CloseNavBar()\nEndIf",
+    "constants": ["#ExampleNavBar", "#ExampleNavItem"]
+  },
+  "OpenMenu": {
+    "context": {"en": "Inside an open page, define an action menu and assign it to a button.", "de": "Innerhalb einer geöffneten Seite ein Aktionsmenü definieren und einer Schaltfläche zuweisen."},
+    "code": "If WebUI::OpenMenu(#ExampleMenu, WebUI::#ActionMenu)\n  WebUI::AddMenuItem(#ExampleMenuItem, WebUI::#None, \"Edit\")\n  WebUI::CloseMenu()\n  WebUI::Button(#ExampleMenuButton, \"Actions\")\n  WebUI::SetMenu(#ExampleMenuButton, #ExampleMenu)\nEndIf",
+    "constants": ["#ExampleMenu", "#ExampleMenuItem", "#ExampleMenuButton"]
+  },
+  "Notification": {
+    "context": {"en": "Show a confirmation after the page starts.", "de": "Nach dem Start der Seite eine Bestätigung anzeigen."},
+    "code": "WebUI::Text(#ExampleNotificationText, \"The notification appears after startup.\")",
+    "afterStart": "WebUI::Notification(\"Saved\", WebUI::#Success, 2000)",
+    "constants": ["#ExampleNotificationText"]
+  },
+  "SetTheme": {
+    "context": {"en": "Inside an open page, create and activate a reusable theme.", "de": "Innerhalb einer geöffneten Seite ein wiederverwendbares Theme erstellen und aktivieren."},
+    "code": "If WebUI::CreateTheme(#ExampleTheme, RGB(40, 100, 180))\n  WebUI::SetTheme(#ExampleTheme)\nEndIf",
+    "constants": ["#ExampleTheme"]
+  },
+  "Image": {
+    "context": {"en": "Create a native SpiderBasic image resource and display it as a WebUI component.", "de": "Eine native SpiderBasic-Bildressource erstellen und als WebUI-Komponente anzeigen."},
+    "code": "ImageResource = CreateImage(#PB_Any, 48, 32, 32, RGB(245, 245, 245))\nIf IsImage(ImageResource) And StartDrawing(ImageOutput(ImageResource))\n  Box(0, 0, 48, 32, RGB(40, 100, 180))\n  StopDrawing()\n  WebUI::Image(#ExampleImage, ImageID(ImageResource))\nEndIf",
+    "constants": ["#ExampleImage"]
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline developer guide and API reference for WebUI 1.0.1 and SpiderBasic 4.00.">
+  <title>WebUI::GetState() — WebUI 1.0.1</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.1</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/commands/getstate.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      <p class="sidebar-label">Gadget State, Text and Lifecycle</p><a href="../chapters/gadget-state-text-and-lifecycle.html">Chapter overview</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/freeelement.html">FreeElement()</a><a class="sidebar-command active" href="../commands/getstate.html" aria-current="page">GetState()</a><a class="sidebar-command" href="../commands/gettext.html">GetText()</a><a class="sidebar-command" href="../commands/gettooltip.html">GetToolTip()</a><a class="sidebar-command" href="../commands/setstate.html">SetState()</a><a class="sidebar-command" href="../commands/settext.html">SetText()</a><a class="sidebar-command" href="../commands/settooltip.html">SetToolTip()</a></div><hr>
+      <a href="../chapters/index.html">Command chapters</a>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Alphabetical constant index</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, flags…" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No API entries match this search.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Command chapters</a><span aria-hidden="true">/</span><a href="../chapters/gadget-state-text-and-lifecycle.html">Gadget State, Text and Lifecycle</a></nav><header class="page-heading"><p class="eyebrow">Gadget State, Text and Lifecycle</p><h1>WebUI::GetState()</h1><p>Get the state of a supported gadget</p></header><nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#signature">Declaration</a></li><li><a href="#parameters">Parameters</a></li><li><a href="#compatibility">Supported components and values</a></li><li><a href="#return">Return value</a></li><li><a href="#related">Related information</a></li></ol></nav><section class="command-section" id="signature"><h2>Declaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">WebUI::GetState(Gadget.i)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameters</h2><table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Gadget.i</code></td><td>Integer</td><td><code></code></td><td>ID of a supported existing component in the table below.</td></tr></tbody></table></section><section class="command-section" id="compatibility"><h2>Supported components and values</h2><h3>Supported components</h3><p>SetState() does not explicitly post an event. Native controls delegate to MobileUI; their event behavior depends on the native control. User interactions can produce mobile events.</p><table><thead><tr><th>Component</th><th>State</th><th>Initial state</th></tr></thead><tbody><tr><td>Chart</td><td>Selected item index or #None.</td><td>#None.</td></tr><tr><td>Timetable</td><td>Reference weekday, 1–7.</td><td>1 (Monday).</td></tr><tr><td>Calendar</td><td>Reference date; month view returns the first day of its month.</td><td>Today; GetState() returns the month&#x27;s first day in month view.</td></tr><tr><td>DatePicker</td><td>Selected date or #None.</td><td>DateValue from creation; default #None.</td></tr><tr><td>Table</td><td>Selected row or column index, or #None.</td><td>#None.</td></tr><tr><td>TabBar</td><td>Selected zero-based tab index, or #None if empty.</td><td>#None without tabs; first tab (0) once available.</td></tr><tr><td>Accordion</td><td>Open/closed state.</td><td>#False unless #Expanded is supplied.</td></tr><tr><td>PaletteGadget</td><td>Current RGB color or #Auto.</td><td>Color from creation.</td></tr><tr><td>ComboBox</td><td>Selected zero-based item index or #None.</td><td>#None.</td></tr><tr><td>TimePicker</td><td>Seconds since midnight or #None.</td><td>TimeValue from creation; default 0 (midnight).</td></tr><tr><td>SpinBox</td><td>Current numeric value.</td><td>Minimum from creation.</td></tr><tr><td>Switch / CheckBox / Option</td><td>Native control state.</td><td>Native MobileUI default.</td></tr><tr><td>WebImage</td><td>Registered WebUI web image ID or #None.</td><td>Registered WebImage resource ID from creation; #None after clearing.</td></tr><tr><td>Icon</td><td>Assigned registered icon ID or #None.</td><td>IconID from creation.</td></tr><tr><td>List</td><td>Native list state.</td><td>Native MobileUI default.</td></tr><tr><td>TrackBar / ProgressBar</td><td>Native control state.</td><td>Native MobileUI default.</td></tr><tr><td>Message</td><td>Requester response; #None before a response.</td><td>#None until a response.</td></tr></tbody></table></section><section class="command-section" id="return"><h2>Return value</h2><p><code>Integer</code> — The component state shown below; 0 and negative sentinel values can be valid. Unsupported or unknown components return #Error.</p></section><section class="command-section" id="related"><h2>Related information</h2><ul><li><a href="../chapters/gadget-state-text-and-lifecycle.html">Gadget State, Text and Lifecycle</a></li><li><a href="../index.html#state-events">Related guide</a></li><li><a href="index.html#all-commands">Alphabetical command index</a></li></ul></section><nav class="page-navigation" aria-label="Command navigation"><a rel="prev" href="freeelement.html">← Previous command: FreeElement()</a><a rel="next" href="gettext.html">Next command: GetText() →</a></nav>
+      <footer class="footer"><p>The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data.</p><p>WebUI 1.0.1 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline developer guide and API reference for WebUI 1.0.1 and SpiderBasic 4.00.">
+  <title>WebUI::TrackBar() — WebUI 1.0.1</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.1</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/commands/trackbar.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      <p class="sidebar-label">Basic Controls</p><a href="../chapters/basic-controls.html">Chapter overview</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/button.html">Button()</a><a class="sidebar-command" href="../commands/checkbox.html">CheckBox()</a><a class="sidebar-command" href="../commands/combobox.html">ComboBox()</a><a class="sidebar-command" href="../commands/datepicker.html">DatePicker()</a><a class="sidebar-command" href="../commands/editor.html">Editor()</a><a class="sidebar-command" href="../commands/filepicker.html">FilePicker()</a><a class="sidebar-command" href="../commands/input.html">Input()</a><a class="sidebar-command" href="../commands/option.html">Option()</a><a class="sidebar-command" href="../commands/progressbar.html">ProgressBar()</a><a class="sidebar-command" href="../commands/spinbox.html">SpinBox()</a><a class="sidebar-command" href="../commands/switch.html">Switch()</a><a class="sidebar-command" href="../commands/text.html">Text()</a><a class="sidebar-command" href="../commands/timepicker.html">TimePicker()</a><a class="sidebar-command active" href="../commands/trackbar.html" aria-current="page">TrackBar()</a></div><hr>
+      <a href="../chapters/index.html">Command chapters</a>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Alphabetical constant index</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, flags…" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No API entries match this search.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Command chapters</a><span aria-hidden="true">/</span><a href="../chapters/basic-controls.html">Basic Controls</a></nav><header class="page-heading"><p class="eyebrow">Basic Controls</p><h1>WebUI::TrackBar()</h1><p>Create a slider</p></header><nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#signature">Declaration</a></li><li><a href="#parameters">Parameters</a></li><li><a href="#flags">Flags</a></li><li><a href="#return">Return value</a></li><li><a href="#example">Example</a></li><li><a href="#related">Related information</a></li></ol></nav><section class="command-section" id="signature"><h2>Declaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">WebUI::TrackBar(Gadget.i, Minimum.i, Maximum.i, StepValue.i, Flags.i = 0)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameters</h2><table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Gadget.i</code></td><td>Integer</td><td><code></code></td><td>New unused nonnegative gadget ID, including 0, or #PB_Any for automatic allocation.</td></tr><tr><td><code>Minimum.i</code></td><td>Integer</td><td><code></code></td><td>Inclusive lower bound; must be less than Maximum.</td></tr><tr><td><code>Maximum.i</code></td><td>Integer</td><td><code></code></td><td>Upper bound; must be greater than Minimum.</td></tr><tr><td><code>StepValue.i</code></td><td>Integer</td><td><code></code></td><td>Positive increment.</td></tr><tr><td><code>Flags.i</code></td><td>Integer</td><td><code>0</code></td><td>The flags listed below.</td></tr></tbody></table></section><section class="command-section" id="flags"><h2>Flags</h2><h3>Supported flags</h3><p>0 uses the default position without a shadow. Positions are mutually exclusive.</p><table><thead><tr><th>Flag</th><th>Origin</th><th>Effect</th></tr></thead><tbody><tr><td><a href="index.html#const-left"><code>#Left</code></a></td><td>Native</td><td>Place the element on the left.</td></tr><tr><td><a href="index.html#const-center"><code>#Center</code></a></td><td>Native</td><td>Place the element in the center.</td></tr><tr><td><a href="index.html#const-right"><code>#Right</code></a></td><td>Native</td><td>Place the element on the right.</td></tr><tr><td><a href="index.html#const-shadow"><code>#Shadow</code></a></td><td>WebUI</td><td>Enable a shadow</td></tr></tbody></table></section><section class="command-section" id="return"><h2>Return value</h2><p><code>Integer</code> — The gadget ID, including for an explicit ID; 0 on failure. A successful explicit ID 0 cannot be distinguished from failure by the return value alone.</p></section><section class="command-section" id="example"><h2>Example</h2><p>Create a slider and set its value.</p><p class="muted">Save this complete source beside WebUI.sbi and run it from the SpiderBasic IDE.</p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">XIncludeFile &quot;WebUI.sbi&quot;
+
+Enumeration
+  #ExamplePage
+  #ExampleTrackBar
+EndEnumeration
+
+If WebUI::OpenPage(#ExamplePage, &quot;WebUI Component Example&quot;)
+  WebUI::TrackBar(#ExampleTrackBar, 0, 100, 1)
+  WebUI::SetState(#ExampleTrackBar, 50)
+  WebUI::ClosePage()
+  WebUI::Start(#ExamplePage)
+EndIf</code></pre></div></section><section class="command-section" id="related"><h2>Related information</h2><ul><li><a href="../chapters/basic-controls.html">Basic Controls</a></li><li><a href="../index.html#state-events">Related guide</a></li><li><a href="index.html#all-commands">Alphabetical command index</a></li></ul></section><nav class="page-navigation" aria-label="Command navigation"><a rel="prev" href="timepicker.html">← Previous command: TimePicker()</a><span></span></nav>
+      <footer class="footer"><p>The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data.</p><p>WebUI 1.0.1 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

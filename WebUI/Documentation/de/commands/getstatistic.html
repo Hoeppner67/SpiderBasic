@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline-Entwicklerhandbuch und API-Referenz für WebUI 1.0.1 und SpiderBasic 4.00.">
+  <title>WebUI::GetStatistic() — WebUI 1.0.1</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.1</small></span></a>
+    <nav class="topnav" aria-label="Hauptnavigation"><a class="" href="../index.html">Übersicht</a><a class="" href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Befehlskapitel</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/commands/getstatistic.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p>
+      <a class="" href="../index.html">Übersicht</a><a class="" href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Befehlskapitel</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a>
+      <hr>
+      <p class="sidebar-label">Diagramme</p><a href="../chapters/charts.html">Kapitelübersicht</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/addseries.html">AddSeries()</a><a class="sidebar-command" href="../commands/chart.html">Chart()</a><a class="sidebar-command" href="../commands/clearseries.html">ClearSeries()</a><a class="sidebar-command" href="../commands/countseries.html">CountSeries()</a><a class="sidebar-command active" href="../commands/getstatistic.html" aria-current="page">GetStatistic()</a><a class="sidebar-command" href="../commands/removeseries.html">RemoveSeries()</a></div><hr>
+      <a href="../chapters/index.html">Befehlskapitel</a>
+      <a href="../commands/index.html#all-commands">Alphabetischer Befehlsindex</a>
+      <a href="../commands/index.html#all-constants">Alphabetischer Konstantenindex</a>
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen, Signaturen, Flags suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine API-Einträge passen zu dieser Suche.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Befehlskapitel</a><span aria-hidden="true">/</span><a href="../chapters/charts.html">Diagramme</a></nav><header class="page-heading"><p class="eyebrow">Diagramme</p><h1>WebUI::GetStatistic()</h1><p>Berechnet eine Diagrammstatistik.</p></header><nav class="command-toc" aria-label="Auf dieser Seite"><strong>Auf dieser Seite</strong><ol><li><a href="#signature">Deklaration</a></li><li><a href="#parameters">Parameter</a></li><li><a href="#flags">Flags</a></li><li><a href="#return">Rückgabewert</a></li><li><a href="#related">Weiterführende Informationen</a></li></ol></nav><section class="command-section" id="signature"><h2>Deklaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">WebUI::GetStatistic(Gadget.i, Statistic.i, Series.i = #All, Flags.i = 0)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameter</h2><table><thead><tr><th>Parameter</th><th>Typ</th><th>Standard</th><th>Bedeutung</th></tr></thead><tbody><tr><td><code>Gadget.i</code></td><td>Integer</td><td><code></code></td><td>ID eines vorhandenen Diagramms.</td></tr><tr><td><code>Statistic.i</code></td><td>Integer</td><td><code></code></td><td>#Count, #Sum, #Minimum, #Maximum, #Average, #Median, #Range, #Change, #PercentChange, #Variance oder #StandardDeviation.</td></tr><tr><td><code>Series.i</code></td><td>Integer</td><td><code>#All</code></td><td>Vorhandener nullbasierter Reihenindex einschließlich 0 oder #All für alle Reihen.</td></tr><tr><td><code>Flags.i</code></td><td>Integer</td><td><code>0</code></td><td>Die unten aufgeführten Berechnungsoptionen.</td></tr></tbody></table></section><section class="command-section" id="flags"><h2>Flags</h2><h3>Unterstützte Flags</h3><p>Berechnungsflags, keine Erstellungsflags. 0 berücksichtigt geeignete Daten ohne Sichtbarkeitsfilter und verwendet Populationsvarianz/-abweichung. Beide Flags sind kombinierbar; #Sample wirkt auf Varianz und Standardabweichung.</p><table><thead><tr><th>Flag</th><th>Herkunft</th><th>Wirkung</th></tr></thead><tbody><tr><td><a href="index.html#const-visibleonly"><code>#VisibleOnly</code></a></td><td>WebUI</td><td>Nur im Diagramm sichtbare Werte berechnen.</td></tr><tr><td><a href="index.html#const-sample"><code>#Sample</code></a></td><td>WebUI</td><td>Stichprobenvarianz und -standardabweichung berechnen.</td></tr></tbody></table></section><section class="command-section" id="return"><h2>Rückgabewert</h2><p><code>Double</code> — Der angeforderte Double-Wert, einschließlich gültiger Null- und negativer Werte; NaN bei ungültigen Argumenten oder nicht verfügbarem Ergebnis. Mit IsNaN() prüfen.</p></section><section class="command-section" id="related"><h2>Weiterführende Informationen</h2><ul><li><a href="../chapters/charts.html">Diagramme</a></li><li><a href="../index.html#functional-attributes">Weiterführender Handbuchabschnitt</a></li><li><a href="index.html#all-commands">Alphabetischer Befehlsindex</a></li></ul></section><nav class="page-navigation" aria-label="Befehlsnavigation"><a rel="prev" href="countseries.html">← Vorheriger Befehl: CountSeries()</a><a rel="next" href="removeseries.html">Nächster Befehl: RemoveSeries() →</a></nav>
+      <footer class="footer"><p>Die HTML-Referenz verwendet ausschließlich relative lokale Ressourcen und kann direkt über Documentation/index.html geöffnet werden. Sie lädt keine Skripte, Schriften, Bilder oder Daten aus dem Internet.</p><p>WebUI 1.0.1 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline developer guide and API reference for WebUI 1.0.1 and SpiderBasic 4.00.">
+  <title>WebUI::SetItemText() — WebUI 1.0.1</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.1</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/commands/setitemtext.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      <p class="sidebar-label">Lists and Shared Item Management</p><a href="../chapters/lists-and-shared-item-management.html">Chapter overview</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/additem.html">AddItem()</a><a class="sidebar-command" href="../commands/clearitems.html">ClearItems()</a><a class="sidebar-command" href="../commands/closelistitem.html">CloseListItem()</a><a class="sidebar-command" href="../commands/countitems.html">CountItems()</a><a class="sidebar-command" href="../commands/getitemattribute.html">GetItemAttribute()</a><a class="sidebar-command" href="../commands/getitemattributedouble.html">GetItemAttributeDouble()</a><a class="sidebar-command" href="../commands/getitemtext.html">GetItemText()</a><a class="sidebar-command" href="../commands/list.html">List()</a><a class="sidebar-command" href="../commands/openlistitem.html">OpenListItem()</a><a class="sidebar-command" href="../commands/removeitem.html">RemoveItem()</a><a class="sidebar-command" href="../commands/setitemattribute.html">SetItemAttribute()</a><a class="sidebar-command" href="../commands/setitemattributedouble.html">SetItemAttributeDouble()</a><a class="sidebar-command active" href="../commands/setitemtext.html" aria-current="page">SetItemText()</a></div><hr>
+      <a href="../chapters/index.html">Command chapters</a>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Alphabetical constant index</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, flags…" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No API entries match this search.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Command chapters</a><span aria-hidden="true">/</span><a href="../chapters/lists-and-shared-item-management.html">Lists and Shared Item Management</a></nav><header class="page-heading"><p class="eyebrow">Lists and Shared Item Management</p><h1>WebUI::SetItemText()</h1><p>Set item text</p></header><nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#signature">Declaration</a></li><li><a href="#parameters">Parameters</a></li><li><a href="#compatibility">Supported components and values</a></li><li><a href="#return">Return value</a></li><li><a href="#related">Related information</a></li></ol></nav><section class="command-section" id="signature"><h2>Declaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">WebUI::SetItemText(Gadget.i, Item.i, Text$, Column.i = 0)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameters</h2><table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Gadget.i</code></td><td>Integer</td><td><code></code></td><td>ID of a supported existing component in the table below.</td></tr><tr><td><code>Item.i</code></td><td>Integer</td><td><code></code></td><td>Existing zero-based item or table-row index, including 0.</td></tr><tr><td><code>Text$</code></td><td>String</td><td><code></code></td><td>Replacement text for the specified item or cell.</td></tr><tr><td><code>Column.i</code></td><td>Integer</td><td><code>0</code></td><td>Zero-based table column index; for other components this must be 0.</td></tr></tbody></table></section><section class="command-section" id="compatibility"><h2>Supported components and values</h2><h3>Supported components</h3><table><thead><tr><th>Component</th><th>Indices</th></tr></thead><tbody><tr><td>Table</td><td>Existing zero-based row and column; column 0 is valid.</td></tr><tr><td>Chart / Timetable / Calendar / ComboBox</td><td>Existing zero-based item index; Column must be 0. DatePicker events are not supported.</td></tr></tbody></table></section><section class="command-section" id="return"><h2>Return value</h2><p><code>None</code> — No return value.</p></section><section class="command-section" id="related"><h2>Related information</h2><ul><li><a href="../chapters/lists-and-shared-item-management.html">Lists and Shared Item Management</a></li><li><a href="../index.html#state-events">Related guide</a></li><li><a href="index.html#all-commands">Alphabetical command index</a></li></ul></section><nav class="page-navigation" aria-label="Command navigation"><a rel="prev" href="setitemattributedouble.html">← Previous command: SetItemAttributeDouble()</a><span></span></nav>
+      <footer class="footer"><p>The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data.</p><p>WebUI 1.0.1 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

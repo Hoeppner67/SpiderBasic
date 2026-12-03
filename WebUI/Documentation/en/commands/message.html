@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline developer guide and API reference for WebUI 1.0.1 and SpiderBasic 4.00.">
+  <title>WebUI::Message() — WebUI 1.0.1</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.1</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/commands/message.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      <p class="sidebar-label">Dialogs and Notifications</p><a href="../chapters/dialogs-and-notifications.html">Chapter overview</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/closedialog.html">CloseDialog()</a><a class="sidebar-command" href="../commands/hidedialog.html">HideDialog()</a><a class="sidebar-command active" href="../commands/message.html" aria-current="page">Message()</a><a class="sidebar-command" href="../commands/notification.html">Notification()</a><a class="sidebar-command" href="../commands/opendialog.html">OpenDialog()</a><a class="sidebar-command" href="../commands/showdialog.html">ShowDialog()</a></div><hr>
+      <a href="../chapters/index.html">Command chapters</a>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Alphabetical constant index</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, flags…" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No API entries match this search.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Command chapters</a><span aria-hidden="true">/</span><a href="../chapters/dialogs-and-notifications.html">Dialogs and Notifications</a></nav><header class="page-heading"><p class="eyebrow">Dialogs and Notifications</p><h1>WebUI::Message()</h1><p>Create and show an asynchronous requester</p></header><nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#signature">Declaration</a></li><li><a href="#parameters">Parameters</a></li><li><a href="#flags">Flags</a></li><li><a href="#return">Return value</a></li><li><a href="#related">Related information</a></li></ol></nav><section class="command-section" id="signature"><h2>Declaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">WebUI::Message(Gadget.i, Title$, Text$, Flags.i = 0)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameters</h2><table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Gadget.i</code></td><td>Integer</td><td><code></code></td><td>New unused nonnegative requester ID, including 0, or #PB_Any to allocate from the requester ID sequence starting at 1000000000.</td></tr><tr><td><code>Title$</code></td><td>String</td><td><code></code></td><td>Visible requester title or message text.</td></tr><tr><td><code>Text$</code></td><td>String</td><td><code></code></td><td>Visible requester title or message text.</td></tr><tr><td><code>Flags.i</code></td><td>Integer</td><td><code>0</code></td><td>The flags listed below.</td></tr></tbody></table></section><section class="command-section" id="flags"><h2>Flags</h2><h3>Supported flags</h3><p>0 selects a modal message with an OK button and the default type. Choose at most one presentation, button set and message type; #Closable and #Shadow are independent.</p><table><thead><tr><th>Flag</th><th>Origin</th><th>Effect</th></tr></thead><tbody><tr><td><a href="index.html#const-modal"><code>#Modal</code></a></td><td>WebUI</td><td>Use modal dialog presentation</td></tr><tr><td><a href="index.html#const-popup"><code>#Popup</code></a></td><td>WebUI</td><td>Use popup presentation for supported components</td></tr><tr><td><a href="index.html#const-inline"><code>#Inline</code></a></td><td>WebUI</td><td>Use embedded dialog presentation</td></tr><tr><td><a href="index.html#const-closable"><code>#Closable</code></a></td><td>WebUI</td><td>Enable dialog dismissal</td></tr><tr><td><a href="index.html#const-shadow"><code>#Shadow</code></a></td><td>WebUI</td><td>Enable a shadow</td></tr><tr><td><a href="index.html#const-ok"><code>#OK</code></a></td><td>Native</td><td>Show an OK button</td></tr><tr><td><a href="index.html#const-yesno"><code>#YesNo</code></a></td><td>Native</td><td>Show Yes and No buttons</td></tr><tr><td><a href="index.html#const-okcancel"><code>#OKCancel</code></a></td><td>WebUI</td><td>Show OK and Cancel buttons</td></tr><tr><td><a href="index.html#const-yesnocancel"><code>#YesNoCancel</code></a></td><td>WebUI</td><td>Show Yes, No and Cancel buttons</td></tr><tr><td><a href="index.html#const-info"><code>#Info</code></a></td><td>WebUI</td><td>Information message type</td></tr><tr><td><a href="index.html#const-success"><code>#Success</code></a></td><td>WebUI</td><td>Success message type</td></tr><tr><td><a href="index.html#const-warning"><code>#Warning</code></a></td><td>WebUI</td><td>Warning message type</td></tr><tr><td><a href="index.html#const-errormessage"><code>#ErrorMessage</code></a></td><td>WebUI</td><td>Error message type</td></tr><tr><td><a href="index.html#const-question"><code>#Question</code></a></td><td>WebUI</td><td>Question message type</td></tr></tbody></table></section><section class="command-section" id="return"><h2>Return value</h2><p><code>Integer</code> — The allocated requester ID for #PB_Any, 1 for an explicit ID, or 0 on failure. The requester is asynchronous; use GetState() to read its response.</p></section><section class="command-section" id="related"><h2>Related information</h2><ul><li><a href="../chapters/dialogs-and-notifications.html">Dialogs and Notifications</a></li><li><a href="../index.html#flags-and-events">Related guide</a></li><li><a href="index.html#all-commands">Alphabetical command index</a></li></ul></section><nav class="page-navigation" aria-label="Command navigation"><a rel="prev" href="hidedialog.html">← Previous command: HideDialog()</a><a rel="next" href="notification.html">Next command: Notification() →</a></nav>
+      <footer class="footer"><p>The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data.</p><p>WebUI 1.0.1 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

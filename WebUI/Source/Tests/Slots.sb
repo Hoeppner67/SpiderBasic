@@ -1,0 +1,123 @@
+﻿XIncludeFile "..\..\WebUI.sbi"
+
+Global Errors.i
+Global ButtonEvents.i
+
+Procedure SlotEvents()
+  Select EventMobile()
+    Case 900
+      Protected I.i
+      For I = 1 To 50
+        WebUI::SetColor(203, WebUI::#BorderColor, RGB(I, 60, 60))
+        WebUI::ResetColor(203, WebUI::#BorderColor)
+        WebUI::SetTheme(1)
+        WebUI::SetTheme(WebUI::#Theme_Default)
+      Next
+      SetMobileText(902, "Theme-Wechsel: 100")
+    Case 901
+      If Not WebUI::FreeElement(200) Or Not WebUI::FreeElement(201) Or Not WebUI::FreeElement(202)
+        Errors + 1
+      EndIf
+      SetMobileText(902, "Freigabe: " + Str(Errors) + " Fehler")
+    Case 203, 204, 205, 206, 207
+      SetMobileText(903, "Ereignis: " + Str(EventMobile()) + " Typ " + Str(EventType()))
+    Case 904
+      If Not WebUI::FreeElement(700)
+        Errors + 1
+      EndIf
+      WebUI::ShowPage(1)
+    Case 905
+      WebUI::GoBack()
+    Case 906
+      WebUI::ShowPage(1)
+    Case 200
+      ButtonEvents + 1
+      SetMobileText(903, "Button-Ereignisse: " + Str(ButtonEvents))
+    Case 907
+      SetMobileText(200, "Neuer Buttontext")
+    Case 908
+      DisableMobile(200, #True)
+    Case 909
+      DisableMobile(200, #False)
+    Case 910
+      WebUI::ShowPage(1)
+      WebUI::ShowPage(0)
+    Case 702
+      SetMobileText(903, "Natives Zurück-Ereignis")
+  EndSelect
+EndProcedure
+
+WebUI::CreateTheme(1, RGB(64, 126, 1))
+If WebUI::OpenPage(0, "Native Slot-Tests")
+  TextMobile(#PB_Any, "Native Referenz")
+  ContainerMobile(#PB_Any, #PB_Mobile_Row)
+    ButtonMobile(100, "Native links", #PB_Mobile_Left)
+    ButtonMobile(101, "Native Mitte", #PB_Mobile_Center)
+    ButtonMobile(102, "Native rechts", #PB_Mobile_Right)
+  CloseMobileContainer()
+
+  TextMobile(#PB_Any, "WebUI")
+  ContainerMobile(#PB_Any, #PB_Mobile_Row)
+    ButtonMobile(103, "Native vor WebUI", #PB_Mobile_Left)
+    WebUI::Button(200, "WebUI links", WebUI::#Left)
+    WebUI::Text(201, "WebUI Mitte", WebUI::#Center)
+    WebUI::Button(202, "WebUI rechts", WebUI::#Right)
+    ButtonMobile(104, "Native nach WebUI", #PB_Mobile_Left)
+  CloseMobileContainer()
+
+  ContainerMobile(#PB_Any, #PB_Mobile_Row)
+    WebUI::Input(203, "Beispiel", "Eingabe", WebUI::#Left)
+    WebUI::Switch(204, WebUI::#Center)
+    WebUI::CheckBox(205, "Prüfen", WebUI::#Right)
+  CloseMobileContainer()
+  ContainerMobile(#PB_Any, #PB_Mobile_Row)
+    WebUI::Option(206, "Erste", "slot-group", WebUI::#Left)
+    WebUI::Option(207, "Zweite", "slot-group", WebUI::#Right)
+  CloseMobileContainer()
+  ListMobile(150)
+  AddListMobileItem(150, "", #PB_Mobile_Container)
+    WebUI::Button(211, "Liste links", WebUI::#Left)
+    WebUI::Text(212, "Liste Mitte", WebUI::#Center)
+    WebUI::Button(213, "Liste rechts", WebUI::#Right)
+  CloseMobileContainer()
+
+  If WebUI::OpenContainer(#PB_Any)
+    If WebUI::OpenGrid(#PB_Any, 200, 2, 8)
+      ContainerMobile(#PB_Any, #PB_Mobile_Row)
+        WebUI::Button(208, "Verschachtelt links", WebUI::#Left)
+        WebUI::Text(209, "Mitte", WebUI::#Center)
+        WebUI::Button(210, "Rechts", WebUI::#Right)
+      CloseMobileContainer()
+      WebUI::CloseGrid()
+    EndIf
+    WebUI::CloseContainer()
+  EndIf
+
+  For I = 1 To 50
+    WebUI::Button(800, "Temporär", WebUI::#Left)
+    If Not IsMobile(800) Or Not WebUI::FreeElement(800) Or IsMobile(800)
+      Errors + 1
+    EndIf
+  Next
+  TextMobile(902, "Zyklen: " + Str(Errors) + " Fehler")
+  TextMobile(903, "Noch kein Ereignis")
+  ButtonMobile(900, "100 Theme-Wechsel")
+  ButtonMobile(901, "Slot-Elemente freigeben")
+  ButtonMobile(904, "Verstecktes Element freigeben")
+  ButtonMobile(906, "Testseite öffnen")
+  ButtonMobile(907, "Buttontext ändern")
+  ButtonMobile(908, "Button deaktivieren")
+  ButtonMobile(909, "Button aktivieren")
+  ButtonMobile(910, "Navigation: sofortige Zweitanfrage")
+  WebUI::ClosePage()
+EndIf
+If WebUI::OpenPage(1, "Versteckte Testseite")
+  WebUI::Button(700, "Verstecktes Element")
+  WebUI::Option(701, "Gleiche Gruppe auf Seite zwei", "slot-group")
+  WebUI::Button(702, "Native Zurück-Variante", WebUI::#BackButton)
+  TextMobile(#PB_Any, "Versteckte Seite geöffnet")
+  ButtonMobile(905, "Zurück")
+  WebUI::ClosePage()
+EndIf
+WebUI::Start(0)
+BindEvent(#PB_Event_Mobile, @SlotEvents())

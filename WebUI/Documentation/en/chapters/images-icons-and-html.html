@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline developer guide and API reference for WebUI 1.0.1 and SpiderBasic 4.00.">
+  <title>Images, Icons and HTML — WebUI 1.0.1</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.1</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/chapters/images-icons-and-html.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      <p class="sidebar-label">Images, Icons and HTML</p><a href="../chapters/images-icons-and-html.html">Chapter overview</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/geticon.html">GetIcon()</a><a class="sidebar-command" href="../commands/html.html">Html()</a><a class="sidebar-command" href="../commands/icon.html">Icon()</a><a class="sidebar-command" href="../commands/iconfont.html">IconFont()</a><a class="sidebar-command" href="../commands/iconsvg.html">IconSVG()</a><a class="sidebar-command" href="../commands/iswebimage.html">IsWebImage()</a><a class="sidebar-command" href="../commands/removewebimage.html">RemoveWebImage()</a><a class="sidebar-command" href="../commands/seticon.html">SetIcon()</a><a class="sidebar-command" href="../commands/seticoncolor.html">SetIconColor()</a><a class="sidebar-command" href="../commands/usewebimage.html">UseWebImage()</a><a class="sidebar-command" href="../commands/webimage.html">WebImage()</a></div><hr>
+      <a href="../chapters/index.html">Command chapters</a>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Alphabetical constant index</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, flags…" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No API entries match this search.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="index.html">Command chapters</a><span aria-hidden="true">/</span><span aria-current="page">Images, Icons and HTML</span></nav><header class="page-heading"><p class="eyebrow">COMMAND CHAPTER</p><h1>Images, Icons and HTML</h1><p>Display native images, register and use icons, and insert trusted HTML.</p></header><section class="content-section" id="commands"><h2>Commands in this chapter</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Summary</th><th>Example</th></tr></thead><tbody><tr><td><a href="../commands/geticon.html"><code>WebUI::GetIcon()</code></a></td><td>Get a gadget icon</td><td>—</td></tr><tr><td><a href="../commands/html.html"><code>WebUI::Html()</code></a></td><td>Insert HTML</td><td>—</td></tr><tr><td><a href="../commands/icon.html"><code>WebUI::Icon()</code></a></td><td>Create a standalone icon</td><td>—</td></tr><tr><td><a href="../commands/iconfont.html"><code>WebUI::IconFont()</code></a></td><td>Register a font glyph</td><td>—</td></tr><tr><td><a href="../commands/iconsvg.html"><code>WebUI::IconSVG()</code></a></td><td>Register an SVG icon</td><td>—</td></tr><tr><td><a href="../commands/iswebimage.html"><code>WebUI::IsWebImage()</code></a></td><td>Check a web image resource</td><td><a href="../commands/iswebimage.html#example">Open example</a></td></tr><tr><td><a href="../commands/removewebimage.html"><code>WebUI::RemoveWebImage()</code></a></td><td>Remove a web image resource</td><td><a href="../commands/removewebimage.html#example">Open example</a></td></tr><tr><td><a href="../commands/seticon.html"><code>WebUI::SetIcon()</code></a></td><td>Set a gadget icon</td><td>—</td></tr><tr><td><a href="../commands/seticoncolor.html"><code>WebUI::SetIconColor()</code></a></td><td>Set an icon color</td><td>—</td></tr><tr><td><a href="../commands/usewebimage.html"><code>WebUI::UseWebImage()</code></a></td><td>Register a web image resource</td><td><a href="../commands/usewebimage.html#example">Open example</a></td></tr><tr><td><a href="../commands/webimage.html"><code>WebUI::WebImage()</code></a></td><td>Create a web image gadget</td><td><a href="../commands/webimage.html#example">Open example</a></td></tr></tbody></table></div></section><section class="content-section" id="further-information"><h2>Further information</h2><p><a href="../index.html#themes-css">Read the related guide</a> · <a href="../commands/index.html#group-images-icons-and-html">See the API catalog</a></p></section>
+      <footer class="footer"><p>The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data.</p><p>WebUI 1.0.1 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

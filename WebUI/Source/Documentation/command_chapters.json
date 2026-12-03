@@ -1,0 +1,82 @@
+{
+  "Responsive Tables": {
+    "en": "Create responsive tables, define their columns and manage row selection and cell content.",
+    "de": "Erstelle responsive Tabellen, definiere Spalten und verwalte Zeilenauswahl sowie Zellinhalte.",
+    "guide": "functional-attributes"
+  },
+  "Lists and Shared Item Management": {
+    "en": "Build native lists and choice controls, then use the shared item interface where supported.",
+    "de": "Erstelle native Listen und Auswahlfelder und verwende die gemeinsame Eintragsverwaltung, wo unterstützt.",
+    "guide": "state-events"
+  },
+  "Menus and Navigation Bars": {
+    "en": "Create page navigation menus and assign action menus to controls.",
+    "de": "Erstelle Seitennavigationsmenüs und weise Steuerelementen Aktionsmenüs zu.",
+    "guide": "lifecycle"
+  },
+  "Charts": {
+    "en": "Configure chart series and data points, then query calculated statistics.",
+    "de": "Konfiguriere Diagrammreihen und Datenpunkte und frage berechnete Statistiken ab.",
+    "guide": "functional-attributes"
+  },
+  "Timetables": {
+    "en": "Define non-overlapping time slots and place entries on weekdays and plans.",
+    "de": "Definiere überlappungsfreie Zeitfenster und ordne Einträge Wochentagen und Plänen zu.",
+    "guide": "functional-attributes"
+  },
+  "Basic Controls": {
+    "en": "Create common input, selection, date, time and progress controls.",
+    "de": "Erstelle gängige Eingabe-, Auswahl-, Datums-, Zeit- und Fortschrittssteuerelemente.",
+    "guide": "state-events"
+  },
+  "Calendars": {
+    "en": "Display date views, configure selection and manage calendar events.",
+    "de": "Zeige Datumsansichten an, konfiguriere die Auswahl und verwalte Kalenderereignisse.",
+    "guide": "functional-attributes"
+  },
+  "Cards, Accordions and Tabs": {
+    "en": "Compose reusable content from cards, expandable sections and tab bars.",
+    "de": "Setze Inhalte aus Karten, aufklappbaren Bereichen und Tab-Leisten zusammen.",
+    "guide": "lifecycle"
+  },
+  "Containers and Layout": {
+    "en": "Group controls into containers, labeled fields and responsive grids.",
+    "de": "Gruppiere Steuerelemente in Containern, beschrifteten Feldern und responsiven Grids.",
+    "guide": "lifecycle"
+  },
+  "Dialogs and Notifications": {
+    "en": "Define dialogs, show asynchronous requesters and display temporary notifications.",
+    "de": "Definiere Dialoge, zeige asynchrone Meldungsdialoge und temporäre Benachrichtigungen an.",
+    "guide": "flags-and-events"
+  },
+  "Application and Page Navigation": {
+    "en": "Define pages before starting the application, then navigate between them.",
+    "de": "Definiere Seiten vor dem Anwendungsstart und navigiere anschließend zwischen ihnen.",
+    "guide": "lifecycle"
+  },
+  "Themes and Colors": {
+    "en": "Create and activate themes, customize supported color roles and configure palettes.",
+    "de": "Erstelle und aktiviere Themes, passe unterstützte Farbrollen an und konfiguriere Paletten.",
+    "guide": "themes-css"
+  },
+  "Gadget State, Text and Lifecycle": {
+    "en": "Read and update component state and text, attach tooltips and release resources.",
+    "de": "Lies und setze Komponentenzustände und Texte, weise Tooltips zu und gib Ressourcen frei.",
+    "guide": "state-events"
+  },
+  "Functional Attributes": {
+    "en": "Use typed shared APIs for integer, decimal and text component attributes.",
+    "de": "Verwende typisierte gemeinsame APIs für Integer-, Dezimal- und Textattribute von Komponenten.",
+    "guide": "functional-attributes"
+  },
+  "CSS Customization": {
+    "en": "Apply optional CSS properties without replacing built-in component behavior.",
+    "de": "Setze optionale CSS-Eigenschaften, ohne das integrierte Komponentenverhalten zu ersetzen.",
+    "guide": "themes-css"
+  },
+  "Images, Icons and HTML": {
+    "en": "Display native images, register and use icons, and insert trusted HTML.",
+    "de": "Zeige native Bilder an, registriere und verwende Symbole und füge vertrauenswürdiges HTML ein.",
+    "guide": "themes-css"
+  }
+}

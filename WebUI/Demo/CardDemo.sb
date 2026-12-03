@@ -1,0 +1,437 @@
+﻿XIncludeFile "..\WebUI.sbi"
+
+; ===== Constants =====
+
+Enumeration
+  #Home
+  #FormPage
+  #CalendarPage
+  #ChartPage
+  #ThemePage
+EndEnumeration
+
+Enumeration 1
+  #IconHome
+  #IconLogo
+  #IconMenu
+  #IconForm
+  #IconCalendar
+  #IconChart
+  #IconTheme
+  #IconToolbarLogo
+EndEnumeration
+
+Enumeration 100
+  #FirstName
+  #LastName
+  #Email
+  #Category
+  #ContactDate
+  #Message
+  #Notifications
+  #Consent
+  #Save
+  #Reset
+  #Calendar
+  #Month
+  #Week
+  #Day
+  #Agenda
+  #Palette
+  #Light
+  #Dark
+  #System
+  #PreviewProgress
+  #FormActions
+  #CalendarViews
+  #CalendarSummary
+  #ThemeTitle
+  #ThemeColorsHeading
+  #ModeHeading
+  #ModeButtons
+  #ShowcaseChart
+  #ChartType
+  #ResetTheme
+EndEnumeration
+
+#ShowcaseTheme = 1
+#CardBase = 1000
+#NavBase = 2000
+#MenuBase = 3000
+#BarBase = 4000
+#ContentBase = 5000
+
+; ===== Resources and Theme =====
+
+Procedure RegisterResources()
+  Protected Icon.i
+  WebUI::IconSVG(#IconHome, "icons/home.svg")
+  WebUI::IconSVG(#IconLogo, "icons/classes.svg")
+  WebUI::IconSVG(#IconMenu, "icons/menu-2.svg")
+  WebUI::IconSVG(#IconForm, "icons/forms.svg")
+  WebUI::IconSVG(#IconCalendar, "icons/calendar.svg")
+  WebUI::IconSVG(#IconChart, "icons/chart-bar.svg")
+  WebUI::IconSVG(#IconTheme, "icons/attendance.svg")
+  WebUI::IconSVG(#IconToolbarLogo, "icons/classes.svg")
+  For Icon = #IconHome To #IconTheme
+    WebUI::SetIconColor(Icon, WebUI::#Auto)
+  Next
+  WebUI::SetIconColor(#IconToolbarLogo, RGB(255, 255, 255))
+  WebUI::CreateTheme(#ShowcaseTheme, RGB(40, 70, 91))
+  WebUI::SetThemeColor(#ShowcaseTheme, WebUI::#BorderColor, RGB(170, 185, 196), WebUI::#Card)
+  WebUI::SetTheme(#ShowcaseTheme)
+  WebUI::SetThemeMode(WebUI::#LightMode)
+EndProcedure
+
+; ===== Navigation =====
+
+Procedure AddNavigationItems(Base.i)
+  WebUI::AddMenuItem(Base + #Home, #Home, "Home", #IconHome)
+  WebUI::AddMenuItem(Base + #FormPage, #FormPage, "Formular", #IconForm)
+  WebUI::AddMenuItem(Base + #CalendarPage, #CalendarPage, "Kalender", #IconCalendar)
+  WebUI::AddMenuItem(Base + #ChartPage, #ChartPage, "Chart", #IconChart)
+  WebUI::AddMenuItem(Base + #ThemePage, #ThemePage, "Theme", #IconTheme)
+EndProcedure
+
+Procedure.i BeginPage(Page.i, Title$)
+  If Not WebUI::OpenPage(Page, Title$, WebUI::#Right, #IconMenu)
+    Debug "CardDemo: could not open page " + Title$
+    ProcedureReturn #False
+  EndIf
+  WebUI::SetAttribute(Page, "Logo", #IconToolbarLogo)
+  WebUI::SetCSS(Page, "padding-bottom", "104px")
+  If Page = #Home And WebUI::OpenMenu(#PB_Any)
+    AddNavigationItems(#MenuBase)
+    WebUI::CloseMenu()
+  EndIf
+  If WebUI::OpenNavBar(#BarBase + Page)
+    AddNavigationItems(#NavBase + Page * 10)
+    WebUI::CloseNavBar()
+  EndIf
+  WebUI::Html("<style>ons-page .page__content>section{width:100%}section:has(>[data-webui-menu-item='1']){position:fixed;inset:auto 0 0;width:100%;margin:0;border-top:1px solid var(--webui-group-border,var(--webui-menu-border));border-bottom:0;box-shadow:0 -4px 18px rgb(0 0 0 / 8%)}ons-page .page__content:has(section>[data-webui-menu-item='1']){padding-bottom:104px!important}</style>")
+  If WebUI::OpenContainer(#ContentBase + Page)
+    WebUI::SetCSS(#ContentBase + Page, "max-width", "1040px")
+    WebUI::SetCSS(#ContentBase + Page, "width", "100%")
+    WebUI::SetCSS(#ContentBase + Page, "margin", "24px auto")
+    WebUI::SetCSS(#ContentBase + Page, "background-color", "transparent")
+    WebUI::SetCSS(#ContentBase + Page, "box-shadow", "none")
+    ProcedureReturn #True
+  EndIf
+  WebUI::ClosePage()
+  Debug "CardDemo: could not open content container."
+  ProcedureReturn #False
+EndProcedure
+
+Procedure EndPage()
+  WebUI::CloseContainer()
+  WebUI::ClosePage()
+EndProcedure
+
+; ===== Home =====
+
+Procedure HomePage()
+  Protected Page.i
+  If Not BeginPage(#Home, "WebUI Showcase")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Alles im Überblick", WebUI::#Title)
+  If WebUI::OpenGrid(#PB_Any, 300, 2, 16)
+    WebUI::Card(#CardBase + #FormPage, "Formular", "Eingabeelemente und Formulare", #IconForm)
+    WebUI::Card(#CardBase + #CalendarPage, "Kalender", "Termine und Zeitplanung", #IconCalendar)
+    WebUI::Card(#CardBase + #ChartPage, "Chart", "Diagramme und Statistiken", #IconChart)
+    WebUI::Card(#CardBase + #ThemePage, "Theme", "Farben und Darstellungsmodi", #IconTheme)
+    WebUI::CloseGrid()
+  EndIf
+  For Page = #FormPage To #ThemePage
+    WebUI::SetCSS(#CardBase + Page, "min-height", "112px")
+  Next
+  EndPage()
+EndProcedure
+
+; ===== Contact Form =====
+
+Procedure ResetForm()
+  WebUI::SetText(#FirstName, "Alex")
+  WebUI::SetText(#LastName, "Beispiel")
+  WebUI::SetText(#Email, "alex@example.com")
+  WebUI::SetState(#Category, 0)
+  WebUI::SetState(#ContactDate, Date(2026, 12, 8, 0, 0, 0))
+  WebUI::SetText(#Message, "Ich freue mich auf den Austausch über unser gemeinsames Projekt.")
+  WebUI::SetState(#Notifications, #True)
+  WebUI::SetState(#Consent, #True)
+EndProcedure
+
+Procedure FormPage()
+  If Not BeginPage(#FormPage, "Formular")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Kontakt aufnehmen", WebUI::#Title)
+  If WebUI::OpenGrid(#PB_Any, 260, 2, 16)
+    If WebUI::OpenField(#PB_Any, "Vorname")
+      WebUI::Input(#FirstName, "Alex")
+      WebUI::CloseField()
+    EndIf
+    If WebUI::OpenField(#PB_Any, "Nachname")
+      WebUI::Input(#LastName, "Beispiel")
+      WebUI::CloseField()
+    EndIf
+    If WebUI::OpenField(#PB_Any, "E-Mail-Adresse")
+      WebUI::Input(#Email, "alex@example.com")
+      WebUI::CloseField()
+    EndIf
+    If WebUI::OpenField(#PB_Any, "Kategorie")
+      WebUI::ComboBox(#Category)
+      WebUI::AddItem(#Category, "Projektanfrage")
+      WebUI::AddItem(#Category, "Zusammenarbeit")
+      WebUI::AddItem(#Category, "Allgemeine Frage")
+      WebUI::CloseField()
+    EndIf
+    If WebUI::OpenField(#PB_Any, "Wunschtermin")
+      WebUI::DatePicker(#ContactDate, Date(2026, 12, 8, 0, 0, 0))
+      WebUI::CloseField()
+    EndIf
+    WebUI::CloseGrid()
+  EndIf
+  If WebUI::OpenField(#PB_Any, "Nachricht")
+    WebUI::Editor(#Message, "Ich freue mich auf den Austausch über unser gemeinsames Projekt.", 4)
+    WebUI::CloseField()
+  EndIf
+  If WebUI::OpenField(#PB_Any, "Benachrichtigungen")
+    WebUI::Switch(#Notifications)
+    WebUI::CloseField()
+  EndIf
+  WebUI::CheckBox(#Consent, "Ich stimme der Kontaktaufnahme zu.")
+  If WebUI::OpenContainer(#FormActions)
+    WebUI::SetCSS(#FormActions, "background-color", "transparent")
+    WebUI::SetCSS(#FormActions, "box-shadow", "none")
+    WebUI::SetCSS(#FormActions, "padding", "0")
+    WebUI::Button(#Save, "Speichern")
+    WebUI::Button(#Reset, "Zurücksetzen", WebUI::#Outline)
+    WebUI::CloseContainer()
+  EndIf
+  ResetForm()
+  EndPage()
+EndProcedure
+
+; ===== Calendar =====
+
+Procedure UpdateCalendarSummary()
+  Protected Selected.i = WebUI::GetAttribute(#Calendar, "SelectedItem")
+  Protected StartDate.i, EndDate.i, Summary$
+  If Selected < 0
+    WebUI::SetText(#CalendarSummary, "Wählen Sie einen Termin im Kalender aus.")
+    ProcedureReturn
+  EndIf
+  StartDate = WebUI::GetItemAttribute(#Calendar, Selected, "StartDate")
+  EndDate = WebUI::GetItemAttribute(#Calendar, Selected, "EndDate")
+  Summary$ = WebUI::GetItemText(#Calendar, Selected) + " · " + FormatDate("%dd.%mm.%yyyy", StartDate)
+  If WebUI::GetItemAttribute(#Calendar, Selected, "AllDay")
+    Summary$ + " · ganztägig"
+    If EndDate > StartDate
+      Summary$ + " bis " + FormatDate("%dd.%mm.%yyyy", EndDate)
+    EndIf
+  Else
+    Summary$ + " · " + FormatDate("%hh:%ii", StartDate) + "–" + FormatDate("%hh:%ii", EndDate)
+  EndIf
+  WebUI::SetText(#CalendarSummary, Summary$)
+EndProcedure
+
+Procedure AddAppointment(Title$, StartDate.i, EndDate.i, Color.i, AllDay.i = #False)
+  Protected Item.i = WebUI::AddItem(#Calendar, Title$)
+  WebUI::SetItemAttribute(#Calendar, Item, "StartDate", StartDate)
+  WebUI::SetItemAttribute(#Calendar, Item, "EndDate", EndDate)
+  WebUI::SetItemAttribute(#Calendar, Item, "Color", Color)
+  If AllDay : WebUI::SetItemAttribute(#Calendar, Item, "AllDay", #True) : EndIf
+EndProcedure
+
+Procedure CalendarPage()
+  If Not BeginPage(#CalendarPage, "Kalender")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Gemeinsam planen", WebUI::#Title)
+  If WebUI::OpenContainer(#CalendarViews)
+    WebUI::SetCSS(#CalendarViews, "background-color", "transparent")
+    WebUI::SetCSS(#CalendarViews, "box-shadow", "none")
+    WebUI::SetCSS(#CalendarViews, "padding", "0")
+    WebUI::Button(#Month, "Monat", WebUI::#Outline)
+    WebUI::Button(#Week, "Woche", WebUI::#Outline)
+    WebUI::Button(#Day, "Tag", WebUI::#Outline)
+    WebUI::Button(#Agenda, "Agenda", WebUI::#Outline)
+    WebUI::CloseContainer()
+  EndIf
+  WebUI::Calendar(#Calendar, WebUI::#MonthView | WebUI::#ShowWeekNumbers)
+  WebUI::SetAttribute(#Calendar, "ResetSelection", #True)
+  WebUI::SetState(#Calendar, Date(2026, 12, 8, 0, 0, 0))
+  AddAppointment("Projektbesprechung", Date(2026, 12, 2, 10, 0, 0), Date(2026, 12, 2, 11, 0, 0), RGB(40, 70, 91))
+  AddAppointment("Workshop", Date(2026, 12, 7, 9, 0, 0), Date(2026, 12, 7, 12, 0, 0), RGB(53, 90, 48))
+  AddAppointment("Entwicklung", Date(2026, 12, 9, 0, 0, 0), Date(2026, 12, 11, 0, 0, 0), RGB(50, 110, 110), #True)
+  AddAppointment("Präsentation", Date(2026, 12, 15, 14, 0, 0), Date(2026, 12, 15, 15, 0, 0), RGB(120, 76, 63))
+  AddAppointment("Teamtag", Date(2026, 12, 18, 0, 0, 0), Date(2026, 12, 18, 0, 0, 0), RGB(86, 66, 41), #True)
+  AddAppointment("Veröffentlichung", Date(2026, 12, 22, 10, 0, 0), Date(2026, 12, 22, 11, 0, 0), RGB(110, 65, 92))
+  WebUI::Text(#CalendarSummary, "Wählen Sie einen Termin im Kalender aus.", WebUI::#Body)
+  EndPage()
+EndProcedure
+
+; ===== Charts =====
+
+Procedure AddPoint(Gadget.i, Title$, Series.i, Value.d, Color.i = WebUI::#Auto)
+  Protected Item.i = WebUI::AddItem(Gadget, Title$)
+  WebUI::SetItemAttribute(Gadget, Item, "Series", Series)
+  WebUI::SetItemAttributeDouble(Gadget, Item, "Value", Value)
+  If Color <> WebUI::#Auto : WebUI::SetItemAttribute(Gadget, Item, "Color", Color) : EndIf
+EndProcedure
+
+Procedure ChartPage()
+  Protected Series.i, Sum.d, Average.d, Maximum.d
+  If Not BeginPage(#ChartPage, "Chart")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#PB_Any, "Projekte im Überblick", WebUI::#Title)
+  If WebUI::OpenField(#PB_Any, "Diagrammtyp")
+    WebUI::ComboBox(#ChartType)
+    WebUI::AddItem(#ChartType, "Linie")
+    WebUI::AddItem(#ChartType, "Säule")
+    WebUI::AddItem(#ChartType, "Donut")
+    WebUI::SetState(#ChartType, 0)
+    WebUI::CloseField()
+  EndIf
+  WebUI::Chart(#ShowcaseChart, WebUI::#ShowPoints | WebUI::#ShowGrid | WebUI::#ShowLegend | WebUI::#ShowValues | WebUI::#ShowPercent)
+  WebUI::SetAttributeText(#ShowcaseChart, "Title", "Aktivität pro Monat")
+  WebUI::SetAttributeDouble(#ShowcaseChart, "Minimum", 0)
+  WebUI::SetAttributeDouble(#ShowcaseChart, "Maximum", 30)
+  WebUI::SetAttribute(#ShowcaseChart, "AutoScale", #False)
+  WebUI::SetCSS(#ShowcaseChart, "height", "300px")
+  Series = WebUI::AddSeries(#ShowcaseChart, "Abgeschlossene Aufgaben", RGB(40, 70, 91))
+  AddPoint(#ShowcaseChart, "Jan", Series, 12, RGB(40, 70, 91))
+  AddPoint(#ShowcaseChart, "Feb", Series, 15, RGB(53, 90, 72))
+  AddPoint(#ShowcaseChart, "Mär", Series, 17, RGB(50, 110, 110))
+  AddPoint(#ShowcaseChart, "Apr", Series, 16, RGB(120, 76, 63))
+  AddPoint(#ShowcaseChart, "Mai", Series, 20, RGB(110, 65, 92))
+  AddPoint(#ShowcaseChart, "Jun", Series, 24, RGB(86, 66, 41))
+  Sum = WebUI::GetStatistic(#ShowcaseChart, WebUI::#Sum, Series)
+  Average = WebUI::GetStatistic(#ShowcaseChart, WebUI::#Average, Series)
+  Maximum = WebUI::GetStatistic(#ShowcaseChart, WebUI::#Maximum, Series)
+  If WebUI::OpenGrid(#PB_Any, 140, 3, 12)
+    WebUI::Card(#PB_Any, "Summe", StrD(Sum, 0) + " Aufgaben")
+    WebUI::Card(#PB_Any, "Durchschnitt", StrD(Average, 1) + " pro Monat")
+    WebUI::Card(#PB_Any, "Maximum", StrD(Maximum, 0) + " im Juni")
+    WebUI::CloseGrid()
+  EndIf
+  EndPage()
+EndProcedure
+
+; ===== Theme Preview =====
+
+Procedure ThemePage()
+  If Not BeginPage(#ThemePage, "Theme")
+    ProcedureReturn
+  EndIf
+  WebUI::Text(#ThemeTitle, "Farben und Darstellung", WebUI::#Title)
+  WebUI::SetCSS(#ThemeTitle, "width", "100%")
+  WebUI::Text(#ThemeColorsHeading, "Farbschema", WebUI::#Heading)
+  WebUI::SetCSS(#ThemeColorsHeading, "width", "100%")
+  If WebUI::OpenField(#PB_Any, "Primärfarbe")
+    WebUI::PaletteGadget(#Palette, RGB(40, 70, 91), WebUI::#Compact | WebUI::#CustomColor)
+    WebUI::CloseField()
+  EndIf
+  WebUI::Text(#ModeHeading, "Darstellungsmodus", WebUI::#Heading)
+  WebUI::SetCSS(#ModeHeading, "width", "100%")
+  If WebUI::OpenGrid(#ModeButtons, 130, 3, 8)
+    WebUI::Button(#Light, "Hell", WebUI::#Outline)
+    WebUI::Button(#Dark, "Dunkel", WebUI::#Outline)
+    WebUI::Button(#System, "System", WebUI::#Outline)
+    WebUI::Button(#ResetTheme, "Zurücksetzen", WebUI::#Outline)
+    WebUI::CloseGrid()
+  EndIf
+  WebUI::Text(#PB_Any, "Vorschau", WebUI::#Heading)
+  WebUI::Card(#PB_Any, "Ein guter Überblick", "Einheitliche Gestaltung für Ihre Anwendung.", #IconLogo)
+  If WebUI::OpenGrid(#PB_Any, 260, 2, 16)
+    If WebUI::OpenField(#PB_Any, "Projektname")
+      WebUI::Input(#PB_Any, "Mein Projekt")
+      WebUI::CloseField()
+    EndIf
+    If WebUI::OpenField(#PB_Any, "Fortschritt")
+      WebUI::ProgressBar(#PreviewProgress)
+      WebUI::SetState(#PreviewProgress, 65)
+      WebUI::CloseField()
+    EndIf
+    WebUI::CloseGrid()
+  EndIf
+  If WebUI::OpenField(#PB_Any, "Aktiv")
+    WebUI::Switch(#PB_Any)
+    WebUI::CloseField()
+  EndIf
+  WebUI::CheckBox(#PB_Any, "Zusammenarbeit ermöglichen")
+  WebUI::Button(#PB_Any, "Weiter")
+  EndPage()
+EndProcedure
+
+; ===== Event Handling =====
+
+Procedure MobileEvents()
+  Protected Gadget.i = EventMobile(), Event.i = EventType(), Color.i
+  If Event <> #PB_EventType_LeftClick And Event <> #PB_EventType_Change
+    ProcedureReturn
+  EndIf
+  If Event = #PB_EventType_LeftClick And Gadget > #CardBase And Gadget <= #CardBase + #ThemePage
+    WebUI::ShowPage(Gadget - #CardBase)
+    ProcedureReturn
+  EndIf
+  If WebUI::GetPaletteGadget(Gadget) = #Palette
+    Color = WebUI::GetState(#Palette)
+    If Color <> WebUI::#Auto
+      WebUI::SetThemeColor(#ShowcaseTheme, WebUI::#PrimaryColor, Color)
+    EndIf
+    ProcedureReturn
+  EndIf
+  If Gadget = #Calendar
+    UpdateCalendarSummary()
+    ProcedureReturn
+  EndIf
+  If Gadget = #ChartType And Event = #PB_EventType_Change
+    Select WebUI::GetState(#ChartType)
+      Case 0 : WebUI::SetAttribute(#ShowcaseChart, "ChartType", WebUI::#Line)
+      Case 1 : WebUI::SetAttribute(#ShowcaseChart, "ChartType", WebUI::#Column)
+      Case 2 : WebUI::SetAttribute(#ShowcaseChart, "ChartType", WebUI::#Donut)
+    EndSelect
+    ProcedureReturn
+  EndIf
+  If Event <> #PB_EventType_LeftClick : ProcedureReturn : EndIf
+  Select Gadget
+    Case #Save
+      WebUI::Notification("Die Angaben wurden für diese Demo übernommen.", WebUI::#Success)
+    Case #Reset
+      ResetForm()
+    Case #Month : WebUI::SetAttribute(#Calendar, "View", WebUI::#MonthView)
+    Case #Week : WebUI::SetAttribute(#Calendar, "View", WebUI::#WeekView)
+    Case #Day : WebUI::SetAttribute(#Calendar, "View", WebUI::#DayView)
+    Case #Agenda : WebUI::SetAttribute(#Calendar, "View", WebUI::#AgendaView)
+    Case #Light : WebUI::SetThemeMode(WebUI::#LightMode)
+    Case #Dark : WebUI::SetThemeMode(WebUI::#DarkMode)
+    Case #System : WebUI::SetThemeMode(WebUI::#SystemMode)
+    Case #ResetTheme
+      WebUI::SetThemeColor(#ShowcaseTheme, WebUI::#PrimaryColor, RGB(40, 70, 91))
+      WebUI::SetState(#Palette, RGB(40, 70, 91))
+      WebUI::SetThemeMode(WebUI::#LightMode)
+  EndSelect
+EndProcedure
+
+; ===== Initialization =====
+
+RegisterResources()
+HomePage()
+FormPage()
+CalendarPage()
+ChartPage()
+ThemePage()
+WebUI::Start(#Home)
+BindEvent(#PB_Event_Mobile, @MobileEvents())
+
+; IDE Options = SpiderBasic 4.00 (Windows - x86)
+; Folding = ---
+; iOSAppOrientation = 0
+; AndroidAppCode = 0
+; AndroidAppOrientation = 0
+; EnableXP
+; DPIAware
+; CompileSourceDirectory

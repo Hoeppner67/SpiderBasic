@@ -1,0 +1,87 @@
+﻿XIncludeFile "..\..\WebUI.sbi"
+
+Enumeration 50
+  #NativeTestProgress
+  #NativeTestImage
+  #NativeTestStatus
+  #NativeTestRun
+EndEnumeration
+
+Global NativeTestErrors.i
+Global NativeTestMessages$
+Global NativeTestImage.i
+
+Procedure NativeCheck(Condition.i, Message$)
+  If Not Condition
+    NativeTestErrors + 1
+    If NativeTestMessages$ <> "" : NativeTestMessages$ + ", " : EndIf
+    NativeTestMessages$ + Message$
+    Debug "FAIL: " + Message$
+  EndIf
+EndProcedure
+
+Procedure RunNativeControlTests()
+  Protected AutoList.i
+  NativeTestImage = CreateImage(#PB_Any, 16, 16, 32, RGB(40, 70, 91))
+  NativeCheck(IsImage(NativeTestImage), "test image created")
+  If Not WebUI::OpenPage(0, "WebUI 0.3.18 native controls")
+    Debug "FAIL: page creation"
+    ProcedureReturn
+  EndIf
+
+  WebUI::List(0, WebUI::#ListBorder)
+  NativeCheck(IsMobile(0), "list accepts gadget ID 0")
+  NativeCheck(Bool(WebUI::List(0) = 0 And IsMobile(0)), "duplicate list leaves ID 0 unchanged")
+  NativeCheck(Bool(WebUI::List(10, WebUI::#Header) = 0 And Not IsMobile(10)), "invalid list flags")
+  NativeCheck(WebUI::AddItem(0, "Header", -1, WebUI::#Header), "list header")
+  NativeCheck(WebUI::AddItem(0, "Tappable", -1, WebUI::#Tappable | WebUI::#Chevron), "tappable list item")
+  NativeCheck(Bool(WebUI::CountItems(0) = 2), "native list item count after append")
+  NativeCheck(Bool(Not WebUI::AddItem(0, "Invalid container", -1, WebUI::#Container)), "container item requires OpenListItem")
+  NativeCheck(Bool(Not WebUI::AddItem(0, "Invalid expandable", -1, WebUI::#Expandable) And
+                   WebUI::CountItems(0) = 2), "expandable item requires OpenListItem without changing the list")
+  NativeCheck(Bool(Not WebUI::OpenListItem(0, "Invalid container flags", WebUI::#Expandable | WebUI::#Container)), "conflicting container flags rejected")
+  NativeCheck(WebUI::OpenListItem(0, "Expandable", WebUI::#Expandable), "open expandable item")
+  WebUI::Button(5, "Nested list button")
+  NativeCheck(IsMobile(5), "control created inside list item")
+  WebUI::CloseListItem()
+
+  AutoList = WebUI::List(#PB_Any)
+  NativeCheck(Bool(AutoList > 0 And IsMobile(AutoList)), "automatic list ID")
+  If AutoList > 0 And IsMobile(AutoList)
+    NativeCheck(WebUI::AddItem(AutoList, "Automatic list item"), "automatic list item")
+    NativeCheck(WebUI::FreeElement(AutoList), "free automatic list")
+  EndIf
+  NativeCheck(WebUI::FreeElement(0), "free list ID 0")
+  NativeCheck(Bool(Not IsMobile(0)), "list ID 0 released")
+
+  WebUI::TrackBar(0, 0, 100, 5, WebUI::#Center)
+  NativeCheck(IsMobile(0), "trackbar reuses ID 0")
+  NativeCheck(Bool(WebUI::TrackBar(10, 5, 5, 0) = 0 And Not IsMobile(10)), "invalid trackbar range")
+  WebUI::ProgressBar(#NativeTestProgress, WebUI::#Circular)
+  NativeCheck(IsMobile(#NativeTestProgress), "circular progress bar")
+  If IsImage(NativeTestImage)
+    WebUI::Image(#NativeTestImage, ImageID(NativeTestImage), WebUI::#Center)
+  EndIf
+  NativeCheck(IsMobile(#NativeTestImage), "image uses documented ImageID handle")
+  WebUI::Html("<span data-native-control-test='html'>Raw HTML fixture</span>")
+  TextMobile(#NativeTestStatus, "Native-Control-Test läuft.")
+  ButtonMobile(#NativeTestRun, "Zustandsprüfungen ausführen")
+  WebUI::ClosePage()
+  WebUI::Start(0)
+EndProcedure
+
+Procedure FinishNativeControlTests()
+  If EventMobile() <> #NativeTestRun Or EventType() <> #PB_EventType_LeftClick
+    ProcedureReturn
+  EndIf
+  DisableMobile(#NativeTestRun, #True)
+  SetMobileState(0, 35)
+  NativeCheck(Bool(GetMobileState(0) = 35), "trackbar state")
+  SetMobileState(#NativeTestProgress, 42)
+  NativeCheck(Bool(GetMobileState(#NativeTestProgress) = 42), "progress state")
+  SetMobileText(#NativeTestStatus, "Native-Control-Selbsttest: " + Str(NativeTestErrors) + " Fehler. " + NativeTestMessages$)
+  Debug "Native-Control-Selbsttest: " + Str(NativeTestErrors) + " Fehler. " + NativeTestMessages$
+EndProcedure
+
+BindEvent(#PB_Event_Mobile, @FinishNativeControlTests())
+RunNativeControlTests()

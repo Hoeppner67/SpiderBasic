@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline developer guide and API reference for WebUI 1.0.1 and SpiderBasic 4.00.">
+  <title>WebUI::GetAttributeText() — WebUI 1.0.1</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.1</small></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../de/commands/getattributetext.html" lang="de">Deutsch</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light / dark" title="Toggle light / dark">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">On this page</p>
+      <a class="" href="../index.html">Overview</a><a class="" href="../commands/index.html">Commands and constants</a><a class="active" href="../chapters/index.html">Command chapters</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../license/index.html">License</a>
+      <hr>
+      <p class="sidebar-label">Functional Attributes</p><a href="../chapters/functional-attributes.html">Chapter overview</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/getattribute.html">GetAttribute()</a><a class="sidebar-command" href="../commands/getattributedouble.html">GetAttributeDouble()</a><a class="sidebar-command active" href="../commands/getattributetext.html" aria-current="page">GetAttributeText()</a><a class="sidebar-command" href="../commands/setattribute.html">SetAttribute()</a><a class="sidebar-command" href="../commands/setattributedouble.html">SetAttributeDouble()</a><a class="sidebar-command" href="../commands/setattributetext.html">SetAttributeText()</a></div><hr>
+      <a href="../chapters/index.html">Command chapters</a>
+      <a href="../commands/index.html#all-commands">Alphabetical command index</a>
+      <a href="../commands/index.html#all-constants">Alphabetical constant index</a>
+      <div class="sidebar-search">
+        <label for="api-search">Search the reference</label>
+        <input id="api-search" type="search" placeholder="Search names, signatures, flags…" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>No API entries match this search.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Command chapters</a><span aria-hidden="true">/</span><a href="../chapters/functional-attributes.html">Functional Attributes</a></nav><header class="page-heading"><p class="eyebrow">Functional Attributes</p><h1>WebUI::GetAttributeText()</h1><p>Get a supported text attribute</p></header><nav class="command-toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#signature">Declaration</a></li><li><a href="#parameters">Parameters</a></li><li><a href="#attributes">Supported attributes</a></li><li><a href="#return">Return value</a></li><li><a href="#related">Related information</a></li></ol></nav><section class="command-section" id="signature"><h2>Declaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Copy</button></div><pre><code class="language-purebasic">WebUI::GetAttributeText(Gadget.i, Attribute.s)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameters</h2><table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Gadget.i</code></td><td>Integer</td><td><code></code></td><td>ID of an existing component in the table below: WebImage, Page, Calendar, Chart, Timetable.</td></tr><tr><td><code>Attribute.s</code></td><td>String</td><td><code></code></td><td>Attribute name from the table below; case and surrounding whitespace are ignored.</td></tr></tbody></table></section><section class="command-section" id="attributes"><h2>Supported attributes</h2><h3>Supported attributes</h3><p><a href="../index.html#functional-attributes">Complete attribute overview</a></p><table><thead><tr><th>Component</th><th>Attribute</th><th>Type</th><th>Read</th><th>Write</th><th>Default</th><th>Meaning and values</th></tr></thead><tbody><tr id="attribute-gadget-webimage-alt"><td>WebImage</td><td><code>Alt</code></td><td>String</td><td>✓</td><td>✓</td><td>Alt from WebImage(); default empty.</td><td>Alternative text on the img element. <span class="muted">Any alternative text.</span></td></tr><tr id="attribute-gadget-webimage-currentsource"><td>WebImage</td><td><code>CurrentSource</code></td><td>String</td><td>✓</td><td>—</td><td>Empty until the browser selects a source.</td><td>Native currentSrc; the browser may return an absolute URL. <span class="muted">Browser-selected URL or empty string.</span></td></tr><tr id="attribute-gadget-page-title"><td>Page</td><td><code>Title</code></td><td>String</td><td>✓</td><td>✓</td><td>OpenPage() title.</td><td>Page title shown by the native title control. <span class="muted">Any title text.</span></td></tr><tr id="attribute-gadget-calendar-selecteddates"><td>Calendar</td><td><code>SelectedDates</code></td><td>String</td><td>✓</td><td>—</td><td>Derived from the current selection.</td><td>Selected dates in any selection mode, read through GetAttributeText(). <span class="muted">Chronologically sorted, newline-separated SpiderBasic date values.</span></td></tr><tr id="attribute-gadget-chart-title"><td>Chart</td><td><code>Title</code></td><td>String</td><td>✓</td><td>✓</td><td>Empty string.</td><td>Chart title. <span class="muted">Any text.</span></td></tr><tr id="attribute-gadget-chart-xlabel"><td>Chart</td><td><code>XLabel</code></td><td>String</td><td>✓</td><td>✓</td><td>Empty string.</td><td>Horizontal-axis label. <span class="muted">Any text.</span></td></tr><tr id="attribute-gadget-chart-ylabel"><td>Chart</td><td><code>YLabel</code></td><td>String</td><td>✓</td><td>✓</td><td>Empty string.</td><td>Vertical-axis label. <span class="muted">Any text.</span></td></tr><tr id="attribute-gadget-chart-unit"><td>Chart</td><td><code>Unit</code></td><td>String</td><td>✓</td><td>✓</td><td>Empty string.</td><td>Value unit. <span class="muted">Any text.</span></td></tr><tr id="attribute-gadget-timetable-planname-index"><td>Timetable</td><td><code>PlanName:&lt;index&gt;</code></td><td>String</td><td>✓</td><td>✓</td><td>Plan N, where N is the one-based plan number.</td><td>Optional plan title; an unnamed plan reads as Plan 1, Plan 2, and so on. <span class="muted">Zero-based index below PlanCount; empty text resets the name.</span></td></tr></tbody></table></section><section class="command-section" id="return"><h2>Return value</h2><p><code>String</code> — The text; an empty string can be a valid value or indicate an invalid target or attribute.</p></section><section class="command-section" id="related"><h2>Related information</h2><ul><li><a href="../chapters/functional-attributes.html">Functional Attributes</a></li><li><a href="../index.html#functional-attributes">Related guide</a></li><li><a href="index.html#all-commands">Alphabetical command index</a></li></ul></section><nav class="page-navigation" aria-label="Command navigation"><a rel="prev" href="getattributedouble.html">← Previous command: GetAttributeDouble()</a><a rel="next" href="setattribute.html">Next command: SetAttribute() →</a></nav>
+      <footer class="footer"><p>The HTML reference is self-contained with relative local assets and can be opened directly from Documentation/index.html. It does not fetch remote scripts, fonts, images or data.</p><p>WebUI 1.0.1 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>

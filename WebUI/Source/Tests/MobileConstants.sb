@@ -1,0 +1,47 @@
+﻿XIncludeFile "..\..\WebUI.sbi"
+
+CompilerIf WebUI::#Expanded <> $00400000 Or WebUI::#Accordion <> 23
+  CompilerError "Accordion constants changed."
+CompilerEndIf
+
+CompilerIf WebUI::#All <> -1 Or WebUI::#PageElement <> 1 Or WebUI::#Card <> 2 Or WebUI::#TitleBar <> 3 Or WebUI::#NavBar <> 4 Or WebUI::#ContainerElement <> 5 Or WebUI::#Button <> 6 Or WebUI::#Text <> 7 Or WebUI::#Input <> 8 Or WebUI::#List <> 9 Or WebUI::#Switch <> 10 Or WebUI::#CheckBox <> 11
+  CompilerError "Element type values changed."
+CompilerEndIf
+CompilerIf WebUI::#Option <> 12 Or WebUI::#TrackBar <> 13 Or WebUI::#ProgressBar <> 14 Or WebUI::#Image <> 15 Or WebUI::#Palette <> 16 Or WebUI::#ComboBox <> 17 Or WebUI::#Editor <> 18 Or WebUI::#DatePicker <> 19 Or WebUI::#TimePicker <> 20 Or WebUI::#SpinBox <> 21 Or WebUI::#FilePicker <> 22
+  CompilerError "Element type values changed."
+CompilerEndIf
+
+CompilerIf WebUI::#Android <> #PB_Mobile_Android Or WebUI::#iOS <> #PB_Mobile_iOS
+  CompilerError "Mobile style aliases do not match."
+CompilerEndIf
+CompilerIf WebUI::#Left <> #PB_Mobile_Left Or WebUI::#Center <> #PB_Mobile_Center Or WebUI::#Right <> #PB_Mobile_Right
+  CompilerError "Mobile position aliases do not match."
+CompilerEndIf
+CompilerIf WebUI::#ListBorder <> #PB_Mobile_InSet Or WebUI::#Container <> #PB_Mobile_Container
+  CompilerError "List aliases do not match."
+CompilerEndIf
+CompilerIf WebUI::#Header <> #PB_Mobile_Header Or WebUI::#Tappable <> #PB_Mobile_Tappable Or WebUI::#Chevron <> #PB_Mobile_Chevron Or WebUI::#NoDivider <> #PB_Mobile_NoDivider Or WebUI::#LongDivider <> #PB_Mobile_LongDivider Or WebUI::#Expandable <> #PB_Mobile_Expandable
+  CompilerError "List item aliases do not match."
+CompilerEndIf
+CompilerIf WebUI::#Search <> #PB_Mobile_Search Or WebUI::#Password <> #PB_Mobile_Password Or WebUI::#Numeric <> #PB_Mobile_Numeric
+  CompilerError "Input aliases do not match."
+CompilerEndIf
+CompilerIf WebUI::#Icon <> #PB_Mobile_Icon Or WebUI::#BackButton <> #PB_Mobile_BackButton Or WebUI::#Circular <> #PB_Mobile_Circular Or WebUI::#Indeterminate <> #PB_Mobile_Indeterminate
+  CompilerError "Control aliases do not match."
+CompilerEndIf
+CompilerIf WebUI::#Page <> #PB_Mobile_Page Or WebUI::#Template <> #PB_Mobile_Template Or WebUI::#Section <> #PB_Mobile_Section Or WebUI::#Row <> #PB_Mobile_Row Or WebUI::#Dialog <> #PB_Mobile_Dialog Or WebUI::#PopOver <> #PB_Mobile_PopOver
+  CompilerError "Container aliases do not match."
+CompilerEndIf
+CompilerIf WebUI::#Push <> #PB_Mobile_Push Or WebUI::#Pop <> #PB_Mobile_Pop Or WebUI::#Swipeable <> #PB_Mobile_Swipeable
+  CompilerError "Navigation aliases do not match."
+CompilerEndIf
+CompilerIf WebUI::#TabIcon <> #PB_Mobile_TabIcon Or WebUI::#TabActiveIcon <> #PB_Mobile_TabActiveIcon Or WebUI::#TabLabel <> #PB_Mobile_TabLabel Or WebUI::#TabBadge <> #PB_Mobile_TabBadge
+  CompilerError "Tab aliases do not match."
+CompilerEndIf
+
+Procedure NativeFlagExamples()
+  InputMobile(#PB_Any, "", "", WebUI::#Search | WebUI::#Left)
+  ButtonMobile(#PB_Any, "", WebUI::#Right)
+  ListMobile(#PB_Any, WebUI::#ListBorder)
+  AddListMobileItem(0, "", WebUI::#Tappable | WebUI::#Chevron)
+EndProcedure

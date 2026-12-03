@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline-Entwicklerhandbuch und API-Referenz für WebUI 1.0.1 und SpiderBasic 4.00.">
+  <title>WebUI::IsWebImage() — WebUI 1.0.1</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/documentation.js"></script>
+</head>
+<body data-language-root="../">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">W</span><span>WebUI <small>1.0.1</small></span></a>
+    <nav class="topnav" aria-label="Hauptnavigation"><a class="" href="../index.html">Übersicht</a><a class="" href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Befehlskapitel</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a></nav>
+    <div class="top-actions">
+      <a class="language-link" href="../../en/commands/iswebimage.html" lang="en">English</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">◐</button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Navigation öffnen">☰</button>
+    </div>
+  </header>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">Auf dieser Seite</p>
+      <a class="" href="../index.html">Übersicht</a><a class="" href="../commands/index.html">Befehle und Konstanten</a><a class="active" href="../chapters/index.html">Befehlskapitel</a><a class="" href="../examples/index.html">Beispiele</a><a class="" href="../license/index.html">Lizenz</a>
+      <hr>
+      <p class="sidebar-label">Bilder, Symbole und HTML</p><a href="../chapters/images-icons-and-html.html">Kapitelübersicht</a><div class="sidebar-command-list"><a class="sidebar-command" href="../commands/geticon.html">GetIcon()</a><a class="sidebar-command" href="../commands/html.html">Html()</a><a class="sidebar-command" href="../commands/icon.html">Icon()</a><a class="sidebar-command" href="../commands/iconfont.html">IconFont()</a><a class="sidebar-command" href="../commands/iconsvg.html">IconSVG()</a><a class="sidebar-command active" href="../commands/iswebimage.html" aria-current="page">IsWebImage()</a><a class="sidebar-command" href="../commands/removewebimage.html">RemoveWebImage()</a><a class="sidebar-command" href="../commands/seticon.html">SetIcon()</a><a class="sidebar-command" href="../commands/seticoncolor.html">SetIconColor()</a><a class="sidebar-command" href="../commands/usewebimage.html">UseWebImage()</a><a class="sidebar-command" href="../commands/webimage.html">WebImage()</a></div><hr>
+      <a href="../chapters/index.html">Befehlskapitel</a>
+      <a href="../commands/index.html#all-commands">Alphabetischer Befehlsindex</a>
+      <a href="../commands/index.html#all-constants">Alphabetischer Konstantenindex</a>
+      <div class="sidebar-search">
+        <label for="api-search">Referenz durchsuchen</label>
+        <input id="api-search" type="search" placeholder="Namen, Signaturen, Flags suchen …" autocomplete="off" aria-controls="api-search-results">
+        <ul id="api-search-results" class="search-results" role="list" hidden></ul>
+        <p class="search-empty" data-search-empty hidden>Keine API-Einträge passen zu dieser Suche.</p>
+      </div>
+      <p class="sidebar-version">SpiderBasic 4.00<br>WebUI 0.3.29 API baseline</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="../index.html">Übersicht</a><span aria-hidden="true">/</span><a href="../chapters/index.html">Befehlskapitel</a><span aria-hidden="true">/</span><a href="../chapters/images-icons-and-html.html">Bilder, Symbole und HTML</a></nav><header class="page-heading"><p class="eyebrow">Bilder, Symbole und HTML</p><h1>WebUI::IsWebImage()</h1><p>Prüft die Registrierung und optional die asynchrone Darstellbarkeit einer WebImage-Ressource.</p></header><nav class="command-toc" aria-label="Auf dieser Seite"><strong>Auf dieser Seite</strong><ol><li><a href="#signature">Deklaration</a></li><li><a href="#parameters">Parameter</a></li><li><a href="#flags">Flags</a></li><li><a href="#notes">Verwendung und Einschränkungen</a></li><li><a href="#return">Rückgabewert</a></li><li><a href="#example">Beispiel</a></li><li><a href="#related">Weiterführende Informationen</a></li></ol></nav><section class="command-section" id="signature"><h2>Deklaration</h2><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">WebUI::IsWebImage(Image.i, Flags.i = 0)</code></pre></div></section><section class="command-section" id="parameters"><h2>Parameter</h2><table><thead><tr><th>Parameter</th><th>Typ</th><th>Standard</th><th>Bedeutung</th></tr></thead><tbody><tr><td><code>Image.i</code></td><td>Integer</td><td><code></code></td><td>Registrierte WebUI-WebImage-ID einschließlich 0.</td></tr><tr><td><code>Flags.i</code></td><td>Integer</td><td><code>0</code></td><td>0 prüft nur die Registrierung; #CheckFile prüft das Laden im Browser; #Refresh nur mit #CheckFile kombinieren.</td></tr></tbody></table></section><section class="command-section" id="flags"><h2>Flags</h2><h3>Unterstützte Flags</h3><p>0 prüft nur die Registrierung. #CheckFile startet oder fragt eine asynchrone Lade- und Dekodierprüfung ab; #Refresh startet eine abgeschlossene Prüfung erneut und erfordert #CheckFile.</p><table><thead><tr><th>Flag</th><th>Herkunft</th><th>Wirkung</th></tr></thead><tbody><tr><td><a href="index.html#const-checkfile"><code>#CheckFile</code></a></td><td>WebUI</td><td>Die asynchrone Lade- und Dekodierprüfung für das registrierte WebImage starten oder abfragen.</td></tr><tr><td><a href="index.html#const-refresh"><code>#Refresh</code></a></td><td>WebUI</td><td>Eine abgeschlossene WebImage-Verfügbarkeitsprüfung erneut starten.</td></tr></tbody></table></section><section class="command-section" id="notes"><h2>Verwendung und Einschränkungen</h2><p>Ein Aufruf mit #CheckFile startet eine versteckte temporäre img- oder picture-Prüfung und kehrt sofort zurück. Mit #CheckFile abfragen, bis das Ergebnis nicht mehr #Pending ist; alle vier Ergebnisse mit Select statt einer booleschen If-Prüfung behandeln. Registrierungsprüfungen laden keine Bilder.</p><p>Pro Registrierung werden eine laufende Prüfung und ihr Ergebnis wiederverwendet. #Refresh startet eine abgeschlossene Prüfung erneut; bei einer bereits laufenden Prüfung wird keine zweite gestartet. Es gelten weiterhin Browser-Cache-Regeln; Refresh garantiert keine erneute Netzwerkübertragung. Es werden weder HEAD- noch Fetch-Anfragen verwendet.</p><p>Ein picture-Fallback wird nur bei nicht unterstütztem bevorzugtem Format gewählt. Die Prüfung bestätigt die vom Browser gewählte Variante, nicht die Existenz beider Adressen. #False unterscheidet nicht zwischen fehlend, beschädigt, blockiert oder unerreichbar. Der Loaded-Zustand eines WebImage-Gadgets bleibt unverändert.</p><p>Prüfungen sind keine Gadget-Referenzen. RemoveWebImage() kann eine laufende Prüfung abbrechen; Generationsprüfungen ignorieren verspätete Ereignisse nach Entfernen oder erneuter Registrierung. Temporäre DOM-Knoten und Ereignis-Handler werden bei Abschluss, Abbruch oder Zeitüberschreitung entfernt.</p></section><section class="command-section" id="return"><h2>Rückgabewert</h2><p><code>Integer</code> — Ohne #CheckFile: #True bei Registrierung, sonst #False. Mit #CheckFile: #True bei erfolgreichem Laden und Dekodieren, #False bei fehlender Registrierung oder fehlgeschlagenem Laden, #Pending während der asynchronen Prüfung oder #Error bei ungültigen Flags, internen Fehlern oder nach 15 Sekunden Zeitüberschreitung.</p></section><section class="command-section" id="example"><h2>Beispiel</h2><p>Verfügbarkeit nicht blockierend prüfen; der vollständige Quelltext fragt per Timer ab und zeigt Erfolg sowie Dekodierfehler.</p><p class="muted">Speichere diesen vollständigen Quelltext neben WebUI.sbi und führe ihn in der SpiderBasic-IDE aus.</p><div class="code-wrap"><div class="code-heading"><span></span><button type="button" class="copy-button" data-copy>Kopieren</button></div><pre><code class="language-purebasic">XIncludeFile &quot;WebUI.sbi&quot;
+
+Enumeration
+  #ExamplePage
+EndEnumeration
+
+Enumeration 1
+  #AvailableImage
+  #MissingImage
+EndEnumeration
+
+Enumeration 100
+  #AvailableWebImage
+  #CheckButton
+  #RefreshButton
+  #AvailableStatus
+  #MissingStatus
+EndEnumeration
+
+#CheckTimer = 100
+Global CheckTimerActive.i
+
+Declare ImageCheckTimerEvents()
+
+Procedure.s CheckStatusText(Result.i)
+  Select Result
+    Case #True : ProcedureReturn &quot;Available&quot;
+    Case #False : ProcedureReturn &quot;Unavailable&quot;
+    Case WebUI::#Pending : ProcedureReturn &quot;Pending&quot;
+    Default : ProcedureReturn &quot;Internal error&quot;
+  EndSelect
+EndProcedure
+
+Procedure.i UpdateImageChecks(Flags.i)
+  Protected Available.i, Missing.i
+  Available = WebUI::IsWebImage(#AvailableImage, Flags)
+  Missing = WebUI::IsWebImage(#MissingImage, Flags)
+  WebUI::SetText(#AvailableStatus, &quot;Available image: &quot; + CheckStatusText(Available))
+  WebUI::SetText(#MissingStatus, &quot;Missing image: &quot; + CheckStatusText(Missing))
+  If Available = WebUI::#Pending Or Missing = WebUI::#Pending
+    If Not CheckTimerActive
+      BindEvent(#PB_Event_Timer, @ImageCheckTimerEvents())
+      AddTimer(#CheckTimer, 100)
+      CheckTimerActive = #True
+    EndIf
+    ProcedureReturn #True
+  EndIf
+  ProcedureReturn #False
+EndProcedure
+
+Procedure ImageCheckTimerEvents()
+  If CheckTimerActive And EventTimer() = #CheckTimer
+    If Not UpdateImageChecks(WebUI::#CheckFile)
+      RemoveTimer(#CheckTimer)
+      UnbindEvent(#PB_Event_Timer, @ImageCheckTimerEvents())
+      CheckTimerActive = #False
+    EndIf
+  EndIf
+EndProcedure
+
+Procedure MobileEvents()
+  If EventType() = #PB_EventType_LeftClick
+    Select EventMobile()
+      Case #CheckButton
+        UpdateImageChecks(WebUI::#CheckFile)
+      Case #RefreshButton
+        UpdateImageChecks(WebUI::#CheckFile | WebUI::#Refresh)
+    EndSelect
+  EndIf
+EndProcedure
+
+WebUI::UseWebImage(#AvailableImage, &quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;80&#x27; height=&#x27;50&#x27;%3E%3Crect width=&#x27;80&#x27; height=&#x27;50&#x27; fill=&#x27;steelblue&#x27;/%3E%3C/svg%3E&quot;)
+WebUI::UseWebImage(#MissingImage, &quot;data:image/png;base64,AA==&quot;)
+
+If WebUI::OpenPage(#ExamplePage, &quot;Asynchronous image check&quot;)
+  WebUI::WebImage(#AvailableWebImage, #AvailableImage, &quot;Blue rectangle&quot;, &quot;160px&quot;, &quot;100px&quot;)
+  WebUI::Button(#CheckButton, &quot;Check images&quot;)
+  WebUI::Button(#RefreshButton, &quot;Check again&quot;)
+  WebUI::Text(#AvailableStatus, &quot;Available image: not checked&quot;)
+  WebUI::Text(#MissingStatus, &quot;Missing image: not checked&quot;)
+  WebUI::ClosePage()
+  WebUI::Start(#ExamplePage)
+  BindEvent(#PB_Event_Mobile, @MobileEvents())
+EndIf</code></pre></div></section><section class="command-section" id="related"><h2>Weiterführende Informationen</h2><ul><li><a href="../chapters/images-icons-and-html.html">Bilder, Symbole und HTML</a></li><li><a href="../index.html#themes-css">Weiterführender Handbuchabschnitt</a></li><li><a href="index.html#all-commands">Alphabetischer Befehlsindex</a></li></ul></section><nav class="page-navigation" aria-label="Befehlsnavigation"><a rel="prev" href="iconsvg.html">← Vorheriger Befehl: IconSVG()</a><a rel="next" href="removewebimage.html">Nächster Befehl: RemoveWebImage() →</a></nav>
+      <footer class="footer"><p>Die HTML-Referenz verwendet ausschließlich relative lokale Ressourcen und kann direkt über Documentation/index.html geöffnet werden. Sie lädt keine Skripte, Schriften, Bilder oder Daten aus dem Internet.</p><p>WebUI 1.0.1 · SpiderBasic 4.00</p></footer>
+    </main>
+  </div>
+</body>
+</html>
